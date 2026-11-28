@@ -63,7 +63,8 @@ in F1 and leads right-branching by only .07, and the loss comes from sentences t
 the new constructions.
 One pass over exact chunks and contexts without concepts parses worse than
 right-branching, restricting the system to specific concepts or removing its stored
-chunks lowers recall, and a generator that expands the chunks inherits their quality. In
+chunks lowers recall on that grammar, and a generator that expands the chunks writes
+fewer meaningful new sentences when they come from a worse parse. In
 chess, the chunks carry both the compression of positions and the recall advantage for
 real positions over random ones, although byte-pair coding and a standard compressor
 code most test sets in fewer bits. In children's stories, removing the chunks changes
@@ -127,8 +128,9 @@ with those of the full computation at bracket F1 .93, at a fifth of the cost, an
 agrees as well with a shallow-phrase reference. Both parsers also separate broken
 sentences from real ones only near chance (AUC about .54). We keep the full computation
 because it is cheap at this length and supplies the posterior weights that learning
-stores. Whether those weights matter more than the best tree, and whether the full
-computation pays on longer inputs, remains untested.
+stores. Section~\ref{sec:controlled-parse} tests those weights only in part, in generation,
+where the test does not separate them from the tree, and whether the full computation pays
+on longer inputs remains untested.
 
 The other two questions receive more positive answers, which we report in four
 settings. On a controlled grammar with known trees, chunks learned from the raw stream
@@ -463,7 +465,7 @@ The model needs repeated passes over the whole corpus to get further, and one pa
 The exact-chunk memory without contexts also scores below right-branching (F1 $-$.137, interval $-$.147 to $-$.128), and it gets worse as data grow (.54 at 125 sentences, .48 at 4,000).
 New sentences rarely repeat their constituents exactly, whereas pairs that cross a constituent boundary, such as a verb and the determiner that follows it, recur often.
 
-Concepts without stored chunks parse, but less well. Removing every stored chunk lowers recall by .22 at 4,000 sentences (interval .04 to .39). In F1 the two are level by our rule ($-$.012 to +.320), because the loss is large on two seeds (.33 and .38) and small on four (.03 to .09).
+Concepts without stored chunks parse, but less well. With chunks off, the learner stores no composite, while it learns words, their contexts, and the concepts over them as before, so its parse still improves with data. Removing every stored chunk lowers recall by .22 at 4,000 sentences (interval .04 to .39). In F1 the interval includes zero ($-$.012 to +.320), although every seed favors the chunks, by .33 and .38 on two seeds and by .03 to .09 on four.
 
 The concept rows show where the parse finds its signal. A candidate chunk earns credit when a concept describes its parts in fewer bits than the root does, after paying the bits it costs to name that concept, and general concepts are cheap to name.
 Restricting the parse to concepts at least three bits below the root lowers recall by .11 at 4,000 sentences (interval .07 to .14). At six bits the parser stays near its floor through 1,000 sentences (.42 recall) and reaches .72 only at 4,000, and at nine bits it barely leaves the floor (.38 at 4,000).
@@ -471,7 +473,8 @@ At the floor no concept saves more than it costs, every candidate earns the same
 
 The same memory generates, and its generations inherit the quality of its chunks. Because the learner stores each candidate chunk by its posterior under the parse, restricting the concepts that the parse may use during learning changes which chunks memory holds and how they are organized, while each word occurrence is stored as before.
 We attempted 1,600 sentences per learner after 1,000 sentences with two generators and judged them with the exact rule of Section~\ref{sec:controlled-grammar} (configuration C13).
-The tree generator of version 1 draws a stored sentence chunk and expands each of its parts into a stored chunk that fills the same slot, down to words, and it gives up when no stored chunk fits. The pair-gated word generator of Section~\ref{sec:gen} reads words and their contexts and expands no chunks.
+The tree generator of version 1 draws a stored sentence chunk and expands each of its parts into a stored chunk that fills the same slot, down to words, and it gives up when no stored chunk fits. The pair-gated word generator of Section~\ref{sec:gen} reads words and their contexts and expands no chunks; it joins only adjacent word pairs that memory has stored, so it cannot form an unseen adjacent pair of head words.
+Both generators read leaves. In pilot runs, every read above the leaf that we tried, by hops, by bits below the root, or by best match, wrote mostly nonsense, because on this grammar the concepts above the leaf mix words of different semantic types. The concepts therefore reach generation here only through the chunks that they shaped during learning.
 
 \begin{table}[!htbp]
 \caption{Generation from the controlled grammar after 1,000 sentences, with the concepts available to the parse during learning restricted to at least $m$ bits below the root, or with the parse during learning forced to one given tree per sentence (configuration C13). Means over six seeds of 1,600 attempts each. The tree generator expands stored chunks; ``written'' counts attempts that produced a sentence, and its shares are among written sentences that are not training sentences. The word generator is constrained to new sentences and writes all 1,600. New head pairs is the share of new sentences that are meaningful and join a subject and verb, a verb and object, or an adjective and noun never seen together in training.}
@@ -500,9 +503,10 @@ The lost share moves to syntax-only sentences, which break a selectional restric
 The word generator, which reads the same memory but expands no chunks, does not move (.71 against .70, interval for the difference $-$.013 to +.024). The loss therefore travels through the chunks.
 At six bits and above, the parses during learning sit near the floor of Table~\ref{tab:controlled-parse}, so those rows compare good chunks with nearly arbitrary ones; the row at three bits compares two working parsers.
 To compare chunks from two working parsers of known quality, we also forced the parse during learning to one given tree per sentence and stored that tree alone: the gold tree, completed to the right inside flat noun phrases and at the top, or the right-branching tree, which scores F1 .62 on this grammar.
-Chunks from the gold tree give .58 meaningful new sentences against .44 from the right-branching tree (difference .14, interval .07 to .20), and the tree generator built on right-branching chunks gives up on .39 of its attempts against .10. The word generator again does not move (difference .000, interval $-$.010 to +.011). The gain comes out of syntax-only sentences (.28 against .43), while the share that breaks the grammar does not differ, so gold chunks improve how words fit their roles more than grammaticality. Because the right-branching generator also writes fewer sentences, gold chunks give about 459 meaningful new sentences per seed against 208. The comparison shows that the tree generator follows the structure of its chunks; it does not test how \trellis{} finds them.
+Chunks from the gold tree give .58 meaningful new sentences against .44 from the right-branching tree (difference .14, interval .07 to .20), and the tree generator built on right-branching chunks gives up on .39 of its attempts against .10. The word generator again does not move (difference .000, interval $-$.010 to +.011). The gain comes out of syntax-only sentences (.28 against .43), while the share that breaks the grammar changes by an amount our intervals cannot resolve (+.01, $-$.06 to +.08), so gold chunks improve how words fit their roles more than grammaticality. Because the right-branching generator also writes fewer sentences, gold chunks give about 459 meaningful new sentences per seed against 208. The comparison shows that the tree generator follows the structure of its chunks; it does not test how \trellis{} finds them.
 \trellis{}'s own parse, which stores every candidate chunk by its posterior, generates better than the forced gold tree (.64 against .58, difference .07, interval .02 to .11). Because the forced arms store one tree per sentence, that comparison mixes the tree with the storage rule, and we do not read it as a better parse.
-The tree generator also makes new combinations that the word generator rarely makes. Among its new sentences, .031 are meaningful and join a subject and verb, a verb and object, or an adjective and noun that never met in training, against .004 to .006 for the word generator. Fresh samples from the grammar reach .16 (seeds 13 and 17), so most of the tree generator's new sentences recombine pairs that it has seen.
+The word generator writes a larger meaningful share than the tree generator (.71 against .64, difference .07, interval .05 to .10), and because it is constrained to new sentences while about half of the tree generator's output copies training sentences, it gives about 1,136 meaningful new sentences per 1,600 attempts against 486.
+The tree generator instead makes new combinations that the word generator rarely makes. Among its new sentences, .031 are meaningful and join a subject and verb, a verb and object, or an adjective and noun that never met in training, against .004 to .006 for the word generator (about 24 against 7 sentences per seed, difference 17, interval 7 to 27). Fresh samples from the grammar reach .16 (seeds 13 and 17), so most of the tree generator's new sentences recombine pairs that it has seen.
 
 \paragraph{A harder grammar.} The grammar above suits a parser that brackets the subject and then branches right. A second grammar breaks that shape with three constructions: a noun modifier introduced by \emph{with} on any noun phrase (``a farmer with the cake''), a relative clause on the subject introduced by \emph{that} (``some boys that buy a chair''), and a verb adverbial introduced by \emph{at} (``at the house''). Each preposition attaches one way only, so the gold tree is still a function of the string. Sentences run from three to 14 words, and about two thirds of the test sentences (314 to 341 of 500 across seeds) contain at least one of the new constructions. Right-branching scores F1 .43. Learners, baselines, seeds, and test design follow the first grammar (configuration C14).
 
@@ -1284,9 +1288,9 @@ lowers recall by .11, and removing the stored chunks lowers it by .22, although 
 margin in F1 that our rule calls a lead. On a second grammar with relative clauses and
 noun modifiers, our intervals cannot separate \trellis{} from the 20-pass model on sentences
 without them (recall .84 against .84), and it trails by .33 on sentences with them, so the
-parse result holds for the first grammar's constructions only. Composition of new sentences thus runs largely
+parse result holds for the first grammar's constructions only. The parse of new sentences thus runs largely
 through the general concepts, while the concepts alone still find .72 of the
-constituents. Generation from the same memory follows its chunks. When the parse
+constituents. Generation from the same memory follows its chunks, and it reaches the concepts only through them: reads above the leaf wrote mostly nonsense, and the word generator, which ignores chunks, writes a larger meaningful share while the chunk generator writes more new head pairs. When the parse
 sees only specific concepts during learning, the share of meaningful new sentences that
 the tree generator writes falls from .64 to .40, while the word generator, which expands
 no chunks, stays at .70; with milder restriction (three bits) the share still falls,
