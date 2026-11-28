@@ -45,7 +45,8 @@ class Trellis3R233(Trellis3R223):
         if self.force and self._r233_learning:
             n = len(list(tokens))
             if n >= 2:
-                keys = self._forced_keys(list(tokens))
+                # "mbr": the learner's own chosen (MBR) tree, stored once at weight 1 -- separates the parse from posterior storage
+                keys = list(r["chosen"]) if self.force == "mbr" else self._forced_keys(list(tokens))
                 assert all(key in r["comps"] for key in keys), "forced tree not in the chart"
                 r = dict(r)
                 r["chosen"] = keys

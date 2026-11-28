@@ -122,3 +122,30 @@ meaningful among new .64/.57/.40/.37 (m0-m3 +.07 [.02,.12]; m0-m6 +.24 [.19,.29]
 .11-.15 throughout; word generator .71/.70/.70/.70 (m0-m6 +.006 [-.013,+.024]). Review corrections applied in the paper: "syntax
 errors" -> syntax-only; "distinct new" -> written/new; chunks-off is level in F1 by the paper's rule (recall-only claim); concepts-off
 floor is by construction; the m dial confounds specificity with naming cost.
+
+## r234 (2026-11-26): second grammar + forced-parse generation control
+
+Answers the stop-hook points "single simple grammar" and "6-bit generation compares good chunks with nearly arbitrary ones".
+
+### Forced-parse generation (grammar 1, n=1000, six seeds; R233_FORCE=gold|rb in Trellis3R233, off by default)
+Learning stores ONE forced tree per sentence at weight 1 (gold completed right-branching inside flat NPs and at the top; or RB).
+Repro check: same recipe without force reproduces mb0_s13 exactly (1570 written, novel .483).
+
+| parse during learning | written | new | meaningful | syntax-only | NCh | W meaningful |
+|---|---|---|---|---|---|---|
+| TRELLIS all concepts (posterior) | 1564 | .49 | .64 | .25 | .031 | .71 |
+| forced gold | 1437 | .56 | .575 | .284 | .028 | .697 |
+| forced RB (F1 .62 parser) | 977 | .48 | .436 | .434 | .017 | .697 |
+
+gold - rb meaningful +.138 [.073, .203]; W gold - rb +.000 [-.010, .011]; mb0 - gold +.066 [.017, .114] (storage confound).
+Files: dialgen/force{gold,rb}_s*_n1000 (untracked dumps), dialgen/newonly_force.txt, drawcount_force.txt.
+
+### Grammar 2 (r234_grammar2.py: with-modifier p=.2, subject RC p=.3, at-adverbial p=.25; 3-14 words; C14)
+Table: `python3 experiments/v3/diag/r233_table.py g2`. F1 at 4000: TRELLIS .49, chunks off .45, m3 .47, m6 .45, RB .43,
+CCM it0 .31, CCM 1 pass .58, CCM 20 .75, exact-chunk .47. TRELLIS-CCM20 -.254 [-.267,-.240]; TRELLIS-RB +.068 [.043,.092];
+TRELLIS-nochunk +.043 [.025,.061]; CCM it0 - RB -.114 [-.125,-.103]; exact-chunk - RB +.038 [.023,.053].
+Construction split (r234_diag.py / r234_ccmdiag.py / r234_split.py, n=4000, six seeds): recall simple (173 sents) TRELLIS .84,
+nochunk .79, CCM20 .84, RB .58 (TRELLIS-CCM +.006 [-.065,.077]); complex (327) .49 / .44 / .82 / .42 (TRELLIS-CCM -.331
+[-.351,-.311]; TRELLIS-nochunk +.056 [.022,.089]). RC .02 vs CCM .21; VP inside RC .00 vs .62; with-PP .33 vs .94.
+Seed-13 trees: long subjects bracketed as a left-growing prefix chain, then right-branching.
+Verdict: the interweaving result holds for constituents TRELLIS's concepts describe; nested constructions are not learned in one pass.

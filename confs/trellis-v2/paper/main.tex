@@ -58,8 +58,9 @@ storing each candidate chunk with its posterior probability. We evaluate it on c
 positions, on children's stories, on a controlled grammar, and on five classic
 psychological experiments. On a grammar of simple clauses, one pass of the system recovers .93 of the
 constituents of unseen sentences, ahead of the constituent-context model after 20 passes.
-On a second grammar with relative clauses and noun modifiers, it matches that model on
-sentences without them but brackets few of the nested constructions.
+On a second grammar with relative clauses and noun modifiers, it trails that model by .25
+in F1 and leads right-branching by only .07, and the loss comes from sentences that use
+the new constructions.
 One pass over exact chunks and contexts without concepts parses worse than
 right-branching, restricting the system to specific concepts or removing its stored
 chunks lowers recall, and a generator that expands the chunks inherits their quality. In
@@ -101,9 +102,9 @@ will see, the removal studies on children's stories do not support this hypothes
 parses of a controlled grammar with known trees support it in part. There, one pass
 over exact chunks and their contexts without concepts parses worse than right-branching,
 restricting \trellis{} to specific concepts lowers its recall, and its stored chunks
-raise the recall that its concepts reach alone. A second grammar, whose relative clauses
-and noun modifiers nest inside the subject, keeps these findings but shows that one pass
-learns few of the nested constructions.
+raise the recall that its concepts reach alone. A second grammar with relative clauses
+and noun modifiers keeps the first of these findings, but there one pass falls well behind
+the constituent-context model on sentences that use the new constructions.
 
 In earlier work, \citet{singaravadivelan-langley-acs} proposed a theory that links
 concepts and chunks, along with \trellis{}, a system that implements it. \trellis{} keeps
@@ -134,7 +135,8 @@ settings. On a controlled grammar with known trees, chunks learned from the raw 
 recover .93 of the constituents of unseen sentences after 4,000 sentences, ahead of the
 constituent-context model of \citet{klein-manning-ccm} after 20 passes, and a
 generator that expands those chunks writes more meaningful new sentences when general
-concepts shaped them, or when gold trees rather than right-branching ones did.
+concepts shaped them; forcing gold rather than right-branching trees shows that the
+generator follows the structure of its chunks.
 On a second grammar with nested constructions, the same learner falls well behind that
 model. In chess, the learned chunks carry the compression of positions and the
 recall pattern that Chase and Simon observed, and they encode recognizable chess ideas,
@@ -497,15 +499,15 @@ Table~\ref{tab:controlled-gen} shows the result. With all concepts, .64 of the t
 The lost share moves to syntax-only sentences, which break a selectional restriction, while the share that breaks the grammar stays between .11 and .15. At six or more bits about half of the attempts also find no chunk to expand.
 The word generator, which reads the same memory but expands no chunks, does not move (.71 against .70, interval for the difference $-$.013 to +.024). The loss therefore travels through the chunks.
 At six bits and above, the parses during learning sit near the floor of Table~\ref{tab:controlled-parse}, so those rows compare good chunks with nearly arbitrary ones; the row at three bits compares two working parsers.
-To compare chunks from two working parsers of known quality, we also forced the parse during learning to one given tree per sentence and stored that tree alone: the gold tree, completed to the right inside flat noun phrases, or the right-branching tree, which scores F1 .62 on this grammar.
-Chunks from the gold tree give .58 meaningful new sentences against .44 from the right-branching tree (difference .14, interval .07 to .20), and the tree generator built on right-branching chunks gives up on .39 of its attempts against .10. The word generator again does not move (difference .000, interval $-$.010 to +.011).
+To compare chunks from two working parsers of known quality, we also forced the parse during learning to one given tree per sentence and stored that tree alone: the gold tree, completed to the right inside flat noun phrases and at the top, or the right-branching tree, which scores F1 .62 on this grammar.
+Chunks from the gold tree give .58 meaningful new sentences against .44 from the right-branching tree (difference .14, interval .07 to .20), and the tree generator built on right-branching chunks gives up on .39 of its attempts against .10. The word generator again does not move (difference .000, interval $-$.010 to +.011). The gain comes out of syntax-only sentences (.28 against .43), while the share that breaks the grammar does not differ, so gold chunks improve how words fit their roles more than grammaticality. Because the right-branching generator also writes fewer sentences, gold chunks give about 459 meaningful new sentences per seed against 208. The comparison shows that the tree generator follows the structure of its chunks; it does not test how \trellis{} finds them.
 \trellis{}'s own parse, which stores every candidate chunk by its posterior, generates better than the forced gold tree (.64 against .58, difference .07, interval .02 to .11). Because the forced arms store one tree per sentence, that comparison mixes the tree with the storage rule, and we do not read it as a better parse.
 The tree generator also makes new combinations that the word generator rarely makes. Among its new sentences, .031 are meaningful and join a subject and verb, a verb and object, or an adjective and noun that never met in training, against .004 to .006 for the word generator. Fresh samples from the grammar reach .16 (seeds 13 and 17), so most of the tree generator's new sentences recombine pairs that it has seen.
 
-\paragraph{A harder grammar.} The grammar above suits a parser that brackets the subject and then branches right. A second grammar breaks that shape with three constructions: a noun modifier introduced by \emph{with} (``a farmer with the cake''), a relative clause on the subject introduced by \emph{that} (``some boys that buy a chair''), and a verb adverbial introduced by \emph{at} (``at the house''). Each preposition attaches one way only, so the gold tree is still a function of the string. Sentences run from three to 14 words, and two thirds of the test sentences contain at least one of the new constructions. Right-branching scores F1 .43. Learners, baselines, seeds, and test design follow the first grammar (configuration C14).
+\paragraph{A harder grammar.} The grammar above suits a parser that brackets the subject and then branches right. A second grammar breaks that shape with three constructions: a noun modifier introduced by \emph{with} on any noun phrase (``a farmer with the cake''), a relative clause on the subject introduced by \emph{that} (``some boys that buy a chair''), and a verb adverbial introduced by \emph{at} (``at the house''). Each preposition attaches one way only, so the gold tree is still a function of the string. Sentences run from three to 14 words, and about two thirds of the test sentences (314 to 341 of 500 across seeds) contain at least one of the new constructions. Right-branching scores F1 .43. Learners, baselines, seeds, and test design follow the first grammar (configuration C14).
 
 \begin{table}[!htbp]
-\caption{Parses of 500 unseen sentences of the second controlled grammar (configuration C14). The first three columns give recall / exact / pooled F1 as in Table~\ref{tab:controlled-parse}. The last two give recall at 4,000 sentences on the 173 test sentences that use only the constructions of the first grammar (simple) and on the 327 that use a noun modifier, relative clause, or verb adverbial (complex). Means over six seeds. Right-branching scores .47, 0, and .43 at every size, and .58 and .42 on simple and complex sentences.}
+\caption{Parses of 500 unseen sentences of the second controlled grammar (configuration C14). The first three columns give recall / exact / pooled F1 as in Table~\ref{tab:controlled-parse}. The last two give recall at 4,000 sentences on the test sentences that use only the constructions of the first grammar (simple, 159 to 186 per seed) and on those that use a noun modifier, relative clause, or verb adverbial (complex, 314 to 341). Means over six seeds. Right-branching scores .47, 0, and .43 at every size, and .58 and .42 on simple and complex sentences.}
 \label{tab:controlled-parse2}
 \begin{center}
 \footnotesize
@@ -528,13 +530,14 @@ Exact-chunk memory, no contexts & .49 / .10 / .42 & .52 / .09 / .45 & .53 / .08 
 \end{center}
 \end{table}
 
-Table~\ref{tab:controlled-parse2} shows that the first result does not extend to these constructions. \trellis{} falls behind the constituent-context model with 20 passes at every size (F1 $-$.25 at 4,000 sentences, interval $-$.27 to $-$.24) and behind its one-pass version from 1,000 sentences on ($-$.08 at 4,000, $-$.10 to $-$.07). It leads right-branching by only .07 (.04 to .09), and it barely improves with data (F1 .47 at 125 sentences, .49 at 4,000).
-The loss sits in the new constructions. On the simple sentences \trellis{} brackets .84 of the gold constituents, level with the 20-pass model (difference +.01, interval $-$.07 to +.08) and ahead of right-branching by .27 (.20 to .34). On the complex sentences it brackets .49 against .82 ($-$.33, $-$.35 to $-$.31).
-It brackets almost no relative clause (.02, against .21 for the model) and almost none of the verb phrases inside them (.00 against .62), and a third of the \emph{with} phrases (.33 against .94).
-In the trees of seed 13, \trellis{} brackets a long subject as a chain of growing prefixes, as in [[[some boys] that] buy] \dots, and then branches right. That shape costs nothing in the first grammar, where noun phrases are flat and their inner brackets are not scored, and here it crosses every relative clause and modifier. The model, even after one pass, estimates every span from counts over the whole corpus, which the online learner never revisits.
+Table~\ref{tab:controlled-parse2} shows that the first result does not extend to this grammar. \trellis{} falls behind the constituent-context model with 20 passes at every size (F1 $-$.25 at 4,000 sentences, interval $-$.27 to $-$.24) and behind its one-pass version from 1,000 sentences on ($-$.08 at 4,000, $-$.10 to $-$.07). It leads right-branching by only .07 (.04 to .09) and the exact-chunk memory by .03 (.01 to .05), and its F1 does not rise reliably with data (.47 at 125 sentences, .49 at 4,000, change +.03, interval $-$.01 to +.07).
+The loss sits in the sentences that use the new constructions. On the other sentences \trellis{} brackets .84 of the gold constituents, which our intervals cannot separate from the 20-pass model (+.01, $-$.07 to +.08), and it leads right-branching by .27 (.20 to .34). On sentences with a new construction it brackets .49 against .82 ($-$.33, $-$.35 to $-$.31).
+Most of the constituents it misses there are ordinary ones. It brackets .56 of the main verb phrases, against .84 for the model and all of them for right-branching, and .50 of the noun phrases other than the subject, against .93. It also brackets almost no relative clause (.02, against .21) and none of the verb phrases inside them (.00 against .62), and a third of the \emph{with} phrases (.33 against .94).
+In the 30 trees we kept per seed, the most common error groups the subject with the main verb, as in [[the mans] carry] [the apple] (seed 23), and on long subjects the chain of brackets runs past the subject into the verb phrase. Either shape crosses the main verb phrase. We did not check whether the trees of the first grammar show it.
 
-The other findings of the first grammar hold. The initial counts of the constituent-context model, exact chunks and contexts read once, again score below right-branching (F1 $-$.11 at 4,000 sentences, interval $-$.13 to $-$.10). Stored chunks still raise the parse, by .04 in F1 at 4,000 sentences (.03 to .06) and by .06 in recall on the complex sentences (.02 to .09). Restricting the concepts to three or more bits lowers F1 by .11 at 125 sentences (.06 to .17), and the two are level by 1,000 sentences. The exact-chunk memory now leads right-branching slightly (+.04, .02 to .05).
-The interweaving we report therefore holds for constituents that the learner's concepts describe. One pass over 4,000 sentences did not learn the constructions nested inside the subject, while the 20-pass model, which estimates over the whole corpus, brackets .82 of the constituents of the complex sentences, though only .21 of the relative clauses themselves.
+Stored chunks help some constituents and hurt others. With chunks, \trellis{} brackets more subjects (+.11, interval .03 to .19), more modified subjects (+.21, .17 to .24), and more prepositional phrases after the verb (+.28, .11 to .44), and fewer main verb phrases ($-$.12, $-$.23 to $-$.004), relative clauses ($-$.05, $-$.10 to $-$.01), and verb phrases inside them ($-$.05, $-$.08 to $-$.01). Overall they raise F1 by .04 at 4,000 sentences (.03 to .06) but by no margin we can detect at 125 or 1,000 sentences, and on the simple sentences they help on four seeds and hurt on two (.81 against .92 and .73 against .90).
+Of the first grammar's other findings, the initial counts of the constituent-context model, exact chunks and contexts read once, again score below right-branching (F1 $-$.11 at 4,000 sentences, interval $-$.13 to $-$.10). Restricting the concepts to three or more bits lowers recall at 125 and 1,000 sentences (.19, interval .12 to .26; .08, .01 to .15) but not at 4,000 (+.03, $-$.04 to +.09). The exact-chunk memory, which fell below right-branching on the first grammar, now leads it slightly (+.04, .02 to .05).
+On this grammar, then, one pass of \trellis{} parses sentences built from the first grammar's constructions about as well as the 20-pass model, and it fails on sentences with attached or nested phrases, where the model recovers .82 of the constituents. We did not test why. The model's initial counts are also taken over the whole corpus and score below right-branching, so whole-corpus counts alone do not explain the gap.
 
 \subsection{Chunk Biographies}
 
@@ -1278,10 +1281,10 @@ parses .75 of them exactly, ahead in F1 of the constituent-context model after 2
 from 2,000 sentences on. One pass over exact chunks and contexts without concepts parses
 below right-branching, restricting the parse to concepts three or more bits below the root
 lowers recall by .11, and removing the stored chunks lowers it by .22, although not by a
-margin in F1 that our rule calls a lead. On a second grammar whose relative clauses and
-noun modifiers nest inside the subject, \trellis{} matches the 20-pass model on sentences
-without them (recall .84 against .84) and trails it by .33 on sentences with them, so the
-result covers constituents that its concepts describe. Composition of new sentences thus runs largely
+margin in F1 that our rule calls a lead. On a second grammar with relative clauses and
+noun modifiers, our intervals cannot separate \trellis{} from the 20-pass model on sentences
+without them (recall .84 against .84), and it trails by .33 on sentences with them, so the
+parse result holds for the first grammar's constructions only. Composition of new sentences thus runs largely
 through the general concepts, while the concepts alone still find .72 of the
 constituents. Generation from the same memory follows its chunks. When the parse
 sees only specific concepts during learning, the share of meaningful new sentences that
@@ -1342,7 +1345,9 @@ implementation, only on the controlled grammar, and we ran no compound probabili
 context-free grammar or data-oriented parser. That grammar has ten
 part-of-speech patterns and sentences of three to eight words, and the chunks-off loss in F1
 varies from .03 to .38 across seeds. On the second grammar, one pass brackets .02 of the
-relative clauses and falls .25 in F1 behind the 20-pass model, and we did not run generation there. The language input is pre-segmented text
+relative clauses and falls .25 in F1 behind the 20-pass model, and we did not run generation there.
+The first grammar suits a parser that brackets the subject and then branches right, and part of
+the lead there may come from that fit. The language input is pre-segmented text
 with a 250-word vocabulary and sentences of at most eight words. In the psychological
 replications, the human means of the adult segmentation study come from reading a
 figure, and the infant looking times come from secondary sources. The digit-span study
