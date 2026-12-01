@@ -171,3 +171,15 @@ RB = 1 on C1/C3/C4 by construction):
   g1: TRELLIS .97/.89/.95/.96; CCM-20 .96/.98/.99/.97; chunks off .86/.71/.72/.88; exact-chunk .50/.70/.76/.80.
   g2: TRELLIS .82/.52/.80/.88; CCM-20 .69/.94/.90/.82; chunks off .67/.51/.75/.79; RB C2 .57.
   TRELLIS leads only on C1 on g2 (+.13 vs CCM, interval excludes 0); CCM leads on C2 (+.42) and C3 (+.10).
+
+## r236 verdict (2026-12-01 13:15; tables story_gen/r236/table_gen_g1_n{125,250}.txt; n=4,000 still running)
+FAIL by the registered criterion. At n=125, LSTM-c minus tree generator: sem_new +80 (-17 to +177), NCh +66 (36 to 96).
+Per 1,600 attempts, n = 125 / 250 / 1,000 (sem_new | NCh | meaningful share among new):
+  tree gen   110|9|.45   234|25|.65   486|24|.64
+  word gen  1056|37|.66 1063|34|.67  1136|7|.71
+  LSTM-c     190|75|.12  366|123|.23  991|70|.62
+  KN3-c       97|22|.06  151|19|.09   348|7|.22
+Exploratory (not registered): TRELLIS's word generator holds a .66 meaningful share from 125 sentences, where the LSTM is at .12
+(5.6x the meaningful new sentences). But the word generator does not use chunks (r235: unchanged with chunks off on g2, flat across
+forced parses on g1), so this is a concepts result, not a composition result. The tree generator, the one that uses chunks, never
+beats the LSTM on new head pairs at any size tested. Claim for the paper per the registration: dependence only.
