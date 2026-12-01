@@ -249,3 +249,10 @@ trigram-c .666, syncat (random same-gold-category swap) .392, ctx2lift .618, spa
 t_swap .770, LSTM-c .739, ctx2lift .769, span .745, syncat .389. -> Review finding 3 overstated: TRELLIS selects well above a random
 category swap (+.28, .21 to .36 at n=125), but no better than local-context swaps. Head-changed SELFIT (Hamming approx) slot-lift .564
 (n=125) / .646 (1000). Next: head-changed SELFIT for ALL generators by one method (local swaps cannot see the verb when swapping objects).
+r238b head-changed fit (experiments/v3/diag/r238b_headfit.py; story_gen/r238/headfit_n*.txt; one Hamming method for every generator):
+  obj class HEADFIT n=125: slot-lift .47, span .47, trigram-c .57, word gen .50, t_swap .46, ctx2lift .33, LSTM-c .27, syncat .17.
+  pooled (subj+verb+obj) slot-lift minus: ctx2lift +.108 (.07 to .14)*, span +.008, trigram-c -.12, t_swap +.03, word gen -.03 (n.s.).
+  n=1000: nothing separates slot from local baselines; LSTM-c pooled .78 highest.
+  -> Grammar 1: chunk binding adds no selection beyond local context (span swap keeps the verb as left neighbour). Every selecting pair
+  is within two words. Remaining theory-predicted regime: long-distance selection on grammar 2 (subject head separated from its verb
+  by a with-PP or RC). Diagnostic next (dev seeds), then registration only if it separates.

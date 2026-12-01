@@ -1,0 +1,37 @@
+n=1000, seeds [13, 17, 19]; HEADFIT = sem/(sem+syn) among distinct grammatical outputs differing from nearest same-length training sentence in ONE contiguous region; mean +- 95% t (t(2)=4.303)
+kept = count, share = kept/N_gram_d; pooled = subj+verb+obj; multi (region spans >1 head) counted in kept only
+| generator | kept | share | subj | verb | obj | pooled |
+|---|---|---|---|---|---|---|
+| tree gen | 515+-49 | 0.902+-0.019 | 0.884+-0.034 | 0.378+-0.043 | 0.584+-0.144 | 0.675+-0.070 |
+| tree compose | 448+-92 | 0.880+-0.047 | 0.926+-0.065 | 0.341+-0.163 | 0.587+-0.166 | 0.666+-0.151 |
+| word gen | 1106+-49 | 0.850+-0.032 | 1.000+-0.000 | 0.364+-0.043 | 0.673+-0.102 | 0.698+-0.052 |
+| slot lift | 987+-71 | 0.989+-0.012 | 0.819+-0.088 | 0.404+-0.067 | 0.603+-0.031 | 0.647+-0.042 |
+| slot leaf | 848+-87 | 0.998+-0.006 | 0.914+-0.029 | 0.403+-0.147 | 0.596+-0.108 | 0.684+-0.078 |
+| slot root | 198+-45 | 0.822+-0.066 | 0.511+-0.194 | 0.509+-0.316 | 0.302+-0.171 | 0.424+-0.173 |
+| t_swap | 745+-26 | 0.983+-0.013 | 0.789+-0.083 | 0.483+-0.269 | 0.702+-0.136 | 0.682+-0.044 |
+| LSTM-c | 667+-183 | 0.538+-0.124 | 0.888+-0.100 | 0.637+-0.254 | 0.714+-0.240 | 0.776+-0.189 |
+| trigram-c | 325+-96 | 0.683+-0.110 | 0.924+-0.034 | 0.704+-0.331 | 0.598+-0.073 | 0.709+-0.054 |
+| sub-syncat | 1403+-44 | 1.000+-0.000 | 0.373+-0.037 | 0.412+-0.005 | 0.202+-0.015 | 0.338+-0.019 |
+| sub-pos | 764+-42 | 1.000+-0.000 | 0.468+-0.134 | 0.259+-0.211 | 0.245+-0.080 | 0.349+-0.047 |
+| sub-ctx2lift | 1186+-56 | 1.000+-0.000 | 0.965+-0.050 | 0.462+-0.053 | 0.424+-0.088 | 0.624+-0.018 |
+| sub-span | 1057+-32 | 0.801+-0.049 | 1.000+-0.000 | 0.630+-0.166 | 0.545+-0.046 | 0.690+-0.066 |
+| sub-goldcons | 537+-48 | 0.695+-0.001 | 0.506+-0.093 | 0.320+-0.083 | 0.321+-0.123 | 0.406+-0.071 |
+
+Paired difference of pooled HEADFIT (A minus B), * = interval excludes 0
+slot lift - sub-ctx2lift: +0.023+-0.057
+slot lift - sub-span: -0.043+-0.065
+slot lift - trigram-c: -0.062+-0.083
+slot lift - sub-syncat: +0.309+-0.042 *
+slot lift - word gen: -0.051+-0.093
+slot lift - t_swap: -0.035+-0.079
+slot leaf - sub-ctx2lift: +0.060+-0.075
+slot leaf - sub-span: -0.006+-0.087
+slot leaf - trigram-c: -0.025+-0.036
+slot leaf - sub-syncat: +0.346+-0.073 *
+slot leaf - word gen: -0.014+-0.034
+slot leaf - t_swap: +0.002+-0.085
+
+obj class raw counts pooled over seeds (sem, syn)
+slot lift: sem=491, syn=323
+sub-ctx2lift: sem=333, syn=453
+sub-span: sem=686, syn=573
