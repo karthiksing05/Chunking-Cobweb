@@ -256,3 +256,10 @@ r238b head-changed fit (experiments/v3/diag/r238b_headfit.py; story_gen/r238/hea
   -> Grammar 1: chunk binding adds no selection beyond local context (span swap keeps the verb as left neighbour). Every selecting pair
   is within two words. Remaining theory-predicted regime: long-distance selection on grammar 2 (subject head separated from its verb
   by a with-PP or RC). Diagnostic next (dev seeds), then registration only if it separates.
+r238c grammar-2 long-distance (FAR = subject head and main verb separated by a with-PP or RC; experiments/v3/diag/r238c_g2far.py;
+story_gen/r238/g2far_n*.txt; dev seeds 13,17,19): FAR HEADFIT n=125 / 1000: slot-lift .63 / .72, span .68 / .62, ctx2lift .61 / .60,
+word gen .79 / .74, tree .75 / .79, t_swap .71 / .76, LSTM-c .58 (2 seeds) / .84, syncat .37 / .38. No slot-minus-local-baseline interval
+excludes 0; LSTM-c beats slot-lift at 1000 (-.118 +- .065). Thin (slot-lift ~16 / ~44 FAR outputs per seed). Judge check: main-subject
+violation in 430/568 and 552/767 far-syn outputs; classifier mislabels some object-verb changes as verb-far.
+CONCLUSION r236-r238: on both controlled grammars, no TRELLIS generator shows selection or novelty beyond local-context swaps or a
+small LSTM once counts are distinct and baselines fair. The value of interweaving composition and generation is not shown.

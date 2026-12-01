@@ -1,0 +1,67 @@
+n=1000, grammar 2, seeds [13, 17, 19]; distinct new grammatical outputs, nearest same-length training sentence, single contiguous region; mean +- 95% t
+Table A: kept counts per class (subj-far / verb-far / subj-near / verb-near / obj / other), mean over seeds
+| generator | N_gram_d | kept | subj-far | verb-far | subj-near | verb-near | obj | other |
+|---|---|---|---|---|---|---|---|---|
+| tree gen | 353 | 309 | 43 | 2 | 49 | 23 | 81 | 111 |
+| tree compose | 378 | 330 | 68 | 4 | 40 | 17 | 89 | 112 |
+| word gen | 962 | 760 | 65 | 6 | 174 | 140 | 172 | 202 |
+| slot lift | 688 | 664 | 37 | 7 | 165 | 82 | 133 | 241 |
+| slot leaf | 464 | 462 | 28 | 9 | 73 | 37 | 173 | 143 |
+| slot root | 164 | 130 | 5 | 1 | 37 | 7 | 27 | 52 |
+| t_swap | 726 | 712 | 29 | 9 | 175 | 93 | 130 | 276 |
+| LSTM-c | 1092 | 321 | 7 | 15 | 91 | 19 | 53 | 136 |
+| trigram-c | 273 | 121 | 3 | 3 | 28 | 7 | 40 | 39 |
+| sub-ctx2lift | 1067 | 1067 | 47 | 22 | 131 | 89 | 153 | 626 |
+| sub-span | 1022 | 722 | 31 | 27 | 79 | 31 | 180 | 375 |
+| sub-syncat | 1460 | 1460 | 106 | 93 | 322 | 223 | 255 | 461 |
+
+Table B: HEADFIT = sem/(sem+syn) per class; FAR = subj-far + verb-far pooled
+| generator | subj-far | verb-far | subj-near | verb-near | obj | other | FAR |
+|---|---|---|---|---|---|---|---|
+| tree gen | 0.828+-0.121 | 0.000+-0.000 | 0.815+-0.309 | 0.321+-0.201 | 0.470+-0.146 | 0.845+-0.043 | 0.787+-0.152 |
+| tree compose | 0.829+-0.173 | 0.444+-1.265 | 0.836+-0.243 | 0.350+-0.110 | 0.489+-0.253 | 0.843+-0.103 | 0.804+-0.168 |
+| word gen | 0.756+-0.169 | 0.538+-0.399 | 0.916+-0.095 | 0.452+-0.126 | 0.637+-0.117 | 0.904+-0.045 | 0.739+-0.158 |
+| slot lift | 0.793+-0.209 | 0.222+-0.521 | 0.688+-0.122 | 0.387+-0.089 | 0.491+-0.136 | 0.850+-0.101 | 0.720+-0.242 |
+| slot leaf | 0.785+-0.202 | 0.449+-1.185 | 0.705+-0.265 | 0.371+-0.156 | 0.475+-0.054 | 0.817+-0.142 | 0.701+-0.406 |
+| slot root | 0.567+-0.287 | 1.000+-0.000 | 0.518+-0.185 | 0.481+-0.626 | 0.265+-0.361 | 0.847+-0.013 | 0.665+-0.158 |
+| t_swap | 0.809+-0.178 | 0.598+-0.345 | 0.686+-0.095 | 0.433+-0.126 | 0.611+-0.091 | 0.909+-0.022 | 0.755+-0.179 |
+| LSTM-c | 0.778+-0.120 | 0.860+-0.345 | 0.761+-0.256 | 0.681+-0.188 | 0.718+-0.153 | 0.781+-0.082 | 0.838+-0.266 |
+| trigram-c | 0.833+-0.717 | 0.528+-0.598 | 0.753+-0.189 | 0.731+-0.166 | 0.714+-0.228 | 0.843+-0.176 | 0.649+-0.228 |
+| sub-ctx2lift | 0.644+-0.328 | 0.507+-0.117 | 0.763+-0.107 | 0.524+-0.089 | 0.348+-0.155 | 0.862+-0.046 | 0.602+-0.250 |
+| sub-span | 0.729+-0.224 | 0.495+-0.167 | 0.884+-0.098 | 0.779+-0.242 | 0.566+-0.040 | 0.817+-0.027 | 0.618+-0.103 |
+| sub-syncat | 0.337+-0.035 | 0.443+-0.226 | 0.316+-0.058 | 0.404+-0.063 | 0.213+-0.047 | 0.484+-0.094 | 0.384+-0.091 |
+
+Paired difference of FAR HEADFIT (A minus B), * = interval excludes 0
+slot lift - sub-ctx2lift: +0.118+-0.451
+slot lift - sub-span: +0.101+-0.253
+slot lift - trigram-c: +0.071+-0.412
+slot lift - LSTM-c: -0.118+-0.065 *
+slot lift - word gen: -0.019+-0.338
+slot lift - t_swap: -0.036+-0.210
+slot leaf - sub-ctx2lift: +0.099+-0.559
+slot leaf - sub-span: +0.082+-0.376
+slot leaf - trigram-c: +0.052+-0.601
+slot leaf - LSTM-c: -0.137+-0.230
+slot leaf - word gen: -0.038+-0.450
+slot leaf - t_swap: -0.055+-0.290
+
+FAR raw counts pooled over seeds (sem, syn)
+slot lift: sem=94, syn=39
+sub-span: sem=106, syn=66
+sub-ctx2lift: sem=125, syn=82
+trigram-c: sem=12, syn=7
+
+FAR syn outputs: judge reason includes main 'subject' violation (True) vs not (False), pooled over seeds, all generators:
+{False: 215, True: 552}
+
+Verification examples (slot lift, FAR syn, seed 13):
+[subj-far] a apple with the red balls laughs | nearest: a boy with the red balls laughs | judge: subject
+[verb-far] the cake with the happy dogs sleeps | nearest: the cake with the happy dogs spoils | judge: subject
+[subj-far] the woman with the cow spoils | nearest: the apple with the cow spoils | judge: subject
+[subj-far] some hungry bakers with some boxs spoil | nearest: some small lemons with some boxs spoil | judge: subject
+[verb-far] a hungry rabbit with the cookie laughs | nearest: a hungry rabbit with the cakes runs | judge: subject
+[subj-far] the fox that smiles goes to a school | nearest: the girl that smiles goes to a school | judge: rc-subject
+[verb-far] the woman with the books feeds some cakes | nearest: the woman with the books cooks some cakes | judge: object
+[verb-far] a boy with a horse eats a shop | nearest: a boy with a horse cleans a shop | judge: object
+[verb-far] a cat that chases the old balls sleeps | nearest: a cat that chases the quiet birds runs | judge: rc-object
+[verb-far] the boy that runs chases a red apple | nearest: the boy that runs cooks a red apple | judge: object

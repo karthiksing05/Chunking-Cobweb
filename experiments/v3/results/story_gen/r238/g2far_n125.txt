@@ -1,0 +1,65 @@
+n=125, grammar 2, seeds [13, 17, 19]; distinct new grammatical outputs, nearest same-length training sentence, single contiguous region; mean +- 95% t
+Table A: kept counts per class (subj-far / verb-far / subj-near / verb-near / obj / other), mean over seeds
+| generator | N_gram_d | kept | subj-far | verb-far | subj-near | verb-near | obj | other |
+|---|---|---|---|---|---|---|---|---|
+| tree gen | 34 | 32 | 9 | 2 | 9 | 3 | 1 | 9 |
+| tree compose | 40 | 38 | 12 | 2 | 8 | 3 | 2 | 10 |
+| word gen | 238 | 171 | 21 | 1 | 20 | 16 | 41 | 73 |
+| slot lift | 270 | 252 | 13 | 3 | 50 | 20 | 57 | 108 |
+| slot leaf | 17 | 17 | 4 | 1 | 5 | 2 | 1 | 5 |
+| slot root | 153 | 117 | 3 | 1 | 32 | 5 | 23 | 53 |
+| t_swap | 248 | 240 | 14 | 4 | 42 | 32 | 51 | 97 |
+| LSTM-c | 213 | 72 | 1 | 1 | 19 | 5 | 8 | 38 |
+| trigram-c | 73 | 35 | 0 | 1 | 8 | 1 | 9 | 16 |
+| sub-ctx2lift | 631 | 631 | 37 | 14 | 75 | 33 | 119 | 354 |
+| sub-span | 736 | 506 | 34 | 13 | 27 | 16 | 140 | 276 |
+| sub-syncat | 1290 | 1290 | 104 | 96 | 256 | 174 | 224 | 435 |
+
+Table B: HEADFIT = sem/(sem+syn) per class; FAR = subj-far + verb-far pooled
+| generator | subj-far | verb-far | subj-near | verb-near | obj | other | FAR |
+|---|---|---|---|---|---|---|---|
+| tree gen | 0.831+-0.373 | nan+-nan (n=1) | 0.732+-0.580 | nan+-nan (n=1) | 1.000+-0.000 (n=2) | 0.889+-0.478 | 0.752+-0.083 |
+| tree compose | 0.832+-0.245 | nan+-nan (n=1) | 0.727+-0.594 | nan+-nan (n=1) | 0.444+-1.265 | 0.857+-0.615 | 0.770+-0.164 |
+| word gen | 0.796+-0.101 | 0.500+-2.151 (n=2) | 0.893+-0.276 | 0.241+-0.416 | 0.406+-0.178 | 0.845+-0.202 | 0.790+-0.081 |
+| slot lift | 0.803+-0.600 | 0.000+-0.000 | 0.617+-0.443 | 0.100+-0.128 | 0.296+-0.071 | 0.839+-0.006 | 0.629+-0.311 |
+| slot leaf | 0.722+-0.632 | nan+-nan (n=1) | 0.822+-0.417 | nan+-nan (n=1) | 0.500+-2.151 (n=2) | 0.952+-0.205 | 0.648+-0.347 |
+| slot root | 0.250+-1.076 | 0.000+-0.000 | 0.415+-0.289 | 0.122+-0.266 | 0.243+-0.128 | 0.731+-0.264 | 0.200+-0.861 |
+| t_swap | 0.747+-0.447 | 0.500+-1.242 | 0.629+-0.432 | 0.158+-0.226 | 0.379+-0.294 | 0.884+-0.062 | 0.706+-0.291 |
+| LSTM-c | 0.500+-2.151 (n=2) | 0.333+-1.434 (n=2) | 0.537+-0.633 | 0.400+-0.597 | 0.292+-0.414 | 0.546+-0.133 | 0.583+-0.359 (n=2) |
+| trigram-c | nan+-nan (n=0) | 0.000+-0.000 (n=2) | 0.656+-0.373 | 0.833+-0.717 | 0.429+-0.307 | 0.528+-0.249 | 0.000+-0.000 (n=2) |
+| sub-ctx2lift | 0.665+-0.184 | 0.441+-0.486 | 0.508+-0.219 | 0.382+-0.039 | 0.273+-0.113 | 0.806+-0.038 | 0.608+-0.219 |
+| sub-span | 0.696+-0.047 | 0.631+-0.221 | 0.878+-0.041 | 0.385+-0.114 | 0.467+-0.103 | 0.779+-0.101 | 0.679+-0.083 |
+| sub-syncat | 0.312+-0.031 | 0.426+-0.121 | 0.295+-0.085 | 0.319+-0.021 | 0.210+-0.089 | 0.450+-0.080 | 0.366+-0.039 |
+
+Paired difference of FAR HEADFIT (A minus B), * = interval excludes 0
+slot lift - sub-ctx2lift: +0.020+-0.455
+slot lift - sub-span: -0.050+-0.317
+slot lift - trigram-c: +0.568+-0.293 * (n=2)
+slot lift - LSTM-c: +0.042+-0.179 (n=2)
+slot lift - word gen: -0.161+-0.313
+slot lift - t_swap: -0.077+-0.570
+slot leaf - sub-ctx2lift: +0.040+-0.132
+slot leaf - sub-span: -0.031+-0.286
+slot leaf - trigram-c: +0.722+-0.239 * (n=2)
+slot leaf - LSTM-c: +0.000+-0.717 (n=2)
+slot leaf - word gen: -0.142+-0.289
+slot leaf - t_swap: -0.058+-0.119
+
+FAR raw counts pooled over seeds (sem, syn)
+slot lift: sem=31, syn=19
+sub-span: sem=95, syn=45
+sub-ctx2lift: sem=93, syn=59
+trigram-c: sem=0, syn=2
+
+FAR syn outputs: judge reason includes main 'subject' violation (True) vs not (False), pooled over seeds, all generators:
+{True: 430, False: 138}
+
+Verification examples (slot lift, FAR syn, seed 13):
+[subj-far] some small mans with some boxs spoil | nearest: some small lemons with some boxs spoil | judge: subject
+[subj-far] a man that walks to the cake smiles | nearest: the sleepy boy that bakes the cake smiles | judge: rc-object
+[subj-far] some small horses with some boxs spoil | nearest: some small lemons with some boxs spoil | judge: subject
+[verb-far] a doctor with the cups feeds the ball | nearest: a doctor with the cups buys the ball | judge: object
+[subj-far] some old girls with some boxs spoil | nearest: some small lemons with some boxs spoil | judge: subject
+[subj-far] the coats with the bird sleep | nearest: the teachers with the bird sleep | judge: subject
+[subj-far] some dogs with a chair visit some schools | nearest: some mans with a chair visit some schools | judge: subject
+[subj-far] some small pigs with some boxs spoil | nearest: some small lemons with some boxs spoil | judge: subject
