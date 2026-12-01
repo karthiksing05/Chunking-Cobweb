@@ -1,0 +1,48 @@
+n=1000, seeds [13, 17, 19]; mean +- 95% t half-width (t(2)=4.303); distinct new sentences, judge = r230 exact
+| generator | N_new_d | N_gram_d | N_sem_d | SELFIT | NCh |
+|---|---|---|---|---|---|
+| tree gen | 638+-58 | 571+-47 | 399+-65 | 0.699+-0.058 | 28+-10 |
+| tree compose | 575+-65 | 509+-80 | 348+-51 | 0.685+-0.094 | 24+-6 |
+| word gen | 1344+-41 | 1301+-42 | 948+-47 | 0.729+-0.045 | 5+-7 |
+| slot lift | 1412+-31 | 998+-60 | 716+-72 | 0.717+-0.029 | 39+-17 |
+| slot leaf | 934+-70 | 850+-82 | 623+-28 | 0.733+-0.055 | 38+-36 |
+| slot root | 1583+-4 | 241+-41 | 138+-45 | 0.572+-0.089 | 7+-6 |
+| t_swap | 1013+-34 | 758+-34 | 583+-19 | 0.770+-0.030 | 23+-9 |
+| LSTM-c | 1550+-46 | 1239+-116 | 917+-241 | 0.739+-0.131 | 64+-21 |
+| trigram-c | 1426+-3 | 474+-70 | 321+-51 | 0.678+-0.057 | 9+-8 |
+| sub-syncat | 1481+-19 | 1403+-44 | 546+-15 | 0.389+-0.021 | 52+-25 |
+| sub-pos | 1524+-25 | 764+-42 | 460+-30 | 0.602+-0.008 | 17+-9 |
+| sub-ctx2lift | 1453+-14 | 1186+-56 | 911+-47 | 0.769+-0.026 | 8+-6 |
+| sub-span | 1518+-18 | 1321+-41 | 984+-59 | 0.745+-0.023 | 10+-6 |
+| sub-goldcons | 1571+-4 | 773+-69 | 340+-34 | 0.439+-0.012 | 16+-4 |
+
+Paired difference (arm minus sub-syncat, per seed), mean +- 95% t; * = interval excludes 0
+| arm | dSELFIT | dN_sem_d | dNCh |
+|---|---|---|---|
+| tree gen | 0.309+-0.062 * | -147+-74 * | -23+-35 |
+| tree compose | 0.296+-0.073 * | -198+-55 * | -28+-31 |
+| word gen | 0.340+-0.023 * | 402+-40 * | -46+-19 * |
+| slot lift | 0.328+-0.041 * | 170+-84 * | -13+-36 |
+| slot leaf | 0.344+-0.034 * | 77+-40 * | -13+-59 |
+| slot root | 0.183+-0.110 * | -408+-58 * | -45+-26 * |
+| t_swap | 0.380+-0.046 * | 37+-35 * | -29+-30 |
+| LSTM-c | 0.350+-0.146 * | 371+-247 * | 12+-39 |
+| trigram-c | 0.289+-0.042 * | -225+-36 * | -43+-33 * |
+| sub-pos | 0.213+-0.028 * | -86+-44 * | -35+-19 * |
+| sub-ctx2lift | 0.379+-0.018 * | 365+-48 * | -43+-21 * |
+| sub-span | 0.356+-0.021 * | 438+-54 * | -41+-25 * |
+| sub-goldcons | 0.050+-0.014 * | -206+-19 * | -36+-21 * |
+
+Slot arms: SELFIT among outputs whose nearest same-length training sentence (Hamming) differs at a noun/verb position (sem,syn,SELFIT per seed)
+slot lift: s13: 471,264,0.641; s17: 465,267,0.635; s19: 513,261,0.663 | mean SELFIT 0.646+-0.036
+slot leaf: s13: 431,178,0.708; s17: 407,187,0.685; s19: 430,234,0.648 | mean SELFIT 0.680+-0.075
+
+8 distinct syn outputs, slot lift n=1000 (seed, sentence):
+  s13: some big boys fix a cake
+  s13: a man breaks
+  s13: the woman buys some hungry dogs
+  s19: the farmer spoils
+  s13: some balls run
+  s19: the old woman buys a girl
+  s13: the eggs laugh
+  s17: some girls feed the apple

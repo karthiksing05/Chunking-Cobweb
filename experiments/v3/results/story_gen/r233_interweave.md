@@ -242,3 +242,10 @@ agreement ("a horses laughs") and frame errors ("the woman walks cooks some old 
    Third generator tried against the same baseline; n=125 chosen knowing the LSTM collapses there.
 Supportable: TRELLIS concepts give usable substitution classes for frame-based generation at very small n, slightly ahead of a
 bigram-context swap on NCh. NOT supported: value of interweaving composition and generation; selectional binding by chunks.
+
+## r238 selectional-fit diagnostic (dev seeds 13,17,19; experiments/v3/diag/r238_selfit.py; tables story_gen/r238/selfit_n*.txt)
+SELFIT = distinct sem / distinct grammatical new. n=125: slot-lift .675, word gen .665, tree .737, t_swap .661, LSTM-c .398,
+trigram-c .666, syncat (random same-gold-category swap) .392, ctx2lift .618, span .620. n=1000: slot-lift .717, leaf .733, word .729,
+t_swap .770, LSTM-c .739, ctx2lift .769, span .745, syncat .389. -> Review finding 3 overstated: TRELLIS selects well above a random
+category swap (+.28, .21 to .36 at n=125), but no better than local-context swaps. Head-changed SELFIT (Hamming approx) slot-lift .564
+(n=125) / .646 (1000). Next: head-changed SELFIT for ALL generators by one method (local swaps cannot see the verb when swapping objects).
