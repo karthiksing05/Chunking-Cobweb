@@ -12,6 +12,10 @@ import r223_story as R3  # noqa: E402
 import r230_grammar as G  # noqa: E402
 from trellis2.trellis3_r223 import Trellis3R223  # noqa: E402
 
+if os.environ.get("R233_GRAMMAR") == "g2":     # r235: the second grammar (r234_grammar2: with / that / at); default (unset) = grammar 1
+    import types as _types
+    import r234_grammar2 as _G2  # noqa: E402
+    G = _types.SimpleNamespace(load_corpus=_G2.load_corpus_full, install_nltk_stub=_G2.install_nltk_stub)
 R.Trellis3R214 = Trellis3R223
 if os.environ.get("R233_KW"):        # r233: the learner with Trellis3R233 options (parse_min_bits, chosen_mode); default unchanged
     import json as _json
@@ -20,7 +24,7 @@ if os.environ.get("R233_KW"):        # r233: the learner with Trellis3R233 optio
 
     class _R233(Trellis3R233):
         def __init__(self, *a, **k):
-            super().__init__(*a, **{**_KW, **k})
+            super().__init__(*a, **{**_KW, **k, **({"store": _KW["store"]} if "store" in _KW else {})})     # r235: R233_KW store wins over the cfg's (chunks off = "none")
             if os.environ.get("R233_FORCE"):     # r233: learning-time parse forced to gold | rb (default off)
                 import r233_goldparse as _GP
                 self.force, self.force_gold = os.environ["R233_FORCE"], _GP.gold

@@ -112,6 +112,195 @@ def gold(s):
     return _GOLD[tuple(s)]
 
 
+# ----------------------------------------------------------------------------------------------- r235: exact judge, head pairs, full corpus
+_FUNC = {"with", "at", "that"}
+_WITH_TYPES = {"object", "animal", "food"}          # types of the noun inside a "with" modifier (as sample_sentence)
+
+
+def _base(w):
+    return w[:-1] if G.LEX[w][2] == "pl" and w.endswith("s") else w
+
+
+def _pnp(t, i, mod):
+    """Noun phrase Det (Adj) N [with Det (Adj) N] at i.  -> (head word, adj, with (word, adj) or None, next i) or None."""
+    r = G._parse_np(t, i)
+    if r is None:
+        return None
+    n, adj, j = r
+    head = (t[j - 1], adj)
+    wth = None
+    if mod and j < len(t) and t[j] == "with":
+        r2 = G._parse_np(t, j + 1)
+        if r2 is None:
+            return None
+        _, a2, j2 = r2
+        wth = (t[j2 - 1], a2)
+        j = j2
+    return head, wth, j
+
+
+def parse(toks):
+    """('ok', structure) or ('non', reason).  Derivability under grammar 2 incl. agreement, verb frames and 3 <= length <= 14
+    (the sampler's support; the sampler's rule that a relative-clause verb differs from the main verb is NOT required)."""
+    t = list(toks)
+    if not 3 <= len(t) <= 14:
+        return "non", "length"
+    if any(w not in G.LEX and w not in _FUNC for w in t):
+        return "non", "unknown word"
+    L = G.LEX
+    r = _pnp(t, 0, True)
+    if r is None:
+        return "non", "subject NP"
+    subj, swith, i = r
+    num = L[subj[0]][2]
+    st = {"subj": subj, "swith": swith, "rc": None, "obj": None, "owith": None, "at": None}
+    if i < len(t) and t[i] == "that":
+        if swith is not None:
+            return "non", "relative clause after modified subject"
+        i += 1
+        if i >= len(t) or L.get(t[i], ("",))[0] != "v":
+            return "non", "rc verb"
+        rv = L[t[i]]
+        if rv[2] != num:
+            return "non", "rc agreement"
+        _, fr, _, _, prep = G.VERBS[rv[1]]
+        i += 1
+        robj = None
+        if fr != "vi":
+            if fr == "vpp":
+                if i >= len(t) or t[i] != prep:
+                    return "non", "rc preposition"
+                i += 1
+            r = _pnp(t, i, False)
+            if r is None:
+                return "non", "rc object NP"
+            robj, _, i = r
+        st["rc"] = (rv[1], robj)
+    if i >= len(t) or L.get(t[i], ("",))[0] != "v":
+        return "non", "verb"
+    ve = L[t[i]]
+    if ve[2] != num:
+        return "non", "agreement"
+    _, fr, _, _, prep = G.VERBS[ve[1]]
+    st["verb"] = ve[1]
+    i += 1
+    if fr != "vi":
+        if fr == "vpp":
+            if i >= len(t) or t[i] != prep:
+                return "non", "preposition"
+            i += 1
+        r = _pnp(t, i, True)
+        if r is None:
+            return "non", "object NP"
+        st["obj"], st["owith"], i = r
+    if i < len(t) and t[i] == "at":
+        r = _pnp(t, i + 1, False)
+        if r is None:
+            return "non", "at NP"
+        st["at"], _, i = r
+    if i != len(t):
+        return "non", "trailing"
+    return "ok", st
+
+
+def judge(toks):
+    """('sem' | 'syn' | 'non', detail): grammatical = parse() succeeds; meaningful = also every selectional restriction holds (main and
+    relative-clause verb vs subject / object type, adjective vs noun type, with-noun in object/animal/food, at-noun a place)."""
+    ok, st = parse(toks)
+    if ok == "non":
+        return "non", st
+    L = G.LEX
+    ty = lambda w: L[w][1]
+    why = []
+    v = G.VERBS[st["verb"]]
+    if ty(st["subj"][0]) not in v[2]:
+        why.append("subject")
+    if st["obj"] is not None and ty(st["obj"][0]) not in v[3]:
+        why.append("object")
+    if st["rc"] is not None:
+        rv = G.VERBS[st["rc"][0]]
+        if ty(st["subj"][0]) not in rv[2]:
+            why.append("rc-subject")
+        if st["rc"][1] is not None and ty(st["rc"][1][0]) not in rv[3]:
+            why.append("rc-object")
+    if st["swith"] and ty(st["swith"][0]) not in _WITH_TYPES or st["owith"] and ty(st["owith"][0]) not in _WITH_TYPES:
+        why.append("with")
+    if st["at"] is not None and ty(st["at"][0]) != "place":
+        why.append("at")
+    for key in ("subj", "swith", "obj", "owith", "at"):
+        np_ = st[key]
+        if np_ is not None and np_[1] is not None and ty(np_[0]) not in G.ADJ[np_[1]]:
+            why.append("adjective")
+    if st["rc"] is not None and st["rc"][1] is not None and st["rc"][1][1] is not None and ty(st["rc"][1][0]) not in G.ADJ[st["rc"][1][1]]:
+        why.append("adjective")
+    return ("syn", "+".join(why)) if why else ("sem", "")
+
+
+def heads(toks):
+    """Head pairs of a sentence that parses (None otherwise); nouns by base form, verbs by lemma:
+    ('sv', subject noun, verb), ('vo', verb, object noun), ('an', adjective, noun) for every adjective in the sentence, plus the same
+    ('sv', head noun, rc verb) / ('vo', rc verb, rc object) for the relative clause (the head noun is the rc verb's subject), plus
+    ('wn', head noun, with-noun) for every 'with' modifier and ('at', verb, place noun) for the adverbial."""
+    ok, st = parse(toks)
+    if ok == "non":
+        return None
+    out = set()
+    sb = _base(st["subj"][0])
+    out.add(("sv", sb, st["verb"]))
+    if st["obj"] is not None:
+        out.add(("vo", st["verb"], _base(st["obj"][0])))
+    for key in ("subj", "swith", "obj", "owith", "at"):
+        np_ = st[key]
+        if np_ is not None and np_[1] is not None:
+            out.add(("an", np_[1], _base(np_[0])))
+    if st["rc"] is not None:
+        out.add(("sv", sb, st["rc"][0]))
+        if st["rc"][1] is not None:
+            out.add(("vo", st["rc"][0], _base(st["rc"][1][0])))
+            if st["rc"][1][1] is not None:
+                out.add(("an", st["rc"][1][1], _base(st["rc"][1][0])))
+    if st["swith"] is not None:
+        out.add(("wn", sb, _base(st["swith"][0])))
+    if st["owith"] is not None:
+        out.add(("wn", _base(st["obj"][0]), _base(st["owith"][0])))
+    if st["at"] is not None:
+        out.add(("at", st["verb"], _base(st["at"][0])))
+    return out
+
+
+def load_corpus_full(seed, n, n_max=4000):
+    """r230_grammar.load_corpus's dict (everything t3_story.py's data block defines) from grammar 2; same streams as load_corpus."""
+    from collections import Counter, defaultdict
+    C = load_corpus(seed, n, n_max)
+    train = [(list(s), False) for s, _ in C["train"]]
+    r2 = random.Random(2000 + seed)
+    held = [sample_sentence(r2)[0] for _ in range(1500)]
+    pairs = [(sample_sentence(r2)[0], sample_sentence(r2)[0]) for _ in range(400)]
+    val = [(sample_sentence(r2)[0], sample_sentence(r2)[0]) for _ in range(200)]
+    lm_held = [sample_sentence(r2)[0] for _ in range(500)]
+    all_sents = [sample_sentence(r2)[0] for _ in range(5000)]
+    gold_ct = defaultdict(Counter)
+    patterns = set()
+    for s in all_sents:
+        patterns.add(tuple(TAG[w] for w in s))
+        for w in s:
+            gold_ct[w][TAG[w]] += 1
+    gold_ = {w: c.most_common(1)[0][0] for w, c in gold_ct.items()}
+    by_tag = defaultdict(Counter)
+    for s in all_sents:
+        for w in s:
+            if gold_.get(w) in {"NN", "VB", "JJ"}:
+                by_tag[gold_[w]][w] += 1
+    return dict(all_sents=all_sents, vocab=set(G.LEX) | _FUNC, keep=lambda s: True, train=train, seen={tuple(s) for s, _ in train}, val=val,
+                lm_held=lm_held, pairs=pairs, held=held, corpus=all_sents, gold=gold_, patterns=patterns, by_tag=by_tag,
+                CONTENT={"NN", "VB", "JJ"})
+
+
+def install_nltk_stub():
+    import nltk
+    nltk.pos_tag = lambda toks, *a, **k: [(w, TAG.get(w, "NN")) for w in toks]
+
+
 if __name__ == "__main__":
     rng = random.Random(0)
     from collections import Counter

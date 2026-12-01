@@ -15,6 +15,10 @@ from collections import Counter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import r230_grammar as G  # noqa: E402
 
+G2 = os.environ.get("R233_GRAMMAR") == "g2" or any("_g2" in a for a in sys.argv[1:])     # r235: grammar 2 (r234_grammar2) judge, head pairs and corpus; default grammar 1
+if G2:
+    import r234_grammar2 as G  # noqa: E402,F811
+
 B, E = "<s>", "</s>"
 
 
@@ -24,6 +28,12 @@ def grams(s, k):
 
 
 def heads(t):
+    if G2:
+        return G.heads(t)
+    return heads1(t)
+
+
+def heads1(t):
     """Head pairs of a sentence that parses: (subject noun, verb), (verb, object noun), (adjective, noun); nouns by base form,
     verbs by lemma. None if it does not parse."""
     t = list(t)

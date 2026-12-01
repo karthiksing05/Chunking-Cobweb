@@ -149,3 +149,25 @@ nochunk .79, CCM20 .84, RB .58 (TRELLIS-CCM +.006 [-.065,.077]); complex (327) .
 [-.351,-.311]; TRELLIS-nochunk +.056 [.022,.089]). RC .02 vs CCM .21; VP inside RC .00 vs .62; with-PP .33 vs .94.
 Seed-13 trees: long subjects bracketed as a left-growing prefix chain, then right-branching.
 Verdict: the interweaving result holds for constituents TRELLIS's concepts describe; nested constructions are not learned in one pass.
+
+## r236 (registered 2026-12-01, before any run): does composition buy sample efficiency in generation?
+Context (r235, n=1,000, 6 seeds, grammar 1): a 1-layer LSTM (constrained to new) beats the TRELLIS tree generator on meaningful new
+sentences (991 vs 486 per 1,600) AND on meaningful sentences with an unseen head pair (NCh 70 vs 24); TRELLIS's word generator beats the
+LSTM on meaningful count/share (1,136, .71 vs .62) but makes few unseen head pairs (7). Own-tree storage control (force=mbr): tree-gen
+sem share .54 vs forced gold .58 vs forced RB .44 vs posterior storage .64 -> the .64 > .58 gap is storage, not parse quality.
+Prediction: with less data the LSTM degrades faster than the chunk/concept generators. Registered test: same recipe (mb0, posterior
+storage, all concepts), grammar 1, seeds 13 17 19 23 29 31, n = 125, 250, 4,000; LSTM + KN trigram at the same n; r235_gentable.
+Success criterion (fixed now): TRELLIS tree generator's NCh and sem_new above the constrained LSTM's at n=125 with the paired 95%
+interval excluding 0. Failure: interval includes 0 or favors the LSTM -> report the novelty edge as absent at every size tested.
+
+## r235 results (2026-12-01; tables in story_gen/r235/table_*.txt, force=mbr in r233/dialgen/newonly_forcembr.txt)
+Own-tree control (g1, n=1,000, tree generator arm0, sem share among new / sem_new per 1,600): posterior .64/486; forced gold .58/459;
+own MBR tree at weight 1 .54/487; forced RB .44/208. Own tree ~ gold on counts; posterior storage adds share, not the parse.
+Generation vs baselines (sem_new | NCh per 1,600; constrained = redraw until new):
+  g1: tree 486|24, word gen 1,136|7, LSTM-c 991|70, LSTM-u 839|57, KN3-c 348|7.  g2: tree 297|31, word gen 976|37, LSTM-c 716|129, KN3-c 178|15.
+  g2 chunks off: tree generator emits nothing; word generator unchanged (976|39) -> the word generator does not use chunks.
+Parse consistency (n=4,000; C1 same tree per POS pattern, C2 same span bracketing, C3 cross-seed F1 on shared set, C4 1k->4k stability;
+RB = 1 on C1/C3/C4 by construction):
+  g1: TRELLIS .97/.89/.95/.96; CCM-20 .96/.98/.99/.97; chunks off .86/.71/.72/.88; exact-chunk .50/.70/.76/.80.
+  g2: TRELLIS .82/.52/.80/.88; CCM-20 .69/.94/.90/.82; chunks off .67/.51/.75/.79; RB C2 .57.
+  TRELLIS leads only on C1 on g2 (+.13 vs CCM, interval excludes 0); CCM leads on C2 (+.42) and C3 (+.10).
