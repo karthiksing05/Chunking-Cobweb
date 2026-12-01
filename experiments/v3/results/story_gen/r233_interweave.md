@@ -228,3 +228,17 @@ n=4,000 (r236 sweep, old seeds): NCh ~0 for every generator (head pairs saturate
 Reading: binding by the chunk's content concept + lifting = sample-efficient novel generation; the advantage is a small-data effect
 (125 sentences), gone by 1,000. Spot check (seed 41): good novel ("a baker cooks a cookie"), selectional ("the dog eats the cat"),
 agreement ("a horses laughs") and frame errors ("the woman walks cooks some old markets").
+
+## r237 independent Opus review (2026-12-01 14:30; script experiments/v3/diag/r237_review.py): the PASS does not support the claim
+1. cnt_sem_new counts repeated draws (r235_score.py: only NC/NCh dedupe). Distinct meaningful new: slot-lift 330 vs LSTM-c 148
+   (+183, 153 to 213), not +474; slot-leaf 778 draws -> 27 distinct. Affects every sem_new count in r235-r237 tables.
+2. LSTM untuned at n=125 (113 train / 12 val sentences, patience 6, ~70 Adam steps, T=1, no dropout). 64-unit, dropout .3, batch 8,
+   patience 20, T=0.7: NCh 170 vs slot 120 (+50, 26 to 74), distinct meaningful tied (+17 +-32). Five configs tried, T not validated.
+3. Random same-gold-syntactic-category word swap: meaningful share .397 vs slot .403 -> the content concept supplies syntactic class,
+   not selectional binding; NCh 292.
+4. Unsupervised bigram-context word swap with one-neighbour backoff: distinct meaningful +67 (+-30) over slot, NCh -30 (+-11).
+5. t_swap differs from slot in frame choice (prompt retrieval), novelty, tries (50) and lift rule -> not a one-change control.
+6. Registration text was committed with results (b6fba569); file times show code 13:21 < dev table 13:29 < val dumps 13:41.
+   Third generator tried against the same baseline; n=125 chosen knowing the LSTM collapses there.
+Supportable: TRELLIS concepts give usable substitution classes for frame-based generation at very small n, slightly ahead of a
+bigram-context swap on NCh. NOT supported: value of interweaving composition and generation; selectional binding by chunks.
