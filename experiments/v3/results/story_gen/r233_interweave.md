@@ -183,3 +183,48 @@ Exploratory (not registered): TRELLIS's word generator holds a .66 meaningful sh
 (5.6x the meaningful new sentences). But the word generator does not use chunks (r235: unchanged with chunks off on g2, flat across
 forced parses on g1), so this is a concepts result, not a composition result. The tree generator, the one that uses chunks, never
 beats the LSTM on new head pairs at any size tested. Claim for the paper per the registration: dependence only.
+
+## r237 REGISTERED 2026-12-01 (before any code): the slot generator (composition binds, concepts generalize)
+User asked for a new generator after r236 failed. Design, fixed now:
+  frame   : draw a stored sentence record from the content root's SENT counts (as the tree generator v1).
+  site    : choose uniformly one composite c in the frame's stored tree and one side (LPART or RPART) of c.
+  concept : K = the lowest ancestor of c.cleaf (content tree) whose stored parts on that side have at least one yield other than the
+            current one. No level dial: the first concept that offers an alternative.
+  fill    : draw a stored part of that side from K (weight = used weight of the composites under K, via _r233_members), excluding
+            parts with the current yield; splice its word yield in place of the old part's yield.
+  novelty : redraw (new frame) until the sentence is not a training sentence and has 3-8 words; up to 200 tries (the LSTM's budget).
+Why it is the interweave: the content concept of a chunk groups chunks by BOTH parts, so the alternatives it offers for one side were
+seen with heads like the other side (composition binds the selectional pair); lifting above the leaf lets them combine with heads
+they never met (generalization). Pilot above-leaf reads lifted the CONTEXT concept of one slot, which does not see the sibling.
+Controls (same code, one change each): slot-leaf (K = c.cleaf only: no generalization), slot-root (K = content root: no concept
+conditioning), on the same learners.
+Development: seeds 13,17,19 at n=125 and 1,000, bug fixes only, no change to the rule above.
+VALIDATION (fresh seeds 37,41,43,47,53,59; grammar 1; TRELLIS mb0 recipe; LSTM + KN3 at the same n, same constraint):
+  PASS iff at n=125 slot minus LSTM-constrained is > 0 with the paired 95% t interval excluding 0 on BOTH sem_new and NCh.
+  Reported regardless: n=1,000; slot vs slot-root on meaningful share (concepts matter); slot vs slot-leaf on NCh (lifting matters).
+  FAIL -> the paper claims the dependence only, and reports this generator as a negative.
+r237 addendum (same day, before code): an extra reported control, the existing t_swap arm ({"tswap": "unit", "up": 1, "by": "concept"}:
+one stored unit replaced by another member of its CONTEXT concept one level up = the failed pilot's read). Arms 0-2 stay as in r233
+(tree v1, compose, word generator) so earlier tables reproduce; slot arms are appended as arm3 lift, arm4 leaf, arm5 root, arm6 tswap.
+The 3-8 word length filter is applied when the pool of alternatives is built (as t_swap does).
+r237 DEV (seeds 13,17,19; rule unchanged; code experiments/v3/diag/r237_slot.py, r230_story.py inserts, arms 0-2 byte-identical):
+  n=125 sem_new|NCh|share: slot-lift 582|105|.36, slot-leaf 686|8|.43, slot-root 152|42|.10, t_swap 554|88|.40, LSTM-c 153|57|.10,
+  word gen 1056|38|.66, tree 131|11|.55.  n=1,000: slot-lift 824|39|.52, leaf 1071|38|.67, root 141|7|.09, t_swap 665|23|.59,
+  word gen 1143|5|.71, tree 482|28|.64 (LSTM-c 991|70|.62 on all six r235 seeds).
+  Dev caveats to watch on validation: slot-lift's meaningful share is below the word generator's; t_swap (context concept, no chunk
+  binding) is close to slot-lift at n=125; at n=1,000 lifting adds no NCh over the leaf. Validation launched: seeds 37-59, n=125/1,000.
+
+## r237 VALIDATION verdict (2026-12-01 14:20; fresh seeds 37,41,43,47,53,59; tables story_gen/r237/table_val_*.txt): PASS
+n=125, slot-lift minus LSTM-constrained (paired 95% t): sem_new +474 (432 to 515), NCh +56 (35 to 78). Both exclude 0 -> PASS.
+  Per 1,600: slot-lift 645|120|share .40; LSTM-c 171|64|.11; word gen 1,093|40|.68; tree 127|12|.52; KN3-c 84|16|.05.
+  Controls (row minus slot-lift, n=125): slot-root sem -501 (-526 to -476), NCh -78 -> concept conditioning carries it;
+  slot-leaf NCh -111 (-126 to -96), sem -133+-214 (not separable) -> lifting carries the new head pairs;
+  t_swap (context concept, no chunk binding) sem -104 (-131 to -76), NCh -41 (-58 to -24). Caveat: t_swap does not enforce novelty
+  (new share .88) and its meaningful share among new is .38 vs .40, so its sem deficit is mostly its copies; the NCh deficit is not
+  (scaled to all-new ~89 vs 120, unpaired estimate).
+  Word generator vs slot-lift: more meaningful (+448) but fewer unseen head pairs (-81, -96 to -65).
+n=1,000 (reported): LSTM-c ahead of slot-lift: sem +120 (6 to 234), NCh +39 (30 to 47); slot-leaf beats slot-lift there (NCh +8, 1 to 15).
+n=4,000 (r236 sweep, old seeds): NCh ~0 for every generator (head pairs saturated); LSTM-c meaningful share .84 vs word gen .74, tree .74.
+Reading: binding by the chunk's content concept + lifting = sample-efficient novel generation; the advantage is a small-data effect
+(125 sentences), gone by 1,000. Spot check (seed 41): good novel ("a baker cooks a cookie"), selectional ("the dog eats the cat"),
+agreement ("a horses laughs") and frame errors ("the woman walks cooks some old markets").

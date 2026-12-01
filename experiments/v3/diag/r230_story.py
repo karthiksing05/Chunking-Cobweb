@@ -49,6 +49,15 @@ if __name__ == "__main__":
     if src.count(T0) == 1:    # r233: an arm may set fill_name (False = fill a part from its concept's counts alone); default unchanged
         src = src.replace(T0, 'L.generate_tree(g_rng, index=ix, fill_name=arm.get("fill_name", FILL), **({"after": p} if cond else {}), '
                               '**{"choose": "leaf", **{k_: v_ for k_, v_ in arm.items() if k_ != "fill_name"}})')
+    # r237: arm {"slot": "lift" | "leaf" | "root"}: one part of a stored sentence's tree replaced by the same-side part of another composite (r237_slot.py)
+    P0 = '    causal = arm.pop("causal", None)       # left to right from the context tree (see below)\n'
+    P1 = "    elif chart is not None:\n"
+    P2 = "\n    ok = [(p, g) for p, g in zip(PP, G) if g]\n"
+    assert src.count(P0) == 1 and src.count(P1) == 1 and src.count(P2) == 1
+    src = src.replace(P0, P0 + '    slot = arm.pop("slot", None)           # r237: slot replacement\n')
+    src = src.replace(P1, "    elif slot is not None:\n        import r237_slot as _S237\n"
+                          "        gen = _S237.make(L, seen, g_rng, slot, yield_of)\n        arm[\"slot\"] = slot\n" + P1)
+    src = src.replace(P2, "\n    if slot is not None:\n        _S237.report(gen, tag, seed, n, slot)" + P2)
     G.install_nltk_stub()
     sys.argv = [R.SRC] + sys.argv[1:]
     g = {"__name__": "__main__", "__file__": R.SRC, "_R214": Trellis3R223, "_r214_start": R3._start, "_r214_end": R3._end,
