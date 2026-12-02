@@ -1,0 +1,170 @@
+R18 K-stream pre-test (dev seeds 13/17/19, mean over seeds; base = base-on-K (R17 K); cnt share: base = R16/R17 gain share, A-C = R18 term share). missing cells: 0
+
+### held-out re-parse (300 held-out sentences, final memory)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.533 / 0.507 / 0.534 | 0.525 | 0.446 | 0.174 | 0.424 | 0.000 |
+| base | g2 n=1000 | 0.554 / 0.526 / 0.538 | 0.539 | 0.459 | 0.212 | 0.435 | 0.007 |
+| base | g1 n=125 | 0.839 / 0.864 / 0.851 | 0.851 | 0.721 | 0.578 | 0.455 | 0.010 |
+| base | g1 n=1000 | 0.844 / 0.822 / 0.822 | 0.829 | 0.697 | 0.489 | 0.485 | 0.130 |
+| A | g2 n=125 | 0.613 / 0.048 / 0.356 | 0.339 | 0.287 | 0.199 | 0.252 | 0.585 |
+| A | g2 n=1000 | 0.630 / 0.046 / 0.350 | 0.342 | 0.290 | 0.201 | 0.282 | 0.671 |
+| A | g1 n=125 | 0.584 / 0.644 / 0.639 | 0.622 | 0.527 | 0.647 | 0.324 | 0.576 |
+| A | g1 n=1000 | 0.605 / 0.639 / 0.630 | 0.625 | 0.525 | 0.653 | 0.318 | 0.628 |
+| B | g2 n=125 | 0.464 / 0.206 / 0.619 | 0.430 | 0.364 | 0.340 | 0.321 | 0.578 |
+| B | g2 n=1000 | 0.473 / 0.222 / 0.617 | 0.437 | 0.371 | 0.333 | 0.323 | 0.648 |
+| B | g1 n=125 | 0.882 / 0.929 / 0.681 | 0.831 | 0.704 | 0.927 | 0.372 | 0.536 |
+| B | g1 n=1000 | 0.875 / 0.930 / 0.672 | 0.826 | 0.694 | 0.923 | 0.358 | 0.586 |
+| C | g2 n=125 | 0.483 / 0.041 / 0.461 | 0.328 | 0.277 | 0.158 | 0.157 | 0.560 |
+| C | g2 n=1000 | 0.506 / 0.036 / 0.455 | 0.332 | 0.281 | 0.128 | 0.141 | 0.656 |
+| C | g1 n=125 | 0.315 / 0.283 / 0.277 | 0.292 | 0.247 | 0.218 | 0.765 | 0.588 |
+| C | g1 n=1000 | 0.289 / 0.270 / 0.260 | 0.273 | 0.229 | 0.151 | 0.756 | 0.622 |
+
+### training re-parse (first 300 training sentences, final memory)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.523 / 0.477 / 0.529 | 0.510 | 0.432 | 0.165 | 0.434 | 0.000 |
+| base | g2 n=1000 | 0.566 / 0.500 / 0.530 | 0.532 | 0.448 | 0.200 | 0.435 | 0.007 |
+| base | g1 n=125 | 0.826 / 0.867 / 0.832 | 0.842 | 0.711 | 0.568 | 0.446 | 0.010 |
+| base | g1 n=1000 | 0.853 / 0.826 / 0.833 | 0.837 | 0.703 | 0.562 | 0.507 | 0.128 |
+| A | g2 n=125 | 0.575 / 0.053 / 0.358 | 0.329 | 0.277 | 0.168 | 0.252 | 0.589 |
+| A | g2 n=1000 | 0.614 / 0.051 / 0.338 | 0.334 | 0.282 | 0.174 | 0.276 | 0.670 |
+| A | g1 n=125 | 0.565 / 0.694 / 0.626 | 0.628 | 0.531 | 0.664 | 0.330 | 0.573 |
+| A | g1 n=1000 | 0.561 / 0.681 / 0.638 | 0.627 | 0.526 | 0.657 | 0.329 | 0.626 |
+| B | g2 n=125 | 0.464 / 0.192 / 0.621 | 0.426 | 0.359 | 0.344 | 0.326 | 0.578 |
+| B | g2 n=1000 | 0.482 / 0.203 / 0.620 | 0.435 | 0.366 | 0.359 | 0.331 | 0.646 |
+| B | g1 n=125 | 0.889 / 0.948 / 0.699 | 0.845 | 0.715 | 0.941 | 0.394 | 0.536 |
+| B | g1 n=1000 | 0.891 / 0.941 / 0.691 | 0.841 | 0.706 | 0.936 | 0.394 | 0.583 |
+| C | g2 n=125 | 0.477 / 0.035 / 0.472 | 0.328 | 0.276 | 0.208 | 0.170 | 0.561 |
+| C | g2 n=1000 | 0.508 / 0.039 / 0.466 | 0.338 | 0.284 | 0.189 | 0.156 | 0.653 |
+| C | g1 n=125 | 0.336 / 0.315 / 0.252 | 0.301 | 0.255 | 0.275 | 0.771 | 0.585 |
+| C | g1 n=1000 | 0.338 / 0.315 / 0.276 | 0.310 | 0.260 | 0.281 | 0.771 | 0.617 |
+
+### committed online (last learn of each training sentence)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.503 / 0.459 / 0.485 | 0.482 | 0.409 | 0.205 | 0.416 | nan |
+| base | g2 n=1000 | 0.550 / 0.509 / 0.536 | 0.532 | 0.452 | 0.205 | 0.431 | nan |
+| base | g1 n=125 | 0.745 / 0.777 / 0.774 | 0.765 | 0.647 | 0.429 | 0.423 | nan |
+| base | g1 n=1000 | 0.827 / 0.844 / 0.832 | 0.834 | 0.703 | 0.557 | 0.473 | nan |
+| A | g2 n=125 | 0.584 / 0.063 / 0.355 | 0.334 | 0.281 | 0.179 | 0.252 | nan |
+| A | g2 n=1000 | 0.607 / 0.052 / 0.348 | 0.336 | 0.285 | 0.184 | 0.268 | nan |
+| A | g1 n=125 | 0.556 / 0.708 / 0.623 | 0.629 | 0.532 | 0.648 | 0.332 | nan |
+| A | g1 n=1000 | 0.553 / 0.684 / 0.636 | 0.624 | 0.526 | 0.646 | 0.324 | nan |
+| B | g2 n=125 | 0.471 / 0.191 / 0.588 | 0.417 | 0.352 | 0.344 | 0.315 | nan |
+| B | g2 n=1000 | 0.475 / 0.206 / 0.617 | 0.433 | 0.368 | 0.344 | 0.326 | nan |
+| B | g1 n=125 | 0.862 / 0.916 / 0.696 | 0.825 | 0.697 | 0.896 | 0.402 | nan |
+| B | g1 n=1000 | 0.891 / 0.944 / 0.688 | 0.841 | 0.708 | 0.935 | 0.389 | nan |
+| C | g2 n=125 | 0.468 / 0.041 / 0.451 | 0.320 | 0.269 | 0.216 | 0.179 | nan |
+| C | g2 n=1000 | 0.491 / 0.045 / 0.461 | 0.332 | 0.282 | 0.171 | 0.159 | nan |
+| C | g1 n=125 | 0.333 / 0.295 / 0.252 | 0.293 | 0.248 | 0.272 | 0.756 | nan |
+| C | g1 n=1000 | 0.338 / 0.301 / 0.272 | 0.304 | 0.256 | 0.263 | 0.771 | nan |
+
+### records, learn seconds, unit mass (content tree unit mass / expected n-1 per sentence; mean over seeds)
+  A g2 n=125 records 10793 learn_s 15 cnt unit mass 854.6 / expected 854.7; cnt root count 3892.1
+  A g2 n=1000 records 93275 learn_s 370 cnt unit mass 6767.5 / expected 6767.7; cnt root count 30417.1
+  A g1 n=125 records 3190 learn_s 4 cnt unit mass 529.0 / expected 529.0; cnt root count 1498.0
+  A g1 n=1000 records 26863 learn_s 129 cnt unit mass 4231.7 / expected 4231.7; cnt root count 12017.9
+  B g2 n=125 records 11420 learn_s 17 cnt unit mass 854.6 / expected 854.7; cnt root count 3891.8
+  B g2 n=1000 records 90185 learn_s 350 cnt unit mass 6767.4 / expected 6767.7; cnt root count 30416.4
+  B g1 n=125 records 3294 learn_s 5 cnt unit mass 529.0 / expected 529.0; cnt root count 1497.9
+  B g1 n=1000 records 26315 learn_s 141 cnt unit mass 4231.6 / expected 4231.7; cnt root count 12017.8
+  C g2 n=125 records 10352 learn_s 16 cnt unit mass 854.6 / expected 854.7; cnt root count 3892.0
+  C g2 n=1000 records 90015 learn_s 332 cnt unit mass 6767.5 / expected 6767.7; cnt root count 30417.1
+  C g1 n=125 records 3170 learn_s 5 cnt unit mass 529.0 / expected 529.0; cnt root count 1498.0
+  C g1 n=1000 records 25600 learn_s 125 cnt unit mass 4231.6 / expected 4231.7; cnt root count 12017.9
+
+### GATE K: held-out g2 recall AND top split >= base-on-K + .10 in BOTH n cells; g1 held-out recall >= base-on-K - .03 in both n cells
+  A: g2 delta recall / top split n125 -0.186 / +0.024; n1000 -0.197 / -0.011; g1 delta recall n125 -0.229 n1000 -0.205 -> fail
+  B: g2 delta recall / top split n125 -0.095 / +0.166; n1000 -0.102 / +0.121; g1 delta recall n125 -0.021 n1000 -0.004 -> fail
+  C: g2 delta recall / top split n125 -0.196 / -0.017; n1000 -0.207 / -0.084; g1 delta recall n125 -0.560 n1000 -0.556 -> fail
+GATE K: FAIL
+
+### g2 held-out re-parse by construction (recall; seed mean)
+  n=125  base rc 0.427 with 0.457 at 0.610 plain 0.725
+  n=125  A    rc 0.260 with 0.303 at 0.397 plain 0.483
+  n=125  B    rc 0.346 with 0.354 at 0.444 plain 0.670
+  n=125  C    rc 0.273 with 0.264 at 0.366 plain 0.490
+  n=1000 base rc 0.417 with 0.471 at 0.649 plain 0.757
+  n=1000 A    rc 0.256 with 0.303 at 0.400 plain 0.500
+  n=1000 B    rc 0.350 with 0.361 at 0.462 plain 0.675
+  n=1000 C    rc 0.292 with 0.269 at 0.370 plain 0.469
+
+### g2 s13 n=1000 held-out bracketings (final-memory re-parse; words shown; same sentences across arms; [a b] = composite, (..) = unbracketed run)
+base:
+  with | [[[[[the teacher] eats] a] red] [pear [with [a hat]]]]
+  rc | [[[[[[[[some boys] that] buy] a] chair] carry] a] [sweet [cookie [at [a house]]]]]
+  plain | [a [boy [carries [the apple]]]]
+  plain | [[a happy] [dog [chases [a bird]]]]
+  at | [[the baker] [runs [at [the schools]]]]
+  with | [[[[some girls] with] the] [horses [fix [some chairs]]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [a [small garden]]]]]
+  at | [[[[a baker] cooks] the] [cake [at [some markets]]]]
+A:
+  with | [[[[[the teacher] eats] a] [red pear]] [with [a hat]]]
+  rc | [[[[[[some [boys that]] buy] [a chair]] carry] [a [sweet cookie]]] [at [a house]]]
+  plain | [[a boy] [carries [the apple]]]
+  plain | [[a [happy dog]] [chases [a bird]]]
+  at | [[[the baker] runs] [at [the schools]]]
+  with | [[[some girls] with] [[the horses] [fix [some chairs]]]]
+  rc | [[[the [quiet [girls that]]] [run return]] [to [a [small garden]]]]
+  at | [[[a baker] cooks] [[the cake] [at [some markets]]]]
+B:
+  with | [[[[the teacher] eats] [a red]] [[pear with] [a hat]]]
+  rc | [[[[[[[some boys] that] [buy a]] chair] carry] [a sweet]] [[cookie at] [a house]]]
+  plain | [[a boy] [carries [the apple]]]
+  plain | [[a happy] [[dog chases] [a bird]]]
+  at | [[the baker] [[runs at] [the schools]]]
+  with | [[[some girls] [with the]] [[horses fix] [some chairs]]]
+  rc | [[[[[[the quiet] girls] that] run] return] [[to a] [small garden]]]
+  at | [[[a baker] [cooks the]] [[cake at] [some markets]]]
+C:
+  with | [the [teacher [[eats a] [[red pear] [with [a hat]]]]]]
+  rc | [some [boys [[that buy] [a [chair [[carry a] [[sweet cookie] [at [a house]]]]]]]]]
+  plain | [a [boy [carries [the apple]]]]
+  plain | [a [happy [dog [chases [a bird]]]]]
+  at | [the [baker [runs [at [the schools]]]]]
+  with | [some [girls [with [the [horses [[fix some] chairs]]]]]]
+  rc | [the [quiet [girls [that [run [return [to [[a small] garden]]]]]]]]
+  at | [a [baker [cooks [the [cake [[at some] markets]]]]]]
+
+### g2 s13 n=125 held-out bracketings
+base:
+  with | [[[[[the teacher] eats] a] red] [pear [with [a hat]]]]
+  rc | [[[[[[[[some boys] that] buy] a] chair] carry] a] [sweet [cookie [at [a house]]]]]
+  plain | [a [boy [carries [the apple]]]]
+  plain | [[a happy] [dog [chases [a bird]]]]
+  at | [[the baker] [runs [at [the schools]]]]
+  with | [[[[some girls] with] the] [horses [fix [some chairs]]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [a [small garden]]]]]
+  at | [[[[a baker] cooks] the] [cake [at [some markets]]]]
+A:
+  with | [[[[[the teacher] eats] a] [red pear]] [with [a hat]]]
+  rc | [[[[some [boys that]] buy] [a chair]] [carry [a [[sweet cookie] [at [a house]]]]]]
+  plain | [[a boy] [carries [the apple]]]
+  plain | [[a [happy dog]] [chases [a bird]]]
+  at | [[[the baker] runs] [at [the schools]]]
+  with | [[[some girls] with] [[the horses] [fix [some chairs]]]]
+  rc | [[[the [quiet [girls that]]] [run return]] [to [a [small garden]]]]
+  at | [[[a baker] cooks] [the [cake [at [some markets]]]]]
+B:
+  with | [[[[the teacher] eats] [a red]] [[pear with] [a hat]]]
+  rc | [[[[[[some boys] that] [buy a]] [chair carry]] [a sweet]] [[cookie at] [a house]]]
+  plain | [[a boy] [carries [the apple]]]
+  plain | [[a happy] [[dog chases] [a bird]]]
+  at | [[the baker] [[runs at] [the schools]]]
+  with | [[[some girls] [with the]] [[horses fix] [some chairs]]]
+  rc | [[[[[the quiet] girls] that] run] [return [[to a] [small garden]]]]
+  at | [[[a baker] [cooks the]] [[cake at] [some markets]]]
+C:
+  with | [the [teacher [[eats a] [[red pear] [with [a hat]]]]]]
+  rc | [some [boys [[that buy] [a [chair [[carry a] [[sweet cookie] [at [a house]]]]]]]]]
+  plain | [a [boy [carries [the apple]]]]
+  plain | [a [happy [dog [chases [a bird]]]]]
+  at | [the [baker [runs [at [the schools]]]]]
+  with | [some [girls [with [the [horses [[fix some] chairs]]]]]]
+  rc | [the [quiet [girls [that [run [return [to [[a small] garden]]]]]]]]
+  at | [a [baker [cooks [the [cake [[at some] markets]]]]]]

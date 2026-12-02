@@ -1722,3 +1722,338 @@ analyses; the evidence that would separate kinds needs units, and units need kin
 (c) Whether the content hierarchy should drive parsing at all (its term is 0 in every cfg_w5 cell, R13/R16).
 Code: experiments/v3/diag/r240_*.py; learners src/trellis2/trellis3_r240{,b,c,d,e,f}.py (all subclasses; no existing file
 edited); r240_cgen10*.py (R7) unused. paper2 (confs/trellis-v2/paper2) remains on hold; Slides/site not updated.
+
+## R17 registration (orchestrator, 2026-12-02; goal still active, r240 resumed): which side breaks the kinds <-> units circle?
+DIAGNOSTIC CEILING (gold used only to probe, never in the method): cfg_w5 learner UNCHANGED, trained on streams where every
+token is replaced by its gold tag (r234_grammar2.TAG / r230 TAG; markers kept), i.e. perfect word kinds. Also K2 = tags with
+number (NN vs NNS-like: plural nouns / plural verb forms marked by their gold number, if derivable from the grammar's lexicon;
+state how) so agreement is visible. Base = word stream (rep8 / R16 base). Dev seeds 13/17/19, g1/g2, n = 125/1000; metrics as R16
+(held-out and training re-parse under final memory: gold recall / precision / top split / prefix share; per-construction recall
+rc/with/at/plain; cnt share of the parser score).
+Reading registered now: if K (or K2) raises held-out g2 recall AND top split above base by >= .10 in both n cells, the circle
+breaks from the kinds side -> next round = unsupervised kind induction that feeds the parser. If not, the parse objective is
+at fault regardless of kinds -> next round targets the objective (content term silent; window-only bias).
+
+## R17 result (2026-12-02): gold-tag ceiling; registered reading NOT met
+Driver experiments/v3/diag/r240_r17.py (+ logs/r240_r17_job.sh); 24 cells + base identity cell + agg, raw: r240/r17/ (r17_result.txt/.json). Learner and cfg_w5 unchanged; each sentence mapped token-by-token to gold tags before learning and parsing; scoring on the original word sentences (gold spans positional). Markers (with/at/that; to/in in g1) kept as words (TAG alone would merge them into IN). K: content words and determiners -> r230/r234 TAG (NN/VB/JJ/DT). K2: nouns NN/NNS and verbs VBZ/VBP by the lexicon number G.LEX[w][2] (plural = -s noun form / base verb form), JJ, determiners kept as words (a=sg, some=pl, the=either). Base = R16 base files; identity sanity (R17 identity-map cell, g2 s13 n=1000) matches R16 base exactly (held metrics and 48030 records). cnt share = as R16 (the K arms learn a few records with content-term gain: g1 n=1000 K .130, K2 .057; g2 ~0).
+
+R17 result (dev seeds 13/17/19, mean over seeds; base = R16 base files). missing cells: 0
+
+### held-out re-parse (300 held-out sentences, final memory)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.536 / 0.560 / 0.497 | 0.531 | 0.452 | 0.427 | 0.443 | 0.000 |
+| base | g2 n=1000 | 0.498 / 0.555 / 0.510 | 0.521 | 0.443 | 0.340 | 0.419 | 0.000 |
+| base | g1 n=125 | 0.735 / 0.764 / 0.892 | 0.797 | 0.674 | 0.591 | 0.511 | 0.000 |
+| base | g1 n=1000 | 0.880 / 0.899 / 0.971 | 0.917 | 0.770 | 0.757 | 0.437 | 0.008 |
+| K | g2 n=125 | 0.533 / 0.507 / 0.534 | 0.525 | 0.446 | 0.174 | 0.424 | 0.000 |
+| K | g2 n=1000 | 0.554 / 0.526 / 0.538 | 0.539 | 0.459 | 0.212 | 0.435 | 0.007 |
+| K | g1 n=125 | 0.839 / 0.864 / 0.851 | 0.851 | 0.721 | 0.578 | 0.455 | 0.010 |
+| K | g1 n=1000 | 0.844 / 0.822 / 0.822 | 0.829 | 0.697 | 0.489 | 0.485 | 0.130 |
+| K2 | g2 n=125 | 0.516 / 0.520 / 0.535 | 0.524 | 0.445 | 0.193 | 0.431 | 0.000 |
+| K2 | g2 n=1000 | 0.575 / 0.534 / 0.567 | 0.559 | 0.475 | 0.250 | 0.434 | 0.000 |
+| K2 | g1 n=125 | 0.807 / 0.778 / 0.872 | 0.819 | 0.693 | 0.491 | 0.442 | 0.000 |
+| K2 | g1 n=1000 | 0.843 / 0.787 / 0.920 | 0.850 | 0.713 | 0.557 | 0.448 | 0.057 |
+
+### training re-parse (first 300 training sentences, final memory)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.518 / 0.544 / 0.507 | 0.523 | 0.443 | 0.440 | 0.458 | 0.000 |
+| base | g2 n=1000 | 0.523 / 0.542 / 0.497 | 0.521 | 0.439 | 0.396 | 0.430 | 0.000 |
+| base | g1 n=125 | 0.802 / 0.829 / 0.922 | 0.851 | 0.719 | 0.635 | 0.515 | 0.000 |
+| base | g1 n=1000 | 0.896 / 0.917 / 0.968 | 0.927 | 0.778 | 0.807 | 0.466 | 0.007 |
+| K | g2 n=125 | 0.523 / 0.477 / 0.529 | 0.510 | 0.432 | 0.165 | 0.434 | 0.000 |
+| K | g2 n=1000 | 0.566 / 0.500 / 0.530 | 0.532 | 0.448 | 0.200 | 0.435 | 0.007 |
+| K | g1 n=125 | 0.826 / 0.867 / 0.832 | 0.842 | 0.711 | 0.568 | 0.446 | 0.010 |
+| K | g1 n=1000 | 0.853 / 0.826 / 0.833 | 0.837 | 0.703 | 0.562 | 0.507 | 0.128 |
+| K2 | g2 n=125 | 0.541 / 0.521 / 0.544 | 0.535 | 0.453 | 0.243 | 0.438 | 0.000 |
+| K2 | g2 n=1000 | 0.581 / 0.544 / 0.572 | 0.566 | 0.477 | 0.311 | 0.450 | 0.000 |
+| K2 | g1 n=125 | 0.772 / 0.751 / 0.849 | 0.791 | 0.668 | 0.443 | 0.430 | 0.000 |
+| K2 | g1 n=1000 | 0.836 / 0.754 / 0.895 | 0.828 | 0.695 | 0.544 | 0.457 | 0.054 |
+
+### identity sanity (R17 base cell = identity map, g2 s13 n=1000, vs R16 base)
+R17 base held {"subj": 0.6466666666666666, "pred": 0.6433333333333333, "top_split": 0.3566666666666667, "gold_recall": 0.4983142279163857, "precision": 0.42301087578706353} | R16 base held {"subj": 0.6466666666666666, "pred": 0.6433333333333333, "top_split": 0.3566666666666667, "gold_recall": 0.4983142279163857, "precision": 0.42301087578706353} | records 48030 vs 48030
+IDENTICAL: True
+
+### registered reading: K (or K2) raises held-out g2 recall AND top split above base by >= .10 in BOTH n cells (seed mean)
+  K: delta recall / top split n125 -0.006 / -0.252; n1000 +0.018 / -0.128 -> fail
+  K2: delta recall / top split n125 -0.008 / -0.233; n1000 +0.037 / -0.090 -> fail
+READING: NOT met -> parse objective at fault regardless of kinds -> next targets the objective
+
+### g2 held-out re-parse by construction (recall; seed mean)
+  n=125  base rc 0.405 with 0.425 at 0.579 plain 0.859
+  n=125  K    rc 0.427 with 0.457 at 0.610 plain 0.725
+  n=125  K2   rc 0.437 with 0.445 at 0.557 plain 0.757
+  n=1000 base rc 0.374 with 0.432 at 0.577 plain 0.846
+  n=1000 K    rc 0.417 with 0.471 at 0.649 plain 0.757
+  n=1000 K2   rc 0.434 with 0.483 at 0.608 plain 0.831
+
+### three mapped sentences (g2 s13 n=1000 held-out: word | K | K2)
+  the teacher eats a red pear with a hat
+  K : DT NN VB DT JJ NN with DT NN
+  K2: the NN VBZ a JJ NN with a NN
+  some boys that buy a chair carry a sweet cookie at a house
+  K : DT NN that VB DT NN VB DT JJ NN at DT NN
+  K2: some NNS that VBP a NN VBP a JJ NN at a NN
+  a boy carries the apple
+  K : DT NN VB DT NN
+  K2: a NN VBZ the NN
+
+### g2 s13 n=1000 held-out bracketings (final-memory re-parse; words shown; same sentences across arms; [a b] = composite, (..) = unbracketed run)
+base:
+  with | [[[[the teacher] eats] a] [red [pear [with [a hat]]]]]
+  rc | [[[[[[[[some boys] that] buy] a] chair] carry] a] [[[sweet cookie] [at a]] house]]
+  plain | [a [boy [carries [the apple]]]]
+  plain | [[a happy] [dog [chases [a bird]]]]
+  at | [[the baker] [runs [at [the schools]]]]
+  with | [[[[some girls] with] the] [horses [[fix some] chairs]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [[a small] garden]]]]
+  at | [[[[a baker] cooks] the] [cake [at [some markets]]]]
+K:
+  with | [[[[[the teacher] eats] a] red] [pear [with [a hat]]]]
+  rc | [[[[[[[[some boys] that] buy] a] chair] carry] a] [sweet [cookie [at [a house]]]]]
+  plain | [a [boy [carries [the apple]]]]
+  plain | [[a happy] [dog [chases [a bird]]]]
+  at | [[the baker] [runs [at [the schools]]]]
+  with | [[[[some girls] with] the] [horses [fix [some chairs]]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [a [small garden]]]]]
+  at | [[[[a baker] cooks] the] [cake [at [some markets]]]]
+K2:
+  with | [[[[the teacher] [eats a]] red] [pear [with [a hat]]]]
+  rc | [[[[some boys] [that buy]] [[a [chair carry]] a]] [sweet [cookie [at [a house]]]]]
+  plain | [[a boy] [carries [the apple]]]
+  plain | [[[a happy] dog] [chases [a bird]]]
+  at | [[[the baker] runs] [at [the schools]]]
+  with | [[[[some girls] with] the] [horses [fix [some chairs]]]]
+  rc | [[[[[[the quiet] girls] that] run] return] [to [a [small garden]]]]
+  at | [[[a baker] cooks] [the [cake [at [some markets]]]]]
+
+### Reading outcome
+Registered: K or K2 raises held-out g2 recall AND top split by >= .10 in both n cells. NOT met: recall change is -.006/+.018 (K) and -.008/+.037 (K2) for n=125/1000; top split FALLS by .25/.13 (K) and .23/.09 (K2). Perfect word kinds (with number) do not make the parser choose phrases; per-construction recall rises a little for rc/with/at (n=1000 K2: rc .434 vs .374, with .483 vs .432) but plain sentences fall (.831-.757 vs .846-.859) and subject/predicate splits are lost (top split .17-.25). Training re-parse shows the same. The parse objective is at fault regardless of kinds -> next round targets the objective (silent content term, window-only bias). Caveat: with tags the sentence is a short tag string with massive repetition, so window statistics favour the frequent left-growing tag n-grams; also g1 recall is lower under K/K2 at n=1000 (.83-.85 vs .92).
+
+## R17 spot-check + R18 direction (orchestrator, 2026-12-02)
+Spot-check r17_result.txt: held-out g2 recall base .531/.521 vs K .525/.539, K2 .524/.559; top split .427/.340 vs K .174/.212,
+K2 .193/.250; cnt share ~0. Holds: perfect kinds do not give phrases -> per R17's registered reading, the next round targets the
+parse OBJECTIVE. Observation for the design: the learner's gain contrasts a span's concept with the ROOT (all stored spans,
+prefixes included); it never contrasts constituents with distituents, which is what makes CCM work on tag streams; and the
+content term is silent even on tags. R18 = objective redesign (Opus), registered before running, pre-tested first on the K
+stream (where a working objective should find phrases) and then on words; no gold in the method.
+
+## R18 registration (Opus, 2026-12-02, written before any R18 code run): the parse factor contrasts units with non-units in both hierarchies
+Hypothesis examined (orchestrator's R17 note): ADOPTED, with one refinement. (a) Trellis3._gain scores a span by the best over its
+sorting path of log2 [share(C) P(x|C) / P(x|root)], and the root holds every stored span at its posterior weight, prefixes and
+distituents included. That is a typicality / frequency score against all of memory: nothing in it says "this span is a unit rather
+than a non-unit". It vouches for whatever memory stored most, which is why it confirms the window's edge preference in the base
+(prefixes, M2) and frequent cross-boundary pairs once the facets are audible (R13 A/C: [the old], [girl carries], [ball with]), and
+why the same objective prefers phrases only when memory was filled with gold units (M3): the objective borrows its notion of unit
+from the memory. (b) The content term is silent because Laplace over V (concepts named) swamps every concept (M4); any estimate of
+P(x|C) over concept-valued facets has that problem or R13's. Refinement: both problems are removed by scoring, at the concept a
+span's description sorts to, the ratio of UNIT mass to NON-UNIT mass there (Klein & Manning's constituent-context contrast, with
+TRELLIS's content concept in the role of the yield and its context concept in the role of the context). That ratio is one number
+per hierarchy (V-independent, nothing compounds over attributes), and a description's frequency cancels in it.
+
+Design (one change: the parse factor and the prior over analyses it is combined with; descriptions, sorting, trees, cfg_w5, MBR
+read-out unchanged; no new bookkeeping):
+1. What memory holds about unit-hood: every span of an experience is one observation (weight 1, shared among its splits by
+   P(split | span)), and its unit mass is its posterior. This is Trellis3.learn's existing store="ccm" path with the existing
+   passive CONST count (carried with a record when repair moves it); words count as units in the context tree. Under the base's
+   posterior storage a non-unit is merely a low-weight record, so memory has no non-unit class to contrast with.
+2. The factor of composite (i, k, j): phi = [logit q(C_cnt) - logit q(root_cnt)] + [logit q(C_ctx) - logit q(root_ctx)] in bits,
+   C = the deepest concept on the description's sorting path, q(C) = P(unit | C) estimated down the path with back-off to the
+   parent: q(root) = (u_root + .5) / (n_root + 1), q(C) = (u_C + beta q(parent)) / (n_C + beta) (u = unit mass, n = count, in span
+   observations). By Bayes logit q(C) - logit q(root) = log2 P(C | unit) / P(C | non-unit): CCM's phi with concepts in place of
+   exact yields and contexts. Back-off lets a concept with few observations speak as its parent does (no support threshold).
+3. The prior over analyses: split-uniform (each composite's split chosen uniformly: + log2 1/(j - i - 1) per composite). With an
+   empty memory the posterior is then exactly the split-uniform tree distribution, Klein & Manning's initializer; in a one-pass
+   online learner every experience is its own E-step, so the start and the prior coincide and the prior is kept throughout.
+   STATED START: memory empty; the first experiences are analysed and stored under the split-uniform posterior.
+Why phrases on the K stream: constituent-context models recover phrases from tag strings (CCM on gold tags: recall .92 on g1,
+r233); here the content concept of [DT NN] / [DT JJ NN] pools unit mass over subject, object, PP and RC positions, while concepts of
+[VB DT] / [NN that] / [with DT] hold spans that are units in no analysis that also makes [DT NN] a unit, and the split-uniform start
+already gives interior pairs less unit mass than edge-anchored and recurring ones; context concepts of units (<s> _ VB, VB _ </s>,
+with _ </s>) and of non-units (DT _ DT) separate in the same way. Then words: a part is named by its context concept (a learned
+distributional class), so the same pooling works one level up, as CCM on raw words did in r233 (g2 F1 .75 after 20 passes, .58 after
+one pass at n=4000).
+Why R13's boundary-crossing-pair failure should not recur: R13's back-off made concepts speak in proportion to how often and how
+well memory had stored a description, and posterior storage stored [V DT] / [N P] pairs in every sentence. Here numerator and
+denominator sit at the same concept, so a frequent pair that is mostly a non-unit scores below 0. The self-confirming loop is EM's
+loop; it converges toward phrases only from a phrase-correlated start: the uniform-over-trees start favours inner spans (M5) and sent
+r233's first CCM to the anti-gold [V Det] optimum, split-uniform is the start under which CCM worked there. Setting C tests this.
+Risks stated now: (i) with the 5-word window a context concept is close to sentence-specific, so the context term may echo the
+learner's own earlier posterior for the same tag pattern (transductive self-confirmation; setting B leans harder on coarse
+concepts); (ii) one online pass is little EM (r233 CCM one batch pass on g2 words F1 .58), so n=125 may be too few; (iii) the cc facet
+puts the content concept into the context description, so the two terms are not independent (double counting).
+Settings (3): A beta = 1, split-uniform prior; B beta = 8, split-uniform prior; C beta = 1, uniform-over-trees prior (no prior term:
+the start ablation). All: Trellis3R240G (src/trellis2/trellis3_r240g.py, extends Trellis3R233; no existing file edited), cfg_w5 with
+store "ccm" (forced by the class), parse_min_bits 0.
+Stage 1, K pre-test: stream K (r240_r17 tmap "K": content words and determiners -> gold TAG, markers kept; gold used only to build
+this diagnostic stream and to score), dev seeds 13/17/19, g1/g2, n = 125/1000 (36 cells); base-on-K = the R17 K files (cfg_w5 base
+learner on K). Metrics as R17: held-out (300) and training (300) re-parse under the final memory (gold recall / precision / top
+split / prefix share; per construction rc/with/at/plain), committed online, records; cnt share := sum |content term| / sum (|content
+term| + |context term|) over the committed composites of the held-out re-parse (the R18 factor's terms; not the R16 gain share).
+GATE K: some setting has seed-mean held-out g2 recall >= base-on-K + .10 AND top split >= base-on-K + .10 in BOTH n cells, and g1
+held-out recall >= base-on-K - .03 in both n cells. Base-on-K: g2 n125 .525 / .174, n1000 .539 / .212; g1 .851 / .829 -> thresholds
+g2 recall >= .625 / .639, top split >= .274 / .312, g1 recall >= .821 / .799.
+Stage 2, word pre-test (only if K passes; only the settings that pass K): word stream, same 12 cells per setting; base = R16 base
+files. GATE W (R16-style): held-out g2 recall AND top split above base in both n cells (seed mean; base .531 / .427 n125, .521 / .340
+n1000), g1 held-out recall >= base - .03 in both n cells (base .797 / .917). Stop at the first failed gate. No roles, no generators in
+R18. Before the pre-test, one smoke run (K, g2 s13 n=20, setting A) checks only that the code runs; it is not scored.
+Code: experiments/v3/diag/r240_r18.py, logs/r240_r18_job.sh; outputs results/story_gen/r240/r18/.
+
+## R18 K pre-test result (2026-12-02): GATE K FAIL -- the contrast makes the content term carry the parse, but on g2 it settles on CCM's anti-gold pairs (r240/r18/r18_K.txt, .json)
+Settings A / B / C as registered; 36 cells + smoke (K g2 s13 n=20, A: ran, unit mass 140.0 = sum (n-1), not scored); none missing.
+Code: src/trellis2/trellis3_r240g.py, experiments/v3/diag/r240_r18.py, logs/r240_r18_job.sh. Sanity: content-tree unit mass equals
+sum over sentences of (n - 1) in every cell (e.g. g2 n=1000 6767.5 / 6767.7), so every span is one observation and its posterior
+is its unit mass, as designed. Records ~1.9x base (g2 n=1000 ~91k); learn 330-370 s per g2 n=1000 cell.
+Held-out re-parse (300 sentences, final memory), seed mean; recall per seed 13 / 17 / 19; base = base-on-K (R17 K files).
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base-on-K | g2 n=125 / 1000 | .533/.507/.534 ; .554/.526/.538 | .525 / .539 | .446 / .459 | .174 / .212 | .424 / .435 | .000 / .007 |
+| base-on-K | g1 n=125 / 1000 | .839/.864/.851 ; .844/.822/.822 | .851 / .829 | .721 / .697 | .578 / .489 | .455 / .485 | .010 / .130 |
+| A (beta 1, split) | g2 n=125 / 1000 | .613/.048/.356 ; .630/.046/.350 | .339 / .342 | .287 / .290 | .199 / .201 | .252 / .282 | .585 / .671 |
+| A | g1 n=125 / 1000 | .584/.644/.639 ; .605/.639/.630 | .622 / .625 | .527 / .525 | .647 / .653 | .324 / .318 | .576 / .628 |
+| B (beta 8, split) | g2 n=125 / 1000 | .464/.206/.619 ; .473/.222/.617 | .430 / .437 | .364 / .371 | .340 / .333 | .321 / .323 | .578 / .648 |
+| B | g1 n=125 / 1000 | .882/.929/.681 ; .875/.930/.672 | .831 / .826 | .704 / .694 | .927 / .923 | .372 / .358 | .536 / .586 |
+| C (beta 1, uniform) | g2 n=125 / 1000 | .483/.041/.461 ; .506/.036/.455 | .328 / .332 | .277 / .281 | .158 / .128 | .157 / .141 | .560 / .656 |
+| C | g1 n=125 / 1000 | .315/.283/.277 ; .289/.270/.260 | .292 / .273 | .247 / .229 | .218 / .151 | .765 / .756 | .588 / .622 |
+(cnt share: base = R17 gain share; A-C = |content term| / (|content| + |context|) of the R18 factor.) Training re-parse and committed
+online give the same picture (r18_K.txt).
+Gate K (g2 recall AND top split >= base-on-K + .10 in both n cells; g1 recall >= base-on-K - .03 in both):
+  A: g2 delta recall / top n125 -.186 / +.024, n1000 -.197 / -.011; g1 delta -.229 / -.205 -> fail
+  B: g2 delta recall / top n125 -.095 / +.166, n1000 -.102 / +.121; g1 delta -.021 / -.004 -> fail (top split and g1 met; recall not)
+  C: g2 delta recall / top n125 -.196 / -.017, n1000 -.207 / -.084; g1 delta -.560 / -.556 -> fail
+GATE K: FAIL. Word-stream stage not run (stop at the first failed gate). No roles, no generators.
+g2 held-out recall by construction, n=1000 (seed mean): base-on-K rc .417 with .471 at .649 plain .757; A .256 / .303 / .400 / .500;
+B .350 / .361 / .462 / .675; C .292 / .269 / .370 / .469 (n=125 within .02 of these).
+g2 s13 n=1000 held-out bracketings (words shown; tags parsed):
+  base-on-K  with [[[[[the teacher] eats] a] red] [pear [with [a hat]]]] | rc [[[[[[[[some boys] that] buy] a] chair] carry] a] [sweet [cookie [at [a house]]]]]
+             at [[[[a baker] cooks] the] [cake [at [some markets]]]] | plain [[a happy] [dog [chases [a bird]]]]
+  A  with [[[[[the teacher] eats] a] [red pear]] [with [a hat]]] | rc [[[[[[some [boys that]] buy] [a chair]] carry] [a [sweet cookie]]] [at [a house]]]
+     at [[[a baker] cooks] [[the cake] [at [some markets]]]] | plain [[a [happy dog]] [chases [a bird]]]
+  B  with [[[[the teacher] eats] [a red]] [[pear with] [a hat]]] | rc [[[[[[[some boys] that] [buy a]] chair] carry] [a sweet]] [[cookie at] [a house]]]
+     at [[[a baker] [cooks the]] [[cake at] [some markets]]] | plain [[a happy] [[dog chases] [a bird]]]
+  C  with [the [teacher [[eats a] [[red pear] [with [a hat]]]]]] | rc [some [boys [[that buy] [a [chair [[carry a] [[sweet cookie] [at [a house]]]]]]]]]
+     at [a [baker [cooks [the [cake [[at some] markets]]]]]] | plain [a [happy [dog [chases [a bird]]]]]
+  s17 n=125 (recall A .048 / B .206): A [[[some [birds [that chase]]] a] [[dog [[run at] a]] house]], [a [[boy [eats a]] cookie]];
+     B [[[some [birds [that chase]]] a] [[dog run] [at [a house]]]], [[the [rabbit [stays in]]] [the [[school with] [the balls]]]]
+Reading.
+1. The silence is fixed: the content term now carries 54-67% of the factor (base ~0), and on g1 the contrast gives the
+   subject | predicate split almost always (B top split .93 / .92 vs .58 / .49, recall held). So the V-independent unit/non-unit
+   ratio does make what a span is made of matter.
+2. On g2 it does not give phrases. Every setting LOWERS recall (B -.10, A and C -.19 to -.21); B raises top split (+.17 / +.12) but
+   its units are the pairs the registration said it would avoid: [buy a], [cooks the], [runs at], [cookie at], [pear with], [with the],
+   [to a] (V-Det, N-P, P-Det), and seed 17 falls to a near-total anti-gold fixed point in every setting (recall .05 / .21 / .04:
+   [that chase], [stays in], [eats a]). R13's boundary-crossing pairs recur: removing frequency from the score is not enough, because
+   unit mass is itself the learner's own earlier posterior.
+3. The fixed point is reached within the first 125 sentences and never revised: seed-mean held-out g2 recall moves by <= .007 from
+   n=125 to n=1000 in every setting (<= .023 for any single seed). In a one-pass online learner each sentence's posterior is written into memory once and then
+   becomes the unit statistic later sentences are scored against; CCM's batch EM re-estimates every span from the start (r233: CCM
+   on g2 words F1 .31 after the initial read, .58 after one pass, .75 after 20). Seed-to-seed spread (A .61 / .05 / .36) shows the
+   outcome is decided by the first sentences.
+4. The start matters (stated claim, supported): with the uniform-over-trees prior (C) g1 turns into right-branching chains
+   ([the [teacher [...]]], recall .27-.29 vs .62 A, .83 B); with split-uniform g1 is healthy (B). But on g2 the split-uniform start is
+   not phrase-correlated enough for one online pass to reach phrases.
+5. Coarser concepts help (B > A in every cell: risk (i) confirmed): with beta = 1 the deep, near-sentence-specific concepts echo the
+   learner's own earlier posteriors; beta = 8 leans on coarse concepts and keeps g1 healthy.
+Not registered (for the orchestrator): the remaining difference from working CCM is re-estimation, not the score. Candidates: re-read
+stored experiences so that a stored span's unit mass is its posterior under the CURRENT memory (EM over memory, no new bookkeeping:
+the CONST count is rewritten, not added), with B's contrast; or the same objective with a narrower context description. R18 adds no
+further run.
+
+## R18 spot-check + R19 registration (orchestrator, 2026-12-02, before any R19 run): online re-estimation of unit mass
+Spot-check r18_K.txt: B g2 held-out recall .430/.437 (base-on-K .525/.539; seed 17 .206/.222), top split .340/.333; holds. The
+CCM contrast makes the content term audible (cnt share .58-.67) and fixes g1 top split (B .93), but g2 units lock in within
+125 sentences because each span's unit mass (CONST) is written once (one online pass). r233: CCM on g2 words .58 (1 pass) ->
+.75 (20 passes) with batch EM. HARD RULE (feedback-trellis-no-night): no batch/night passes; "revise a bounded number of stored
+analyses as you go" is allowed.
+R19 = R18 setting B (Trellis3R240G, beta=8, split-uniform start) + per-experience bounded revision: after storing each new
+experience, re-parse r stored experiences under the CURRENT memory and REWRITE (not add) their spans' unit mass to the new
+posteriors (stepwise/online EM; total revisions per experience bounded by r; which experiences: uniformly sampled from memory,
+seeded). Settings: r in {2, 8} (a third, r=8 with oldest-first selection, allowed if stated before running). Same K-stream
+pre-test and gate as R18 (held-out g2 recall AND top split above base-on-K by >= .10 in both n cells; g1 recall within .03 of
+base-on-K), then the word-stream pre-test (R16-style gate) only if K passes. Report also compute cost per experience and
+seed spread. No gold in the method; no generators.
+
+## R19 implementation + third setting (Opus, 2026-12-02, stated before any R19 run)
+Reading of the existing refresh machinery (Trellis3._refresh / _refresh_todo, refresh_budget, repair_use): it re-DESCRIBES stored
+records whose named concepts moved (relabel in place, or re-sort when misplaced), with a per-experience budget; it never re-parses
+an experience and never touches the CONST (unit) count. So it does not do what R19 needs. Reused: its per-experience hook point (the
+revision runs at the end of each learn call, after Trellis3.learn's own refresh) and its bounded-budget pattern, plus Trellis3's
+existing passive-count calls (add_passive with -old then +new at the record's CURRENT leaf, which is where repair has carried it).
+Revision of one stored experience X (src/trellis2/trellis3_r240h.py, Trellis3R240H extends Trellis3R240G; nothing else edited):
+X's tokens are re-parsed under the current memory (the full R18 B factor; quiet: the re-parse marks nothing for repair-on-use and
+stores nothing), giving the new span posterior P'(i, j). Each of X's stored composite records (span (i, j), split k, weight w = its
+split share fixed at storage) gets its unit mass rewritten from w P(i, j)_old to w P'(i, j), in both trees (CONST at its content leaf
+and its context leaf; the record's e.pas entry is replaced, so a later move carries the new value). Weights, descriptions, placement
+and the experience's committed analysis (FILL / LPART / RPART / SENT, spine facets) are untouched; only unit-hood is revised. Words
+stay units (mass 1). The experience's own records are part of the memory it is re-parsed under (as in an EM E-step). Total unit mass
+is preserved up to the min_weight cut (sum over spans of P' = n - 1).
+Selection (the experience just learned is excluded; fewer than r stored -> all of them):
+  R2  r = 2, uniformly sampled from stored experiences (random.Random(seed * 1000 + 19), so seeded per run);
+  R8  r = 8, uniformly sampled (same rng);
+  RR8 r = 8, oldest-first: the r experiences least recently revised, ties in storage order (a round robin from the oldest).
+All: Trellis3R240G setting B (beta 8, split-uniform prior), cfg_w5, store "ccm". K pre-test and gate exactly as the R19 registration
+/ R18 (base-on-K = R17 K files; R18 B shown for reference). Cost per experience = learn seconds / n and re-parses per experience;
+per-seed spread = the per-seed recalls and the max - min over seeds. Driver experiments/v3/diag/r240_r19.py (reuses r240_r18.py's cell
+helpers and aggregator), logs/r240_r19_job.sh, outputs r240/r19/.
+
+## R19 K pre-test result (2026-12-02): GATE K FAIL -- bounded online re-estimation moves the learner further toward the anti-gold pairs (r240/r19/r19_K.txt, .json)
+Settings R2 / R8 / RR8 as stated; 36 cells + smoke (K g2 s13 n=30, R2: ran, unit mass 195.0 = sum (n-1), not scored); none missing.
+Code: src/trellis2/trellis3_r240h.py (Trellis3R240H extends Trellis3R240G), experiments/v3/diag/r240_r19.py, logs/r240_r19_job.sh.
+Unit mass stays sum (n-1) after rewriting in every cell (g2 n=1000 6767.5 / 6767.7). Held-out re-parse, seed mean (n=125 / 1000):
+| set | g2 recall (13/17/19 at n=1000) | g2 recall | g2 top split | g1 recall | g1 top split | cnt share g2 |
+|---|---|---|---|---|---|---|
+| base-on-K | .554/.526/.538 | .525 / .539 | .174 / .212 | .851 / .829 | .578 / .489 | .000 / .007 |
+| R18 B (no revision) | .473/.222/.617 | .430 / .437 | .340 / .333 | .831 / .826 | .927 / .923 | .578 / .648 |
+| R2 (r=2 uniform) | .372/.278/.383 | .340 / .344 | .280 / .276 | .657 / .645 | .783 / .760 | .594 / .667 |
+| R8 (r=8 uniform) | .363/.273/.468 | .371 / .368 | .412 / .404 | .608 / .595 | .706 / .682 | .559 / .652 |
+| RR8 (r=8 oldest-first) | .403/.259/.437 | .368 / .366 | .338 / .321 | .604 / .589 | .660 / .629 | .559 / .627 |
+Gate K (g2 recall AND top split >= base-on-K + .10 both n; g1 recall >= base-on-K - .03 both n):
+  R2: g2 delta recall / top n125 -.185 / +.106, n1000 -.195 / +.063; g1 -.195 / -.185 -> fail
+  R8: g2 delta recall / top n125 -.153 / +.238, n1000 -.172 / +.192; g1 -.243 / -.235 -> fail
+  RR8: g2 delta recall / top n125 -.156 / +.163, n1000 -.173 / +.109; g1 -.248 / -.240 -> fail
+GATE K: FAIL. Word-stream stage not run. No roles, no generators.
+g2 recall by construction n=1000: base-on-K rc .417 with .471 at .649 plain .757; R2 .299 / .293 / .368 / .477; R8 .273 / .286 / .416 /
+.616; RR8 .322 / .295 / .419 / .522.
+Cost per experience (learn s / experience, g2 n=1000; R18 B .350): R2 .428 (revision .090; 2.0 re-parses, 160 records rewritten);
+R8 .642 (revision .328; 8.0 re-parses, 663 records); RR8 .639 (.327; 8.0; 670). g1 n=1000: B .141, R2 .160, R8 .245, RR8 .228.
+Summed |unit-mass change| per experience (both trees) falls from 2.1-3.3 at n=125 to .5-.75 at n=1000 (g2): the revisions settle.
+Per-seed spread of held-out recall (max - min): g2 n=1000 R2 .105, R8 .195, RR8 .178 (R18 B .395); g1 n=1000 R2 .332, R8 .380, RR8 .342
+(R18 B .258). Seed 17 g2 rises (.222 -> .26-.28), seeds 13 / 19 fall (.473 -> .36-.40, .617 -> .38-.47).
+g2 s13 n=1000 held-out bracketings (words shown; tags parsed):
+  R8  with [[[[the teacher] eats] [a red]] [[pear with] [a hat]]] | rc [[[[some [boys that]] [buy a]] [[chair carry] [a sweet]]] [[cookie at] [a house]]]
+      at [[[a baker] [cooks the]] [[cake at] [some markets]]] | plain [a [[boy carries] [the apple]]], [[a happy] [[dog chases] [a bird]]]
+  R2  with = R8 | rc [[[[[some [boys that]] [buy a]] [chair carry]] [a sweet]] [[cookie at] [a house]]] | at = R8 | plain [[a [boy carries]] [the apple]]
+  RR8 with = R8 | rc [[[[[[some boys] that] [buy a]] [chair carry]] [a sweet]] [[cookie at] [a house]]] | at = R8 | plain [a [[boy carries] [the apple]]]
+Reading.
+1. Re-estimation does not rescue the contrast; it makes recall worse than R18 B on both grammars (g2 -.06 to -.09, g1 -.17 to -.24)
+   while top split rises on g2 (R8 .41 vs .34). The bracketings move further into CCM's anti-gold pairs: besides [buy a], [cooks the],
+   [cookie at], [pear with], [with the] (already in R18 B), the plain sentences now take [boy carries], [dog chases], [chair carry]
+   (N-V) and [return to] a.
+2. R18's reading 3 is refuted: the g2 failure was not lock-in from writing unit mass once. With revision the unit masses keep changing
+   (hundreds of records rewritten per experience) and settle (|change| per experience falls 4x from n=125 to 1000) at a fixed point that
+   is at least as anti-gold. That fits r233's note that the CCM objective itself scores the anti-gold analysis HIGHER than the
+   split-init one on these grammars (MAP -224573 vs -224859 at n=1000): batch CCM reached phrases from the split start, not because
+   phrases are the objective's optimum. More EM, online or batch, moves toward the optimum, here pairs.
+3. More revision (r=8) narrows the g2 seed spread (.395 -> .18-.20) by pulling every seed to the same pair-structured analysis; seed 17
+   improves and the two good seeds fall.
+4. Cost: r=8 roughly doubles learning time per experience on g2 (.35 -> .64 s); r=2 adds ~20%.
+Not registered (for the orchestrator): the contrast with these descriptions has the pair analysis as its optimum, so neither the
+start (R18 C) nor re-estimation (R19) is the lever; what a unit is must enter the description or the factor itself. R19 adds no
+further run.
+
+## R19 spot-check + WRITE-UP ADDENDUM (orchestrator, 2026-12-02): PAUSED by the user after R19
+Spot-check r19_K.txt: R2/R8/RR8 held-out g2 recall .340-.371 (base-on-K .525/.539; R18 B .430/.437); holds. USER chose
+"Pause and write up".
+R17 (perfect gold kinds): parsing does not become phrase-like (top split drops) -> the objective, not the kinds, is at fault.
+R18 (CCM contrast inside both hierarchies, trellis3_r240g.py): content term audible for the first time (.58-.67 of the score),
+g1 top split .93; g2 settles on boundary-crossing pairs. R19 (bounded per-experience re-estimation, no-night compliant,
+trellis3_r240h.py): worse; the fixed point is anti-gold, consistent with r233 (the CCM objective rates anti-gold higher on these
+grammars; batch CCM reached phrases through its starting point).
+DRIFT NOTE: R13-R19 were gated on gold-phrase recall, although the user's criterion for grammar 2 (2026-11-28) is generation
+(syntactically consistent new sentences) + parse consistency, with gold brackets secondary. Any resumption should gate on that
+criterion: chunk generation of new g2 structures from the learner's own units (the R11a generator barrier) and consistency.
+Status: goal NOT met. Open: (a) units that support new-structure generation without gold; (b) the chunk-frame generator barrier
+(R11a); (c) role representation works only on phrase-like units (R10 stage 1 vs R10-R12).

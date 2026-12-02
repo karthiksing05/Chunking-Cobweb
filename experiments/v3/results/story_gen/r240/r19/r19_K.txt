@@ -1,0 +1,194 @@
+R19 K-stream pre-test (dev seeds 13/17/19, mean over seeds; base = base-on-K (R17 K); cnt share: base = R16/R17 gain share, R2/R8/RR8 = R18-factor term share). missing cells: 0
+
+### held-out re-parse (300 held-out sentences, final memory)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.533 / 0.507 / 0.534 | 0.525 | 0.446 | 0.174 | 0.424 | 0.000 |
+| base | g2 n=1000 | 0.554 / 0.526 / 0.538 | 0.539 | 0.459 | 0.212 | 0.435 | 0.007 |
+| base | g1 n=125 | 0.839 / 0.864 / 0.851 | 0.851 | 0.721 | 0.578 | 0.455 | 0.010 |
+| base | g1 n=1000 | 0.844 / 0.822 / 0.822 | 0.829 | 0.697 | 0.489 | 0.485 | 0.130 |
+| R2 | g2 n=125 | 0.373 / 0.281 / 0.365 | 0.340 | 0.289 | 0.280 | 0.324 | 0.594 |
+| R2 | g2 n=1000 | 0.372 / 0.278 / 0.383 | 0.344 | 0.292 | 0.276 | 0.327 | 0.667 |
+| R2 | g1 n=125 | 0.635 / 0.821 / 0.513 | 0.657 | 0.556 | 0.783 | 0.333 | 0.486 |
+| R2 | g1 n=1000 | 0.620 / 0.823 / 0.491 | 0.645 | 0.542 | 0.760 | 0.316 | 0.556 |
+| R8 | g2 n=125 | 0.363 / 0.276 / 0.476 | 0.371 | 0.315 | 0.412 | 0.269 | 0.559 |
+| R8 | g2 n=1000 | 0.363 / 0.273 / 0.468 | 0.368 | 0.312 | 0.404 | 0.268 | 0.652 |
+| R8 | g1 n=125 | 0.474 / 0.834 / 0.517 | 0.608 | 0.514 | 0.706 | 0.360 | 0.452 |
+| R8 | g1 n=1000 | 0.453 / 0.833 / 0.499 | 0.595 | 0.499 | 0.682 | 0.345 | 0.544 |
+| RR8 | g2 n=125 | 0.404 / 0.263 / 0.439 | 0.368 | 0.313 | 0.338 | 0.311 | 0.559 |
+| RR8 | g2 n=1000 | 0.403 / 0.259 / 0.437 | 0.366 | 0.311 | 0.321 | 0.314 | 0.627 |
+| RR8 | g1 n=125 | 0.474 / 0.796 / 0.542 | 0.604 | 0.511 | 0.660 | 0.356 | 0.468 |
+| RR8 | g1 n=1000 | 0.453 / 0.794 / 0.521 | 0.589 | 0.494 | 0.629 | 0.340 | 0.550 |
+
+### training re-parse (first 300 training sentences, final memory)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.523 / 0.477 / 0.529 | 0.510 | 0.432 | 0.165 | 0.434 | 0.000 |
+| base | g2 n=1000 | 0.566 / 0.500 / 0.530 | 0.532 | 0.448 | 0.200 | 0.435 | 0.007 |
+| base | g1 n=125 | 0.826 / 0.867 / 0.832 | 0.842 | 0.711 | 0.568 | 0.446 | 0.010 |
+| base | g1 n=1000 | 0.853 / 0.826 / 0.833 | 0.837 | 0.703 | 0.562 | 0.507 | 0.128 |
+| R2 | g2 n=125 | 0.385 / 0.263 / 0.389 | 0.345 | 0.292 | 0.293 | 0.328 | 0.594 |
+| R2 | g2 n=1000 | 0.384 / 0.279 / 0.400 | 0.354 | 0.298 | 0.309 | 0.332 | 0.666 |
+| R2 | g1 n=125 | 0.628 / 0.847 / 0.513 | 0.662 | 0.561 | 0.776 | 0.347 | 0.488 |
+| R2 | g1 n=1000 | 0.623 / 0.849 / 0.525 | 0.666 | 0.559 | 0.786 | 0.351 | 0.558 |
+| R8 | g2 n=125 | 0.374 / 0.233 / 0.487 | 0.365 | 0.308 | 0.395 | 0.270 | 0.558 |
+| R8 | g2 n=1000 | 0.372 / 0.257 / 0.474 | 0.368 | 0.310 | 0.419 | 0.273 | 0.646 |
+| R8 | g1 n=125 | 0.447 / 0.844 / 0.519 | 0.603 | 0.511 | 0.693 | 0.376 | 0.460 |
+| R8 | g1 n=1000 | 0.445 / 0.850 / 0.523 | 0.606 | 0.510 | 0.708 | 0.374 | 0.547 |
+| RR8 | g2 n=125 | 0.402 / 0.233 / 0.449 | 0.361 | 0.305 | 0.344 | 0.313 | 0.557 |
+| RR8 | g2 n=1000 | 0.407 / 0.251 / 0.438 | 0.365 | 0.308 | 0.347 | 0.320 | 0.623 |
+| RR8 | g1 n=125 | 0.447 / 0.809 / 0.525 | 0.594 | 0.502 | 0.640 | 0.367 | 0.475 |
+| RR8 | g1 n=1000 | 0.445 / 0.814 / 0.544 | 0.601 | 0.505 | 0.658 | 0.368 | 0.558 |
+
+### committed online (last learn of each training sentence)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.503 / 0.459 / 0.485 | 0.482 | 0.409 | 0.205 | 0.416 | nan |
+| base | g2 n=1000 | 0.550 / 0.509 / 0.536 | 0.532 | 0.452 | 0.205 | 0.431 | nan |
+| base | g1 n=125 | 0.745 / 0.777 / 0.774 | 0.765 | 0.647 | 0.429 | 0.423 | nan |
+| base | g1 n=1000 | 0.827 / 0.844 / 0.832 | 0.834 | 0.703 | 0.557 | 0.473 | nan |
+| R2 | g2 n=125 | 0.392 / 0.270 / 0.392 | 0.351 | 0.297 | 0.293 | 0.325 | nan |
+| R2 | g2 n=1000 | 0.378 / 0.287 / 0.389 | 0.351 | 0.299 | 0.303 | 0.331 | nan |
+| R2 | g1 n=125 | 0.634 / 0.847 / 0.513 | 0.664 | 0.562 | 0.768 | 0.355 | nan |
+| R2 | g1 n=1000 | 0.616 / 0.850 / 0.538 | 0.668 | 0.563 | 0.792 | 0.348 | nan |
+| R8 | g2 n=125 | 0.385 / 0.242 / 0.464 | 0.364 | 0.307 | 0.363 | 0.279 | nan |
+| R8 | g2 n=1000 | 0.364 / 0.278 / 0.492 | 0.378 | 0.321 | 0.433 | 0.276 | nan |
+| R8 | g1 n=125 | 0.465 / 0.841 / 0.510 | 0.606 | 0.512 | 0.683 | 0.379 | nan |
+| R8 | g1 n=1000 | 0.452 / 0.860 / 0.531 | 0.614 | 0.518 | 0.719 | 0.369 | nan |
+| RR8 | g2 n=125 | 0.395 / 0.245 / 0.433 | 0.358 | 0.302 | 0.325 | 0.314 | nan |
+| RR8 | g2 n=1000 | 0.402 / 0.262 / 0.448 | 0.370 | 0.315 | 0.357 | 0.321 | nan |
+| RR8 | g1 n=125 | 0.465 / 0.821 / 0.516 | 0.601 | 0.508 | 0.643 | 0.371 | nan |
+| RR8 | g1 n=1000 | 0.452 / 0.813 / 0.556 | 0.607 | 0.512 | 0.672 | 0.366 | nan |
+
+### records, learn seconds, unit mass (content tree unit mass / expected n-1 per sentence; mean over seeds)
+  R2 g2 n=125 records 10439 learn_s 21 cnt unit mass 854.6 / expected 854.7; cnt root count 3891.9
+  R2 g2 n=1000 records 94267 learn_s 428 cnt unit mass 6767.5 / expected 6767.7; cnt root count 30416.9
+  R2 g1 n=125 records 3043 learn_s 5 cnt unit mass 529.0 / expected 529.0; cnt root count 1497.9
+  R2 g1 n=1000 records 26896 learn_s 160 cnt unit mass 4231.6 / expected 4231.7; cnt root count 12017.9
+  R8 g2 n=125 records 10674 learn_s 40 cnt unit mass 854.6 / expected 854.7; cnt root count 3891.9
+  R8 g2 n=1000 records 93995 learn_s 642 cnt unit mass 6767.5 / expected 6767.7; cnt root count 30417.0
+  R8 g1 n=125 records 3031 learn_s 8 cnt unit mass 529.0 / expected 529.0; cnt root count 1497.9
+  R8 g1 n=1000 records 27002 learn_s 245 cnt unit mass 4231.7 / expected 4231.7; cnt root count 12017.9
+  RR8 g2 n=125 records 10751 learn_s 38 cnt unit mass 854.6 / expected 854.7; cnt root count 3892.0
+  RR8 g2 n=1000 records 95581 learn_s 639 cnt unit mass 6767.6 / expected 6767.7; cnt root count 30417.1
+  RR8 g1 n=125 records 3030 learn_s 9 cnt unit mass 529.0 / expected 529.0; cnt root count 1497.9
+  RR8 g1 n=1000 records 27110 learn_s 228 cnt unit mass 4231.7 / expected 4231.7; cnt root count 12017.9
+
+### GATE K: held-out g2 recall AND top split >= base-on-K + .10 in BOTH n cells; g1 held-out recall >= base-on-K - .03 in both n cells
+  R2: g2 delta recall / top split n125 -0.185 / +0.106; n1000 -0.195 / +0.063; g1 delta recall n125 -0.195 n1000 -0.185 -> fail
+  R8: g2 delta recall / top split n125 -0.153 / +0.238; n1000 -0.172 / +0.192; g1 delta recall n125 -0.243 n1000 -0.235 -> fail
+  RR8: g2 delta recall / top split n125 -0.156 / +0.163; n1000 -0.173 / +0.109; g1 delta recall n125 -0.248 n1000 -0.240 -> fail
+GATE K: FAIL
+
+### g2 held-out re-parse by construction (recall; seed mean)
+  n=125  base rc 0.427 with 0.457 at 0.610 plain 0.725
+  n=125  R2   rc 0.304 with 0.280 at 0.362 plain 0.480
+  n=125  R8   rc 0.279 with 0.291 at 0.410 plain 0.618
+  n=125  RR8  rc 0.324 with 0.296 at 0.416 plain 0.533
+  n=1000 base rc 0.417 with 0.471 at 0.649 plain 0.757
+  n=1000 R2   rc 0.299 with 0.293 at 0.368 plain 0.477
+  n=1000 R8   rc 0.273 with 0.286 at 0.416 plain 0.616
+  n=1000 RR8  rc 0.322 with 0.295 at 0.419 plain 0.522
+
+### g2 s13 n=1000 held-out bracketings (final-memory re-parse; words shown; same sentences across arms; [a b] = composite, (..) = unbracketed run)
+base:
+  with | [[[[[the teacher] eats] a] red] [pear [with [a hat]]]]
+  rc | [[[[[[[[some boys] that] buy] a] chair] carry] a] [sweet [cookie [at [a house]]]]]
+  plain | [a [boy [carries [the apple]]]]
+  plain | [[a happy] [dog [chases [a bird]]]]
+  at | [[the baker] [runs [at [the schools]]]]
+  with | [[[[some girls] with] the] [horses [fix [some chairs]]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [a [small garden]]]]]
+  at | [[[[a baker] cooks] the] [cake [at [some markets]]]]
+R2:
+  with | [[[[the teacher] eats] [a red]] [[pear with] [a hat]]]
+  rc | [[[[[some [boys that]] [buy a]] [chair carry]] [a sweet]] [[cookie at] [a house]]]
+  plain | [[a [boy carries]] [the apple]]
+  plain | [[a happy] [[dog chases] [a bird]]]
+  at | [[the baker] [[runs at] [the schools]]]
+  with | [[[some girls] [with the]] [[horses fix] [some chairs]]]
+  rc | [[[[the quiet] [girls that]] run] [[[return to] a] [small garden]]]
+  at | [[[a baker] [cooks the]] [[cake at] [some markets]]]
+R8:
+  with | [[[[the teacher] eats] [a red]] [[pear with] [a hat]]]
+  rc | [[[[some [boys that]] [buy a]] [[chair carry] [a sweet]]] [[cookie at] [a house]]]
+  plain | [a [[boy carries] [the apple]]]
+  plain | [[a happy] [[dog chases] [a bird]]]
+  at | [[the baker] [[runs at] [the schools]]]
+  with | [[[some girls] [with the]] [[horses fix] [some chairs]]]
+  rc | [[[[[the quiet] girls] that] run] [[[return to] a] [small garden]]]
+  at | [[[a baker] [cooks the]] [[cake at] [some markets]]]
+RR8:
+  with | [[[[the teacher] eats] [a red]] [[pear with] [a hat]]]
+  rc | [[[[[[some boys] that] [buy a]] [chair carry]] [a sweet]] [[cookie at] [a house]]]
+  plain | [a [[boy carries] [the apple]]]
+  plain | [[a happy] [[dog chases] [a bird]]]
+  at | [[the baker] [[runs at] [the schools]]]
+  with | [[[some girls] [with the]] [[horses fix] [some chairs]]]
+  rc | [[[[[the quiet] girls] that] run] [[[return to] a] [small garden]]]
+  at | [[[a baker] [cooks the]] [[cake at] [some markets]]]
+
+### g2 s13 n=125 held-out bracketings
+base:
+  with | [[[[[the teacher] eats] a] red] [pear [with [a hat]]]]
+  rc | [[[[[[[[some boys] that] buy] a] chair] carry] a] [sweet [cookie [at [a house]]]]]
+  plain | [a [boy [carries [the apple]]]]
+  plain | [[a happy] [dog [chases [a bird]]]]
+  at | [[the baker] [runs [at [the schools]]]]
+  with | [[[[some girls] with] the] [horses [fix [some chairs]]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [a [small garden]]]]]
+  at | [[[[a baker] cooks] the] [cake [at [some markets]]]]
+R2:
+  with | [[[[the teacher] eats] [a red]] [[pear with] [a hat]]]
+  rc | [[[[some [boys that]] [buy a]] [[chair carry] [a sweet]]] [[cookie at] [a house]]]
+  plain | [[a [boy carries]] [the apple]]
+  plain | [[a happy] [[dog chases] [a bird]]]
+  at | [[the baker] [[runs at] [the schools]]]
+  with | [[[some girls] [with the]] [[horses fix] [some chairs]]]
+  rc | [[[[the quiet] [girls that]] run] [[[return to] a] [small garden]]]
+  at | [[[a baker] [cooks the]] [[cake at] [some markets]]]
+R8:
+  with | [[[[the teacher] eats] [a red]] [[pear with] [a hat]]]
+  rc | [[[[[some boys] that] [buy a]] [[chair carry] [a sweet]]] [[cookie at] [a house]]]
+  plain | [a [[boy carries] [the apple]]]
+  plain | [[a happy] [[dog chases] [a bird]]]
+  at | [[the baker] [[runs at] [the schools]]]
+  with | [[[some girls] [with the]] [[horses fix] [some chairs]]]
+  rc | [[[[the quiet] [girls that]] run] [[[return to] a] [small garden]]]
+  at | [[[a baker] [cooks the]] [[cake at] [some markets]]]
+RR8:
+  with | [[[[the teacher] eats] [a red]] [[pear with] [a hat]]]
+  rc | [[[[[some boys] that] [buy a]] [[chair carry] [a sweet]]] [[cookie at] [a house]]]
+  plain | [a [[boy carries] [the apple]]]
+  plain | [[a happy] [[dog chases] [a bird]]]
+  at | [[the baker] [[runs at] [the schools]]]
+  with | [[[some girls] [with the]] [[horses fix] [some chairs]]]
+  rc | [[[[the quiet] [girls that]] run] [[[return to] a] [small garden]]]
+  at | [[[a baker] [cooks the]] [[cake at] [some markets]]]
+
+### R18 B reference (same factor, no revision; held-out, seed mean; recall per seed)
+  R18-B g2 n=125 recall 0.464 / 0.206 / 0.619 mean 0.430 top split 0.340
+  R18-B g2 n=1000 recall 0.473 / 0.222 / 0.617 mean 0.437 top split 0.333
+  R18-B g1 n=125 recall 0.882 / 0.929 / 0.681 mean 0.831 top split 0.927
+  R18-B g1 n=1000 recall 0.875 / 0.930 / 0.672 mean 0.826 top split 0.923
+
+### cost per experience and per-seed spread (held-out g2/g1 recall max - min over seeds)
+  R2 g2 n=125: learn s/experience 0.165 (of which revision 0.047); re-parses/experience 1.98; records rewritten/experience 187.9; |unit change| (both trees)/experience 2.09; recall spread 0.092 (0.373 / 0.281 / 0.365)
+  R2 g2 n=1000: learn s/experience 0.428 (of which revision 0.090); re-parses/experience 2.00; records rewritten/experience 159.7; |unit change| (both trees)/experience 0.49; recall spread 0.105 (0.372 / 0.278 / 0.383)
+  R2 g1 n=125: learn s/experience 0.040 (of which revision 0.008); re-parses/experience 1.98; records rewritten/experience 45.9; |unit change| (both trees)/experience 0.64; recall spread 0.308 (0.635 / 0.821 / 0.513)
+  R2 g1 n=1000: learn s/experience 0.160 (of which revision 0.024); re-parses/experience 2.00; records rewritten/experience 41.8; |unit change| (both trees)/experience 0.09; recall spread 0.332 (0.620 / 0.823 / 0.491)
+  R8 g2 n=125: learn s/experience 0.320 (of which revision 0.191); re-parses/experience 7.71; records rewritten/experience 704.0; |unit change| (both trees)/experience 3.27; recall spread 0.200 (0.363 / 0.276 / 0.476)
+  R8 g2 n=1000: learn s/experience 0.642 (of which revision 0.328); re-parses/experience 7.96; records rewritten/experience 663.2; |unit change| (both trees)/experience 0.75; recall spread 0.195 (0.363 / 0.273 / 0.468)
+  R8 g1 n=125: learn s/experience 0.067 (of which revision 0.032); re-parses/experience 7.71; records rewritten/experience 165.4; |unit change| (both trees)/experience 0.78; recall spread 0.360 (0.474 / 0.834 / 0.517)
+  R8 g1 n=1000: learn s/experience 0.245 (of which revision 0.098); re-parses/experience 7.96; records rewritten/experience 167.3; |unit change| (both trees)/experience 0.11; recall spread 0.380 (0.453 / 0.833 / 0.499)
+  RR8 g2 n=125: learn s/experience 0.304 (of which revision 0.180); re-parses/experience 7.71; records rewritten/experience 696.2; |unit change| (both trees)/experience 2.91; recall spread 0.176 (0.404 / 0.263 / 0.439)
+  RR8 g2 n=1000: learn s/experience 0.639 (of which revision 0.327); re-parses/experience 7.96; records rewritten/experience 669.8; |unit change| (both trees)/experience 0.58; recall spread 0.178 (0.403 / 0.259 / 0.437)
+  RR8 g1 n=125: learn s/experience 0.069 (of which revision 0.035); re-parses/experience 7.71; records rewritten/experience 164.7; |unit change| (both trees)/experience 0.75; recall spread 0.322 (0.474 / 0.796 / 0.542)
+  RR8 g1 n=1000: learn s/experience 0.228 (of which revision 0.089); re-parses/experience 7.96; records rewritten/experience 169.2; |unit change| (both trees)/experience 0.10; recall spread 0.342 (0.453 / 0.794 / 0.521)
+  R18-B g2 n=125: learn s/experience 0.136
+  R18-B g2 n=1000: learn s/experience 0.350
+  R18-B g1 n=125: learn s/experience 0.037
+  R18-B g1 n=1000: learn s/experience 0.141
