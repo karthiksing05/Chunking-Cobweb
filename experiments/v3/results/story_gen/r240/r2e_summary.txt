@@ -1,0 +1,123 @@
+R2e test, fresh seeds (151, 157, 163, 167, 173, 179); mean +-95% t (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences
+| n | condition | distinct new | syn+sem | sem | NCh | syn share | sem share | no-output rate | mean tries/attempt |
+|---|---|---|---|---|---|---|---|---|---|
+| 125 | R2e back-off along leaf paths (beta=1) | 330 +-34 | 308 +-29 | 195 +-12 | 24.3 +-5.7 | 0.933 +-0.042 | 0.636 +-0.053 | 0.026 +-0.014 | 13.7 +-1.8 |
+| 125 | beta=0 (= R2c leaf naming) | 15 +-4 | 15 +-4 | 12 +-2 | 0.5 +-0.6 | 0.992 +-0.020 | 0.799 +-0.172 | 0.104 +-0.063 | 19.8 +-4.0 |
+| 125 | flat back-off (leaf -> root, beta=1) | 42 +-9 | 40 +-8 | 34 +-5 | 1.0 +-0.9 | 0.964 +-0.030 | 0.849 +-0.059 | 0.907 +-0.019 | 47.7 +-0.4 |
+| 125 | word generator (frames off) | 470 +-57 | 409 +-35 | 266 +-19 | 35.0 +-8.1 | 0.874 +-0.069 | 0.653 +-0.042 | 0.000 +-0.000 | n/a (dump holds successes) |
+| 1000 | R2e back-off along leaf paths (beta=1) | 1243 +-11 | 1225 +-14 | 941 +-25 | 6.8 +-4.0 | 0.985 +-0.011 | 0.769 +-0.018 | 0.000 +-0.000 | 4.7 +-0.3 |
+| 1000 | beta=0 (= R2c leaf naming) | 670 +-43 | 669 +-43 | 524 +-33 | 3.3 +-2.9 | 0.999 +-0.001 | 0.784 +-0.012 | 0.000 +-0.001 | 5.4 +-0.6 |
+| 1000 | flat back-off (leaf -> root, beta=1) | 238 +-33 | 237 +-33 | 198 +-26 | 0.3 +-0.5 | 0.994 +-0.006 | 0.839 +-0.017 | 0.730 +-0.018 | 43.0 +-0.5 |
+| 1000 | word generator (frames off) | 1343 +-26 | 1293 +-25 | 931 +-37 | 7.7 +-4.0 | 0.963 +-0.018 | 0.720 +-0.021 | 0.000 +-0.000 | n/a (dump holds successes) |
+
+T1 PASS: syn share n=1000 0.985 +-0.011 (>= .90), n=125 0.933 +-0.042 (>= .85)
+T2 PASS: n=125 0.636 +-0.053 minus word gen 0.653 +-0.042 = -0.017 +-0.036; n=1000 0.769 +-0.018 minus word gen 0.720 +-0.021 = 0.049 +-0.011 (need mean diff >= -.03)
+T3 FAIL: n=125 full 307.8 +-29.1 vs 0.8 x word gen 326.9 (word gen 408.7 +-34.6) ratio 0.75; n=1000 full 1224.7 +-13.7 vs 0.8 x word gen 1034.7 (word gen 1293.3 +-24.6) ratio 0.95
+T4 PASS: n=125 sem_share diff -0.017 +-0.036 (other NCh diff -10.667 +-5.620); n=125 NCh diff -10.667 +-5.620 (other sem_share diff -0.017 +-0.036); n=1000 sem_share diff 0.049 +-0.011 (other NCh diff -0.833 +-1.808); n=1000 NCh diff -0.833 +-1.808 (other sem_share diff 0.049 +-0.011)
+T5 PASS: n=1000 syn+sem full minus beta=0 555.8 +-50.4 (full 1224.7 +-13.7, beta=0 668.8 +-42.8)
+T6 PASS: n=1000 full minus flat: syn+sem 987.8 +-36.7, syn share -0.009 +-0.009 (full syn share 0.985 +-0.011, flat 0.994 +-0.006)
+ALL PASS: False
+
+'non' detail (judge second element), distinct new, summed over the 6 seeds, n=1000:
+  R2e back-off along leaf paths (beta=1)     {"object NP": 97, "subject NP": 13}
+  beta=0 (= R2c leaf naming)                 {"object NP": 3, "subject NP": 1}
+  flat back-off (leaf -> root, beta=1)       {"object NP": 7, "trailing": 1}
+  word generator (frames off)                {"object NP": 247, "subject NP": 53}
+
+Generality of the reads (mean over seeds): back-off mass per slot draw (1/(n_leaf+1), share of mass from above the leaf) | per rule draw | share of generated words never seen at their slot's leaf
+  n=125 full_b1 slot back-off mass 0.486 | rule back-off mass 0.493 | words unseen at leaf 0.275
+  n=125 flat_b1 slot back-off mass 0.473 | rule back-off mass 0.491 | words unseen at leaf 0.120
+  n=125 none  slot back-off mass 0.000 | rule back-off mass 0.000 | words unseen at leaf 0.000
+  n=1000 full_b1 slot back-off mass 0.455 | rule back-off mass 0.427 | words unseen at leaf 0.255
+  n=1000 flat_b1 slot back-off mass 0.388 | rule back-off mass 0.427 | words unseen at leaf 0.109
+  n=1000 none  slot back-off mass 0.000 | rule back-off mass 0.000 | words unseen at leaf 0.000
+
+Samples n=1000 seed 151 (15 random distinct new per condition):
+  [R2e back-off along leaf paths (beta=1)]
+    sem  the kind teacher returns to the tall parks
+    sem  the old woman returns to a shop
+    syn  a boy carries the dog
+    sem  the hungry boy smiles
+    sem  a man cooks some big eggs
+    syn  a girl visits the pies
+    sem  the horse returns to a small market
+    sem  some old boys clean a house
+    syn  the teachers help the old cups
+    sem  a doctor returns to the forest
+    sem  a woman cooks a apple
+    syn  the sleepy man helps a carrot
+    sem  some boys eat some sweet lemons
+    sem  some quiet girls visit a house
+    sem  the small teacher eats the lemons
+  [beta=0 (= R2c leaf naming)]
+    sem  a boy works in some forests
+    syn  a girl cleans the egg
+    sem  a dog lives in the tall forest
+    sem  the womans stay in the school
+    syn  the big boys feed some apples
+    sem  some farmers eat a apple
+    sem  the big man buys the lemons
+    sem  a sleepy dog goes to the farms
+    sem  the quiet man buys the cookies
+    syn  the boy buys the bird
+    sem  a teacher eats the apple
+    syn  the old man helps a carrot
+    sem  the quiet dog runs
+    syn  the boy chases the apple
+    sem  the boy goes to the farm
+  [flat back-off (leaf -> root, beta=1)]
+    sem  the mans run
+    sem  a kind boy laughs
+    sem  the bird eats the cookies
+    sem  a teacher eats the apple
+    syn  the sleepy mans cook the fox
+    sem  the kind boys sleep
+    sem  the mans work in the forest
+    sem  some womans sleep
+    sem  the man sleeps
+    sem  a farmer eats the pear
+    sem  the bakers laugh
+    sem  a woman smiles
+    syn  some boys clean the lemon
+    sem  the girls smile
+    sem  the kind woman smiles
+  [word generator]
+    sem  some farmers chase the dog
+    sem  the kind mans go to some old houses
+    sem  a sleepy farmer lives in the tall forest
+    syn  some girls help some lemons
+    sem  the farmers chase a quiet bird
+    sem  the happy dog returns to a small house
+    syn  a kind boy hugs the houses
+    sem  some mans eat the small cake
+    sem  a doctor goes to the market
+    sem  some dogs walk to the tall markets
+    syn  a farmer bakes a market
+    syn  the kind man cooks some cows
+    sem  some big rabbits eat the carrots
+    sem  the boy feeds the big cat
+    sem  the boy returns to a farm
+Derivations (full, seed 151 n=1000; K<id> chunk concept leaf, C<id>:word slot concept leaf and chosen word):
+  a woman carries a pie  <=  K18853(K71132(C16892:a C16893:woman) K18843(C16895:carries K66287(C82370:a C82373:pie)))
+  the farmer cooks a apple  <=  K65394(K90833(C93467:the C93468:farmer) K96198(C21975:cooks K24068(C21978:a C21979:apple)))
+  the birds live in the quiet markets  <=  K68411(K25610(K89594(C90685:the C90686:birds) C88680:live) K68387(C66888:in K68380(C87957:the K91308(C89627:quiet C66895:markets))))
+  some mans visit a market  <=  K72020(K90831(C57393:some C57395:mans) K98048(C57396:visit K59279(C90623:a C90624:market)))
+  the cats stay in some markets  <=  K36529(K83242(C76454:the C76457:cats) K79454(K33647(C32259:stay C54647:in) K33650(C35105:some C35107:markets)))
+
+Novelty / copying diagnostics (pooled over outputs per seed, then mean +-95% t over seeds; edit distance = word-level Levenshtein to the nearest training sentence, 3 = >= 3)
+| n | condition | slot words not stored at their leaf | rule draws realised above the leaf | outputs whose frame is one stored sentence's | finished derivations rejected as training sentences | dist 1 | dist 2 | dist 3+ |
+|---|---|---|---|---|---|---|---|---|
+| 125 | R2e back-off along leaf paths (beta=1) | 0.277 +-0.015 | 0.472 +-0.021 | 0.224 +-0.017 | 0.806 +-0.029 | 0.681 +-0.037 | 0.299 +-0.032 | 0.020 +-0.008 |
+| 125 | beta=0 (= R2c leaf naming) | 0.000 +-0.000 | 0.000 +-0.000 | 0.117 +-0.108 | 0.944 +-0.018 | 0.940 +-0.055 | 0.060 +-0.055 | 0.000 +-0.000 |
+| 125 | flat back-off (leaf -> root, beta=1) | 0.103 +-0.023 | 0.140 +-0.019 | 0.386 +-0.062 | 0.937 +-0.012 | 0.916 +-0.058 | 0.084 +-0.058 | 0.000 +-0.000 |
+| 125 | word generator (frames off) | - | - | - | - | 0.626 +-0.043 | 0.332 +-0.034 | 0.041 +-0.011 |
+| 1000 | R2e back-off along leaf paths (beta=1) | 0.268 +-0.006 | 0.428 +-0.011 | 0.101 +-0.020 | 0.619 +-0.021 | 0.790 +-0.007 | 0.198 +-0.006 | 0.012 +-0.003 |
+| 1000 | beta=0 (= R2c leaf naming) | 0.000 +-0.000 | 0.000 +-0.000 | 0.030 +-0.012 | 0.754 +-0.027 | 0.885 +-0.014 | 0.112 +-0.013 | 0.003 +-0.002 |
+| 1000 | flat back-off (leaf -> root, beta=1) | 0.065 +-0.010 | 0.098 +-0.012 | 0.144 +-0.029 | 0.898 +-0.010 | 0.941 +-0.015 | 0.059 +-0.015 | 0.000 +-0.000 |
+| 1000 | word generator (frames off) | - | - | - | - | 0.771 +-0.010 | 0.205 +-0.008 | 0.024 +-0.004 |
+
+Sem share and sem count (distinct sem sentences per run) by edit distance, R2e (chosen beta) vs word generator; mean +-95% t
+  n=125 R2e full        d=1: sem share 0.692 +-0.059, sem count 145.8 +-7.9 (syn+sem 211.5 +-13.6) | d>=2: sem share 0.515 +-0.054, sem count 49.0 +-5.5 (syn+sem 96.3 +-18.2)
+  n=125 word generator  d=1: sem share 0.722 +-0.021, sem count 191.8 +-14.5 (syn+sem 265.8 +-23.4) | d>=2: sem share 0.525 +-0.076, sem count 74.3 +-11.2 (syn+sem 142.8 +-22.1)
+  n=1000 R2e full        d=1: sem share 0.802 +-0.019, sem count 782.5 +-12.5 (syn+sem 976.2 +-15.4) | d>=2: sem share 0.639 +-0.040, sem count 158.8 +-16.3 (syn+sem 248.5 +-14.4)
+  n=1000 word generator  d=1: sem share 0.736 +-0.026, sem count 746.8 +-25.3 (syn+sem 1015.3 +-14.8) | d>=2: sem share 0.662 +-0.040, sem count 184.2 +-19.5 (syn+sem 278.0 +-17.5)

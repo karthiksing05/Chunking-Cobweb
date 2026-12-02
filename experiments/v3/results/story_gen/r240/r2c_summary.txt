@@ -1,0 +1,104 @@
+R2c test, fresh seeds (89, 97, 101, 103, 107, 109); mean +-95% t (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences
+| n | condition | distinct new | syn+sem | sem | NCh | syn share | sem share | abandon rate (no output) | mean tries/attempt |
+|---|---|---|---|---|---|---|---|---|---|
+| 125 | R2c best names, committed | 16 +-8 | 16 +-8 | 12 +-6 | 0.5 +-0.6 | 0.993 +-0.019 | 0.768 +-0.170 | 0.968 +-0.031 | 49.2 +-0.7 |
+| 125 | leaf naming (committed) | 16 +-6 | 16 +-6 | 12 +-6 | 0.8 +-0.8 | 1.000 +-0.000 | 0.789 +-0.125 | 0.129 +-0.163 | 20.1 +-8.1 |
+| 125 | all candidates (posterior), best names | 18 +-5 | 18 +-5 | 13 +-4 | 0.5 +-0.6 | 0.986 +-0.023 | 0.720 +-0.117 | 0.970 +-0.021 | 49.3 +-0.5 |
+| 125 | word generator (frames off) | 463 +-37 | 420 +-43 | 284 +-37 | 43.3 +-8.9 | 0.906 +-0.037 | 0.676 +-0.050 | 0.000 +-0.000 | n/a (dump holds successes) |
+| 1000 | R2c best names, committed | 60 +-27 | 59 +-28 | 46 +-23 | 0.2 +-0.4 | 0.974 +-0.043 | 0.790 +-0.133 | 0.953 +-0.026 | 48.8 +-0.7 |
+| 1000 | leaf naming (committed) | 675 +-52 | 675 +-52 | 521 +-39 | 3.8 +-2.8 | 0.999 +-0.002 | 0.773 +-0.046 | 0.000 +-0.000 | 5.5 +-0.5 |
+| 1000 | all candidates (posterior), best names | 67 +-25 | 66 +-25 | 53 +-16 | 0.7 +-0.9 | 0.987 +-0.016 | 0.817 +-0.080 | 0.950 +-0.018 | 48.8 +-0.4 |
+| 1000 | word generator (frames off) | 1344 +-18 | 1292 +-22 | 935 +-33 | 6.8 +-4.0 | 0.962 +-0.012 | 0.724 +-0.034 | 0.000 +-0.000 | n/a (dump holds successes) |
+
+S1 PASS: syn share n=1000 0.974 +-0.043 (>= .90), n=125 0.993 +-0.019 (>= .85)
+S2 PASS: n=125 0.768 +-0.170 minus word gen 0.676 +-0.050 = 0.093 +-0.149; n=1000 0.790 +-0.133 minus word gen 0.724 +-0.034 = 0.066 +-0.161 (need mean diff >= -.03)
+S3 FAIL: n=125 best 16.3 +-7.9 vs 0.8 x word gen 335.7 (word gen 419.7 +-42.8) ratio 0.04; n=1000 best 58.7 +-28.0 vs 0.8 x word gen 1033.5 (word gen 1291.8 +-21.8) ratio 0.05
+S4 FAIL: n=125 sem_share diff 0.093 +-0.149 (other NCh diff -42.833 +-8.486); n=125 NCh diff -42.833 +-8.486 (other sem_share diff 0.093 +-0.149); n=1000 sem_share diff 0.066 +-0.161 (other NCh diff -6.667 +-3.616); n=1000 NCh diff -6.667 +-3.616 (other sem_share diff 0.066 +-0.161)
+S5 FAIL: n=1000 syn+sem best minus leaf naming -616.0 +-33.0 (best 58.7 +-28.0, leaf 674.7 +-52.2)
+ALL PASS: False
+
+'non' detail (judge second element), distinct new, summed over the 6 seeds, n=1000:
+  R2c best names, committed                  {"object NP": 3, "subject NP": 3}
+  leaf naming (committed)                    {"object NP": 3}
+  all candidates (posterior), best names     {"subject NP": 3, "object NP": 2, "trailing": 1}
+  word generator (frames off)                {"object NP": 221, "subject NP": 89}
+
+Generality of the names (mean over seeds): distinct words per slot class (unweighted | token-weighted); distinct yields per chunk concept; rules per chunk concept; #chunk concepts K; #slot classes
+  n=125 best     words/slot 24.7 | 30.2 ; yields/chunk 433.0 ; rules/chunk 39.3 ; K 1 ; slot classes 10
+  n=125 leaf     words/slot 1.0 | 1.0 ; yields/chunk 1.0 ; rules/chunk 1.1 ; K 503 ; slot classes 639
+  n=125 allcand  words/slot 24.7 | 30.2 ; yields/chunk 1218.8 ; rules/chunk 49.3 ; K 1 ; slot classes 10
+  n=1000 best     words/slot 22.3 | 44.7 ; yields/chunk 954.0 ; rules/chunk 36.1 ; K 3 ; slot classes 31
+  n=1000 leaf     words/slot 1.1 | 1.3 ; yields/chunk 1.2 ; rules/chunk 1.2 ; K 3444 ; slot classes 4786
+  n=1000 allcand  words/slot 22.3 | 44.7 ; yields/chunk 2833.8 ; rules/chunk 63.3 ; K 3 ; slot classes 31
+
+Samples n=1000 seed 89 (15 random distinct new per condition):
+  [R2c best names, committed]
+    syn  the boy cleans some birds
+    syn  some small mans feed the lemon
+    sem  the boys bake a cake
+    sem  a tall teacher runs
+    sem  the doctor sleeps
+    sem  the small girls laugh
+    sem  the man hugs the dogs
+    sem  some tall girls sleep
+    sem  some teachers run
+    syn  a woman visits the apples
+    syn  some boys chase the carrots
+    sem  the tall boys sleep
+    sem  some small teachers laugh
+    sem  the kind baker carries a book
+    sem  some bakers laugh
+  [leaf naming (committed)]
+    sem  a boy helps a happy man
+    sem  the cow returns to some shops
+    syn  the boy chases the book
+    sem  some birds return to a small forest
+    sem  some cats walk to the house
+    sem  a hungry teacher buys a cake
+    sem  the quiet farmer cooks a red carrot
+    sem  the girl works in a small garden
+    syn  some boys help a cat
+    syn  the boys hug the cake
+    syn  a boy hugs a red cake
+    sem  some rabbits walk to some gardens
+    sem  the teacher goes to the shop
+    sem  the doctor bakes a ripe lemon
+    sem  the teacher cooks a pear
+  [all candidates (posterior), best names]
+    sem  some sleepy bakers feed some dogs
+    sem  some horses sleep
+    sem  the small doctor smiles
+    sem  the hungry mans smile
+    sem  a old boy laughs
+    sem  the old teacher smiles
+    syn  the quiet farmer feeds a cookie
+    sem  some teachers smile
+    sem  the quiet girl runs
+    sem  some kind farmers laugh
+    sem  some tall boys laugh
+    sem  the cows eat some pears
+    sem  the hungry teacher eats the carrots
+    sem  the small girls laugh
+    sem  the man feeds the small dog
+  [word generator]
+    syn  the boys hug the cookie
+    sem  a man buys a carrot
+    sem  the small girls return to the old forests
+    sem  a dog stays in a house
+    syn  some boys help the small bird
+    sem  the dog eats a cookie
+    sem  the old boy returns to the small forest
+    sem  the man feeds a sleepy dog
+    sem  the teachers bake a big pear
+    syn  the doctor feeds a boy
+    sem  a man carries the carrots
+    sem  some horses go to some forests
+    sem  a boy chases some sleepy rabbits
+    sem  the woman carries the cake
+    sem  a big girl cleans the broken boxs
+Derivations (best names, seed 89 n=1000; K<id> chunk concept, C<id>:word slot concept and chosen word):
+  the tall boys sleep  <=  K1(K1(C11558:the C2639[K1(C1762:tall C1085:boys)]) C1414:sleep)
+  the small woman sleeps  <=  K1(C807:the K1(K1(C1762:small C1085:woman) C1414:sleeps))
+  the small girls laugh  <=  K1(K1(C932[K1(C2639:the C2107:small)] C1092:girls) C1414:laugh)
+  a woman visits the apples  <=  K1(C1085[K1(K1(C2639:a C2107:woman) C4198:visits)] K1(C807:the C932:apples))
+  the man hugs the dogs  <=  K1(K1(C1058:the C111:man) K1(C1762[K1(C807:hugs C932:the)] C4014:dogs))

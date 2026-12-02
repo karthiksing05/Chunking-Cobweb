@@ -1,0 +1,6 @@
+R14 offline pre-check (final memory of the term-off learner, first 300 sentences re-parsed). cells present: [('g1', 13), ('g1', 17), ('g2', 13), ('g2', 17)]
+
+A: g2 s13 AUC 0.632 recall 0.368 vs 0.523 top 0.407 vs 0.440 (not both up); g2 s17 AUC 0.640 recall 0.297 vs 0.542 top 0.260 vs 0.350 (not both up); g1 s13 recall drop 0.068 (> .03); g1 s17 recall drop 0.065 (> .03) -> fail
+B: g2 s13 AUC 0.621 recall 0.117 vs 0.523 top 0.087 vs 0.440 (not both up); g2 s17 AUC 0.655 recall 0.112 vs 0.542 top 0.117 vs 0.350 (not both up); g1 s13 recall drop 0.521 (> .03); g1 s17 recall drop 0.610 (> .03) -> fail
+C: g2 s13 AUC 0.652 recall 0.155 vs 0.523 top 0.093 vs 0.440 (not both up); g2 s17 AUC 0.846 recall 0.139 vs 0.542 top 0.083 vs 0.350 (not both up); g1 s13 recall drop 0.426 (> .03); g1 s17 recall drop 0.640 (> .03) -> fail
+OFFLINE: FAIL (no setting passes; R14 stops)

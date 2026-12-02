@@ -1,0 +1,107 @@
+R3 test, fresh seeds (181, 191, 193, 197, 199, 211); band b = 8 (chosen on dev); mean +-95% t (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences
+| n | condition | distinct new | syn+sem | sem | syn share | sem share | NCh | edit dist 1 | 2 | 3+ | sem at dist >= 2 | no-output rate | mean tries/attempt | slot-accept rate |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 125 | R3 full (band 8) | 230 +-36 | 213 +-40 | 149 +-29 | 0.925 +-0.054 | 0.703 +-0.081 | 28.2 +-12.3 | 0.694 +-0.040 | 0.287 +-0.040 | 0.019 +-0.011 | 36.7 +-9.3 | 0.011 +-0.011 | 11.0 +-2.3 | 0.843 +-0.016 |
+| 125 | stored-sentence frame (band 8) | 181 +-26 | 165 +-26 | 124 +-22 | 0.910 +-0.054 | 0.756 +-0.072 | 23.0 +-8.7 | 0.798 +-0.027 | 0.196 +-0.022 | 0.005 +-0.007 | 19.3 +-6.6 | 0.000 +-0.000 | 6.0 +-0.4 | 0.939 +-0.006 |
+| 125 | leaf names (b = inf) | 18 +-10 | 18 +-10 | 15 +-7 | 0.967 +-0.061 | 0.887 +-0.119 | 1.8 +-1.2 | 0.901 +-0.061 | 0.099 +-0.061 | 0.000 +-0.000 | 1.2 +-1.7 | 0.143 +-0.197 | 20.5 +-8.8 | 0.984 +-0.005 |
+| 125 | word generator (frames off) | 442 +-30 | 382 +-23 | 264 +-27 | 0.866 +-0.060 | 0.690 +-0.051 | 41.0 +-5.4 | 0.661 +-0.035 | 0.299 +-0.031 | 0.039 +-0.016 | 67.0 +-10.3 | 0.000 +-0.000 | n/a | n/a |
+| 1000 | R3 full (band 8) | 1154 +-29 | 1124 +-30 | 831 +-45 | 0.974 +-0.014 | 0.739 +-0.031 | 6.8 +-4.1 | 0.736 +-0.017 | 0.243 +-0.017 | 0.021 +-0.003 | 166.0 +-24.8 | 0.000 +-0.000 | 5.2 +-0.3 | 0.884 +-0.009 |
+| 1000 | stored-sentence frame (band 8) | 1206 +-32 | 1168 +-23 | 879 +-36 | 0.968 +-0.014 | 0.753 +-0.025 | 7.5 +-4.8 | 0.723 +-0.018 | 0.255 +-0.019 | 0.022 +-0.008 | 193.3 +-26.1 | 0.000 +-0.000 | 3.6 +-0.1 | 0.912 +-0.004 |
+| 1000 | leaf names (b = inf) | 736 +-35 | 735 +-36 | 588 +-30 | 0.998 +-0.002 | 0.800 +-0.032 | 4.2 +-3.3 | 0.865 +-0.021 | 0.132 +-0.020 | 0.003 +-0.002 | 67.2 +-13.9 | 0.000 +-0.000 | 4.8 +-0.3 | 0.965 +-0.006 |
+| 1000 | word generator (frames off) | 1353 +-11 | 1310 +-27 | 952 +-19 | 0.968 +-0.017 | 0.727 +-0.011 | 8.2 +-3.5 | 0.760 +-0.018 | 0.210 +-0.014 | 0.030 +-0.009 | 194.3 +-18.8 | 0.000 +-0.000 | n/a | n/a |
+
+V1 PASS: syn share n=1000 0.974 +-0.014 (>= .90), n=125 0.925 +-0.054 (>= .85)
+V2 PASS: n=125 0.703 +-0.081 minus word gen 0.690 +-0.051 = 0.013 +-0.037; n=1000 0.739 +-0.031 minus word gen 0.727 +-0.011 = 0.012 +-0.033 (need mean diff >= -.03)
+V3 FAIL: n=125 R3 213.0 +-40.1 vs 0.8 x word gen 305.2 (word gen 381.5 +-23.4) ratio 0.56; n=1000 R3 1123.7 +-29.8 vs 0.8 x word gen 1047.7 (word gen 1309.7 +-27.0) ratio 0.86
+V4 FAIL: n=1000 sem at edit distance >= 2: R3 166.0 +-24.8 minus word generator 194.3 +-18.8 = -28.3 +-34.2
+V5 FAIL: n=1000 sem at edit distance >= 2: R3 166.0 +-24.8 minus stored-sentence frame 193.3 +-26.1 = -27.3 +-27.6
+V6 PASS: n=1000 sem at edit distance >= 2: R3 166.0 +-24.8 minus leaf names 67.2 +-13.9 = 98.8 +-21.5
+ALL PASS: False
+
+'non' detail (judge second element), distinct new, summed over the 6 seeds, n=1000:
+  R3 full (band 8)                     {"object NP": 150, "subject NP": 32}
+  stored-sentence frame (band 8)       {"object NP": 202, "subject NP": 30}
+  leaf names (b = inf)                 {"subject NP": 5, "object NP": 2}
+  word generator (frames off)          {"object NP": 204, "subject NP": 54}
+
+Samples n=1000 seed 181 (15 random distinct new per condition; label, edit distance to nearest training sentence):
+  [R3 full (band 8)]
+    sem  d=1  the hungry boy bakes the red apples
+    sem  d=2  a quiet bird walks to the old park
+    syn  d=1  the mans fix the apples
+    sem  d=2  a baker carries the red apple
+    syn  d=1  a boy chases the sweet pear
+    sem  d=1  the doctors return to a farm
+    sem  d=2  a old boy eats the cakes
+    sem  d=1  a sleepy boy works in a garden
+    syn  d=1  a old boy cooks the boxs
+    sem  d=1  the dog goes to the tall house
+    sem  d=1  the man goes to a forest
+    sem  d=2  a big man works in the school
+    sem  d=1  the cats return to some old shops
+    sem  d=1  a sleepy boy laughs
+    syn  d=2  some farmers buy a bird
+  [stored-sentence frame (band 8)]
+    sem  d=1  some bakers return to the farms
+    sem  d=1  some happy boys eat the apples
+    sem  d=1  a girl eats a big pie
+    syn  d=2  the boys hug the cookie
+    sem  d=1  the happy horse walks to the houses
+    sem  d=2  the hungry rabbit goes to the schools
+    sem  d=1  the birds return to the old schools
+    syn  d=1  the woman visits the books
+    sem  d=1  the boys return to a farm
+    syn  d=1  a baker carries the houses
+    sem  d=2  the girls walk to a house
+    sem  d=1  a big teacher smiles
+    sem  d=3  the kind womans go to a old garden
+    sem  d=1  some girls cook the fresh pie
+    sem  d=2  the boy returns to the farm
+  [leaf names (b = inf)]
+    sem  d=1  the foxs eat the apple
+    sem  d=1  the baker goes to the tall market
+    syn  d=2  the girls carry a small farm
+    sem  d=1  the big boy works in the shops
+    sem  d=1  some doctors walk to some houses
+    sem  d=1  the cat eats some eggs
+    sem  d=1  a dog stays in some houses
+    sem  d=1  some small cats walk to a tall farm
+    sem  d=1  a man goes to a house
+    sem  d=1  some mans laugh
+    syn  d=1  the boy fixes the foxs
+    sem  d=1  the boys hug a horse
+    sem  d=1  a girl walks to a garden
+    syn  d=2  the baker cooks a hungry dog
+    sem  d=1  some mans smile
+  [word generator]
+    sem  d=1  a baker goes to a tall market
+    sem  d=1  a teacher cleans some hats
+    sem  d=1  the dog eats a lemon
+    sem  d=1  some sleepy teachers cook the red cake
+    syn  d=1  the man bakes a boy
+    sem  d=1  a boy buys the big ball
+    sem  d=1  some quiet boys cook the red cake
+    sem  d=1  the boys work in a park
+    syn  d=1  the sleepy boys feed the eggs
+    sem  d=1  some old womans work in some farms
+    syn  d=1  the mans help the apples
+    sem  d=1  some boys go to the forests
+    sem  d=1  a small doctor visits some farms
+    sem  d=2  the dogs live in some markets
+    syn  d=1  some womans carry the happy dog
+
+Derivations (seed 181 n=1000; K<id>[<y>y] chunk concept with <y> distinct yields among its committed members; C<id>[<w>w]:word slot concept with <w> distinct words):
+  [R3 full (band 8)]
+    a farmer eats some pears  <=  K82157[16y](K87912[10y](C92567[2w]:a C50269[3w]:farmer) K52453[19y](C89500[8w]:eats K89138[7y](C54208[2w]:some C92577[18w]:pears)))
+    the baker goes to the tall market  <=  K51364[8y](K45245[8y](K51919[4y](C52586[7w]:the C75868[8w]:baker) C32775[3w]:goes) K38871[9y](C6134[7w]:to K64306[9y](C55187[3w]:the K38854[12y](C65069[4w]:tall C10829[14w]:market))))
+    a sleepy dogs sleep  <=  K16171[12y](K16162[12y](K16155[9y](C36999[3w]:a C43812[9w]:sleepy) C46239[8w]:dogs) C32731[5w]:sleep)
+    a boy bakes the boy  <=  K92737[8y](K54459[11y](K88483[8y](C93039[3w]:a C16386[6w]:boy) C91700[13w]:bakes) K48398[7y](C42441[3w]:the C31043[5w]:boy))
+    the boys visit some cakes  <=  K82157[16y](K87912[10y](C1301[2w]:the C100110[14w]:boys) K52453[19y](C91700[13w]:visit K89138[7y](C31078[3w]:some C92577[18w]:cakes)))
+  [stored-sentence frame (band 8)]
+    the man bakes the pig  <=  K51304[17y](K45827[5y](C15696[5w]:the C47731[11w]:man) K46646[13y](C47733[8w]:bakes K29417[11y](C47736[2w]:the C17514[12w]:pig)))
+    a baker goes to the market  <=  K60527[12y](K19147[7y](K74562[5y](C14182[7w]:a C75868[8w]:baker) K36755[11y](C32775[3w]:goes C44596[1w]:to)) K57665[8y](C60546[3w]:the C74977[8w]:market))
+    some girls visit the red cake  <=  K67882[16y](K25840[6y](C58799[3w]:some C43318[11w]:girls) K57531[5y](C18440[15w]:visit K7215[7y](C54936[2w]:the K24694[12y](C99259[11w]:red C4354[13w]:cake))))
+    the quiet boy works in the houses  <=  K40913[7y](K24224[7y](K28907[12y](K84449[10y](C37790[3w]:the C63826[8w]:quiet) C74531[12w]:boy) C24351[6w]:works) K67527[23y](C69572[5w]:in K40866[13y](C63836[2w]:the C59565[14w]:houses)))
+    some boys chase a pear  <=  K33255[8y](K42077[2y](C23332[6w]:some C33851[13w]:boys) K39394[27y](C21053[19w]:chase K85959[14y](C13170[3w]:a C49907[18w]:pear)))
+
+Grammar sizes (mean over seeds): n=125 full:8: {'K': 370.5, 'slot_classes': 421.5, 'distinct_words_per_slot_class': 1.43, 'distinct_yields_per_chunk_concept': 1.44, 'rules_per_chunk_concept': 1.38}; n=125 leaf: {'K': 512.5, 'slot_classes': 650.17, 'distinct_words_per_slot_class': 1.02, 'distinct_yields_per_chunk_concept': 1.05, 'rules_per_chunk_concept': 1.05}; n=1000 full:8: {'K': 486.17, 'slot_classes': 386.67, 'distinct_words_per_slot_class': 6.28, 'distinct_yields_per_chunk_concept': 7.64, 'rules_per_chunk_concept': 3.1}; n=1000 leaf: {'K': 3482.5, 'slot_classes': 4785.83, 'distinct_words_per_slot_class': 1.06, 'distinct_yields_per_chunk_concept': 1.19, 'rules_per_chunk_concept': 1.22}

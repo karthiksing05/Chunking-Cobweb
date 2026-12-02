@@ -1,0 +1,209 @@
+R6 test, fresh seeds (281, 283, 293, 307, 311, 313); kc=2 k=2 kK=8 (kK chosen on dev); mean +-95% t (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences; strong = sem with new POS structure (g2) / edit distance >= 2 (g1)
+
+grammar 1
+| n | condition | distinct new | syn+sem | sem | syn share | sem share | strong | mean length | no-output rate | mean tries/attempt |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 125 | R6 full (kK=8) | 289 +-60 | 264 +-62 | 178 +-47 | 0.907 +-0.028 | 0.672 +-0.047 | 57.5 +-17.7 | 5.41 +-0.21 | 0.021 +-0.026 | 12.5 +-3.5 |
+| 125 | R5 full (kc=2, k=2) | 287 +-69 | 263 +-69 | 172 +-48 | 0.912 +-0.028 | 0.652 +-0.072 | 57.0 +-17.9 | 5.28 +-0.15 | 0.051 +-0.047 | 15.7 +-3.5 |
+| 125 | R4 full (k=2) | 262 +-53 | 236 +-57 | 166 +-45 | 0.896 +-0.048 | 0.703 +-0.080 | 51.7 +-19.4 | 5.39 +-0.22 | 0.026 +-0.037 | 12.6 +-3.9 |
+| 125 | stored-sentence frame (context-named) | 252 +-30 | 217 +-30 | 162 +-30 | 0.859 +-0.036 | 0.743 +-0.048 | 36.3 +-15.0 | 5.62 +-0.18 | 0.000 +-0.001 | 5.7 +-1.3 |
+| 125 | leaf names | 17 +-10 | 17 +-10 | 12 +-5 | 1.000 +-0.000 | 0.777 +-0.157 | 0.7 +-0.9 | 5.29 +-0.49 | 0.161 +-0.158 | 21.5 +-8.7 |
+| 125 | word generator | 454 +-40 | 392 +-29 | 256 +-34 | 0.866 +-0.041 | 0.652 +-0.057 | 71.5 +-14.5 | 5.78 +-0.12 | 0.000 +-0.001 | n/a |
+| 1000 | R6 full (kK=8) | 1229 +-21 | 1204 +-32 | 919 +-22 | 0.979 +-0.010 | 0.764 +-0.021 | 219.5 +-27.6 | 5.50 +-0.03 | 0.000 +-0.000 | 4.8 +-0.4 |
+| 1000 | R5 full (kc=2, k=2) | 1231 +-30 | 1209 +-31 | 925 +-12 | 0.982 +-0.012 | 0.766 +-0.015 | 215.8 +-14.5 | 5.35 +-0.05 | 0.000 +-0.000 | 6.1 +-0.4 |
+| 1000 | R4 full (k=2) | 1208 +-46 | 1180 +-51 | 896 +-39 | 0.977 +-0.012 | 0.759 +-0.017 | 197.2 +-11.0 | 5.47 +-0.02 | 0.000 +-0.000 | 4.7 +-0.3 |
+| 1000 | stored-sentence frame (context-named) | 1128 +-33 | 1093 +-37 | 870 +-33 | 0.969 +-0.020 | 0.796 +-0.021 | 173.7 +-17.2 | 5.64 +-0.06 | 0.000 +-0.000 | 3.6 +-0.1 |
+| 1000 | leaf names | 765 +-45 | 764 +-46 | 588 +-55 | 0.999 +-0.002 | 0.768 +-0.034 | 66.8 +-11.6 | 5.70 +-0.05 | 0.000 +-0.000 | 4.7 +-0.4 |
+| 1000 | word generator | 1353 +-7 | 1311 +-14 | 935 +-24 | 0.969 +-0.013 | 0.713 +-0.022 | 176.0 +-6.8 | 5.88 +-0.04 | 0.000 +-0.000 | n/a |
+
+grammar 2
+| n | condition | distinct new | syn+sem | sem | syn share | sem share | strong | mean length | no-output rate | mean tries/attempt |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 125 | R6 full (kK=8) | 210 +-51 | 136 +-37 | 96 +-24 | 0.650 +-0.104 | 0.715 +-0.113 | 0.7 +-0.9 | 6.23 +-0.57 | 0.144 +-0.081 | 22.1 +-4.2 |
+| 125 | R5 full (kc=2, k=2) | 178 +-62 | 110 +-43 | 75 +-36 | 0.621 +-0.117 | 0.688 +-0.147 | 0.8 +-1.7 | 5.52 +-0.21 | 0.228 +-0.119 | 26.2 +-5.2 |
+| 125 | R4 full (k=2) | 192 +-35 | 130 +-29 | 93 +-19 | 0.675 +-0.099 | 0.722 +-0.093 | 0.5 +-1.3 | 6.36 +-0.60 | 0.146 +-0.070 | 22.1 +-4.0 |
+| 125 | stored-sentence frame (context-named) | 291 +-52 | 210 +-22 | 169 +-16 | 0.728 +-0.075 | 0.808 +-0.045 | 0.3 +-0.9 | 8.36 +-0.57 | 0.001 +-0.001 | 6.9 +-1.4 |
+| 125 | leaf names | 16 +-2 | 13 +-3 | 10 +-3 | 0.803 +-0.133 | 0.772 +-0.133 | 0.0 +-0.0 | 8.31 +-1.16 | 0.155 +-0.061 | 23.1 +-2.9 |
+| 125 | word generator | 642 +-108 | 384 +-42 | 296 +-35 | 0.603 +-0.048 | 0.772 +-0.064 | 12.0 +-3.2 | 8.80 +-0.73 | 0.000 +-0.000 | n/a |
+| 1000 | R6 full (kK=8) | 1136 +-39 | 920 +-34 | 704 +-25 | 0.809 +-0.011 | 0.765 +-0.006 | 0.0 +-0.0 | 6.11 +-0.11 | 0.003 +-0.002 | 9.2 +-0.5 |
+| 1000 | R5 full (kc=2, k=2) | 1051 +-44 | 804 +-33 | 598 +-32 | 0.766 +-0.019 | 0.743 +-0.016 | 0.2 +-0.4 | 5.53 +-0.08 | 0.036 +-0.011 | 14.8 +-0.8 |
+| 1000 | R4 full (k=2) | 1142 +-22 | 924 +-25 | 697 +-23 | 0.809 +-0.014 | 0.754 +-0.020 | 0.2 +-0.4 | 6.13 +-0.12 | 0.002 +-0.001 | 8.7 +-0.5 |
+| 1000 | stored-sentence frame (context-named) | 1123 +-23 | 914 +-26 | 770 +-20 | 0.814 +-0.007 | 0.842 +-0.026 | 0.0 +-0.0 | 7.57 +-0.15 | 0.000 +-0.000 | 4.8 +-0.2 |
+| 1000 | leaf names | 525 +-35 | 466 +-30 | 386 +-30 | 0.888 +-0.016 | 0.827 +-0.030 | 0.0 +-0.0 | 7.75 +-0.25 | 0.002 +-0.003 | 7.8 +-0.7 |
+| 1000 | word generator | 1420 +-21 | 1032 +-31 | 810 +-43 | 0.727 +-0.022 | 0.785 +-0.025 | 9.3 +-5.2 | 8.82 +-0.16 | 0.000 +-0.000 | n/a |
+
+W1 PASS: g1 n=1000 0.979 +-0.010 (>= 0.90); g1 n=125 0.907 +-0.028 (>= 0.85); g2 n=125 0.650 +-0.104 vs word gen 0.603 +-0.048 - .03; g2 n=1000 0.809 +-0.011 vs word gen 0.727 +-0.022 - .03
+W2 FAIL: g1 n=125 diff 0.021 +-0.033; g1 n=1000 diff 0.050 +-0.013; g2 n=125 diff -0.057 +-0.076; g2 n=1000 diff -0.019 +-0.028 (need mean diff >= -.03)
+W3 FAIL: g1 n=125 263.5 +-61.6 vs word gen 392.2 +-28.9 ratio 0.67; g1 n=1000 1203.5 +-31.6 vs word gen 1311.0 +-13.6 ratio 0.92; g2 n=125 136.2 +-36.8 vs word gen 383.7 +-41.6 ratio 0.35; g2 n=1000 919.7 +-34.0 vs word gen 1032.3 +-30.9 ratio 0.89
+W4 FAIL: g2 n=1000 new-structure sem: R6 0.0 +-0.0 minus word gen 9.3 +-5.2 = -9.3 +-5.2; g1 n=1000 d>=2 sem: R6 219.5 vs .9 x word gen 158.4 (word gen 176.0)
+W5 FAIL: g2 n=1000 new-structure sem: R6 0.0 +-0.0 minus stored-sentence frame 0.0 +-0.0 = 0.0 +-0.0
+W6 FAIL: g2 n=1000 new-structure sem: R6 0.0 +-0.0 minus leaf names 0.0 +-0.0 = 0.0 +-0.0
+W7 FAIL: g2 n=1000 R6 sem new-structure sentences: edit distance >= 2 share nan +-nan (need >= .50); derivation with a chunk of a never-seen shape in its part nan +-nan (need >= .80); per seed (seed, count, ed2 share, unseen-shape-chunk share) [(281, 0, None, None), (283, 0, None, None), (293, 0, None, None), (307, 0, None, None), (311, 0, None, None), (313, 0, None, None)]; seeds with zero such sentences are excluded from the mean
+ALL PASS: False
+
+New-structure counts on g2 (mean +-95%% t over seeds): syn+sem with a new structure | non with a new structure | sem with a new structure
+  n=125 R6 full (kK=8)                           0.7 +-0.9 | 37.7 +-21.2 | 0.7 +-0.9
+  n=125 R5 full (kc=2, k=2)                      0.8 +-1.7 | 48.8 +-27.9 | 0.8 +-1.7
+  n=125 R4 full (k=2)                            0.5 +-1.3 | 29.3 +-16.9 | 0.5 +-1.3
+  n=125 stored-sentence frame (context-named)    0.3 +-0.9 | 19.7 +-9.9 | 0.3 +-0.9
+  n=125 leaf names                               0.0 +-0.0 | 0.7 +-1.7 | 0.0 +-0.0
+  n=125 word generator                           16.2 +-5.2 | 132.0 +-35.8 | 12.0 +-3.2
+  n=1000 R6 full (kK=8)                           0.0 +-0.0 | 111.2 +-19.9 | 0.0 +-0.0
+  n=1000 R5 full (kc=2, k=2)                      0.2 +-0.4 | 173.5 +-15.0 | 0.2 +-0.4
+  n=1000 R4 full (k=2)                            0.2 +-0.4 | 120.5 +-24.1 | 0.2 +-0.4
+  n=1000 stored-sentence frame (context-named)    0.0 +-0.0 | 84.5 +-10.4 | 0.0 +-0.0
+  n=1000 leaf names                               0.0 +-0.0 | 9.2 +-5.2 | 0.0 +-0.0
+  n=1000 word generator                           11.5 +-4.2 | 193.8 +-23.8 | 9.3 +-5.2
+
+Per-seed g2 new-structure (syn+sem / non / sem), R6 | R5 | word generator:
+  n=125 seed 281  R6 1 / 12 / 1 | R5 1 / 15 / 1 | wg 16 / 156 / 12
+  n=125 seed 283  R6 0 / 27 / 0 | R5 0 / 22 / 0 | wg 11 / 69 / 11
+  n=125 seed 293  R6 0 / 33 / 0 | R5 0 / 57 / 0 | wg 21 / 116 / 15
+  n=125 seed 307  R6 2 / 49 / 2 | R5 4 / 48 / 4 | wg 23 / 149 / 16
+  n=125 seed 311  R6 1 / 71 / 1 | R5 0 / 85 / 0 | wg 15 / 154 / 10
+  n=125 seed 313  R6 0 / 34 / 0 | R5 0 / 66 / 0 | wg 11 / 148 / 8
+  n=1000 seed 281  R6 0 / 120 / 0 | R5 0 / 195 / 0 | wg 11 / 171 / 10
+  n=1000 seed 283  R6 0 / 124 / 0 | R5 0 / 152 / 0 | wg 12 / 207 / 7
+  n=1000 seed 293  R6 0 / 80 / 0 | R5 0 / 167 / 0 | wg 18 / 170 / 18
+  n=1000 seed 307  R6 0 / 133 / 0 | R5 0 / 177 / 0 | wg 9 / 223 / 8
+  n=1000 seed 311  R6 0 / 109 / 0 | R5 1 / 171 / 1 | wg 13 / 181 / 10
+  n=1000 seed 313  R6 0 / 101 / 0 | R5 0 / 179 / 0 | wg 6 / 211 / 3
+
+Judge detail of 'non' outputs with a NEW structure, g2, summed over 6 seeds:
+  n=125 R6 {"verb": 149, "trailing": 48, "subject NP": 18, "rc agreement": 7, "rc object NP": 4}
+  n=125 R5 {"verb": 220, "subject NP": 27, "trailing": 24, "rc agreement": 18, "agreement": 4}
+  n=1000 R6 {"verb": 506, "trailing": 114, "subject NP": 26, "rc agreement": 13, "object NP": 4, "rc verb": 3, "rc object NP": 1}
+  n=1000 R5 {"verb": 833, "trailing": 97, "rc agreement": 55, "subject NP": 33, "rc verb": 7, "rc object NP": 7, "object NP": 7, "agreement": 2}
+
+Expansions of word-shaped parts that pick a chunk (frame counts over all frames drawn, summed over seeds); R6 P parts always expand to a chunk and are counted inside chunk_exp
+  g1 n=125 R6 full      word 624532 chunk 407128 chunk share 0.395
+  g1 n=125 R5 full      word 756234 chunk 462496 chunk share 0.379
+  g1 n=125 leaf names   word 987669 chunk 608749 chunk share 0.381
+  g1 n=1000 R6 full      word 236562 chunk 148166 chunk share 0.385
+  g1 n=1000 R5 full      word 301500 chunk 185484 chunk share 0.381
+  g1 n=1000 leaf names   word 226108 chunk 139066 chunk share 0.381
+  g2 n=125 R6 full      word 1321730 chunk 982262 chunk share 0.426
+  g2 n=125 R5 full      word 1877340 chunk 1386778 chunk share 0.425
+  g2 n=125 leaf names   word 1259434 chunk 912184 chunk share 0.420
+  g2 n=1000 R6 full      word 583459 chunk 427661 chunk share 0.423
+  g2 n=1000 R5 full      word 1071743 chunk 791757 chunk share 0.425
+  g2 n=1000 leaf names   word 485818 chunk 354338 chunk share 0.422
+Same, over the distinct generated sentences:
+  g1 n=125 R6 full  word 9401 chunk 5931 chunk share 0.387
+  g1 n=125 R5 full  word 9107 chunk 5661 chunk share 0.383
+  g1 n=1000 R6 full  word 40599 chunk 25847 chunk share 0.389
+  g1 n=1000 R5 full  word 39519 chunk 24745 chunk share 0.385
+  g2 n=125 R6 full  word 7820 chunk 5296 chunk share 0.404
+  g2 n=125 R5 full  word 5832 chunk 3698 chunk share 0.388
+  g2 n=1000 R6 full  word 41686 chunk 28050 chunk share 0.402
+  g2 n=1000 R5 full  word 34887 chunk 22277 chunk share 0.390
+
+Grammar stats (mean over seeds) R6 full: {"g1_n125": {"P_classes": 306.83, "chunk_classes": 210.33, "avg_distinct_yields_per_P": 1.74, "avg_distinct_shapes_per_P": 0.0}, "g1_n1000": {"P_classes": 2248.17, "chunk_classes": 1186.0, "avg_distinct_yields_per_P": 1.81, "avg_distinct_shapes_per_P": 0.0}, "g2_n125": {"P_classes": 631.5, "chunk_classes": 340.67, "avg_distinct_yields_per_P": 1.35, "avg_distinct_shapes_per_P": 1.16}, "g2_n1000": {"P_classes": 4963.17, "chunk_classes": 2200.17, "avg_distinct_yields_per_P": 1.35, "avg_distinct_shapes_per_P": 1.08}}
+
+'non' detail, distinct new summed over 6 seeds, g2 n=1000:
+  R6 full (kK=8)                           {"verb": 506, "object NP": 246, "agreement": 226, "trailing": 114, "subject NP": 87, "rc agreement": 86, "at NP": 26, "rc object NP": 6, "rc verb": 3}
+  R5 full (kc=2, k=2)                      {"verb": 833, "agreement": 195, "object NP": 177, "trailing": 97, "rc agreement": 89, "subject NP": 63, "at NP": 11, "rc verb": 7, "rc object NP": 7}
+  R4 full (k=2)                            {"verb": 536, "object NP": 242, "agreement": 211, "trailing": 118, "subject NP": 82, "rc agreement": 78, "at NP": 25, "rc object NP": 11, "rc verb": 2}
+  stored-sentence frame (context-named)    {"verb": 331, "object NP": 282, "agreement": 152, "subject NP": 144, "trailing": 140, "rc agreement": 104, "rc object NP": 54, "at NP": 40, "rc verb": 5}
+  leaf names                               {"agreement": 165, "rc agreement": 129, "verb": 40, "trailing": 14, "subject NP": 3, "rc object NP": 1}
+  word generator                           {"verb": 715, "agreement": 405, "rc agreement": 332, "trailing": 244, "object NP": 236, "subject NP": 218, "rc object NP": 85, "at NP": 49, "rc verb": 40}
+
+Samples g2 n=1000 seed 281 (15 random distinct new per condition; label, NEW = structure absent from training):
+  [R6 full (kK=8)]
+    sem  old  a boy carries the balls at the garden
+    non  NEW  the woman with the cow
+    sem  old  the girls smile
+    non  NEW  a girl that works in the house
+    sem  old  some doctors bake the apple
+    syn  old  some boys hug the fresh apple
+    sem  old  a small man runs
+    sem  old  the old boys go to some old forests
+    non  old  the teachers with some boxs cleans the key
+    sem  old  a man walks to a shop
+    non  NEW  the woman that live in some houses
+    syn  old  the boys fix the apple
+    non  old  a sleepy boy sleep
+    non  NEW  a dog sleeps cleans the school
+    sem  old  the boy cleans a box at the tall park
+  [R5 full (kc=2, k=2)]
+    syn  old  the farmer bakes the book
+    syn  old  a girl bakes a house
+    sem  old  the man cleans the market
+    sem  old  a girl cooks a pie
+    sem  old  a farmer cleans the house
+    sem  old  the farmer stays in the big markets
+    non  old  some man helps a carrot
+    sem  old  a cow goes to the schools
+    sem  old  a girl buys a pie
+    sem  old  the boy goes to the shops
+    sem  old  the man carries the coat
+    non  NEW  some doctors with the bird
+    non  NEW  the pigs with the pie
+    sem  old  the quiet woman runs
+    sem  old  the man cooks the apple
+  [word generator]
+    sem  old  the man that laughs buys some carrots
+    sem  old  the teacher with some pies works in the house at some houses
+    syn  old  a boy buys the dog
+    sem  old  a boy with a dog hugs some horses
+    sem  old  some foxs with the cat eat the cookie
+    syn  old  the dog with the pies works in a shop at a big garden
+    non  NEW  a big boy lives in the market sleeps
+    sem  old  the kind boy visits a school at the market
+    sem  old  some boys eat some cakes
+    sem  old  a small woman hugs some dogs
+    non  old  a small woman that chases a womans buy the coat at the small cat
+    syn  old  a horse stays in the book at the park
+    sem  old  some horses walk to the garden
+    sem  old  some mans with the ball walk to a house at some gardens
+    non  old  the cookies sleeps
+
+R6 sem sentences with a NEW structure, g2 n=1000, pooled over seeds: 0 ({281: 0, 283: 0, 293: 0, 307: 0, 311: 0, 313: 0})
+15 random of them (seed, sentence, sent_log chunk expansions [tag shape of the chunk, seen as that part's filler under that rule in training]; n_word, n_chunk):
+Derivations (K<id>[<y>y] chunk concept with <y> distinct word yields; C<id>[<w>w]:word slot; P<C>.<Kc>{...} composite part named (context, coarse content) expanded to a chunk) of up to 5 of them (those saved in new_struct_samples):
+
+SUPPLEMENT (r240_cgen9_supp.py)
+Dev (seeds 13/17/19) mean per (C,Kc) part class, by kK: avg distinct tag shapes (g2) | avg distinct yields | number of P classes
+  g1 n=125 kK=8: shapes 0.000 | yields 1.717 | P classes 304.3 | chunk classes (C) 195.7
+  g1 n=125 kK=32: shapes 0.000 | yields 1.949 | P classes 268.0 | chunk classes (C) 195.7
+  g1 n=125 kK=128: shapes 0.000 | yields 2.113 | P classes 247.7 | chunk classes (C) 195.7
+  g1 n=125 kK=512: shapes 0.000 | yields 2.664 | P classes 195.7 | chunk classes (C) 195.7
+  g1 n=1000 kK=8: shapes 0.000 | yields 1.740 | P classes 2324.7 | chunk classes (C) 1200.7
+  g1 n=1000 kK=32: shapes 0.000 | yields 2.226 | P classes 1814.3 | chunk classes (C) 1200.7
+  g1 n=1000 kK=128: shapes 0.000 | yields 2.464 | P classes 1639.3 | chunk classes (C) 1200.7
+  g1 n=1000 kK=512: shapes 0.000 | yields 2.759 | P classes 1464.3 | chunk classes (C) 1200.7
+  g2 n=125 kK=8: shapes 1.174 | yields 1.347 | P classes 629.3 | chunk classes (C) 321.7
+  g2 n=125 kK=32: shapes 1.234 | yields 1.487 | P classes 572.0 | chunk classes (C) 321.7
+  g2 n=125 kK=128: shapes 1.466 | yields 1.821 | P classes 468.0 | chunk classes (C) 321.7
+  g2 n=125 kK=512: shapes 2.115 | yields 2.659 | P classes 321.7 | chunk classes (C) 321.7
+  g2 n=1000 kK=8: shapes 1.088 | yields 1.355 | P classes 4930.0 | chunk classes (C) 2163.0
+  g2 n=1000 kK=32: shapes 1.120 | yields 1.548 | P classes 4317.7 | chunk classes (C) 2163.0
+  g2 n=1000 kK=128: shapes 1.145 | yields 1.670 | P classes 3999.0 | chunk classes (C) 2163.0
+  g2 n=1000 kK=512: shapes 1.226 | yields 1.854 | P classes 3597.3 | chunk classes (C) 2163.0
+
+R6 sem sentences with a NEW structure, g2 n=125 (all seeds), with sent_log (chunk expansions: [tag shape, seen as that part's filler under that rule]) and derivation when saved:
+  s281  a dog runs at the tall garden | shape DT NN VB IN DT JJ NN | chunks [['DT NN', True], ['DT NN VB', True], ['DT JJ', False], ['DT JJ NN', False], ['IN DT JJ NN', False]] | nw=7 nc=5
+      derivation: K30879[2y](P29549.33844{K20297[2y](P10967.23489{K27834[2y](C1052[2w]:a C16927[3w]:dog)} C16929[2w]:runs)} P4105.30610{K30610[10y](C3370[6w]:at P25616.14191{K27594[6y](C25616{K27594[6y](C25616[3w]:the C16760[3w]:tall)} C16760[3w]:garden)})})
+  s307  the big girl returns to a shop with a dog | shape DT JJ NN VB IN DT NN IN DT NN | chunks [['DT JJ', False], ['DT JJ NN', False], ['DT JJ NN VB', False], ['IN DT', True], ['IN DT NN', True], ['NN IN DT NN', False], ['DT NN IN DT NN', False], ['IN DT NN IN DT NN', False]] | nw=10 nc=8
+      derivation: K35189[2y](P25684.37302{K36654[3y](P12452.31735{K31735[8y](P25648.24799{K30771[4y](C20535[2w]:the C25631[3w]:big)} C25633[5w]:girl)} C25636[2w]:returns)} P11687.35312{K30839[2y](C21447[3w]:to P25706.35827{K35828[3y](C25640[2w]:a P25475.36581{K19603[3y](C29951[3w]:shop P15093.30804{K11121[5y](P15093.37093{K30781[3y](C19369[5w]:with C15049[3w]:a)} C1232[6w]:dog)})})})})
+  s307  the big girl returns to some houses at a school | shape DT JJ NN VB IN DT NN IN DT NN | chunks [['DT JJ', False], ['DT JJ NN', False], ['DT JJ NN VB', False], ['DT JJ NN VB IN', False], ['IN DT', True], ['NN IN DT', True], ['NN IN DT NN', True], ['DT NN IN DT NN', False]] | nw=10 nc=8
+      derivation: K23866[2y](P25684.23232{K29713[2y](P30142.37302{K36654[3y](P19474.31735{K31735[8y](P25648.24799{K30771[4y](C20535[2w]:the C25631[3w]:big)} C25633[5w]:girl)} C25636[2w]:returns)} C21447[3w]:to)} P6324.20495{K31609[6y](C17872[3w]:some P16709.15521{K36309[2y](P16709.27691{K29620[2y](C10422[4w]:houses P751.37093{K34358[3y](C6271[8w]:at C7023[2w]:a)})} C16684[3w]:school)})})
+  s311  the boy with the chair stays in the quiet garden | shape DT NN IN DT NN VB IN DT JJ NN | chunks [['DT NN', True], ['IN DT', True], ['DT NN IN DT', False], ['DT NN IN DT NN', True], ['JJ NN', False], ['DT JJ NN', False], ['IN DT JJ NN', False], ['VB IN DT JJ NN', False]] | nw=10 nc=8
+      derivation: K11822[2y](P20407.17089{K34251[2y](P26683.32982{K33697[5y](P21615.30624{K30254[3y](C22213[3w]:the C26644[3w]:boy)} P5128.26983{K26983[8y](C20564[2w]:with C14171[2w]:the)})} C29407[3w]:chair)} P22312.35289{K30608[2y](C22270[3w]:stays P22302.26001{K34562[6y](C21913[2w]:in P21742.28284{K25983[3y](C15980[3w]:the C29565{K28918[2y](C10434[10w]:quiet C21400[8w]:garden)})})})})
+
+15 random R6 'non' sentences with a NEW structure, g2 n=1000 seed 281 (judge detail, tag shape, sent_log chunk expansions):
+  the sleepy teacher goes to the markets run | trailing | shape DT JJ NN VB IN DT NN VB | chunks [['DT JJ', True], ['DT JJ NN', True], ['DT JJ NN VB', True], ['NN VB', True], ['DT NN VB', True], ['IN DT NN VB', False]]
+  the boys that works in the house | rc agreement | shape DT NN WDT VB IN DT NN | chunks [['DT NN', True], ['DT NN WDT', True], ['DT NN', True], ['IN DT NN', True], ['VB IN DT NN', False]]
+  the teachers with some hats at the market | verb | shape DT NN IN DT NN IN DT NN | chunks [['DT NN', True], ['DT NN IN', False], ['DT NN IN DT', False], ['DT NN', True], ['IN DT NN', True], ['NN IN DT NN', True]]
+  a boy with the cow with the apple | verb | shape DT NN IN DT NN IN DT NN | chunks [['DT NN', True], ['DT NN IN', True], ['DT NN IN DT', False], ['DT NN', True], ['IN DT NN', False], ['NN IN DT NN', True]]
+  a girl that works in the house | verb | shape DT NN WDT VB IN DT NN | chunks [['DT NN', False], ['DT NN WDT', False], ['DT NN', True], ['IN DT NN', True], ['VB IN DT NN', True]]
+  the girl with the apple at the small pie | verb | shape DT NN IN DT NN IN DT JJ NN | chunks [['DT NN', True], ['DT NN IN', True], ['DT NN IN DT', False], ['DT NN IN DT NN', False], ['JJ NN', True], ['DT JJ NN', True], ['IN DT JJ NN', True]]
+  the baker with the fresh apples | verb | shape DT NN IN DT JJ NN | chunks [['DT NN', True], ['JJ NN', True], ['DT JJ NN', True], ['IN DT JJ NN', False]]
+  a man cleans the broken ball laughs | trailing | shape DT NN VB DT JJ NN VB | chunks [['DT NN', True], ['JJ NN', False], ['JJ NN VB', False], ['DT JJ NN VB', False], ['VB DT JJ NN VB', False]]
+  the girls with the apple with the big birds | verb | shape DT NN IN DT NN IN DT JJ NN | chunks [['DT NN', True], ['DT NN IN', False], ['DT NN IN DT', False], ['JJ NN', True], ['DT JJ NN', True], ['IN DT JJ NN', True], ['NN IN DT JJ NN', True]]
+  the farmer with the big teacher | verb | shape DT NN IN DT JJ NN | chunks [['DT NN', True], ['JJ NN', True], ['DT JJ NN', True], ['IN DT JJ NN', False]]
+  the girl with the dog at the markets | verb | shape DT NN IN DT NN IN DT NN | chunks [['DT NN', True], ['DT NN IN', True], ['DT NN IN DT', True], ['DT NN', True], ['IN DT NN', False], ['NN IN DT NN', False]]
+  the man with the big cakes at a house | verb | shape DT NN IN DT JJ NN IN DT NN | chunks [['DT NN', True], ['DT NN IN', False], ['DT NN IN DT', False], ['DT NN', True], ['IN DT NN', True], ['NN IN DT NN', True], ['JJ NN IN DT NN', True]]
+  the man eats the pigs sleeps | trailing | shape DT NN VB DT NN VB | chunks [['DT NN', True], ['NN VB', False], ['DT NN VB', True], ['VB DT NN VB', False]]
+  the woman with the cow | verb | shape DT NN IN DT NN | chunks [['DT NN', True], ['DT NN', True], ['IN DT NN', True]]
+  a farmer that lives in a small markets | rc object NP | shape DT NN WDT VB IN DT JJ NN | chunks [['DT NN', True], ['DT NN WDT', True], ['DT NN WDT VB', True], ['JJ NN', False], ['DT JJ NN', False], ['IN DT JJ NN', False]]

@@ -1,0 +1,105 @@
+R2d test, fresh seeds (113, 127, 131, 137, 139, 149); mean +-95% t (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences
+| n | condition | distinct new | syn+sem | sem | NCh | syn share | sem share | no-output rate | mean tries/attempt |
+|---|---|---|---|---|---|---|---|---|---|
+| 125 | R2d back-off along leaf paths (beta=1) | 306 +-57 | 286 +-48 | 194 +-28 | 27.2 +-7.8 | 0.937 +-0.038 | 0.684 +-0.054 | 0.023 +-0.021 | 12.8 +-2.7 |
+| 125 | beta=0 (= R2c leaf naming) | 12 +-4 | 12 +-4 | 10 +-4 | 0.2 +-0.4 | 1.000 +-0.000 | 0.802 +-0.105 | 0.140 +-0.070 | 22.2 +-3.8 |
+| 125 | flat back-off (leaf -> root) | 32 +-11 | 32 +-11 | 26 +-7 | 1.0 +-1.1 | 0.986 +-0.025 | 0.821 +-0.107 | 0.906 +-0.039 | 47.7 +-1.0 |
+| 125 | word generator (frames off) | 434 +-51 | 383 +-32 | 260 +-20 | 34.3 +-4.7 | 0.886 +-0.055 | 0.682 +-0.035 | 0.000 +-0.001 | n/a (dump holds successes) |
+| 1000 | R2d back-off along leaf paths (beta=1) | 1246 +-32 | 1232 +-39 | 953 +-37 | 10.8 +-4.6 | 0.989 +-0.009 | 0.774 +-0.011 | 0.000 +-0.000 | 4.6 +-0.3 |
+| 1000 | beta=0 (= R2c leaf naming) | 694 +-48 | 694 +-48 | 549 +-47 | 5.2 +-3.4 | 1.000 +-0.001 | 0.791 +-0.037 | 0.000 +-0.000 | 5.2 +-0.3 |
+| 1000 | flat back-off (leaf -> root) | 246 +-34 | 245 +-32 | 202 +-28 | 2.0 +-1.9 | 0.996 +-0.006 | 0.824 +-0.030 | 0.729 +-0.035 | 42.9 +-0.9 |
+| 1000 | word generator (frames off) | 1350 +-10 | 1299 +-27 | 954 +-22 | 8.3 +-3.5 | 0.962 +-0.018 | 0.735 +-0.009 | 0.000 +-0.000 | n/a (dump holds successes) |
+
+T1 PASS: syn share n=1000 0.989 +-0.009 (>= .90), n=125 0.937 +-0.038 (>= .85)
+T2 PASS: n=125 0.684 +-0.054 minus word gen 0.682 +-0.035 = 0.002 +-0.055; n=1000 0.774 +-0.011 minus word gen 0.735 +-0.009 = 0.039 +-0.004 (need mean diff >= -.03)
+T3 FAIL: n=125 full 285.7 +-47.7 vs 0.8 x word gen 306.1 (word gen 382.7 +-32.2) ratio 0.75; n=1000 full 1232.0 +-39.5 vs 0.8 x word gen 1039.2 (word gen 1299.0 +-26.8) ratio 0.95
+T4 PASS: n=125 sem_share diff 0.002 +-0.055 (other NCh diff -7.167 +-9.015); n=125 NCh diff -7.167 +-9.015 (other sem_share diff 0.002 +-0.055); n=1000 sem_share diff 0.039 +-0.004 (other NCh diff 2.500 +-4.729); n=1000 NCh diff 2.500 +-4.729 (other sem_share diff 0.039 +-0.004)
+T5 PASS: n=1000 syn+sem full minus beta=0 538.0 +-72.6 (full 1232.0 +-39.5, beta=0 694.0 +-47.9)
+T6 PASS: n=1000 full minus flat: syn+sem 987.3 +-68.0, syn share -0.008 +-0.004 (full syn share 0.989 +-0.009, flat 0.996 +-0.006)
+ALL PASS: False
+
+'non' detail (judge second element), distinct new, summed over the 6 seeds, n=1000:
+  R2d back-off along leaf paths (beta=1)     {"object NP": 72, "subject NP": 11}
+  beta=0 (= R2c leaf naming)                 {"object NP": 1}
+  flat back-off (leaf -> root)               {"object NP": 5, "trailing": 1}
+  word generator (frames off)                {"object NP": 246, "subject NP": 59}
+
+Generality of the reads (mean over seeds): back-off mass per slot draw (1/(n_leaf+1), share of mass from above the leaf) | per rule draw | share of generated words never seen at their slot's leaf
+  n=125 full  slot back-off mass 0.485 | rule back-off mass 0.488 | words unseen at leaf 0.263
+  n=125 flat  slot back-off mass 0.471 | rule back-off mass 0.486 | words unseen at leaf 0.115
+  n=125 none  slot back-off mass 0.000 | rule back-off mass 0.000 | words unseen at leaf 0.000
+  n=1000 full  slot back-off mass 0.457 | rule back-off mass 0.427 | words unseen at leaf 0.257
+  n=1000 flat  slot back-off mass 0.396 | rule back-off mass 0.427 | words unseen at leaf 0.110
+  n=1000 none  slot back-off mass 0.000 | rule back-off mass 0.000 | words unseen at leaf 0.000
+
+Samples n=1000 seed 113 (15 random distinct new per condition):
+  [R2d back-off along leaf paths (beta=1)]
+    sem  some happy girls sleep
+    sem  a sleepy man works in a garden
+    sem  a cat stays in a shop
+    sem  the teacher buys a pear
+    syn  a quiet baker helps some dogs
+    syn  the girls fix the red apples
+    sem  a woman laughs
+    sem  the old boys carry the old balls
+    sem  a farmer returns to the gardens
+    syn  a boy visits some carrots
+    sem  the foxs run
+    sem  a dog walks to the house
+    sem  the baker eats some pies
+    sem  the man chases the old cat
+    syn  a baker helps the carrots
+  [beta=0 (= R2c leaf naming)]
+    sem  a bird walks to a big school
+    sem  the sleepy teachers smile
+    sem  the teacher buys a pear
+    sem  a farmer works in a park
+    sem  a woman bakes some pies
+    syn  the boy cooks the dogs
+    sem  the rabbits go to the tall house
+    sem  the big boys sleep
+    sem  some womans chase the rabbit
+    sem  a happy horse goes to the markets
+    syn  some farmers chase a fresh pie
+    sem  a dog returns to the garden
+    syn  a woman bakes the girl
+    sem  a woman buys the pie
+    sem  some cows live in a old house
+  [flat back-off (leaf -> root)]
+    sem  the small doctors laugh
+    sem  some mans live in a house
+    syn  a girl feeds some books
+    sem  the baker cooks the apple
+    sem  the womans run
+    sem  the woman runs
+    sem  a baker smiles
+    sem  a kind baker runs
+    sem  some sleepy mans laugh
+    sem  the baker eats the carrot
+    sem  the old woman smiles
+    sem  the teacher cleans the box
+    sem  some boys fix a ball
+    syn  the boy cleans the pie
+    sem  the boys cook the pear
+  [word generator]
+    sem  a cow returns to the park
+    syn  a man chases a egg
+    sem  a baker cooks a big cake
+    sem  a tall girl lives in the tall garden
+    sem  some happy boys chase the fox
+    sem  the small boy works in the shop
+    sem  the bird goes to some small houses
+    syn  the girls feed some parks
+    sem  the tall girl works in a house
+    sem  the big rabbits walk to some tall houses
+    sem  the mans buy a carrot
+    non  a cat goes to a schools
+    sem  the doctor cleans the house
+    sem  the happy girl cleans the small boxs
+    sem  a bird stays in the markets
+Derivations (full, seed 113 n=1000; K<id> chunk concept leaf, C<id>:word slot concept leaf and chosen word):
+  some quiet teachers smile  <=  K70232(K52618(K35452(C51216:some C51217:quiet) C51219:teachers) C57989:smile)
+  the man cleans the house  <=  K76434(K76412(C50376:the C50378:man) K76423(C19103:cleans K19014(C19106:the C19108:house)))
+  the small womans work in some house  <=  K60064(K60048(K58551(C48511[K31303(C31947:the C31948:small)] C48513:womans) C66282:work) K23804(C24250:in K5318(C85776:some C70295:house)))
+  a boy carries some carrots  <=  K83229(K74427(C79714:a C79717:boy) K72146(C79719:carries K72347(C56011:some C56013:carrots)))
+  a woman buys the farmers  <=  K72367(K74419(C66202:a C66203:woman) K26363(C51850:buys K43160(C51851:the C51852:farmers)))

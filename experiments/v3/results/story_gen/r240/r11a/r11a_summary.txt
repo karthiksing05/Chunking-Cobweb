@@ -1,0 +1,87 @@
+R11a ORACLE pipeline ceiling (dev seeds 13/17/19; never counts as a pass). Learner arms: S1 = Trellis3R240B gold-forced (roles), G0 = cfg_w5 Trellis3R233 gold-forced (no roles).
+Mean over seeds (seeds present in brackets). distinct new = distinct new sentences of 1,600 attempts; syn share = (syn+sem)/distinct; sem share = sem/(syn+sem).
+
+== g1 n=125
+| arm | generator | seeds | distinct new | syn share | sem share | syn+sem | sem | g1 sem d>=2 | verb-less share |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | R4 full k2 | 3 | 325 | 0.839 | 0.745 | 274 | 203 | 73.3 (77/79/64) | - |
+| S1 | R5 full 2,2 | 3 | 328 | 0.837 | 0.711 | 276 | 196 | 68.7 (94/59/53) | - |
+| S1 | R5 stored | 3 | 236 | 0.841 | 0.759 | 199 | 151 | 43.3 (48/49/33) | - |
+| S1 | R5 leaf | 3 | 30 | 1.000 | 0.836 | 30 | 25 | 6.3 (8/3/8) | - |
+| S1 | word gen | 3 | 453 | 0.782 | 0.739 | 354 | 262 | 74.0 (88/59/75) | - |
+| G0 | R4 full k2 | 3 | 317 | 0.858 | 0.648 | 271 | 175 | 47.3 (64/42/36) | - |
+| G0 | R5 full 2,2 | 3 | 336 | 0.855 | 0.617 | 287 | 175 | 62.7 (67/55/66) | - |
+| G0 | R5 stored | 3 | 256 | 0.820 | 0.719 | 208 | 147 | 35.0 (46/29/30) | - |
+| G0 | R5 leaf | 3 | 19 | 1.000 | 0.822 | 19 | 15 | 1.7 (4/1/0) | - |
+| G0 | word gen | 3 | 501 | 0.796 | 0.678 | 399 | 268 | 81.0 (84/69/90) | - |
+
+== g1 n=1000
+| arm | generator | seeds | distinct new | syn share | sem share | syn+sem | sem | g1 sem d>=2 | verb-less share |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | R4 full k2 | 3 | 1085 | 0.960 | 0.689 | 1043 | 720 | 161.0 (187/107/189) | - |
+| S1 | R5 full 2,2 | 3 | 1073 | 0.967 | 0.733 | 1038 | 761 | 175.3 (178/152/196) | - |
+| S1 | R5 stored | 3 | 839 | 0.956 | 0.675 | 803 | 542 | 73.0 (71/72/76) | - |
+| S1 | R5 leaf | 3 | 660 | 0.997 | 0.663 | 658 | 435 | 49.3 (69/36/43) | - |
+| S1 | word gen | 3 | 1300 | 0.956 | 0.730 | 1243 | 906 | 186.7 (184/185/191) | - |
+| G0 | R4 full k2 | 3 | 1197 | 0.968 | 0.732 | 1159 | 848 | 190.7 (169/178/225) | - |
+| G0 | R5 full 2,2 | 3 | 1255 | 0.980 | 0.749 | 1230 | 921 | 230.0 (220/230/240) | - |
+| G0 | R5 stored | 3 | 1111 | 0.961 | 0.783 | 1067 | 835 | 169.7 (156/176/177) | - |
+| G0 | R5 leaf | 3 | 856 | 1.000 | 0.728 | 856 | 623 | 97.0 (97/85/109) | - |
+| G0 | word gen | 3 | 1338 | 0.961 | 0.725 | 1287 | 933 | 184.0 (184/180/188) | - |
+
+== g2 n=125
+| arm | generator | seeds | distinct new | syn share | sem share | syn+sem | sem | g2 new-struct sem | verb-less share |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | R4 full k2 | 3 | 195 | 0.788 | 0.634 | 154 | 96 | 0.7 (1/0/1) | 0.000 |
+| S1 | R5 full 2,2 | 3 | 204 | 0.803 | 0.620 | 165 | 101 | 1.3 (3/0/1) | 0.000 |
+| S1 | R5 stored | 3 | 131 | 0.765 | 0.725 | 101 | 73 | 0.0 (0/0/0) | 0.000 |
+| S1 | R5 leaf | 3 | 4 | 1.000 | 1.000 | 4 | 4 | 0.0 (0/0/0) | 0.000 |
+| S1 | word gen | 3 | 571 | 0.649 | 0.769 | 371 | 286 | 22.0 (8/33/25) | 0.032 |
+| G0 | R4 full k2 | 3 | 152 | 0.678 | 0.591 | 104 | 60 | 0.0 (0/0/0) | 0.153 |
+| G0 | R5 full 2,2 | 3 | 159 | 0.634 | 0.611 | 107 | 60 | 0.0 (0/0/0) | 0.188 |
+| G0 | R5 stored | 3 | 110 | 0.789 | 0.614 | 85 | 52 | 0.0 (0/0/0) | 0.033 |
+| G0 | R5 leaf | 3 | 8 | 1.000 | 0.611 | 8 | 5 | 0.0 (0/0/0) | 0.000 |
+| G0 | word gen | 3 | 694 | 0.536 | 0.732 | 372 | 272 | 25.3 (20/27/29) | 0.109 |
+
+== g2 n=1000
+| arm | generator | seeds | distinct new | syn share | sem share | syn+sem | sem | g2 new-struct sem | verb-less share |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | R4 full k2 | 3 | 948 | 0.911 | 0.803 | 864 | 693 | 0.0 (0/0/0) | 0.000 |
+| S1 | R5 full 2,2 | 3 | 955 | 0.915 | 0.787 | 874 | 688 | 0.3 (0/1/0) | 0.000 |
+| S1 | R5 stored | 3 | 769 | 0.930 | 0.810 | 716 | 580 | 0.0 (0/0/0) | 0.000 |
+| S1 | R5 leaf | 3 | 313 | 0.964 | 0.820 | 302 | 248 | 0.0 (0/0/0) | 0.000 |
+| S1 | word gen | 3 | 1429 | 0.819 | 0.802 | 1170 | 938 | 15.0 (15/20/10) | 0.034 |
+| G0 | R4 full k2 | 3 | 1016 | 0.859 | 0.730 | 873 | 637 | 0.0 (0/0/0) | 0.051 |
+| G0 | R5 full 2,2 | 3 | 1049 | 0.797 | 0.727 | 836 | 607 | 0.0 (0/0/0) | 0.106 |
+| G0 | R5 stored | 3 | 868 | 0.836 | 0.797 | 726 | 579 | 0.0 (0/0/0) | 0.030 |
+| G0 | R5 leaf | 3 | 403 | 0.969 | 0.773 | 391 | 303 | 0.0 (0/0/0) | 0.000 |
+| G0 | word gen | 3 | 1445 | 0.709 | 0.793 | 1024 | 813 | 10.0 (5/19/6) | 0.078 |
+
+== Registered reading: g2 new-structure sem, mean over dev seeds; best chunk arm (R4 full / R5 full / R5 stored / R5 leaf) on S1 vs word generator on S1
+  n=125: R4 full k2 0.7, R5 full 2,2 1.3, R5 stored 0.0, R5 leaf 0.0, word gen 22.0 | best chunk = R5 full 2,2 1.3 (seeds 3) vs word gen 22.0 (seeds 3) -> chunk arm does NOT beat word generator
+  n=1000: R4 full k2 0.0, R5 full 2,2 0.3, R5 stored 0.0, R5 leaf 0.0, word gen 15.0 | best chunk = R5 full 2,2 0.3 (seeds 3) vs word gen 15.0 (seeds 3) -> chunk arm does NOT beat word generator
+
+== g2 new-structure sem sentences per chunk arm (up to 15 per arm and n, pooled over seeds 13/17/19; fewer than 15 exist, so all are listed)
+  [S1 | R4 full k2 | n=125 | 2 new-structure sem over 3 seeds]
+    (seed 19) some hungry boys that sleep return to the big park
+    (seed 13) a doctor with the broken book smiles
+  [S1 | R4 full k2 | n=1000 | 0 new-structure sem over 3 seeds]
+  [S1 | R5 full 2,2 | n=125 | 4 new-structure sem over 3 seeds]
+    (seed 13) a doctor with the broken book smiles
+    (seed 19) the girl with some big books sleeps
+    (seed 13) the girl with the broken book smiles
+    (seed 13) the doctor with the broken book smiles
+  [S1 | R5 full 2,2 | n=1000 | 1 new-structure sem over 3 seeds]
+    (seed 17) a old man that chases the horse sleeps
+  [S1 | R5 stored | n=125 | 0 new-structure sem over 3 seeds]
+  [S1 | R5 stored | n=1000 | 0 new-structure sem over 3 seeds]
+  [S1 | R5 leaf | n=125 | 0 new-structure sem over 3 seeds]
+  [S1 | R5 leaf | n=1000 | 0 new-structure sem over 3 seeds]
+  [G0 | R4 full k2 | n=125 | 0 new-structure sem over 3 seeds]
+  [G0 | R4 full k2 | n=1000 | 0 new-structure sem over 3 seeds]
+  [G0 | R5 full 2,2 | n=125 | 0 new-structure sem over 3 seeds]
+  [G0 | R5 full 2,2 | n=1000 | 0 new-structure sem over 3 seeds]
+  [G0 | R5 stored | n=125 | 0 new-structure sem over 3 seeds]
+  [G0 | R5 stored | n=1000 | 0 new-structure sem over 3 seeds]
+  [G0 | R5 leaf | n=125 | 0 new-structure sem over 3 seeds]
+  [G0 | R5 leaf | n=1000 | 0 new-structure sem over 3 seeds]

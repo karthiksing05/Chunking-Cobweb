@@ -1,0 +1,94 @@
+R2b test, fresh seeds (61, 67, 71, 73, 79, 83); b = 8; mean +-95% t (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences
+| n | condition | distinct new | syn+sem | sem | NCh | syn share | sem share | no-output rate | Z-abandon rate |
+|---|---|---|---|---|---|---|---|---|---|
+| 125 | R2b concept b=8 | 193 +-19 | 116 +-25 | 68 +-13 | 33.3 +-7.0 | 0.598 +-0.082 | 0.588 +-0.059 | 0.659 +-0.034 | 0.497 +-0.029 |
+| 125 | R2b leaf frames | 54 +-11 | 42 +-9 | 29 +-8 | 13.5 +-6.6 | 0.772 +-0.087 | 0.687 +-0.118 | 0.042 +-0.013 | 0.042 +-0.013 |
+| 125 | frame-off (context read alone) | 574 +-32 | 250 +-14 | 158 +-19 | 75.3 +-6.3 | 0.438 +-0.043 | 0.630 +-0.065 | 0.000 +-0.000 | 0.000 +-0.000 |
+| 125 | R2 concept grammar b=8 (rerun) | 994 +-18 | 276 +-65 | 137 +-22 | 68.8 +-10.4 | 0.277 +-0.063 | 0.504 +-0.044 | 0.162 +-0.036 | 0.000 +-0.000 |
+| 125 | word generator (r237 arm2, new seeds) | 475 +-32 | 387 +-40 | 285 +-59 | 38.3 +-10.5 | 0.814 +-0.042 | 0.730 +-0.083 | 0.000 +-0.000 | 0.000 +-0.000 |
+| 1000 | R2b concept b=8 | 314 +-33 | 232 +-23 | 152 +-19 | 5.3 +-2.7 | 0.739 +-0.031 | 0.654 +-0.042 | 0.597 +-0.007 | 0.477 +-0.018 |
+| 1000 | R2b leaf frames | 292 +-18 | 268 +-16 | 205 +-15 | 6.3 +-2.9 | 0.919 +-0.018 | 0.765 +-0.047 | 0.195 +-0.021 | 0.195 +-0.021 |
+| 1000 | frame-off (context read alone) | 661 +-25 | 459 +-22 | 292 +-14 | 14.8 +-3.0 | 0.694 +-0.013 | 0.638 +-0.024 | 0.000 +-0.000 | 0.000 +-0.000 |
+| 1000 | R2 concept grammar b=8 (rerun) | 1269 +-48 | 318 +-34 | 109 +-17 | 6.8 +-2.9 | 0.251 +-0.032 | 0.343 +-0.051 | 0.115 +-0.018 | 0.000 +-0.000 |
+| 1000 | word generator (r237 arm2, new seeds) | 1345 +-13 | 1306 +-21 | 972 +-24 | 11.0 +-3.7 | 0.971 +-0.009 | 0.745 +-0.021 | 0.000 +-0.000 | 0.000 +-0.000 |
+
+Q1 FAIL: syn share n=1000 0.739 +-0.031 (>= .90), n=125 0.598 +-0.082 (>= .85)
+Q2 FAIL: n=125 0.588 +-0.059 minus word gen 0.730 +-0.083 = -0.143 +-0.070; n=1000 0.654 +-0.042 minus word gen 0.745 +-0.021 = -0.091 +-0.048 (need mean diff >= -.03)
+Q3 FAIL: n=125 concept 116.0 +-25.3 vs 0.8 x word gen 309.7 (word gen 387.2 +-40.4) ratio 0.30; n=1000 concept 231.7 +-23.0 vs 0.8 x word gen 1044.8 (word gen 1306.0 +-21.2) ratio 0.18
+Q4 FAIL: n=1000 NCh concept 5.3 +-2.7, word gen 11.0 +-3.7, diff -5.7 +-3.8; n=125 (reported) concept 33.3 +-7.0, word gen 38.3 +-10.5
+Q5 PASS: n=1000 concept minus frame-off: syn share 0.045 +-0.035, NCh -9.5 +-4.6
+Q6 FAIL: n=1000 syn+sem band b minus leaf frames -36.3 +-22.7 (band 231.7 +-23.0, leaf 268.0 +-15.9)
+ALL PASS: False
+
+Samples n=1000 seed 61 (15 random distinct new per condition):
+  [R2b concept b=8]
+    syn  some dogs spoil
+    syn  the man cleans some cookies
+    sem  a farmer bakes some cookies
+    sem  the man eats the fresh cake
+    sem  the hungry girl sleeps
+    sem  some kind boys run
+    syn  a pear runs
+    sem  the big boy smiles
+    sem  the girls cook the apple
+    non  a teacher returns to some houses schools
+    syn  some doctors hug the red apple
+    sem  a sleepy teacher stays in a shop
+    sem  a dog stays in a house
+    syn  a teacher cooks the house
+    non  a boy cooks a apple box
+  [R2b leaf frames]
+    sem  the tall boys fix a old box
+    sem  the small cats eat a cake
+    sem  some kind boys cook some cookies
+    sem  a sleepy girl feeds some cows
+    non  the girls carries a ball
+    syn  the rabbit bakes a big key
+    syn  the mans help the keys
+    sem  some kind bakers carry some cookies
+    sem  a girl works in the big garden
+    syn  a boy buys the cat
+    sem  the boy bakes a fresh cake
+    syn  a doctor chases a pear
+    sem  a dog walks to a tall school
+    sem  a sleepy doctor eats the sweet lemons
+    non  the doctors eats some red pears
+  [frame-off (context read alone)]
+    sem  some boys chase a pig
+    non  some boys cakes spoil
+    syn  the boy cooks the dog
+    non  the carrot spoil
+    sem  some birds walk to the park
+    non  some womans stay some old dogs
+    syn  a old boy cleans a teacher
+    syn  a big fox carries the ball
+    non  the sleepy farmers helps the forest
+    sem  the big fox stays in the big houses
+    sem  the boys help the kind woman
+    non  the cows baker to the forests
+    sem  some happy birds go to a farm
+    non  some horses return to some house
+    sem  a sleepy boy walks to some quiet forests
+  [R2 concept grammar b=8 (rerun)]
+    non  the horses goes bakes the old farms
+    non  a teachers cooks the boys pears
+    non  a pig walk eats a parks houses
+    non  a small man
+    syn  a quiet dog carries the cats
+    non  the quiet tall lives in the school
+    non  the dog go fix some houses
+    syn  some farmers chase the boy
+    syn  the farmers help the keys
+    sem  a woman runs
+    non  the quiet woman to some small cookie key
+    non  some boy buys some sleepy
+    non  the small works carries the apples cookie
+    non  the womans stays in the school houses
+    non  a sleepy boys in the cookies
+Derivations (R2b concept, seed 61 n=1000; K = content concept, C<id>:word = slot concept and chosen word):
+  some kind boys run  <=  K2615(K21218(C23574:some K13458(C29873:kind C12102:boys)) C5405:run)
+  the bakers bake a cat  <=  K27454(K44169(K85254(C38833:the C38835:bakers) C21853:bake) K69349(C51533:a C95303:cat))
+  a man laughs  <=  K61755(C20475:a K91522(C84416:man C5386:laughs))
+  the happy work in the house  <=  K8877(K99153(C89789:the C97129:happy) K83937(K8673(C8408:work C42172:in) K46393(C29013:the C74926:house)))
+  the cow walks to the small house  <=  K62853(K19021(K79070(C44007:the C71219:cow) C73652:walks) K73192(C80340:to K84267(C96453:the K41658(C80359:small C92603:house))))
+Frame stats seed 61 n=1000: {"filled_b8": {"tries": 1600, "z_abandon": 812, "ok": 654, "length": 120, "frame_fail": 14, "secs": 163}, "filled_leaf": {"tries": 1600, "z_abandon": 268, "ok": 1332, "secs": 107}, "frameoff": {"tries": 1600, "ok": 1600}}

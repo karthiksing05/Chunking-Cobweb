@@ -1,0 +1,31 @@
+R9 pre-test (dev seeds 13/17/19, mean over seeds). base = cfg_w5 (r240_rep8 base cells). missing cells: 36
+
+| set | cell | seeds | R-a k2 | R-a k8 | R-a k32 | R-b k2 | R-b k8 | R-b k32 | recall | precision | top split | with in MV k8 | Agr k2 | learn s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 3 | 0.445 | 0.701 | 0.779 | 0.845 | 0.689 | 0.573 | 0.481 | 0.408 | 0.371 | nan | nan | 14 |
+| base | g2 n=1000 | 3 | 0.351 | 0.617 | 0.718 | 0.917 | 0.813 | 0.689 | 0.524 | 0.445 | 0.389 | nan | nan | 268 |
+| base | g1 n=125 | 3 | 0.171 | 0.402 | 0.451 | 0.931 | 0.789 | 0.627 | 0.695 | 0.586 | 0.528 | nan | nan | 5 |
+| base | g1 n=1000 | 3 | 0.062 | 0.237 | 0.421 | 0.977 | 0.902 | 0.776 | 0.849 | 0.715 | 0.665 | nan | nan | 112 |
+| S1 | g2 n=125 | 3 | 0.000 | 0.000 | 0.000 | 0.876 | 0.748 | 0.586 | 1.000 | 0.847 | 1.000 | 0.000 | 0.833 | 5 |
+| S1 | g2 n=1000 | 3 | 0.000 | 0.000 | 0.000 | 0.953 | 0.877 | 0.778 | 1.000 | 0.850 | 1.000 | 0.000 | 0.883 | 69 |
+| S1 | g1 n=125 | 3 | 0.000 | 0.000 | 0.000 | 0.949 | 0.826 | 0.709 | 1.000 | 0.845 | 1.000 | 0.000 | 0.912 | 2 |
+| S1 | g1 n=1000 | 3 | 0.000 | 0.000 | 0.000 | 0.987 | 0.948 | 0.869 | 1.000 | 0.843 | 1.000 | 0.000 | 0.926 | 33 |
+
+Selection: lowest g2 mean R-a k_c=8 (n=125/1000) among settings whose g1 gold recall falls by <= .03 vs base in both n cells.
+Gate: chosen g2 mean R-a k_c=8 <= .329.
+  E incomplete
+  F incomplete
+  H incomplete
+no eligible setting -> gate FAIL
+
+Residual non-verbs in main-verb classes, g2 n=1000, k_c=8, summed over dev seeds:
+  base {'NN': 1542, 'with': 958, 'DT': 902, 'IN': 711, 'at': 650, 'that': 368, 'JJ': 58}
+  E    {}
+  F    {}
+  H    {}
+
+Prefix share (committed composites below the sentence that start at word 0), mean:
+  base 
+  E    
+  F    
+  H    

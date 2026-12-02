@@ -1,0 +1,181 @@
+R2 test, fresh seeds (37, 41, 43, 47, 53, 59); concept grammar b = 10; mean +-95% t half-width (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences
+| n | condition | written | distinct new | syn+sem | sem | syn share | sem share (of syn+sem) |
+|---|---|---|---|---|---|---|---|
+| 125 | concept b=10 | 1596 +-2 | 326 +-28 | 173 +-31 | 101 +-16 | 0.530 +-0.081 | 0.588 +-0.083 |
+| 125 | leaf | 1600 +-0 | 95 +-25 | 68 +-19 | 43 +-12 | 0.724 +-0.097 | 0.635 +-0.033 |
+| 125 | root | 206 +-10 | 206 +-10 | 0 +-0 | 0 +-0 | 0.001 +-0.002 | 0.000 +-nan |
+| 125 | flat | 1600 +-0 | 5 +-3 | 5 +-3 | 4 +-2 | 1.000 +-0.000 | 0.856 +-0.124 |
+| 125 | tree gen | 1480 +-42 | 76 +-33 | 47 +-15 | 35 +-11 | 0.655 +-0.179 | 0.759 +-0.058 |
+| 125 | word gen (r237 val arm2, recomputed distinct) | - | 498 +-47 | 442 +-38 | 299 +-26 | 0.888 +-0.049 | 0.679 +-0.048 |
+| 1000 | concept b=10 | 1493 +-18 | 1253 +-33 | 534 +-16 | 265 +-20 | 0.426 +-0.010 | 0.497 +-0.029 |
+| 1000 | leaf | 1600 +-0 | 634 +-39 | 549 +-16 | 379 +-26 | 0.868 +-0.042 | 0.690 +-0.035 |
+| 1000 | root | 214 +-11 | 214 +-11 | 0 +-1 | 0 +-0 | 0.002 +-0.003 | 0.000 +-0.000 |
+| 1000 | flat | 1600 +-0 | 1346 +-33 | 632 +-18 | 349 +-9 | 0.470 +-0.015 | 0.553 +-0.017 |
+| 1000 | tree gen | 1544 +-20 | 654 +-50 | 570 +-46 | 397 +-26 | 0.872 +-0.034 | 0.698 +-0.025 |
+| 1000 | word gen (r237 val arm2, recomputed distinct) | - | 1352 +-15 | 1302 +-18 | 953 +-27 | 0.963 +-0.014 | 0.732 +-0.015 |
+
+P1 FAIL: syn share n=1000 0.426 +-0.010 (need mean >= .90); n=125 concept minus tree -0.125 +-0.204 (need mean >= 0); n=125 concept 0.530 +-0.081, tree 0.655 +-0.179
+P2 FAIL: n=125 concept minus 2x tree 79.3 +-18.0 (concept 172.7 +-31.0, tree 46.7 +-15.4); n=1000 concept minus 2x tree -605.7 +-92.0 (concept 534.0 +-16.0, tree 569.8 +-46.3) (need lower bound > 0)
+P3 FAIL: n=1000 concept minus flat syn share -0.044 +-0.014 (need >= .10 with CI > 0); n=125 (reported) -0.470 +-0.081
+P4 FAIL: n=125 leaf distinct new 94.8 vs concept 326.0 (-71% change; paired diff -231.2 +-19.3); syn-consistent leaf 68.2 vs 172.7 | n=1000 leaf distinct new 633.5 vs concept 1253.3 (-49% change; paired diff -619.8 +-48.5); syn-consistent leaf 548.7 vs 534.0 | root syn share n=125 0.001 +-0.002; n=1000 0.002 +-0.003 (leaf cut >= 50% of distinct new at both sizes: False; root share < .5 at both: True)
+P5 FAIL: n=125 concept sem share 0.588 +-0.083 minus word gen 0.679 +-0.048 = -0.091 +-0.051; n=1000 concept sem share 0.497 +-0.029 minus word gen 0.732 +-0.015 = -0.235 +-0.037 (need mean diff >= -.05 at both sizes)
+ALL PASS: False
+
+Sample sentences n=125 seed 37 (15 random distinct new per condition, judge label):
+  [concept_b10]
+    non  some small birds go to tall market
+    non  a tall goes to a bird
+    syn  some boys hug the balls
+    non  the happy teachers clean the old
+    non  a horse works in the small
+    syn  a quiet boy buys a farm
+    non  the boys carries a ripe cake
+    sem  the mans work in some forests
+    non  the boy cook a fresh cake
+    sem  the doctors eat the cake
+    non  the fox baker goes to a garden
+    sem  the bird goes to a house
+    non  the quiet stays in a small house
+    non  some small horses eat a some schools
+    non  some boy helps the man
+  [leaf]
+    syn  the cat carries a ripe cake
+    non  the cat cook a red cake
+    sem  some dogs eat the cookie
+    non  the cows eat some shop
+    syn  the broken foxs sleep
+    sem  a rabbit goes to some houses
+    sem  some tall teachers sleep
+    non  a tall goes to a bird
+    sem  a old boy walks to the tall garden
+    non  the boy cook a red cake
+    sem  a boy chases some old birds
+    syn  the cows feed some dogs
+    non  the girls hugs a happy cow
+    sem  the teacher cooks the cake
+    sem  a man runs
+  [root]
+    non  sleepy helps horse the mans visits
+    non  bake garden ripe girl a
+    non  man some the
+    non  sleep visit teacher doctors farm
+    non  small the lemons some
+    non  schools cookie pig markets
+    non  break hats the
+    non  hugs go bake cook laughs
+    non  cat the carries in
+    non  house chase man happy
+    non  quiet goes to coat
+    non  parks the teachers in
+    non  house a a girl
+    non  quiet house lemon
+    non  a hugs the
+  [flat]
+    sem  some womans laugh
+    sem  a teacher runs
+    sem  some doctors laugh
+  [tree]
+    sem  some kind doctors go to the garden
+    sem  the happy mans go to a big garden
+    non  the cat cook a fresh cake
+    sem  a dog goes to some houses
+    sem  a old boy walks to the big garden
+    sem  a rabbit goes to some houses
+    syn  a horse feeds a quiet dog
+    sem  the teacher cooks the cake
+    syn  some birds laugh
+    sem  some kind mans go to a big garden
+    sem  the cat eats a fresh cake
+    syn  the cows eat some balls
+    sem  the boy works in the house
+    sem  the kind mans go to a tall garden
+    sem  the rabbit goes to some houses
+Sample sentences n=1000 seed 37 (15 random distinct new per condition, judge label):
+  [concept_b10]
+    syn  the farmers buy some cows
+    non  a boy feeds some fresh horse
+    sem  some bakers go to the park
+    non  old boy hugs the small houses
+    non  the tall foxs smiles
+    non  a boy stays to the tall garden
+    non  sleepy doctors hug a pears
+    sem  the sleepy woman runs
+    syn  some boys visit a fresh cake
+    non  a old woman bakes the fresh
+    syn  the boys spoil
+    non  a boy hugs a apples bakers
+    syn  a boy hugs the chair
+    sem  a girl works in a house
+    sem  a hungry girl cooks the egg
+  [leaf]
+    syn  some foxs smile
+    sem  a rabbit lives in some small markets
+    sem  the cat walks to some markets
+    sem  the cow lives in the house
+    syn  a boy eats the dogs
+    non  the girls cleans the broken books
+    sem  some farmers laugh
+    sem  a boy walks to the parks
+    sem  the farmer carries the cakes
+    sem  the girl bakes a egg
+    sem  a dog goes to a garden
+    syn  the fox fixes the old cups
+    sem  the dog stays in the school
+    sem  a teacher carries some cakes
+    syn  the dogs eat a sleepy dog
+  [root]
+    non  the boy the the
+    non  dog happy the apples a small man
+    non  girls a boy to cooks
+    non  boys a teacher
+    non  garden a the mans
+    non  boy buys cows
+    non  fox apple cake
+    non  key coat some a the the
+    non  to girls a sleeps houses
+    non  boy some lemon laughs live lives
+    non  teacher boy cow the
+    non  returns ripe broken house book
+    non  forest ball the a the
+    non  some farmers smiles the girl small markets
+    non  a the a
+  [flat]
+    sem  the sleepy teachers eat the apples
+    non  the dog return to the house
+    syn  the woman helps a cookie
+    syn  some boys hug the ripe fox
+    non  the girls walk in some garden
+    syn  a doctor bakes some old books
+    sem  the boy cleans the books
+    sem  the girl stays in the houses
+    syn  the woman chases some chairs
+    non  some small book spoils
+    syn  a teacher spoils
+    syn  a teacher bakes the old key
+    sem  the boys run
+    sem  the farmers visit the quiet markets
+    sem  the boys sleep
+  [tree]
+    sem  a old man walks to a school
+    sem  the doctor walks to the house
+    sem  a dog eats the lemons
+    syn  the boys cook the broken apples
+    sem  some old girls cook a small cookie
+    sem  a horse goes to the house
+    non  some cats goes to a small forest
+    sem  the baker sleeps
+    sem  some girls feed the cow
+    sem  a sleepy boy carries the apple
+    sem  the girl chases the cat
+    sem  a old man goes to a old market
+    syn  some big keys sleep
+    syn  a girl cleans a apple
+    sem  the dog goes to the forests
+Sample derivations (concept grammar, seed 37 n=1000; K<id> = content concept, C<id> = context concept; C<id>:word, C<id>[chunk]):
+  the hungry boy bakes some apple  <=  K87926(K93186(K93478(C69684:the C69686:hungry) C51996:boy) K69979(C81072:bakes K73847(C61149:some C52000:apple)))
+  the girl carry eat some dogs  <=  K55726(K91248(K92207(C55776:the C32310[K4221(C34263:girl C74880:carry)]) C99096:eat) K70234(C87569:some C75246:dogs))
+  some kind balls smile  <=  K69060(K94027(K93602(C82156:some C88255:kind) C101289:balls) C92742:smile)
+  a boy stays to the tall garden  <=  K67649(K45769(C45579:a C31952:boy) K19179(C72656:stays K72918(C47670:to K76998(C68837:the K23592(C7438:tall C70863:garden)))))
+  the happy woman helps a apple  <=  K96432(K82714(K82702(C64402:the C103964:happy) C90119:woman) K51410(C67432:helps K85224(C95025:a C14119:apple)))
+
+Grammar sizes (seed 37): {"125": {"concept_b10": {"K": 1447, "rules": 3357, "roots": 347, "classes_with_words": 662, "classes_with_chunks": 1507, "skipped": 7}, "leaf": {"K": 3265, "rules": 3371, "roots": 539, "classes_with_words": 662, "classes_with_chunks": 3326, "skipped": 7}, "root": {"K": 1, "rules": 4, "roots": 1, "classes_with_words": 1, "classes_with_chunks": 1, "skipped": 7}}, "1000": {"concept_b10": {"K": 2302, "rules": 15033, "roots": 551, "classes_with_words": 1661, "classes_with_chunks": 5160, "skipped": 97}, "leaf": {"K": 17988, "rules": 20564, "roots": 3889, "classes_with_words": 4920, "classes_with_chunks": 19620, "skipped": 97}, "root": {"K": 1, "rules": 4, "roots": 1, "classes_with_words": 1, "classes_with_chunks": 1, "skipped": 97}}}

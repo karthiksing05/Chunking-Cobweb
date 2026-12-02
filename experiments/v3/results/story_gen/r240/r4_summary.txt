@@ -1,0 +1,119 @@
+R4 test, fresh seeds (223, 227, 229, 233, 239, 241); k = 2 (chosen on dev); mean +-95% t (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences; strong = sem with new POS structure (g2) / edit distance >= 2 (g1)
+
+grammar 1
+| n | condition | distinct new | syn+sem | sem | syn share | sem share | strong | mean length | no-output rate | mean tries/attempt |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 125 | R4 full (k=2) | 270 +-32 | 252 +-36 | 164 +-24 | 0.930 +-0.061 | 0.657 +-0.091 | 45.3 +-10.6 | 5.45 +-0.13 | 0.041 +-0.049 | 14.7 +-4.2 |
+| 125 | stored-sentence frame (k=2) | 268 +-32 | 240 +-33 | 177 +-24 | 0.895 +-0.075 | 0.742 +-0.088 | 41.5 +-8.5 | 5.69 +-0.10 | 0.000 +-0.000 | 6.0 +-0.7 |
+| 125 | leaf names | 15 +-8 | 15 +-8 | 12 +-6 | 0.952 +-0.122 | 0.862 +-0.123 | 1.2 +-1.2 | 5.19 +-0.73 | 0.243 +-0.167 | 25.8 +-8.3 |
+| 125 | word generator | 450 +-38 | 401 +-34 | 273 +-33 | 0.893 +-0.068 | 0.681 +-0.073 | 75.8 +-14.8 | 5.86 +-0.13 | 0.000 +-0.000 | n/a |
+| 1000 | R4 full (k=2) | 1215 +-33 | 1181 +-43 | 879 +-46 | 0.972 +-0.017 | 0.744 +-0.030 | 213.5 +-25.1 | 5.51 +-0.12 | 0.000 +-0.000 | 5.0 +-0.2 |
+| 1000 | stored-sentence frame (k=2) | 1131 +-13 | 1090 +-13 | 860 +-29 | 0.964 +-0.012 | 0.789 +-0.029 | 186.0 +-16.1 | 5.69 +-0.09 | 0.000 +-0.000 | 3.6 +-0.1 |
+| 1000 | leaf names | 785 +-25 | 783 +-25 | 583 +-40 | 0.998 +-0.003 | 0.745 +-0.037 | 80.8 +-14.4 | 5.75 +-0.15 | 0.000 +-0.000 | 4.8 +-0.2 |
+| 1000 | word generator | 1348 +-16 | 1299 +-20 | 949 +-33 | 0.964 +-0.016 | 0.730 +-0.020 | 204.2 +-18.2 | 5.95 +-0.05 | 0.000 +-0.000 | n/a |
+
+grammar 2
+| n | condition | distinct new | syn+sem | sem | syn share | sem share | strong | mean length | no-output rate | mean tries/attempt |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 125 | R4 full (k=2) | 216 +-42 | 154 +-42 | 109 +-28 | 0.713 +-0.111 | 0.714 +-0.076 | 0.3 +-0.9 | 6.47 +-0.69 | 0.194 +-0.122 | 24.4 +-5.6 |
+| 125 | stored-sentence frame (k=2) | 298 +-33 | 211 +-28 | 168 +-18 | 0.709 +-0.054 | 0.798 +-0.055 | 0.0 +-0.0 | 8.31 +-0.52 | 0.001 +-0.002 | 7.9 +-0.9 |
+| 125 | leaf names | 20 +-10 | 17 +-7 | 12 +-5 | 0.852 +-0.084 | 0.769 +-0.163 | 0.0 +-0.0 | 7.92 +-0.91 | 0.171 +-0.247 | 21.9 +-10.0 |
+| 125 | word generator | 616 +-61 | 393 +-31 | 295 +-26 | 0.639 +-0.033 | 0.752 +-0.041 | 10.5 +-4.7 | 8.84 +-0.41 | 0.000 +-0.001 | n/a |
+| 1000 | R4 full (k=2) | 1118 +-38 | 923 +-44 | 691 +-39 | 0.826 +-0.034 | 0.748 +-0.020 | 0.0 +-0.0 | 6.17 +-0.08 | 0.002 +-0.001 | 8.5 +-0.4 |
+| 1000 | stored-sentence frame (k=2) | 1129 +-36 | 954 +-19 | 791 +-32 | 0.846 +-0.024 | 0.829 +-0.022 | 0.0 +-0.0 | 7.59 +-0.15 | 0.000 +-0.000 | 4.9 +-0.2 |
+| 1000 | leaf names | 554 +-78 | 496 +-67 | 407 +-58 | 0.898 +-0.024 | 0.819 +-0.021 | 0.0 +-0.0 | 7.83 +-0.28 | 0.002 +-0.002 | 7.5 +-1.1 |
+| 1000 | word generator | 1428 +-14 | 1053 +-31 | 824 +-34 | 0.737 +-0.023 | 0.783 +-0.019 | 10.5 +-4.9 | 8.82 +-0.11 | 0.000 +-0.000 | n/a |
+
+W1 PASS: g1 n=1000 0.972 +-0.017 (>= 0.90); g1 n=125 0.930 +-0.061 (>= 0.85); g2 n=125 0.713 +-0.111 vs word gen 0.639 +-0.033 - .03; g2 n=1000 0.826 +-0.034 vs word gen 0.737 +-0.023 - .03
+W2 FAIL: g1 n=125 diff -0.024 +-0.053; g1 n=1000 diff 0.014 +-0.020; g2 n=125 diff -0.037 +-0.059; g2 n=1000 diff -0.035 +-0.017 (need mean diff >= -.03)
+W3 FAIL: g1 n=125 251.5 +-35.7 vs word gen 400.7 +-34.4 ratio 0.63; g1 n=1000 1181.2 +-42.8 vs word gen 1299.3 +-19.7 ratio 0.91; g2 n=125 154.0 +-42.5 vs word gen 392.7 +-31.3 ratio 0.39; g2 n=1000 923.2 +-44.1 vs word gen 1052.7 +-31.1 ratio 0.88
+W4 FAIL: g2 n=1000 new-structure sem: R4 0.0 +-0.0 minus word gen 10.5 +-4.9 = -10.5 +-4.9; g1 n=1000 d>=2 sem: R4 213.5 vs .9 x word gen 183.8 (word gen 204.2)
+W5 FAIL: g2 n=1000 new-structure sem: R4 0.0 +-0.0 minus stored-sentence frame 0.0 +-0.0 = 0.0 +-0.0
+W6 FAIL: g2 n=1000 new-structure sem: R4 0.0 +-0.0 minus leaf names 0.0 +-0.0 = 0.0 +-0.0
+ALL PASS: False
+
+'non' detail, distinct new summed over 6 seeds, g2 n=1000:
+  R4 full (k=2)                  {"verb": 458, "object NP": 238, "agreement": 181, "trailing": 113, "rc agreement": 86, "subject NP": 63, "at NP": 16, "rc object NP": 11, "rc verb": 6}
+  stored-sentence frame (k=2)    {"object NP": 252, "verb": 232, "agreement": 159, "subject NP": 126, "trailing": 111, "rc agreement": 91, "rc object NP": 45, "at NP": 26, "rc verb": 3}
+  leaf names                     {"agreement": 147, "rc agreement": 128, "verb": 34, "trailing": 20, "subject NP": 6, "rc object NP": 3, "object NP": 3, "at NP": 1}
+  word generator                 {"verb": 668, "agreement": 424, "object NP": 291, "rc agreement": 278, "trailing": 260, "subject NP": 193, "rc object NP": 82, "at NP": 28, "rc verb": 25}
+
+Samples g2 n=1000 seed 223 (15 random distinct new per condition; label, NEW = structure absent from training):
+  [R4 full (k=2)]
+    sem  old  the girls laugh
+    sem  old  a boy laughs at the shop
+    sem  old  the old teacher fixes the ball
+    sem  old  the sleepy boy eats the carrots
+    syn  old  the girls feed a cookie
+    sem  old  a teacher sleeps at the shops
+    sem  old  some boys that smile help some farmers
+    syn  old  a girl cleans the pie
+    sem  old  the horse returns to some markets at the shop
+    non  NEW  a baker with the box at some park
+    syn  old  a horse that feeds some carrots buys the dogs
+    sem  old  a boy laughs at the markets
+    non  NEW  the boy hugs some chairs laughs
+    non  old  the baker works in some tall house
+    non  NEW  a boy cooks the dog sleeps
+  [stored-sentence frame (k=2)]
+    non  old  a woman returns to some house
+    sem  old  the man walks to the school
+    sem  old  a girl walks to a big market with a egg
+    sem  old  the kind girl that cleans the market stays in some schools with some pigs
+    sem  old  a sleepy dog chases a sleepy cat with the carrots
+    non  NEW  a woman bakes the chair runs
+    sem  old  some teachers carry a hat
+    sem  old  some doctors bake a apple
+    sem  old  some sleepy boys work in the small park with the bird
+    sem  old  the farmer visits the garden
+    syn  old  a girl helps the pie
+    sem  old  the big doctors run
+    syn  old  the boy visits a egg
+    syn  old  some happy foxs carry the garden
+    sem  old  the baker sleeps
+  [leaf names]
+    sem  old  the old mans eat a pie
+    syn  old  the boys chase a cake with a cup
+    sem  old  the teacher walks to some schools
+    sem  old  a old woman that cleans the market stays in some schools with some pigs
+    sem  old  the teachers with some rabbits sleep at the school
+    sem  old  the quiet cats walk to a house
+    sem  old  the sleepy cats walk to a garden
+    sem  old  a woman bakes some apples at the old houses
+    sem  old  a horse that chases some cows goes to the garden with the big dogs
+    sem  old  the hungry boys cook the small apple
+    sem  old  some girls with the egg return to the tall schools at a quiet garden
+    non  old  the boys that feeds a hungry horse helps the mans at some gardens
+    sem  old  a baker eats a red egg
+    syn  old  a girl helps the cookie
+    sem  old  the cats that eat the apple sleep
+  [word generator]
+    sem  old  the boy that carries some cakes walks to the markets at the parks
+    non  NEW  a hungry cat eats a pear with the small house sleeps
+    syn  old  the hungry boys with a cat help the apples
+    syn  old  the boy feeds some farms
+    sem  old  a farmer that cleans a forest eats some big apples with a cat
+    sem  old  the girl with the cookie buys the chairs with a lemon
+    sem  old  some farmers buy some apples at the old schools
+    sem  old  some hungry womans chase the dogs with the small cow
+    syn  old  a cookie sleeps
+    sem  old  the boy lives in some parks
+    sem  old  a man with the key eats the ripe carrot
+    syn  old  a sleepy cat with some dogs carries the cakes
+    non  NEW  some hungry womans chase the dogs with the small horse eat the big lemon
+    sem  old  some big teachers that bake the apples live in the market
+    syn  old  the boy cooks the houses at the house
+
+Derivations (g2 seed 223 n=1000; K<id>[<y>y] chunk concept with <y> distinct word yields, C<id>[<w>w]:word slot concept with <w> distinct words):
+  [R4 full (k=2)]
+    the baker buys the apple at some parks  <=  K97829[2y](K138724[2y](K177004[2y](K43193[3y](C31054[3w]:the C150428[2w]:baker) C133959[7w]:buys) C164249[3w]:the) K138728[2y](C193770[2w]:apple K138718[2y](C217230[2w]:at K93016[13y](C193205[2w]:some C219531[2w]:parks))))
+    a sleepy girl bakes the carrots  <=  K192952[2y](K109232[2y](K165341[7y](K57415[4y](C210949[2w]:a C104567[2w]:sleepy) C210953[3w]:girl) C104572[3w]:bakes) K165267[5y](C217853[2w]:the C160323[2w]:carrots))
+    the boy feeds the hats  <=  K218610[2y](K209081[3y](K89913[18y](K183973[12y](C179727[2w]:the C179729[2w]:boy) C179731[2w]:feeds) C33910[2w]:the) C136146[17w]:hats)
+    a rabbit with the bird smiles  <=  K113374[3y](K113361[3y](K187436[2y](K199462[5y](K199451[3y](C216945[3w]:a C62928[2w]:rabbit) C108780[4w]:with) C132070[2w]:the) C132073[3w]:bird) C71066[7w]:smiles)
+    the bird walks to the garden  <=  K211708[2y](K56891[2y](K214333[2y](C194939[2w]:the C177521[3w]:bird) C73322[2w]:walks) K215266[2y](C73324[6w]:to K215259[3y](C167354[2w]:the C171528[4w]:garden)))
+  [stored-sentence frame (k=2)]
+    a girl cooks the apple  <=  K196454[2y](K191501[2y](K193433[2y](C189615[2w]:a C189617[2w]:girl) C24511[4w]:cooks) K209738[6y](C50321[3w]:the C153219[6w]:apple))
+    some womans cook the cat  <=  K41414[2y](K209626[2y](K216922[3y](K75267[3y](C179185[2w]:some C213709[5w]:womans) C162122[2w]:cook) C17282[3w]:the) C195313[7w]:cat)
+    some boys chase some cakes  <=  K150131[4y](K218589[3y](K98004[15y](C130254[3w]:some C177013[2w]:boys) C177015[3w]:chase) K181583[2y](C199036[2w]:some C136146[17w]:cakes))
+    the boys carry the pigs with the horses  <=  K135544[2y](K135496[2y](K170314[2y](K170301[2y](C165114[3w]:the C90306[4w]:boys) C148865[3w]:carry) C211509[2w]:the) K199375[4y](C137624[2w]:pigs K220275[8y](C214689[2w]:with K213556[2y](C130847[2w]:the C217233[15w]:horses))))
+    a baker smiles at the shops  <=  K214241[2y](K210070[2y](K172532[6y](C206647[2w]:a C167350[3w]:baker) C140026[2w]:smiles) K220870[2y](C206653[2w]:at K172535[5y](C49314[2w]:the C206658[2w]:shops)))

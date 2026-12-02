@@ -1,0 +1,38 @@
+R8b (dev seeds 13/17/19, mean over seeds; weighting = committed word records as R8 step A). missing cells: 0
+
+| w | cell | R-a k2 | R-a k8 | R-a k32 | R-b k2 | R-b k8 | R-b k32 | classes k2 | classes k8 | classes k32 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | g2 n=125 | 0.557 | 0.636 | 0.796 | 0.795 | 0.759 | 0.597 | 46 | 20 | 4 |
+| 1 | g2 n=1000 | 0.793 | 0.793 | 0.793 | 0.660 | 0.660 | 0.660 | 5 | 4 | 4 |
+| 1 | g1 n=125 | 0.196 | 0.395 | 0.807 | 0.882 | 0.796 | 0.533 | 47 | 18 | 3 |
+| 1 | g1 n=1000 | 0.207 | 0.207 | 0.482 | 0.651 | 0.651 | 0.603 | 7 | 6 | 3 |
+| 2 | g2 n=125 | 0.484 | 0.543 | 0.657 | 0.720 | 0.668 | 0.592 | 48 | 20 | 4 |
+| 2 | g2 n=1000 | 0.655 | 0.655 | 0.655 | 0.614 | 0.614 | 0.582 | 5 | 4 | 3 |
+| 2 | g1 n=125 | 0.311 | 0.410 | 0.535 | 0.788 | 0.703 | 0.615 | 48 | 17 | 3 |
+| 2 | g1 n=1000 | 0.279 | 0.281 | 0.482 | 0.645 | 0.645 | 0.602 | 11 | 7 | 3 |
+| 5 | g2 n=125 | 0.703 | 0.739 | 0.805 | 0.804 | 0.768 | 0.614 | 53 | 32 | 8 |
+| 5 | g2 n=1000 | 0.724 | 0.724 | 0.724 | 0.589 | 0.589 | 0.589 | 3 | 3 | 3 |
+| 5 | g1 n=125 | 0.183 | 0.331 | 0.476 | 0.811 | 0.723 | 0.622 | 50 | 21 | 3 |
+| 5 | g1 n=1000 | 0.199 | 0.199 | 0.258 | 0.652 | 0.651 | 0.635 | 7 | 5 | 4 |
+
+g2 mean R-a k_c=8 over n=125/1000 (baseline cfg_w5 .659, gate <= .329):
+  w=1  0.715
+  w=2  0.599
+  w=5  0.731
+chosen w=2: R-a k8 0.599 -> gate FAIL
+
+All-tokens weighting (secondary), g2 mean R-a k8: w=1 0.715, w=2 0.599, w=5 0.731
+
+Residual non-verbs in main-verb classes (g2 n=1000, summed over dev seeds), kinds | top words, per w and k_c:
+  w=1 k_c=2  non-verbs 13646 of 17212 | {'DT': 7272, 'NN': 3294, 'with': 992, 'IN': 843, 'at': 679, 'that': 566} | {'the': 3598, 'a': 2191, 'some': 1483, 'with': 992, 'at': 679, 'that': 566, 'to': 503, 'in': 340, 'house': 276, 'apple': 230, 'houses': 187, 'garden': 171}
+  w=1 k_c=8  non-verbs 13646 of 17212 | {'DT': 7272, 'NN': 3294, 'with': 992, 'IN': 843, 'at': 679, 'that': 566} | {'the': 3598, 'a': 2191, 'some': 1483, 'with': 992, 'at': 679, 'that': 566, 'to': 503, 'in': 340, 'house': 276, 'apple': 230, 'houses': 187, 'garden': 171}
+  w=1 k_c=32 non-verbs 13646 of 17212 | {'DT': 7272, 'NN': 3294, 'with': 992, 'IN': 843, 'at': 679, 'that': 566} | {'the': 3598, 'a': 2191, 'some': 1483, 'with': 992, 'at': 679, 'that': 566, 'to': 503, 'in': 340, 'house': 276, 'apple': 230, 'houses': 187, 'garden': 171}
+  w=2 k_c=2  non-verbs 6758 of 10324 | {'NN': 3678, 'with': 992, 'IN': 843, 'at': 679, 'that': 566} | {'with': 992, 'at': 679, 'that': 566, 'to': 503, 'in': 340, 'house': 276, 'apple': 230, 'houses': 187, 'garden': 171, 'apples': 140, 'school': 134, 'cake': 127}
+  w=2 k_c=8  non-verbs 6758 of 10324 | {'NN': 3678, 'with': 992, 'IN': 843, 'at': 679, 'that': 566} | {'with': 992, 'at': 679, 'that': 566, 'to': 503, 'in': 340, 'house': 276, 'apple': 230, 'houses': 187, 'garden': 171, 'apples': 140, 'school': 134, 'cake': 127}
+  w=2 k_c=32 non-verbs 6758 of 10324 | {'NN': 3678, 'with': 992, 'IN': 843, 'at': 679, 'that': 566} | {'with': 992, 'at': 679, 'that': 566, 'to': 503, 'in': 340, 'house': 276, 'apple': 230, 'houses': 187, 'garden': 171, 'apples': 140, 'school': 134, 'cake': 127}
+  w=5 k_c=2  non-verbs 11199 of 14765 | {'NN': 4926, 'DT': 2408, 'JJ': 1142, 'with': 992, 'IN': 843, 'at': 679, 'that': 209} | {'the': 1190, 'with': 992, 'a': 746, 'at': 679, 'to': 503, 'some': 472, 'in': 340, 'house': 276, 'apple': 230, 'small': 227, 'big': 224, 'that': 209}
+  w=5 k_c=8  non-verbs 11199 of 14765 | {'NN': 4926, 'DT': 2408, 'JJ': 1142, 'with': 992, 'IN': 843, 'at': 679, 'that': 209} | {'the': 1190, 'with': 992, 'a': 746, 'at': 679, 'to': 503, 'some': 472, 'in': 340, 'house': 276, 'apple': 230, 'small': 227, 'big': 224, 'that': 209}
+  w=5 k_c=32 non-verbs 11199 of 14765 | {'NN': 4926, 'DT': 2408, 'JJ': 1142, 'with': 992, 'IN': 843, 'at': 679, 'that': 209} | {'the': 1190, 'with': 992, 'a': 746, 'at': 679, 'to': 503, 'some': 472, 'in': 340, 'house': 276, 'apple': 230, 'small': 227, 'big': 224, 'that': 209}
+
+For chosen w=2: word types sharing a k_c=8 class with main verbs (g2 n=1000, token counts summed over dev seeds):
+  non-verb types: {'with': 992, 'at': 679, 'that': 566, 'to': 503, 'in': 340, 'house': 276, 'apple': 230, 'houses': 187, 'garden': 171, 'apples': 140, 'school': 134, 'cake': 127, 'market': 125, 'ball': 122, 'gardens': 121, 'cakes': 93, 'balls': 89, 'park': 88, 'farm': 86, 'schools': 85, 'cookie': 82, 'pie': 75, 'shop': 74, 'cookies': 74, 'books': 73, 'book': 72, 'markets': 64, 'forest': 63, 'farms': 63, 'egg': 63, 'parks': 59, 'pear': 54, 'pies': 52, 'hat': 50, 'pears': 48, 'hats': 46, 'forests': 45, 'shops': 45, 'box': 45, 'carrot': 43}

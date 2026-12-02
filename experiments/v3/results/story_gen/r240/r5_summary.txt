@@ -1,0 +1,153 @@
+R5 test, fresh seeds (251, 257, 263, 269, 271, 277); kc=2 k=2 (chosen on dev); mean +-95% t (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences; strong = sem with new POS structure (g2) / edit distance >= 2 (g1)
+
+grammar 1
+| n | condition | distinct new | syn+sem | sem | syn share | sem share | strong | mean length | no-output rate | mean tries/attempt |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 125 | R5 full (kc=2, k=2) | 257 +-33 | 245 +-30 | 150 +-13 | 0.954 +-0.011 | 0.615 +-0.045 | 45.5 +-9.4 | 5.17 +-0.17 | 0.113 +-0.066 | 20.1 +-4.2 |
+| 125 | R4 full (k=2) | 261 +-19 | 248 +-21 | 161 +-17 | 0.948 +-0.024 | 0.649 +-0.039 | 42.5 +-7.3 | 5.33 +-0.21 | 0.036 +-0.018 | 15.1 +-2.6 |
+| 125 | stored-sentence frame (context-named) | 239 +-21 | 222 +-22 | 156 +-16 | 0.930 +-0.017 | 0.701 +-0.062 | 33.2 +-7.1 | 5.53 +-0.18 | 0.000 +-0.000 | 6.3 +-0.6 |
+| 125 | leaf names | 19 +-5 | 19 +-5 | 14 +-7 | 1.000 +-0.000 | 0.678 +-0.211 | 1.5 +-0.6 | 5.22 +-0.59 | 0.102 +-0.059 | 19.8 +-3.3 |
+| 125 | word generator | 419 +-38 | 385 +-31 | 246 +-18 | 0.921 +-0.032 | 0.641 +-0.041 | 65.0 +-10.8 | 5.74 +-0.11 | 0.000 +-0.000 | n/a |
+| 1000 | R5 full (kc=2, k=2) | 1248 +-38 | 1218 +-43 | 930 +-25 | 0.976 +-0.018 | 0.764 +-0.019 | 215.3 +-22.0 | 5.36 +-0.07 | 0.000 +-0.000 | 6.1 +-0.2 |
+| 1000 | R4 full (k=2) | 1212 +-22 | 1181 +-27 | 895 +-36 | 0.975 +-0.014 | 0.758 +-0.027 | 202.3 +-17.4 | 5.48 +-0.03 | 0.000 +-0.000 | 4.9 +-0.3 |
+| 1000 | stored-sentence frame (context-named) | 1123 +-21 | 1084 +-23 | 860 +-24 | 0.965 +-0.017 | 0.794 +-0.023 | 161.2 +-10.2 | 5.64 +-0.04 | 0.000 +-0.000 | 3.6 +-0.2 |
+| 1000 | leaf names | 766 +-34 | 764 +-33 | 580 +-50 | 0.998 +-0.004 | 0.758 +-0.049 | 67.5 +-6.0 | 5.74 +-0.06 | 0.000 +-0.000 | 4.7 +-0.3 |
+| 1000 | word generator | 1358 +-8 | 1310 +-23 | 952 +-18 | 0.965 +-0.018 | 0.727 +-0.020 | 183.2 +-11.7 | 5.91 +-0.04 | 0.000 +-0.000 | n/a |
+
+grammar 2
+| n | condition | distinct new | syn+sem | sem | syn share | sem share | strong | mean length | no-output rate | mean tries/attempt |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 125 | R5 full (kc=2, k=2) | 203 +-40 | 114 +-39 | 74 +-18 | 0.555 +-0.083 | 0.674 +-0.152 | 0.2 +-0.4 | 5.61 +-0.20 | 0.347 +-0.068 | 31.0 +-2.3 |
+| 125 | R4 full (k=2) | 246 +-48 | 172 +-33 | 117 +-22 | 0.702 +-0.077 | 0.688 +-0.100 | 0.8 +-1.0 | 6.78 +-0.62 | 0.184 +-0.073 | 24.4 +-3.4 |
+| 125 | stored-sentence frame (context-named) | 294 +-43 | 222 +-28 | 165 +-20 | 0.758 +-0.060 | 0.745 +-0.057 | 0.2 +-0.4 | 8.28 +-0.73 | 0.004 +-0.006 | 8.5 +-1.6 |
+| 125 | leaf names | 28 +-12 | 23 +-11 | 16 +-8 | 0.822 +-0.088 | 0.734 +-0.171 | 0.0 +-0.0 | 8.20 +-1.17 | 0.048 +-0.032 | 15.7 +-2.9 |
+| 125 | word generator | 624 +-41 | 398 +-26 | 290 +-25 | 0.638 +-0.035 | 0.731 +-0.062 | 13.5 +-9.4 | 8.93 +-0.42 | 0.000 +-0.000 | n/a |
+| 1000 | R5 full (kc=2, k=2) | 1052 +-42 | 803 +-43 | 574 +-43 | 0.763 +-0.032 | 0.715 +-0.029 | 0.0 +-0.0 | 5.59 +-0.10 | 0.037 +-0.012 | 15.0 +-1.0 |
+| 1000 | R4 full (k=2) | 1124 +-49 | 914 +-60 | 669 +-62 | 0.813 +-0.035 | 0.731 +-0.027 | 0.0 +-0.0 | 6.29 +-0.13 | 0.003 +-0.002 | 9.3 +-0.9 |
+| 1000 | stored-sentence frame (context-named) | 1124 +-12 | 934 +-31 | 768 +-38 | 0.831 +-0.021 | 0.822 +-0.019 | 0.0 +-0.0 | 7.55 +-0.20 | 0.000 +-0.000 | 4.9 +-0.3 |
+| 1000 | leaf names | 568 +-69 | 497 +-67 | 397 +-59 | 0.874 +-0.035 | 0.799 +-0.043 | 0.0 +-0.0 | 8.07 +-0.27 | 0.001 +-0.002 | 7.5 +-1.1 |
+| 1000 | word generator | 1422 +-11 | 1046 +-27 | 811 +-31 | 0.736 +-0.021 | 0.775 +-0.016 | 11.3 +-3.4 | 8.84 +-0.09 | 0.000 +-0.000 | n/a |
+
+W1 FAIL: g1 n=1000 0.976 +-0.018 (>= 0.90); g1 n=125 0.954 +-0.011 (>= 0.85); g2 n=125 0.555 +-0.083 vs word gen 0.638 +-0.035 - .03; g2 n=1000 0.763 +-0.032 vs word gen 0.736 +-0.021 - .03
+W2 FAIL: g1 n=125 diff -0.026 +-0.036; g1 n=1000 diff 0.037 +-0.021; g2 n=125 diff -0.057 +-0.109; g2 n=1000 diff -0.060 +-0.017 (need mean diff >= -.03)
+W3 FAIL: g1 n=125 244.7 +-30.3 vs word gen 385.3 +-30.6 ratio 0.63; g1 n=1000 1218.2 +-43.4 vs word gen 1310.2 +-22.9 ratio 0.93; g2 n=125 114.2 +-39.1 vs word gen 397.7 +-26.0 ratio 0.29; g2 n=1000 802.7 +-43.0 vs word gen 1046.5 +-26.9 ratio 0.77
+W4 FAIL: g2 n=1000 new-structure sem: R5 0.0 +-0.0 minus word gen 11.3 +-3.4 = -11.3 +-3.4; g1 n=1000 d>=2 sem: R5 215.3 vs .9 x word gen 164.8 (word gen 183.2)
+W5 FAIL: g2 n=1000 new-structure sem: R5 0.0 +-0.0 minus stored-sentence frame 0.0 +-0.0 = 0.0 +-0.0
+W6 FAIL: g2 n=1000 new-structure sem: R5 0.0 +-0.0 minus leaf names 0.0 +-0.0 = 0.0 +-0.0
+W7 FAIL: g2 n=1000 R5 sem new-structure sentences: edit distance >= 2 share nan +-nan (need >= .50); derivation with a chunk of a never-seen shape in its part nan +-nan (need >= .80); per seed (seed, count, ed2 share, unseen-shape-chunk share) [(251, 0, None, None), (257, 0, None, None), (263, 0, None, None), (269, 0, None, None), (271, 0, None, None), (277, 0, None, None)]
+ALL PASS: False
+
+New-structure counts on g2 (mean +-95%% t over seeds): syn+sem with a new structure | non with a new structure | sem with a new structure
+  n=125 R5 full (kc=2, k=2)                      0.3 +-0.9 | 70.2 +-19.9 | 0.2 +-0.4
+  n=125 R4 full (k=2)                            1.2 +-1.0 | 38.5 +-22.8 | 0.8 +-1.0
+  n=125 stored-sentence frame (context-named)    0.2 +-0.4 | 26.0 +-13.5 | 0.2 +-0.4
+  n=125 leaf names                               0.0 +-0.0 | 2.7 +-2.5 | 0.0 +-0.0
+  n=125 word generator                           19.0 +-12.4 | 116.0 +-17.5 | 13.5 +-9.4
+  n=1000 R5 full (kc=2, k=2)                      0.3 +-0.5 | 175.8 +-31.9 | 0.0 +-0.0
+  n=1000 R4 full (k=2)                            0.0 +-0.0 | 119.7 +-19.7 | 0.0 +-0.0
+  n=1000 stored-sentence frame (context-named)    0.0 +-0.0 | 83.5 +-7.7 | 0.0 +-0.0
+  n=1000 leaf names                               0.0 +-0.0 | 15.0 +-10.0 | 0.0 +-0.0
+  n=1000 word generator                           14.5 +-3.4 | 188.2 +-18.4 | 11.3 +-3.4
+
+Context-part expansions (over all frames drawn, summed over seeds): share that pick a chunk
+  g1 n=125 R5 full (kc=2, k=2)            word 955215 chunk 581085 chunk share 0.378
+  g1 n=125 leaf names                     word 911530 chunk 562432 chunk share 0.382
+  g1 n=1000 R5 full (kc=2, k=2)            word 304034 chunk 187222 chunk share 0.381
+  g1 n=1000 leaf names                     word 227950 chunk 140732 chunk share 0.382
+  g2 n=125 R5 full (kc=2, k=2)            word 2250376 chunk 1670082 chunk share 0.426
+  g2 n=125 leaf names                     word 915817 chunk 669905 chunk share 0.422
+  g2 n=1000 R5 full (kc=2, k=2)            word 1091694 chunk 807886 chunk share 0.425
+  g2 n=1000 leaf names                     word 486614 chunk 356936 chunk share 0.423
+Same, over the distinct generated sentences of R5 full:
+  g1 n=125 word 7966 chunk 4886 chunk share 0.380
+  g1 n=1000 word 40147 chunk 25177 chunk share 0.385
+  g2 n=125 word 6798 chunk 4366 chunk share 0.391
+  g2 n=1000 word 35316 chunk 22692 chunk share 0.391
+
+'non' detail, distinct new summed over 6 seeds, g2 n=1000:
+  R5 full (kc=2, k=2)                      {"verb": 889, "agreement": 239, "object NP": 124, "trailing": 99, "subject NP": 66, "rc agreement": 60, "rc object NP": 10, "at NP": 6, "rc verb": 3}
+  R4 full (k=2)                            {"verb": 543, "agreement": 240, "object NP": 184, "trailing": 113, "subject NP": 75, "rc agreement": 70, "at NP": 17, "rc verb": 10, "rc object NP": 8}
+  stored-sentence frame (context-named)    {"verb": 314, "object NP": 205, "agreement": 179, "trailing": 165, "subject NP": 111, "rc agreement": 96, "rc object NP": 36, "at NP": 31, "rc verb": 4}
+  leaf names                               {"agreement": 202, "rc agreement": 125, "verb": 66, "trailing": 24, "at NP": 3, "rc object NP": 2, "subject NP": 2, "object NP": 1}
+  word generator                           {"verb": 689, "agreement": 413, "rc agreement": 313, "trailing": 251, "object NP": 228, "subject NP": 206, "rc object NP": 75, "at NP": 46, "rc verb": 31}
+
+Samples g2 n=1000 seed 251 (15 random distinct new per condition; label, NEW = structure absent from training):
+  [R5 full (kc=2, k=2)]
+    sem  old  the doctors run
+    sem  old  a small fox walks to the houses
+    syn  old  some womans bake the cows
+    sem  old  a man stays in the house
+    syn  old  a kind doctor eats the dog
+    non  NEW  a cat with a apple
+    syn  old  the teacher visits the apples at the house
+    sem  old  the teachers go to the house
+    sem  old  the old boy runs
+    sem  old  some farmers carry the apple
+    syn  old  the boy cooks the hat at the house
+    non  NEW  the boy visits the dogs smiles
+    sem  old  the baker bakes the cakes
+    sem  old  some boys eat a red apple
+    non  NEW  the girls that walks to a house
+  [stored-sentence frame (context-named)]
+    non  NEW  the hungry baker with a tall garden
+    sem  old  a man buys the apples at the parks
+    sem  old  the boy with the red keys helps the small farmer
+    sem  old  the small boy hugs a dog at some tall gardens
+    sem  old  the old teacher cleans a book
+    sem  old  a hungry girl walks to a garden
+    sem  old  some bakers that eat some carrots run at a market
+    sem  old  some old girls bake the cake
+    syn  old  the boy with the cows cleans a small book at the chair
+    sem  old  the happy boy sleeps
+    sem  old  the boy with the dogs smiles
+    non  NEW  the old teacher with the red pies
+    sem  old  a quiet doctor chases the hungry pigs with some big chairs at the markets
+    sem  old  a hungry doctor runs
+    sem  old  a man smiles
+  [leaf names]
+    sem  old  the teacher cooks the fresh cakes at the shop
+    sem  old  the mans visit the garden with some cakes at some old houses
+    sem  old  some kind girls with the boxs smile
+    sem  old  the hat breaks
+    sem  old  some farmers with some quiet cats live in a market at the forest
+    sem  old  the boys that smile carry the broken books with some keys
+    syn  old  the woman chases some old books
+    sem  old  a boy carries a cake
+    sem  old  the farmer with the cups buys the pie at the house
+    sem  old  the girl walks to the schools
+    sem  old  the boy that laughs feeds a bird
+    syn  old  some cats that chase a apple return to a quiet market
+    sem  old  some kind girls bake the cake
+    sem  old  some old womans clean some chairs at the big markets
+    sem  old  a doctor smiles
+  [R5 full: 15 random distinct sem sentences with a NEW structure]
+  [word generator]
+    sem  old  some hungry cows with the pig walk to the house
+    non  NEW  a big girl with some red cakes
+    syn  old  a cat with some cookies feeds the hungry horses
+    non  NEW  the small girls with the pear with a apple
+    sem  old  some happy girls bake the pie at some houses
+    sem  old  the boy that cooks a apple fixes the old hats
+    non  NEW  a kind baker hugs the hat feed a apple
+    sem  old  the boys visit the garden with some cakes at some big markets
+    sem  old  a rabbit walks to a big garden
+    sem  old  some boys that live in the tall market visit the school
+    non  NEW  the dog eats the pies with a small pear sleep
+    non  old  some hungry cats with some sweet apple run
+    sem  old  the small boys with a rabbit feed the dog
+    sem  old  the teacher visits the gardens
+    sem  old  the boy with a rabbit cleans the coat with some chairs
+
+Derivations (g2 seed 251 n=1000; K<id>[<y>y] chunk concept with <y> distinct word yields, C<id>[<w>w]:word slot of context concept <id> with <w> fillers, C<id>{...} context part expanded to a chunk):
+  [R5 full (kc=2, k=2): 5 random derivations of the sample]
+    a farmer with a cake at some houses  <=  K216262[2y](C179153{K100493[2y](C190424{K139197[3y](C182900{K139189[4y](C98964[3w]:a C25718[4w]:farmer)} C195282[4w]:with)} C69770[2w]:a)} C184254{K216247[3y](C182892[4w]:cake C221990{K177890[7y](C153342[2w]:at C209234{K174390[2y](C206393[2w]:some C182707[4w]:houses)})})})
+    some foxs live in a house  <=  K206687[7y](C117741{K189867[2y](C13370{K127304[7y](C31838{K189843[3y](C138063[2w]:some C74451[3w]:foxs)} C128852[4w]:live)} C105303[2w]:in)} C56962{K28698[4y](C18900[2w]:a C96850[4w]:house)})
+    the quiet boy bakes some apples  <=  K180844[3y](C46393{K191020[7y](C196157{K76910[3y](C164390{K82212[2y](C216773[3w]:the C210817[3w]:quiet)} C185934[3w]:boy)} C185936[5w]:bakes)} C212338{K204723[6y](C67671[3w]:some C161866[9w]:apples)})
+    the doctors go to the forest  <=  K109055[2y](C85440{K116387[2y](C39184[3w]:the C209780[4w]:doctors)} C115432{K183270[4y](C212428[3w]:go C220689{K124716[2y](C125905[4w]:to C166963{K143352[3y](C220660[3w]:the C222185[4w]:forest)})})})
+    a boy feeds the cake  <=  K142625[5y](C134272{K163608[2y](C133692{K131511[2y](C117629{K74889[2y](C163123[2w]:a C167666[3w]:boy)} C133668[7w]:feeds)} C219169[2w]:the)} C99018[4w]:cake)
+  [stored-sentence frame (context-named): 5 random derivations of the sample]
+    the dog stays in the market with the small lemons  <=  K168479[2y](K204370[2y](K195283[3y](K147212[3y](K78175[3y](C67590[2w]:the C93071[2w]:dog) C107602[7w]:stays) C93077[8w]:in) C99845[6w]:the) K187623[10y](C175440[3w]:market K192370[2y](K90008[2y](C184945[2w]:with K59871[2y](C127509[3w]:the C110916[2w]:small)) C98068[2w]:lemons)))
+    the girl with the box sleeps  <=  K67840[2y](K211722[2y](K205066[4y](K204975[3y](K204966[5y](C210331[2w]:the C84276[2w]:girl) C35448[8w]:with) C210339[2w]:the) C210342[2w]:box) C210344[9w]:sleeps)
+    some kind boys eat the cookies  <=  K159712[2y](K191420[4y](K211309[3y](K165558[4y](C218410[3w]:some C160604[7w]:kind) C94132[6w]:boys) C154899[3w]:eat) K63306[3y](C147196[4w]:the C158599[3w]:cookies))
+    the farmer buys some dogs at the house  <=  K145949[3y](K122911[4y](K116231[4y](K163387[5y](C197779[3w]:the C25718[4w]:farmer) C201845[2w]:buys) C202846[3w]:some) K215542[2y](C100267[10w]:dogs K214262[2y](C139465[5w]:at K53537[2y](C141910[3w]:the C47256[4w]:house))))
+    some girls help the carrot  <=  K151849[2y](K79470[2y](K170900[5y](K151826[4y](C43048[2w]:some C178069[2w]:girls) C178072[3w]:help) C178074[3w]:the) C110247[4w]:carrot)

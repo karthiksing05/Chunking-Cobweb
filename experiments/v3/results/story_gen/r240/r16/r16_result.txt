@@ -1,0 +1,138 @@
+R16 result (dev seeds 13/17/19, mean over seeds; base = original order through the same driver). missing cells: 0
+
+### held-out re-parse (300 held-out sentences, final memory)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.536 / 0.560 / 0.497 | 0.531 | 0.452 | 0.427 | 0.443 | 0.000 |
+| base | g2 n=1000 | 0.498 / 0.555 / 0.510 | 0.521 | 0.443 | 0.340 | 0.419 | 0.000 |
+| base | g1 n=125 | 0.735 / 0.764 / 0.892 | 0.797 | 0.674 | 0.591 | 0.511 | 0.000 |
+| base | g1 n=1000 | 0.880 / 0.899 / 0.971 | 0.917 | 0.770 | 0.757 | 0.437 | 0.008 |
+| L1 | g2 n=125 | 0.417 / 0.464 / 0.417 | 0.433 | 0.368 | 0.287 | 0.520 | 0.000 |
+| L1 | g2 n=1000 | 0.456 / 0.449 / 0.462 | 0.456 | 0.387 | 0.349 | 0.421 | 0.000 |
+| L1 | g1 n=125 | 0.790 / 0.796 / 0.835 | 0.807 | 0.683 | 0.577 | 0.500 | 0.000 |
+| L1 | g1 n=1000 | 0.896 / 0.899 / 0.877 | 0.890 | 0.748 | 0.701 | 0.440 | 0.004 |
+| L2 | g2 n=125 | 0.445 / 0.467 / 0.423 | 0.445 | 0.378 | 0.333 | 0.447 | 0.000 |
+| L2 | g2 n=1000 | 0.479 / 0.489 / 0.520 | 0.496 | 0.422 | 0.390 | 0.407 | 0.000 |
+| L2 | g1 n=125 | 0.742 / 0.748 / 0.772 | 0.754 | 0.639 | 0.438 | 0.554 | 0.000 |
+| L2 | g1 n=1000 | 0.894 / 0.884 / 0.936 | 0.905 | 0.760 | 0.736 | 0.438 | 0.008 |
+| L3 | g2 n=125 | 0.455 / 0.517 / 0.422 | 0.465 | 0.395 | 0.282 | 0.501 | 0.000 |
+| L3 | g2 n=1000 | 0.465 / 0.452 / 0.462 | 0.460 | 0.391 | 0.399 | 0.416 | 0.000 |
+| L3 | g1 n=125 | 0.789 / 0.764 / 0.828 | 0.794 | 0.672 | 0.543 | 0.521 | 0.000 |
+| L3 | g1 n=1000 | 0.897 / 0.903 / 0.878 | 0.893 | 0.750 | 0.696 | 0.442 | 0.013 |
+
+### training re-parse (first 300 training sentences, final memory)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share | cnt share |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.518 / 0.544 / 0.507 | 0.523 | 0.443 | 0.440 | 0.458 | 0.000 |
+| base | g2 n=1000 | 0.523 / 0.542 / 0.497 | 0.521 | 0.439 | 0.396 | 0.430 | 0.000 |
+| base | g1 n=125 | 0.802 / 0.829 / 0.922 | 0.851 | 0.719 | 0.635 | 0.515 | 0.000 |
+| base | g1 n=1000 | 0.896 / 0.917 / 0.968 | 0.927 | 0.778 | 0.807 | 0.466 | 0.007 |
+| L1 | g2 n=125 | 0.426 / 0.432 / 0.405 | 0.421 | 0.357 | 0.349 | 0.490 | 0.000 |
+| L1 | g2 n=1000 | 0.460 / 0.464 / 0.438 | 0.454 | 0.382 | 0.398 | 0.435 | 0.000 |
+| L1 | g1 n=125 | 0.865 / 0.841 / 0.890 | 0.865 | 0.731 | 0.669 | 0.486 | 0.000 |
+| L1 | g1 n=1000 | 0.917 / 0.920 / 0.891 | 0.910 | 0.763 | 0.767 | 0.462 | 0.004 |
+| L2 | g2 n=125 | 0.459 / 0.410 / 0.443 | 0.437 | 0.370 | 0.355 | 0.443 | 0.000 |
+| L2 | g2 n=1000 | 0.501 / 0.487 / 0.515 | 0.501 | 0.422 | 0.439 | 0.417 | 0.000 |
+| L2 | g1 n=125 | 0.811 / 0.783 / 0.820 | 0.805 | 0.680 | 0.488 | 0.552 | 0.000 |
+| L2 | g1 n=1000 | 0.916 / 0.908 / 0.927 | 0.917 | 0.769 | 0.789 | 0.460 | 0.007 |
+| L3 | g2 n=125 | 0.468 / 0.480 / 0.410 | 0.453 | 0.384 | 0.344 | 0.480 | 0.000 |
+| L3 | g2 n=1000 | 0.474 / 0.459 / 0.431 | 0.455 | 0.383 | 0.434 | 0.429 | 0.000 |
+| L3 | g1 n=125 | 0.853 / 0.801 / 0.861 | 0.838 | 0.708 | 0.597 | 0.524 | 0.000 |
+| L3 | g1 n=1000 | 0.912 / 0.918 / 0.878 | 0.902 | 0.757 | 0.744 | 0.467 | 0.013 |
+
+### committed online (last learn of each training sentence)
+
+| set | cell | recall (13/17/19) | mean recall | precision | top split | prefix share |
+|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.497 / 0.485 / 0.461 | 0.481 | 0.408 | 0.371 | 0.442 |
+| base | g2 n=1000 | 0.512 / 0.547 / 0.514 | 0.524 | 0.445 | 0.389 | 0.431 |
+| base | g1 n=125 | 0.640 / 0.618 / 0.826 | 0.695 | 0.586 | 0.528 | 0.535 |
+| base | g1 n=1000 | 0.800 / 0.835 / 0.911 | 0.849 | 0.715 | 0.665 | 0.497 |
+| L1 | g2 n=125 | 0.433 / 0.413 / 0.413 | 0.420 | 0.356 | 0.349 | 0.454 |
+| L1 | g2 n=1000 | 0.431 / 0.457 / 0.452 | 0.447 | 0.379 | 0.361 | 0.438 |
+| L1 | g1 n=125 | 0.796 / 0.720 / 0.754 | 0.756 | 0.639 | 0.509 | 0.470 |
+| L1 | g1 n=1000 | 0.858 / 0.888 / 0.864 | 0.870 | 0.733 | 0.705 | 0.447 |
+| L2 | g2 n=125 | 0.418 / 0.392 / 0.456 | 0.422 | 0.357 | 0.357 | 0.453 |
+| L2 | g2 n=1000 | 0.473 / 0.493 / 0.505 | 0.490 | 0.417 | 0.431 | 0.422 |
+| L2 | g1 n=125 | 0.784 / 0.746 / 0.751 | 0.760 | 0.642 | 0.472 | 0.560 |
+| L2 | g1 n=1000 | 0.903 / 0.909 / 0.925 | 0.912 | 0.769 | 0.784 | 0.450 |
+| L3 | g2 n=125 | 0.442 / 0.467 / 0.415 | 0.441 | 0.374 | 0.341 | 0.494 |
+| L3 | g2 n=1000 | 0.451 / 0.476 / 0.466 | 0.465 | 0.395 | 0.430 | 0.431 |
+| L3 | g1 n=125 | 0.856 / 0.809 / 0.855 | 0.840 | 0.710 | 0.611 | 0.518 |
+| L3 | g1 n=1000 | 0.912 / 0.913 / 0.883 | 0.903 | 0.760 | 0.747 | 0.462 |
+
+### R-a (confound, non-verb share in main-verb classes) / R-b (purity), mean over seeds, with records and learn calls
+
+| set | cell | R-a k2 | R-a k8 | R-a k32 | R-b k8 | records | learn calls |
+|---|---|---|---|---|---|---|---|
+| base | g2 n=125 | 0.445 | 0.701 | 0.779 | 0.689 | 7264 | 125 |
+| base | g2 n=1000 | 0.351 | 0.617 | 0.718 | 0.813 | 48175 | 1000 |
+| base | g1 n=125 | 0.171 | 0.402 | 0.451 | 0.789 | 3787 | 125 |
+| base | g1 n=1000 | 0.062 | 0.237 | 0.421 | 0.902 | 24665 | 1000 |
+| L1 | g2 n=125 | 0.378 | 0.671 | 0.778 | 0.690 | 7084 | 125 |
+| L1 | g2 n=1000 | 0.335 | 0.618 | 0.713 | 0.796 | 46392 | 1000 |
+| L1 | g1 n=125 | 0.200 | 0.416 | 0.490 | 0.772 | 3547 | 125 |
+| L1 | g1 n=1000 | 0.059 | 0.302 | 0.462 | 0.879 | 22997 | 1000 |
+| L2 | g2 n=125 | 0.386 | 0.662 | 0.734 | 0.718 | 8239 | 153 |
+| L2 | g2 n=1000 | 0.290 | 0.591 | 0.705 | 0.828 | 55324 | 1225 |
+| L2 | g1 n=125 | 0.128 | 0.288 | 0.583 | 0.827 | 4586 | 187 |
+| L2 | g1 n=1000 | 0.055 | 0.235 | 0.405 | 0.906 | 29808 | 1509 |
+| L3 | g2 n=125 | 0.411 | 0.678 | 0.766 | 0.712 | 13187 | 250 |
+| L3 | g2 n=1000 | 0.345 | 0.612 | 0.709 | 0.810 | 85564 | 2000 |
+| L3 | g1 n=125 | 0.178 | 0.412 | 0.494 | 0.786 | 6650 | 250 |
+| L3 | g1 n=1000 | 0.059 | 0.304 | 0.454 | 0.897 | 42327 | 2000 |
+
+### identity check (base, g2 s13 n=1000; registered: rep8 recall .5117, top split .396)
+driver online {"subj": 0.654, "pred": 0.682, "top_split": 0.396, "gold_recall": 0.5116851168511685, "precision": 0.43258232235701904, "prefix_share": 0.44055459272097053} | driver records-style Rc {"subj": 0.654, "pred": 0.682, "top_split": 0.396, "gold_recall": 0.5116851168511685, "precision": 0.43258232235701904} | rep8 base Rc {"subj": 0.654, "pred": 0.682, "top_split": 0.396, "gold_recall": 0.5116851168511685, "precision": 0.43258232235701904, "not_full_tree": 0} | records 48030 vs rep8 48030
+
+### gate: some setting, on the HELD-OUT re-parse, raises g2 recall AND top split above base in both n cells (seed mean) and keeps g1 recall within .03 of base in every cell
+  L1: g2 recall/top n125 0.433/0.287 vs 0.531/0.427; n1000 0.456/0.349 vs 0.521/0.340; g1 recall drop n125 -0.010 n1000 0.026 -> fail
+  L2: g2 recall/top n125 0.445/0.333 vs 0.531/0.427; n1000 0.496/0.390 vs 0.521/0.340; g1 recall drop n125 0.043 n1000 0.012 -> fail
+  L3: g2 recall/top n125 0.465/0.282 vs 0.531/0.427; n1000 0.460/0.399 vs 0.521/0.340; g1 recall drop n125 0.003 n1000 0.024 -> fail
+GATE: FAIL
+
+### g2 held-out re-parse by construction (recall; seed mean), n=1000
+  base rc 0.374 with 0.432 at 0.577 plain 0.846
+  L1   rc 0.293 with 0.337 at 0.466 plain 0.892
+  L2   rc 0.351 with 0.403 at 0.516 plain 0.845
+  L3   rc 0.289 with 0.336 at 0.444 plain 0.937
+
+### g2 s13 n=1000 held-out bracketings (final-memory re-parse; same sentences across settings; [a b] = composite, (..) = unbracketed run)
+base:
+  with | [[[[the teacher] eats] a] [red [pear [with [a hat]]]]]
+  rc | [[[[[[[[some boys] that] buy] a] chair] carry] a] [[[sweet cookie] [at a]] house]]
+  plain | [a [boy [carries [the apple]]]]
+  plain | [[a happy] [dog [chases [a bird]]]]
+  at | [[the baker] [runs [at [the schools]]]]
+  with | [[[[some girls] with] the] [horses [[fix some] chairs]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [[a small] garden]]]]
+  at | [[[[a baker] cooks] the] [cake [at [some markets]]]]
+L1:
+  with | [[[[the teacher] eats] a] [red [[pear [with a]] hat]]]
+  rc | [[[[[some boys] that] buy] a] [chair [[carry [[a sweet] [cookie [at a]]]] house]]]
+  plain | [[a boy] [carries [the apple]]]
+  plain | [[[a happy] dog] [chases [a bird]]]
+  at | [[[the baker] runs] [at [the schools]]]
+  with | [[[[some girls] with] the] [horses [[fix some] chairs]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [a [small garden]]]]]
+  at | [[[a baker] cooks] [the [cake [[at some] markets]]]]
+L2:
+  with | [[[the teacher] eats] [a [red [pear [with [a hat]]]]]]
+  rc | [[[[some boys] that] [buy a]] [[chair [[carry a] [sweet [cookie [at a]]]]] house]]
+  plain | [[a boy] [carries [the apple]]]
+  plain | [[[a happy] dog] [chases [a bird]]]
+  at | [[the baker] [runs [at [the schools]]]]
+  with | [[[[some girls] with] the] [horses [[fix some] chairs]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [[a small] garden]]]]
+  at | [[[a baker] cooks] [the [cake [[at some] markets]]]]
+L3:
+  with | [[[the teacher] eats] [a [red [[pear [with a]] hat]]]]
+  rc | [[[[[[[[some boys] that] buy] a] chair] carry] a] [sweet [[cookie [at a]] house]]]
+  plain | [[a boy] [carries [the apple]]]
+  plain | [[[a happy] dog] [chases [a bird]]]
+  at | [[[the baker] runs] [at [the schools]]]
+  with | [[[[some girls] with] the] [horses [[fix some] chairs]]]
+  rc | [[[[[the quiet] girls] that] run] [return [to [a [small garden]]]]]
+  at | [[[a baker] cooks] [the [cake [[at some] markets]]]]

@@ -1,0 +1,352 @@
+============================== n = 1000
+seed 13: records 23880, composites stored 18697, composite weight 4182, gold-constituent weight share 0.706, content nodes 26447, parse F1 0.818 (r233 goldparse 0.817)
+seed 17: records 25843, composites stored 20598, composite weight 4244, gold-constituent weight share 0.699, content nodes 29223, parse F1 0.821 (r233 goldparse 0.816)
+seed 19: records 24271, composites stored 19004, composite weight 4265, gold-constituent weight share 0.758, content nodes 26459, parse F1 0.873 (r233 goldparse 0.866)
+
+-- D1, concepts with composite weight >= 1.0
+seed | concepts | pure | pure share | null(shuffled labels) pure share | weight share with any pure ancestor | null
+13 | 3376 | 2984 | 0.884 | 0.018 | 0.959 | 0.020
+17 | 3697 | 3112 | 0.842 | 0.014 | 0.920 | 0.017
+19 | 3486 | 3025 | 0.868 | 0.013 | 0.940 | 0.016
+by depth (concepts/pure) summed over seeds, and cumulative weight share by depth of the deepest pure ancestor (mean over seeds):
+  depth  0: concepts     3 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  1: concepts     7 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  2: concepts    15 pure     1 (0.067)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  3: concepts    42 pure     7 (0.167)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  4: concepts   120 pure    52 (0.433)  cum weight share (deepest pure anc. at depth<=d) 0.001
+  depth  5: concepts   366 pure   234 (0.639)  cum weight share (deepest pure anc. at depth<=d) 0.015
+  depth  6: concepts   980 pure   747 (0.762)  cum weight share (deepest pure anc. at depth<=d) 0.068
+  depth  7: concepts  2044 pure  1720 (0.841)  cum weight share (deepest pure anc. at depth<=d) 0.230
+  depth  8: concepts  2802 pure  2483 (0.886)  cum weight share (deepest pure anc. at depth<=d) 0.494
+  depth  9: concepts  2326 pure  2138 (0.919)  cum weight share (deepest pure anc. at depth<=d) 0.731
+  depth 10: concepts  1258 pure  1185 (0.942)  cum weight share (deepest pure anc. at depth<=d) 0.873
+  depth 11: concepts   437 pure   405 (0.927)  cum weight share (deepest pure anc. at depth<=d) 0.921
+  depth 12: concepts   126 pure   118 (0.937)  cum weight share (deepest pure anc. at depth<=d) 0.935
+  depth 13: concepts    28 pure    26 (0.929)  cum weight share (deepest pure anc. at depth<=d) 0.939
+  depth 14: concepts     5 pure     5 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.940
+by information band (concepts/pure/null-pure, summed over seeds):
+   0-1 bits: concepts     5 pure     0 (0.000) null-pure 0
+   1-2 bits: concepts     7 pure     0 (0.000) null-pure 0
+   2-4 bits: concepts    44 pure     1 (0.023) null-pure 0
+   4-6 bits: concepts   134 pure    53 (0.396) null-pure 0
+   6-8 bits: concepts   575 pure   371 (0.645) null-pure 0
+    8+ bits: concepts  9794 pure  8696 (0.888) null-pure 156
+
+-- D1, concepts with composite weight >= 5.0
+seed | concepts | pure | pure share | null(shuffled labels) pure share | weight share with any pure ancestor | null
+13 | 906 | 719 | 0.794 | 0.000 | 0.869 | 0.000
+17 | 938 | 643 | 0.686 | 0.000 | 0.764 | 0.000
+19 | 914 | 701 | 0.767 | 0.000 | 0.843 | 0.000
+by depth (concepts/pure) summed over seeds, and cumulative weight share by depth of the deepest pure ancestor (mean over seeds):
+  depth  0: concepts     3 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  1: concepts     7 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  2: concepts    15 pure     1 (0.067)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  3: concepts    42 pure     7 (0.167)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  4: concepts   120 pure    52 (0.433)  cum weight share (deepest pure anc. at depth<=d) 0.008
+  depth  5: concepts   339 pure   209 (0.617)  cum weight share (deepest pure anc. at depth<=d) 0.072
+  depth  6: concepts   663 pure   469 (0.707)  cum weight share (deepest pure anc. at depth<=d) 0.253
+  depth  7: concepts   767 pure   606 (0.790)  cum weight share (deepest pure anc. at depth<=d) 0.515
+  depth  8: concepts   520 pure   456 (0.877)  cum weight share (deepest pure anc. at depth<=d) 0.713
+  depth  9: concepts   211 pure   195 (0.924)  cum weight share (deepest pure anc. at depth<=d) 0.797
+  depth 10: concepts    56 pure    53 (0.946)  cum weight share (deepest pure anc. at depth<=d) 0.819
+  depth 11: concepts    11 pure    11 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.824
+  depth 12: concepts     3 pure     3 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.825
+  depth 13: concepts     1 pure     1 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.825
+by information band (concepts/pure/null-pure, summed over seeds):
+   0-1 bits: concepts     5 pure     0 (0.000) null-pure 0
+   1-2 bits: concepts     7 pure     0 (0.000) null-pure 0
+   2-4 bits: concepts    44 pure     1 (0.023) null-pure 0
+   4-6 bits: concepts   134 pure    53 (0.396) null-pure 0
+   6-8 bits: concepts   575 pure   371 (0.645) null-pure 0
+    8+ bits: concepts  1993 pure  1638 (0.822) null-pure 0
+
+-- D1, concepts with composite weight >= 20.0
+seed | concepts | pure | pure share | null(shuffled labels) pure share | weight share with any pure ancestor | null
+13 | 204 | 116 | 0.569 | 0.000 | 0.705 | 0.000
+17 | 212 | 94 | 0.443 | 0.000 | 0.509 | 0.000
+19 | 217 | 115 | 0.530 | 0.000 | 0.651 | 0.000
+by depth (concepts/pure) summed over seeds, and cumulative weight share by depth of the deepest pure ancestor (mean over seeds):
+  depth  0: concepts     3 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  1: concepts     7 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  2: concepts    15 pure     1 (0.067)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  3: concepts    42 pure     7 (0.167)  cum weight share (deepest pure anc. at depth<=d) 0.013
+  depth  4: concepts   107 pure    39 (0.364)  cum weight share (deepest pure anc. at depth<=d) 0.073
+  depth  5: concepts   197 pure   101 (0.513)  cum weight share (deepest pure anc. at depth<=d) 0.269
+  depth  6: concepts   171 pure   109 (0.637)  cum weight share (deepest pure anc. at depth<=d) 0.489
+  depth  7: concepts    78 pure    58 (0.744)  cum weight share (deepest pure anc. at depth<=d) 0.603
+  depth  8: concepts    13 pure    10 (0.769)  cum weight share (deepest pure anc. at depth<=d) 0.622
+by information band (concepts/pure/null-pure, summed over seeds):
+   0-1 bits: concepts     5 pure     0 (0.000) null-pure 0
+   1-2 bits: concepts     7 pure     0 (0.000) null-pure 0
+   2-4 bits: concepts    44 pure     1 (0.023) null-pure 0
+   4-6 bits: concepts   134 pure    53 (0.396) null-pure 0
+   6-8 bits: concepts   443 pure   271 (0.612) null-pure 0
+    8+ bits: concepts     0 pure     0 (0.000) null-pure 0
+
+-- D2 (pure concepts with weight >=5; distinct yields of records showing the majority pattern)
+seed 13: pure 719, maximal pure 127 cover 0.921 of composite weight, yields median 10, {'p10': 5, 'p25': 7, 'p50': 10, 'p75': 23, 'p90': 64, 'max': 1727}, share with >=3 yields 0.981
+seed 17: pure 643, maximal pure 161 cover 0.802 of composite weight, yields median 13, {'p10': 5, 'p25': 7, 'p50': 13, 'p75': 26, 'p90': 62, 'max': 784}, share with >=3 yields 0.981
+seed 19: pure 701, maximal pure 140 cover 0.876 of composite weight, yields median 10, {'p10': 5, 'p25': 7, 'p50': 10, 'p75': 21, 'p90': 47, 'max': 1785}, share with >=3 yields 0.989
+
+-- D3 recognition (300 held-out sentences never in the 4,000-sentence stream; parsed gold constituents)
+pure concepts with weight >= 1:  label: n, share with an ancestor whose majority pattern = gold pattern [and majority own label = gold label] | decoy (shuffled gold patterns) | any pure ancestor
+   NP: n  1659  pattern 0.971  pattern+own 0.971  decoy 0.255  any-pure 0.973
+   VP: n   545  pattern 0.881  pattern+own 0.881  decoy 0.103  any-pure 0.883
+   PP: n   267  pattern 0.846  pattern+own 0.846  decoy 0.079  any-pure 0.869
+    S: n   900  pattern 0.872  pattern+own 0.872  decoy 0.102  any-pure 0.882
+  ALL: n  3371  pattern 0.920  pattern+own 0.920  decoy 0.176  any-pure 0.926
+pure concepts with weight >= 5:  label: n, share with an ancestor whose majority pattern = gold pattern [and majority own label = gold label] | decoy (shuffled gold patterns) | any pure ancestor
+   NP: n  1659  pattern 0.936  pattern+own 0.936  decoy 0.247  any-pure 0.937
+   VP: n   545  pattern 0.719  pattern+own 0.719  decoy 0.086  any-pure 0.719
+   PP: n   267  pattern 0.652  pattern+own 0.652  decoy 0.056  any-pure 0.670
+    S: n   900  pattern 0.734  pattern+own 0.734  decoy 0.088  any-pure 0.734
+  ALL: n  3371  pattern 0.825  pattern+own 0.825  decoy 0.163  any-pure 0.826
+pure concepts with weight >= 20:  label: n, share with an ancestor whose majority pattern = gold pattern [and majority own label = gold label] | decoy (shuffled gold patterns) | any pure ancestor
+   NP: n  1659  pattern 0.749  pattern+own 0.744  decoy 0.212  any-pure 0.750
+   VP: n   545  pattern 0.466  pattern+own 0.466  decoy 0.057  any-pure 0.466
+   PP: n   267  pattern 0.165  pattern+own 0.165  decoy 0.015  any-pure 0.184
+    S: n   900  pattern 0.460  pattern+own 0.460  decoy 0.048  any-pure 0.460
+  ALL: n  3371  pattern 0.580  pattern+own 0.578  decoy 0.127  any-pure 0.582
+exact yield of held-out gold constituents stored as a composite in training (per seed):
+  seed 13 {'S': 0.0, 'NP': 0.834, 'VP': 0.32, 'PP': 0.743, 'ALL': 0.512} {'S': 300, 'NP': 559, 'VP': 259, 'PP': 101}
+  seed 17 {'S': 0.0, 'NP': 0.831, 'VP': 0.296, 'PP': 0.642, 'ALL': 0.496} {'S': 300, 'NP': 557, 'VP': 257, 'PP': 95}
+  seed 19 {'S': 0.0, 'NP': 0.843, 'VP': 0.347, 'PP': 0.851, 'ALL': 0.522} {'S': 300, 'NP': 548, 'VP': 248, 'PP': 74}
+
+-- D4 stability: majority patterns of pure (w>=5) concepts with weight >= threshold of composite weight
+  thr 0.01 seed 13: 9 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'JJ+NN', 'NP+VB', 'NP+VP', 'VB+NP', 'X+NN', 'X+NP']
+  thr 0.01 seed 17: 9 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'JJ+NN', 'NP+VB', 'NP+VP', 'VB+NP', 'X+NN', 'X+NP']
+  thr 0.01 seed 19: 9 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NP+VB', 'NP+VP', 'VB+NP', 'X+NN']
+  thr 0.01 Jaccard over seed pairs ['1.000', '0.800', '0.800'] mean 0.867
+  thr 0.001 seed 13: 18 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NN+VB', 'NP+VB', 'NP+VP', 'NP+X', 'VB+DT', 'VB+IN', 'VB+NP', 'VB+PP', 'X+DT', 'X+NN', 'X+NP', 'X+PP', 'X+X']
+  thr 0.001 seed 17: 18 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NN+VB', 'NN+VP', 'NP+VB', 'NP+VP', 'NP+X', 'VB+DT', 'VB+NP', 'VB+PP', 'X+DT', 'X+NN', 'X+NP', 'X+PP', 'X+X']
+  thr 0.001 seed 19: 16 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NN+VB', 'NP+VB', 'NP+VP', 'VB+DT', 'VB+IN', 'VB+NP', 'VB+PP', 'X+NN', 'X+NP', 'X+PP', 'X+X']
+  thr 0.001 Jaccard over seed pairs ['0.895', '0.889', '0.789'] mean 0.858
+
+-- top 15 maximal pure concepts by weight (per seed)
+seed 13
+  id  11533 depth  4 bits  3.83 pattern  DT+NN weight   294.4 (0.070) purity 0.952 own-gold 0.952 yields    52  e.g. a man | the cats | the teacher | the doctors | some mans
+  id  54529 depth  5 bits  4.01 pattern  DT+NN weight   259.1 (0.062) purity 0.903 own-gold 0.903 yields    84  e.g. the lemon | the farms | some mans | a hat | a dog
+  id    500 depth  3 bits  4.50 pattern  DT+NN weight   184.6 (0.044) purity 1.000 own-gold 1.000 yields    82  e.g. a man | the cats | the lemon | the teacher | some mans
+  id    353 depth  4 bits  4.50 pattern  NP+VB weight   184.5 (0.044) purity 1.000 own-gold 1.000 yields   128  e.g. the baker smiles | the rabbit sleeps | the girl sleeps | the cows sleep | a teacher laughs
+  id   3781 depth  5 bits  4.53 pattern  JJ+NN weight   180.6 (0.043) purity 1.000 own-gold 0.000 yields   152  e.g. hungry horse | old hats | sweet cake | quiet cats | big cookie
+  id   6626 depth  5 bits  5.26 pattern  DT+NN weight   109.1 (0.026) purity 0.986 own-gold 0.986 yields    54  e.g. a man | the cats | the teacher | a woman | a dog
+  id  57901 depth  4 bits  5.35 pattern   X+NP weight   102.4 (0.024) purity 0.947 own-gold 0.949 yields   426  e.g. the doctor visits a house | girls cook a cookie | boy visits a farm | a girl cleans the book | baker fixes the balls
+  id  85368 depth  4 bits  5.43 pattern   DT+X weight    97.2 (0.023) purity 0.966 own-gold 0.740 yields  1727  e.g. the teacher feeds | some girls hug the | the doctor visits a house | a hungry baker stays | the small boy fixes a small ball
+  id  63946 depth  6 bits  5.57 pattern   X+NN weight    88.3 (0.021) purity 0.975 own-gold 0.943 yields   923  e.g. the doctor visits a house | girls cook a cookie | the small boy fixes a small ball | a girl stays in the park | a farmer eats the ripe cake
+  id  42894 depth  5 bits  5.57 pattern   DT+X weight    87.8 (0.021) purity 1.000 own-gold 1.000 yields   100  e.g. the fresh cookies | some quiet schools | the quiet parks | the big garden | a sleepy teacher
+  id  44455 depth  6 bits  5.67 pattern  DT+NN weight    82.3 (0.020) purity 0.992 own-gold 0.992 yields    68  e.g. the cats | the farms | the teacher | a carrot | a dog
+  id  83659 depth  5 bits  5.74 pattern  NP+VB weight    78.2 (0.019) purity 0.985 own-gold 0.000 yields   114  e.g. some boys feed | the teachers cook | some bakers clean | a pig eats | some girls bake
+  id   4980 depth  6 bits  5.79 pattern  NP+VB weight    75.5 (0.018) purity 1.000 own-gold 1.000 yields    81  e.g. the big ball breaks | the small horses run | the old boys run | the red cookie spoils | the red apple spoils
+  id  16698 depth  6 bits  5.81 pattern  DT+NN weight    74.4 (0.018) purity 0.974 own-gold 0.974 yields    35  e.g. a man | a woman | a dog | a girl | some horses
+  id  96665 depth  5 bits  6.05 pattern  DT+JJ weight    63.3 (0.015) purity 1.000 own-gold 0.000 yields    23  e.g. a sleepy | the big | a quiet | some big | the happy
+seed 17
+  id  35320 depth  4 bits  4.20 pattern  DT+NN weight   231.6 (0.055) purity 0.995 own-gold 0.995 yields    50  e.g. the bakers | a baker | the doctor | some farmers | the man
+  id  30209 depth  5 bits  4.60 pattern  JJ+NN weight   174.8 (0.041) purity 0.912 own-gold 0.088 yields   143  e.g. red egg | sweet pie | broken box | big shops | big cups
+  id  16519 depth  5 bits  4.78 pattern  DT+NN weight   154.2 (0.036) purity 1.000 own-gold 1.000 yields    85  e.g. the bakers | the ball | a apple | a cow | a ball
+  id  11709 depth  4 bits  5.25 pattern  NP+VP weight   111.7 (0.026) purity 0.998 own-gold 0.998 yields   249  e.g. a girl bakes the cookies | the girl helps the boy | some boys hug a cat | a boy visits the school | the boy carries the cup
+  id    625 depth  4 bits  5.26 pattern   X+NP weight   110.9 (0.026) purity 0.913 own-gold 0.890 yields   478  e.g. a girl bakes the cookies | the girl helps the boy | baker carries a key | womans clean some markets | some boys hug a cat
+  id  12595 depth  4 bits  5.37 pattern  NP+VB weight   102.7 (0.024) purity 0.999 own-gold 0.000 yields   179  e.g. the farmer bakes | the girl chases | some bakers chase | the cats eat | the teacher eats
+  id  82304 depth  4 bits  5.40 pattern  NP+VB weight   100.2 (0.024) purity 1.000 own-gold 1.000 yields    83  e.g. some pears spoil | the hat breaks | the teachers laugh | the woman runs | the cup breaks
+  id  57866 depth  5 bits  5.99 pattern  DT+JJ weight    66.9 (0.016) purity 0.998 own-gold 0.000 yields    26  e.g. a sleepy | a old | a big | the happy | a hungry
+  id  76178 depth  5 bits  6.05 pattern   X+NN weight    64.1 (0.015) purity 0.980 own-gold 0.966 yields   784  e.g. a girl bakes the cookies | a kind farmer returns to a old market | the girl helps the boy | a baker returns to the farm | some boys hug a cat
+  id  29361 depth  5 bits  6.16 pattern   DT+X weight    59.4 (0.014) purity 0.973 own-gold 1.000 yields    80  e.g. a quiet school | some quiet markets | the small farm | the old houses | a old market
+  id  16473 depth  6 bits  6.31 pattern  DT+NN weight    53.5 (0.013) purity 0.945 own-gold 0.945 yields    30  e.g. the ball | the parks | the egg | the markets | the houses
+  id  98094 depth  6 bits  6.31 pattern  DT+NN weight    53.4 (0.013) purity 1.000 own-gold 1.000 yields    45  e.g. the ball | a apple | the egg | a ball | a cake
+  id   6501 depth  4 bits  6.33 pattern  NP+VB weight    52.7 (0.012) purity 1.000 own-gold 1.000 yields    65  e.g. the kind doctor runs | the happy baker laughs | a big horse sleeps | a old book breaks | the kind man runs
+  id    692 depth  4 bits  6.37 pattern   X+NN weight    51.4 (0.012) purity 0.982 own-gold 0.982 yields   470  e.g. a quiet school | visit the garden | the sweet cakes | some red carrots | some quiet markets
+  id  61158 depth  6 bits  6.50 pattern  DT+NN weight    46.8 (0.011) purity 1.000 own-gold 1.000 yields    34  e.g. the ball | the cakes | the gardens | the hats | the boys
+seed 19
+  id  15969 depth  4 bits  4.11 pattern  DT+NN weight   247.4 (0.058) purity 0.999 own-gold 0.999 yields    48  e.g. some farmers | some teachers | a teacher | a baker | the farmers
+  id  45884 depth  4 bits  4.30 pattern  NP+VB weight   216.3 (0.051) purity 0.979 own-gold 0.979 yields   182  e.g. the baker runs | the cows sleep | the big boy sleeps | the hat breaks | some farmers laugh
+  id   9608 depth  4 bits  4.30 pattern  NP+VP weight   216.0 (0.051) purity 0.929 own-gold 0.929 yields   260  e.g. the doctor carries a pie | the girl bakes some cakes | some boys clean a house | the boy cooks the eggs | some boys eat a cake
+  id   1543 depth  2 bits  4.48 pattern  VB+NP weight   191.1 (0.045) purity 0.999 own-gold 0.999 yields   222  e.g. fixes a coat | eats the carrots | feed the dogs | bakes some carrots | chases the horses
+  id   3418 depth  3 bits  4.70 pattern  DT+NN weight   164.0 (0.038) purity 1.000 own-gold 1.000 yields    84  e.g. some farmers | some teachers | a teacher | the rabbit | the ball
+  id  13963 depth  4 bits  4.73 pattern  JJ+NN weight   160.3 (0.038) purity 1.000 own-gold 0.000 yields   144  e.g. big parks | sweet egg | hungry doctors | quiet house | big balls
+  id    893 depth  3 bits  4.79 pattern   X+NN weight   153.8 (0.036) purity 0.951 own-gold 0.932 yields  1785  e.g. some womans stay in some gardens | buy a cake | go to the parks | fixes a coat | doctor stays in the house
+  id    946 depth  5 bits  5.11 pattern  DT+NN weight   123.4 (0.029) purity 0.932 own-gold 0.932 yields    50  e.g. the carrots | the ball | the houses | the baker | the pie
+  id  69689 depth  5 bits  5.75 pattern   X+NN weight    79.1 (0.019) purity 0.999 own-gold 0.999 yields    76  e.g. some small boys | the big mans | a old woman | some happy dogs | the quiet pigs
+  id   8937 depth  3 bits  5.82 pattern   DT+X weight    75.4 (0.018) purity 0.999 own-gold 0.899 yields  1357  e.g. some womans stay in some gardens | the doctor carries a pie | a kind man cooks some cakes | a cow returns to a house | some womans live in the parks
+  id  18025 depth  5 bits  5.87 pattern  DT+NN weight    73.1 (0.017) purity 0.977 own-gold 0.977 yields    37  e.g. the rabbit | the teacher | the farmer | the doctor | a pig
+  id  54340 depth  5 bits  6.23 pattern  DT+JJ weight    56.7 (0.013) purity 1.000 own-gold 0.000 yields    22  e.g. some tall | a old | the quiet | the kind | some kind
+  id  55639 depth  6 bits  6.32 pattern  DT+JJ weight    53.5 (0.013) purity 1.000 own-gold 0.000 yields    18  e.g. some tall | the quiet | the kind | some small | the happy
+  id  72248 depth  6 bits  6.38 pattern  DT+NN weight    51.3 (0.012) purity 1.000 own-gold 1.000 yields    42  e.g. the carrots | the ball | the houses | the coats | the baker
+  id  57844 depth  5 bits  6.48 pattern  DT+NN weight    47.8 (0.011) purity 1.000 own-gold 1.000 yields    42  e.g. some teachers | the ball | the coats | some cakes | the baker
+============================== n = 4000
+seed 13: records 80754, composites stored 59719, composite weight 17028, gold-constituent weight share 0.783, content nodes 85721, parse F1 0.845 (r233 goldparse 0.831)
+seed 17: records 86157, composites stored 65120, composite weight 17031, gold-constituent weight share 0.768, content nodes 93875, parse F1 0.814 (r233 goldparse 0.817)
+seed 19: records 79579, composites stored 58487, composite weight 17085, gold-constituent weight share 0.803, content nodes 82832, parse F1 0.869 (r233 goldparse 0.87)
+
+-- D1, concepts with composite weight >= 1.0
+seed | concepts | pure | pure share | null(shuffled labels) pure share | weight share with any pure ancestor | null
+13 | 11842 | 11319 | 0.956 | 0.026 | 0.993 | 0.027
+17 | 12340 | 11671 | 0.946 | 0.023 | 0.981 | 0.025
+19 | 11962 | 11434 | 0.956 | 0.022 | 0.992 | 0.024
+by depth (concepts/pure) summed over seeds, and cumulative weight share by depth of the deepest pure ancestor (mean over seeds):
+  depth  0: concepts     3 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  1: concepts     9 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  2: concepts    22 pure     3 (0.136)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  3: concepts    59 pure    20 (0.339)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  4: concepts   176 pure    92 (0.523)  cum weight share (deepest pure anc. at depth<=d) 0.005
+  depth  5: concepts   526 pure   380 (0.722)  cum weight share (deepest pure anc. at depth<=d) 0.008
+  depth  6: concepts  1487 pure  1290 (0.868)  cum weight share (deepest pure anc. at depth<=d) 0.024
+  depth  7: concepts  3841 pure  3589 (0.934)  cum weight share (deepest pure anc. at depth<=d) 0.097
+  depth  8: concepts  7683 pure  7374 (0.960)  cum weight share (deepest pure anc. at depth<=d) 0.299
+  depth  9: concepts  9860 pure  9556 (0.969)  cum weight share (deepest pure anc. at depth<=d) 0.593
+  depth 10: concepts  7520 pure  7282 (0.968)  cum weight share (deepest pure anc. at depth<=d) 0.826
+  depth 11: concepts  3493 pure  3405 (0.975)  cum weight share (deepest pure anc. at depth<=d) 0.938
+  depth 12: concepts  1116 pure  1092 (0.978)  cum weight share (deepest pure anc. at depth<=d) 0.976
+  depth 13: concepts   259 pure   254 (0.981)  cum weight share (deepest pure anc. at depth<=d) 0.986
+  depth 14: concepts    90 pure    87 (0.967)  cum weight share (deepest pure anc. at depth<=d) 0.988
+by information band (concepts/pure/null-pure, summed over seeds):
+   0-1 bits: concepts     3 pure     0 (0.000) null-pure 0
+   1-2 bits: concepts     6 pure     0 (0.000) null-pure 0
+   2-4 bits: concepts    44 pure     2 (0.045) null-pure 0
+   4-6 bits: concepts   136 pure    60 (0.441) null-pure 0
+   6-8 bits: concepts   581 pure   416 (0.716) null-pure 0
+    8+ bits: concepts 35374 pure 33946 (0.960) null-pure 859
+
+-- D1, concepts with composite weight >= 5.0
+seed | concepts | pure | pure share | null(shuffled labels) pure share | weight share with any pure ancestor | null
+13 | 3103 | 2846 | 0.917 | 0.000 | 0.979 | 0.000
+17 | 3199 | 2834 | 0.886 | 0.000 | 0.949 | 0.000
+19 | 3149 | 2854 | 0.906 | 0.000 | 0.970 | 0.000
+by depth (concepts/pure) summed over seeds, and cumulative weight share by depth of the deepest pure ancestor (mean over seeds):
+  depth  0: concepts     3 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  1: concepts     9 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  2: concepts    22 pure     3 (0.136)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  3: concepts    59 pure    20 (0.339)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  4: concepts   176 pure    92 (0.523)  cum weight share (deepest pure anc. at depth<=d) 0.012
+  depth  5: concepts   495 pure   352 (0.711)  cum weight share (deepest pure anc. at depth<=d) 0.025
+  depth  6: concepts  1237 pure  1066 (0.862)  cum weight share (deepest pure anc. at depth<=d) 0.109
+  depth  7: concepts  2265 pure  2076 (0.917)  cum weight share (deepest pure anc. at depth<=d) 0.342
+  depth  8: concepts  2596 pure  2451 (0.944)  cum weight share (deepest pure anc. at depth<=d) 0.655
+  depth  9: concepts  1653 pure  1564 (0.946)  cum weight share (deepest pure anc. at depth<=d) 0.858
+  depth 10: concepts   643 pure   619 (0.963)  cum weight share (deepest pure anc. at depth<=d) 0.933
+  depth 11: concepts   207 pure   205 (0.990)  cum weight share (deepest pure anc. at depth<=d) 0.957
+  depth 12: concepts    60 pure    60 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.963
+  depth 13: concepts    21 pure    21 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.965
+  depth 14: concepts     5 pure     5 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.966
+by information band (concepts/pure/null-pure, summed over seeds):
+   0-1 bits: concepts     3 pure     0 (0.000) null-pure 0
+   1-2 bits: concepts     6 pure     0 (0.000) null-pure 0
+   2-4 bits: concepts    44 pure     2 (0.045) null-pure 0
+   4-6 bits: concepts   136 pure    60 (0.441) null-pure 0
+   6-8 bits: concepts   581 pure   416 (0.716) null-pure 0
+    8+ bits: concepts  8681 pure  8056 (0.928) null-pure 0
+
+-- D1, concepts with composite weight >= 20.0
+seed | concepts | pure | pure share | null(shuffled labels) pure share | weight share with any pure ancestor | null
+13 | 929 | 774 | 0.833 | 0.000 | 0.909 | 0.000
+17 | 906 | 708 | 0.781 | 0.000 | 0.870 | 0.000
+19 | 896 | 721 | 0.805 | 0.000 | 0.889 | 0.000
+by depth (concepts/pure) summed over seeds, and cumulative weight share by depth of the deepest pure ancestor (mean over seeds):
+  depth  0: concepts     3 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  1: concepts     9 pure     0 (0.000)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  2: concepts    22 pure     3 (0.136)  cum weight share (deepest pure anc. at depth<=d) 0.000
+  depth  3: concepts    59 pure    20 (0.339)  cum weight share (deepest pure anc. at depth<=d) 0.004
+  depth  4: concepts   168 pure    88 (0.524)  cum weight share (deepest pure anc. at depth<=d) 0.028
+  depth  5: concepts   434 pure   303 (0.698)  cum weight share (deepest pure anc. at depth<=d) 0.108
+  depth  6: concepts   762 pure   626 (0.822)  cum weight share (deepest pure anc. at depth<=d) 0.361
+  depth  7: concepts   760 pure   673 (0.886)  cum weight share (deepest pure anc. at depth<=d) 0.668
+  depth  8: concepts   363 pure   340 (0.937)  cum weight share (deepest pure anc. at depth<=d) 0.823
+  depth  9: concepts   116 pure   115 (0.991)  cum weight share (deepest pure anc. at depth<=d) 0.876
+  depth 10: concepts    25 pure    25 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.886
+  depth 11: concepts     7 pure     7 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.889
+  depth 12: concepts     2 pure     2 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.889
+  depth 13: concepts     1 pure     1 (1.000)  cum weight share (deepest pure anc. at depth<=d) 0.889
+by information band (concepts/pure/null-pure, summed over seeds):
+   0-1 bits: concepts     3 pure     0 (0.000) null-pure 0
+   1-2 bits: concepts     6 pure     0 (0.000) null-pure 0
+   2-4 bits: concepts    44 pure     2 (0.045) null-pure 0
+   4-6 bits: concepts   136 pure    60 (0.441) null-pure 0
+   6-8 bits: concepts   581 pure   416 (0.716) null-pure 0
+    8+ bits: concepts  1961 pure  1725 (0.880) null-pure 0
+
+-- D2 (pure concepts with weight >=5; distinct yields of records showing the majority pattern)
+seed 13: pure 2846, maximal pure 251 cover 1.032 of composite weight, yields median 10.0, {'p10': 5, 'p25': 6, 'p50': 10, 'p75': 23, 'p90': 59, 'max': 2427}, share with >=3 yields 0.955
+seed 17: pure 2834, maximal pure 312 cover 0.973 of composite weight, yields median 12.0, {'p10': 5, 'p25': 7, 'p50': 12, 'p75': 26, 'p90': 68, 'max': 2296}, share with >=3 yields 0.975
+seed 19: pure 2854, maximal pure 263 cover 0.988 of composite weight, yields median 11.0, {'p10': 5, 'p25': 7, 'p50': 11, 'p75': 23, 'p90': 55, 'max': 4151}, share with >=3 yields 0.969
+
+-- D3 recognition (300 held-out sentences never in the 4,000-sentence stream; parsed gold constituents)
+pure concepts with weight >= 1:  label: n, share with an ancestor whose majority pattern = gold pattern [and majority own label = gold label] | decoy (shuffled gold patterns) | any pure ancestor
+   NP: n  1728  pattern 0.995  pattern+own 0.995  decoy 0.224  any-pure 0.995
+   VP: n   619  pattern 0.990  pattern+own 0.990  decoy 0.129  any-pure 0.990
+   PP: n   298  pattern 1.000  pattern+own 1.000  decoy 0.064  any-pure 1.000
+    S: n   900  pattern 0.991  pattern+own 0.991  decoy 0.143  any-pure 0.992
+  ALL: n  3545  pattern 0.994  pattern+own 0.994  decoy 0.173  any-pure 0.994
+pure concepts with weight >= 5:  label: n, share with an ancestor whose majority pattern = gold pattern [and majority own label = gold label] | decoy (shuffled gold patterns) | any pure ancestor
+   NP: n  1728  pattern 0.992  pattern+own 0.992  decoy 0.223  any-pure 0.992
+   VP: n   619  pattern 0.961  pattern+own 0.961  decoy 0.129  any-pure 0.961
+   PP: n   298  pattern 0.983  pattern+own 0.983  decoy 0.064  any-pure 0.983
+    S: n   900  pattern 0.974  pattern+own 0.974  decoy 0.141  any-pure 0.976
+  ALL: n  3545  pattern 0.982  pattern+own 0.982  decoy 0.172  any-pure 0.982
+pure concepts with weight >= 20:  label: n, share with an ancestor whose majority pattern = gold pattern [and majority own label = gold label] | decoy (shuffled gold patterns) | any pure ancestor
+   NP: n  1728  pattern 0.984  pattern+own 0.984  decoy 0.220  any-pure 0.984
+   VP: n   619  pattern 0.824  pattern+own 0.824  decoy 0.120  any-pure 0.824
+   PP: n   298  pattern 0.799  pattern+own 0.799  decoy 0.047  any-pure 0.799
+    S: n   900  pattern 0.834  pattern+own 0.834  decoy 0.118  any-pure 0.834
+  ALL: n  3545  pattern 0.903  pattern+own 0.903  decoy 0.162  any-pure 0.903
+exact yield of held-out gold constituents stored as a composite in training (per seed):
+  seed 13 {'S': 0.0, 'NP': 0.962, 'VP': 0.59, 'PP': 0.916, 'ALL': 0.648} {'S': 300, 'NP': 578, 'VP': 278, 'PP': 107}
+  seed 17 {'S': 0.0, 'NP': 0.957, 'VP': 0.621, 'PP': 0.865, 'ALL': 0.648} {'S': 300, 'NP': 580, 'VP': 280, 'PP': 104}
+  seed 19 {'S': 0.0, 'NP': 0.951, 'VP': 0.635, 'PP': 0.874, 'ALL': 0.644} {'S': 300, 'NP': 571, 'VP': 271, 'PP': 87}
+
+-- D4 stability: majority patterns of pure (w>=5) concepts with weight >= threshold of composite weight
+  thr 0.01 seed 13: 9 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NP+VB', 'NP+VP', 'VB+NP', 'X+NN']
+  thr 0.01 seed 17: 10 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NP+VB', 'NP+VP', 'VB+NP', 'X+NN', 'X+PP']
+  thr 0.01 seed 19: 9 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NP+VB', 'NP+VP', 'VB+NP', 'X+NN']
+  thr 0.01 Jaccard over seed pairs ['0.900', '1.000', '0.900'] mean 0.933
+  thr 0.001 seed 13: 16 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NN+VB', 'NP+VB', 'NP+VP', 'VB+IN', 'VB+NP', 'VB+PP', 'X+DT', 'X+NN', 'X+NP', 'X+PP', 'X+X']
+  thr 0.001 seed 17: 16 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NN+VB', 'NP+VB', 'NP+VP', 'VB+DT', 'VB+NP', 'VB+PP', 'X+DT', 'X+NN', 'X+NP', 'X+PP', 'X+X']
+  thr 0.001 seed 19: 16 patterns: ['DT+JJ', 'DT+NN', 'DT+X', 'IN+NP', 'JJ+NN', 'NN+VB', 'NP+VB', 'NP+VP', 'VB+DT', 'VB+IN', 'VB+NP', 'VB+PP', 'X+NN', 'X+NP', 'X+PP', 'X+X']
+  thr 0.001 Jaccard over seed pairs ['0.882', '0.882', '0.882'] mean 0.882
+
+-- top 15 maximal pure concepts by weight (per seed)
+seed 13
+  id 205028 depth  4 bits  3.70 pattern  DT+NN weight  1313.1 (0.077) purity 0.983 own-gold 0.983 yields    64  e.g. a man | the cats | the teacher | the doctors | some mans
+  id   2741 depth  3 bits  3.80 pattern  NP+VP weight  1222.3 (0.072) purity 0.914 own-gold 0.968 yields  1958  e.g. a doctor cooks some apples | a girl fixes a chair | some farmers cook a ripe egg | the doctor visits a house | the teachers clean a chair
+  id 342671 depth  4 bits  4.03 pattern  DT+NN weight  1041.1 (0.061) purity 0.915 own-gold 0.915 yields   142  e.g. the cats | the lemon | the farms | the teacher | some mans
+  id    500 depth  2 bits  4.51 pattern  DT+NN weight   747.0 (0.044) purity 0.954 own-gold 0.954 yields   121  e.g. a man | the cats | the lemon | the teacher | the doctors
+  id   3781 depth  4 bits  4.56 pattern  JJ+NN weight   723.0 (0.042) purity 1.000 own-gold 0.000 yields   316  e.g. happy horses | hungry horse | red ball | old hats | sweet cake
+  id    353 depth  4 bits  4.58 pattern  NP+VB weight   712.5 (0.042) purity 1.000 own-gold 1.000 yields   222  e.g. the baker smiles | some horses run | the rabbit sleeps | the girl sleeps | the hat breaks
+  id   1520 depth  3 bits  4.59 pattern  VB+NP weight   705.1 (0.041) purity 0.981 own-gold 0.981 yields   530  e.g. fixes some chairs | bake the cookie | buys a cake | fix a chair | cooks the lemon
+  id   6626 depth  4 bits  5.39 pattern  DT+NN weight   406.7 (0.024) purity 0.996 own-gold 0.996 yields    63  e.g. a man | the cats | the teacher | the doctors | some mans
+  id 257682 depth  5 bits  5.56 pattern   DT+X weight   361.9 (0.021) purity 0.984 own-gold 0.976 yields   760  e.g. some horses stay | the fresh cookies | the big carrot | the tall boys | a girl goes
+  id  96665 depth  4 bits  5.74 pattern  DT+JJ weight   318.8 (0.019) purity 1.000 own-gold 0.000 yields    27  e.g. a sleepy | the big | the tall | a quiet | some big
+  id  91349 depth  5 bits  5.78 pattern   X+NN weight   309.9 (0.018) purity 1.000 own-gold 1.000 yields   224  e.g. the tall boys | some happy cows | the big fox | some big birds | the happy pig
+  id  27975 depth  5 bits  5.83 pattern  DT+JJ weight   299.9 (0.018) purity 0.993 own-gold 0.003 yields    18  e.g. a sleepy | a quiet | some big | some hungry | a hungry
+  id  16698 depth  5 bits  5.91 pattern  DT+NN weight   282.8 (0.017) purity 0.990 own-gold 0.990 yields    57  e.g. a man | the cats | the teacher | some mans | a woman
+  id 270412 depth  5 bits  6.04 pattern  NP+VB weight   258.8 (0.015) purity 0.999 own-gold 0.999 yields   265  e.g. some happy rabbits run | the kind boys run | the big ball breaks | the small ball breaks | the quiet cats sleep
+  id 182619 depth  4 bits  6.08 pattern  DT+JJ weight   251.0 (0.015) purity 1.000 own-gold 0.000 yields    38  e.g. a sleepy | the big | the tall | a quiet | some big
+seed 17
+  id  35320 depth  3 bits  4.13 pattern  DT+NN weight   972.3 (0.057) purity 1.000 own-gold 1.000 yields    60  e.g. the bakers | a baker | a cow | the doctor | some farmers
+  id  11709 depth  4 bits  4.51 pattern  NP+VP weight   748.0 (0.044) purity 0.989 own-gold 0.989 yields   933  e.g. a girl bakes the cookies | the boys cook the pies | a boy bakes the cake | the girl helps the boy | a boy eats the cookies
+  id  34292 depth  2 bits  4.51 pattern  VB+NP weight   745.9 (0.044) purity 0.954 own-gold 0.954 yields   534  e.g. carry a pie | bakes some pies | visit the garden | visit the forest | buy some cups
+  id  16519 depth  3 bits  4.69 pattern  DT+NN weight   660.4 (0.039) purity 1.000 own-gold 1.000 yields   125  e.g. some cookies | the bakers | some cakes | a baker | the ball
+  id  30209 depth  4 bits  4.73 pattern  JJ+NN weight   640.5 (0.038) purity 1.000 own-gold 0.000 yields   304  e.g. small pigs | red egg | small hat | red book | big garden
+  id  82304 depth  4 bits  5.11 pattern  NP+VB weight   493.0 (0.029) purity 1.000 own-gold 1.000 yields   174  e.g. some pears spoil | the hat breaks | the teachers laugh | the woman runs | some horses sleep
+  id 267528 depth  5 bits  5.14 pattern  DT+NN weight   481.6 (0.028) purity 0.934 own-gold 0.934 yields   118  e.g. some cookies | the bakers | some cakes | the ball | a apple
+  id 309887 depth  4 bits  5.83 pattern   DT+X weight   300.2 (0.018) purity 1.000 own-gold 1.000 yields   247  e.g. a quiet school | the tall shop | the quiet market | some quiet markets | the small farm
+  id 116104 depth  5 bits  5.85 pattern  DT+NN weight   295.7 (0.017) purity 1.000 own-gold 1.000 yields   117  e.g. some cookies | the bakers | some cakes | the ball | a apple
+  id  57866 depth  4 bits  5.88 pattern  DT+JJ weight   289.3 (0.017) purity 1.000 own-gold 0.000 yields    27  e.g. a sleepy | a old | a big | the happy | a hungry
+  id 130566 depth  5 bits  6.02 pattern   X+NN weight   261.7 (0.015) purity 1.000 own-gold 1.000 yields   221  e.g. the happy man | some kind mans | some tall doctors | the happy dogs | the big boy
+  id  16200 depth  3 bits  6.14 pattern  DT+JJ weight   241.7 (0.014) purity 1.000 own-gold 0.000 yields    41  e.g. a sleepy | a old | a big | a sweet | a red
+  id 184403 depth  4 bits  6.15 pattern  IN+NP weight   239.1 (0.014) purity 0.963 own-gold 0.966 yields   104  e.g. to the gardens | to a big farm | to the houses | to the schools | to a school
+  id   6501 depth  4 bits  6.23 pattern  NP+VB weight   226.2 (0.013) purity 1.000 own-gold 1.000 yields   269  e.g. the ripe eggs spoil | the quiet teacher smiles | the small cow sleeps | a old boy sleeps | the old rabbit runs
+  id 119608 depth  5 bits  6.26 pattern  DT+NN weight   222.1 (0.013) purity 1.000 own-gold 1.000 yields    64  e.g. some cookies | some cakes | a apple | a ball | a cake
+seed 19
+  id  15969 depth  5 bits  4.12 pattern  DT+NN weight   985.4 (0.058) purity 1.000 own-gold 1.000 yields    62  e.g. some farmers | the rabbits | some teachers | a teacher | the rabbit
+  id   9608 depth  3 bits  4.17 pattern  NP+VP weight   947.3 (0.055) purity 0.981 own-gold 0.981 yields   942  e.g. the doctor carries a pie | the woman chases the horse | a woman hugs the womans | the woman buys a cookie | the doctors hug a boy
+  id   1543 depth  2 bits  4.22 pattern  VB+NP weight   914.7 (0.054) purity 0.999 own-gold 0.999 yields   553  e.g. clean the shop | buy a cake | carry a chair | fixes a coat | eats the carrots
+  id 111349 depth  4 bits  4.66 pattern  NP+VB weight   674.7 (0.039) purity 0.988 own-gold 0.988 yields   227  e.g. the doctor sleeps | the baker runs | the dogs run | a man laughs | the cows sleep
+  id   3418 depth  3 bits  4.68 pattern  DT+NN weight   666.5 (0.039) purity 1.000 own-gold 1.000 yields   119  e.g. some farmers | some cups | the rabbits | a egg | some teachers
+  id  13963 depth  4 bits  4.76 pattern  JJ+NN weight   632.1 (0.037) purity 1.000 own-gold 0.000 yields   300  e.g. big parks | old markets | kind farmers | sweet egg | hungry doctors
+  id    946 depth  4 bits  4.92 pattern  DT+NN weight   565.3 (0.033) purity 0.915 own-gold 0.915 yields    72  e.g. the carrots | the rabbit | the ball | the teacher | the houses
+  id  17627 depth  4 bits  4.95 pattern  DT+NN weight   552.8 (0.032) purity 0.908 own-gold 0.908 yields    71  e.g. some cups | a egg | some teachers | a teacher | some rabbits
+  id  75249 depth  6 bits  5.43 pattern  DT+NN weight   397.4 (0.023) purity 0.946 own-gold 0.946 yields    54  e.g. some farmers | some teachers | a teacher | some rabbits | the rabbit
+  id    893 depth  4 bits  5.43 pattern   X+NN weight   396.5 (0.023) purity 0.977 own-gold 0.969 yields  4151  e.g. some womans stay in some gardens | a big bird | clean the shop | buy a cake | go to the parks
+  id 153521 depth  4 bits  5.82 pattern   DT+X weight   302.6 (0.018) purity 1.000 own-gold 1.000 yields   252  e.g. a ripe cake | some tall farms | the quiet house | the red eggs | a sweet apple
+  id  38426 depth  5 bits  5.92 pattern  DT+NN weight   282.8 (0.017) purity 0.903 own-gold 0.903 yields    74  e.g. the rabbits | the carrots | the ball | the farmers | the houses
+  id  18025 depth  5 bits  5.96 pattern  DT+NN weight   274.0 (0.016) purity 0.993 own-gold 0.993 yields    59  e.g. some farmers | the rabbits | some teachers | a teacher | the rabbit
+  id  54340 depth  6 bits  5.98 pattern  DT+JJ weight   271.1 (0.016) purity 1.000 own-gold 0.000 yields    27  e.g. a quiet | some tall | a old | the quiet | the kind
+  id 146426 depth  5 bits  5.99 pattern  DT+NN weight   269.5 (0.016) purity 1.000 own-gold 1.000 yields   110  e.g. the rabbits | a egg | the carrots | some teachers | some rabbits
