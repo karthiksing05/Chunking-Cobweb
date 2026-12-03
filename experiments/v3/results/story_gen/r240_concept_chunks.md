@@ -2519,3 +2519,15 @@ g1 n=1000 guard (noun purity, threshold .486): S1 .517, S2 .575, S3 .864 (best S
 Best setting = S3 (2 of 4 g2 gates). Reading: the basic cut lands on coarse nodes (5 classes of ~30-65 types, POS purity ~.78: mixes nouns, verbs, function words), as risk 1 predicted; class-level values (S2)
 did not help over raw (S1). The deep cut gives pairs/triples (median size 2, largest ~4), coverage .89 but verb selection .62 and syncat .69 (singular/plural and verb-frame mixes), as risk 2 predicted.
 VERDICT: FAIL (best setting S3: verb typed, noun purity pass; verb selection purity .619 < .70, syncat purity .688 < .95). Stop this line; no learner is built.
+
+## R22 final aggregation with all report-only arms (orchestrator, 2026-12-03 02:30; r240/r22_summary.txt; verdict unchanged: FAIL at C1 g2)
+- R20-FC (hierarchical generator on the FC learner), report-only:
+  - g1 n=1000: sem share .849, sem per distinct new .826 (BASE .696), syn share .973, distinct new 1,279.
+  - g2 n=1000: sem share .766 (BASE .781), sem per distinct new .618 (BASE .580), syn share .806, new-structure sem 1.3 per seed
+    (word generator 11-13).
+- 5-gram (tau .5, matched to BASE syn share on dev, poorly):
+  - g1 n=1000: sem share .960 on only 315 distinct new.
+  - g2 n=1000: sem share .955, syn share .545, 791 distinct new.
+  - It buys semantic consistency with low novelty.
+- FLAG: X-cat equals BASE to three decimals in every cell. The word_cc="cat" mode is probably a no-op in this harness, which is a
+  report-only bug. It is not investigated; do not cite X-cat.

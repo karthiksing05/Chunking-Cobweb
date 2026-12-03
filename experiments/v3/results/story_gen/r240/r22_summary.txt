@@ -34,8 +34,8 @@ grammar 2
 | 1000 | X-perm | 1385 +-39 | 1032 +-29 | 794 +-33 | 0.746 +-0.024 | 0.769 +-0.020 | 8.8 +-5.2 | 0.419 +-0.042 | 8.62 +-0.17 |
 | 1000 | X-id | 1373 +-19 | 1058 +-32 | 830 +-39 | 0.771 +-0.026 | 0.784 +-0.031 | 9.3 +-4.7 | 0.429 +-0.039 | 8.43 +-0.16 |
 | 1000 | X-cat | 1428 +-12 | 1060 +-18 | 828 +-20 | 0.742 +-0.018 | 0.781 +-0.017 | 11.2 +-3.5 | 0.390 +-0.020 | 8.88 +-0.16 |
-| 1000 | R20-FC | not available |
-| 1000 | 5-gram (tau 0.5) | not available |
+| 1000 | R20-FC | 1147 +-29 | 925 +-39 | 708 +-40 | 0.806 +-0.034 | 0.766 +-0.027 | 1.3 +-2.5 | 0.446 +-0.023 | 6.98 +-0.10 |
+| 1000 | 5-gram (tau 0.5) | 791 +-23 | 431 +-28 | 412 +-29 | 0.545 +-0.025 | 0.955 +-0.014 | 11.7 +-4.1 | 0.685 +-0.025 | 8.33 +-0.15 |
 
 CRITERIA
 C1 g2 n=1000: sem share FC - BASE = +0.0062 +-0.0127 (BASE 0.781) -> FAIL
@@ -60,12 +60,12 @@ C5 (report only)
 - n=125 cells: sem share FC - BASE / FC - X-perm (mean +-95% t)
     g1 n=125: FC-BASE 0.0170 +-0.0450 ; FC-X-perm 0.0276 +-0.0470
     g2 n=125: FC-BASE 0.0031 +-0.0405 ; FC-X-perm -0.0029 +-0.0232
-- g2 new-structure sem count (mean per seed, n=1000 / n=125): BASE 11.2 +-3.5 / 12.3 +-7.0; FC 13.2 +-4.2 / 12.2 +-6.7; X-perm 8.8 +-5.2 / 12.8 +-6.4; X-id 9.3 +-4.7 / 13.2 +-8.5; X-cat 11.2 +-3.5 / 12.3 +-7.0
+- g2 new-structure sem count (mean per seed, n=1000 / n=125): BASE 11.2 +-3.5 / 12.3 +-7.0; FC 13.2 +-4.2 / 12.2 +-6.7; X-perm 8.8 +-5.2 / 12.8 +-6.4; X-id 9.3 +-4.7 / 13.2 +-8.5; X-cat 11.2 +-3.5 / 12.3 +-7.0; R20-FC 1.3 +-2.5 / 1.0 +-0.7; 5-gram (tau 0.5) 11.7 +-4.1 / 29.3 +-7.6
 - sem / distinct new (mean) per arm:
     g1 n=125: BASE 0.619; FC 0.629; X-perm 0.606; X-id 0.655; X-cat 0.619; R20-FC 0.639; 5-gram (tau 0.5) 0.630
     g1 n=1000: BASE 0.696; FC 0.781; X-perm 0.720; X-id 0.716; X-cat 0.696; R20-FC 0.826; 5-gram (tau 0.5) 0.875
     g2 n=125: BASE 0.463; FC 0.458; X-perm 0.468; X-id 0.475; X-cat 0.463; R20-FC 0.468; 5-gram (tau 0.5) 0.511
-    g2 n=1000: BASE 0.580; FC 0.566; X-perm 0.573; X-id 0.604; X-cat 0.580
+    g2 n=1000: BASE 0.580; FC 0.566; X-perm 0.573; X-id 0.604; X-cat 0.580; R20-FC 0.618; 5-gram (tau 0.5) 0.521
 - judge violation-reason histogram: sentences labelled syn (syntactically consistent, not semantically) carrying each reason, per distinct new sentence (mean over seeds); sem-share-relevant reasons only
     g1 n=125 (reason: BASE / FC / X-perm)
         subject     0.0000 / 0.0000 / 0.0000
