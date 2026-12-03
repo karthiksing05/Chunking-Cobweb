@@ -1,0 +1,190 @@
+G02 (Gomez 2002) TRELLIS simulation. Criteria: docs/G02_PROTOCOL.md sections 4-6 (frozen before code). Primary score span_w; logZ/token secondary.
+Exp 1: 48 adults (6 per language x set size 2/6/12/24, 432 strings each). Exp 2: 48 infants (8 per language x set size 3/12/24, 48 strings). Follow-up: 36 adults (6 per language x set size 2/6/12, 6 iterations per string; N assumed).
+Pipeline check: a 2-participant smoke test (Exp 1, full, p0-p1) was run only to check the pipeline; its output was deleted and nothing was chosen from it.
+Human numbers are group means from the paper; the comparison is directional (protocol sec 7.7), not on absolute scale.
+Implementation details: scores rounded to 12 decimals before the median split; zero-variance groups: p = 0 if effect in tested direction, 1 if null.
+
+N loaded per arm (Exp1, Exp2, follow-up): full (48, 48, 36), conceptsoff (48, 48, 36) (expected 48, 48, 36)
+
+##### arm full, score span_w (PRIMARY) #####
+  Exp 1 adults:
+    set  2: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 88% untrained 68% D 20 (SEM 11), perfect 2/12
+    set  6: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 87% untrained 54% D 33 (SEM 12), perfect 2/12
+    set 12: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 77% untrained 47% D 30 (SEM 14), perfect 3/12
+    set 24: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 100% untrained 20% D 80 (SEM 11), perfect 8/12
+    Spearman rho(D, set size) undefined (D constant)
+  Exp 2 infants:
+    set  3: model diff (trained-untrained) +2.6667 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 6.74 untrained 6.79 diff -0.04 (SEM 0.57) s
+    set 12: model diff (trained-untrained) +0.6667 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 7.46 untrained 7.12 diff +0.35 (SEM 0.83) s
+    set 24: model diff (trained-untrained) +0.3333 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 4.26e-238   | human listening trained 5.23 untrained 7.3 diff -2.07 (SEM 0.4) s
+  Follow-up adults (equal exposure per string):
+    set  2: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 81% untrained 78% D 3 (SEM 8)
+    set  6: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 80% untrained 69% D 11 (SEM 5)
+    set 12: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 80% untrained 44% D 36 (SEM 14)
+    Spearman rho(D, set size) undefined (D constant)
+
+##### arm full, score logZ/token (secondary) #####
+  Exp 1 adults:
+    set  2: model trained  47.2% untrained  52.8% D   -5.6 (SEM 9.9), perfect 0/12   | human trained 88% untrained 68% D 20 (SEM 11), perfect 2/12
+    set  6: model trained  52.8% untrained  47.2% D    5.6 (SEM 9.9), perfect 0/12   | human trained 87% untrained 54% D 33 (SEM 12), perfect 2/12
+    set 12: model trained  52.8% untrained  47.2% D    5.6 (SEM 9.9), perfect 0/12   | human trained 77% untrained 47% D 30 (SEM 14), perfect 3/12
+    set 24: model trained  48.6% untrained  51.4% D   -2.8 (SEM 9.6), perfect 0/12   | human trained 100% untrained 20% D 80 (SEM 11), perfect 8/12
+    Spearman rho(D, set size) = 0.028
+  Exp 2 infants:
+    set  3: model diff (trained-untrained) +0.0017 (SEM 0.0010), trained>untrained in 12/16, one-sample two-sided p 0.129   | human listening trained 6.74 untrained 6.79 diff -0.04 (SEM 0.57) s
+    set 12: model diff (trained-untrained) +0.0005 (SEM 0.0006), trained>untrained in 8/16, one-sample two-sided p 0.435   | human listening trained 7.46 untrained 7.12 diff +0.35 (SEM 0.83) s
+    set 24: model diff (trained-untrained) -0.0000 (SEM 0.0000), trained>untrained in 9/16, one-sample two-sided p 0.466   | human listening trained 5.23 untrained 7.3 diff -2.07 (SEM 0.4) s
+  Follow-up adults (equal exposure per string):
+    set  2: model trained  47.2% untrained  52.8% D   -5.6 (SEM 9.9), perfect 0/12   | human trained 81% untrained 78% D 3 (SEM 8)
+    set  6: model trained  45.8% untrained  54.2% D   -8.3 (SEM 9.3), perfect 0/12   | human trained 80% untrained 69% D 11 (SEM 5)
+    set 12: model trained  52.8% untrained  47.2% D    5.6 (SEM 9.9), perfect 0/12   | human trained 80% untrained 44% D 36 (SEM 14)
+    Spearman rho(D, set size) = 0.138
+
+##### arm full, score B1 word-bigram TP baseline #####
+  Exp 1 adults:
+    set  2: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 88% untrained 68% D 20 (SEM 11), perfect 2/12
+    set  6: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 87% untrained 54% D 33 (SEM 12), perfect 2/12
+    set 12: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 77% untrained 47% D 30 (SEM 14), perfect 3/12
+    set 24: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 100% untrained 20% D 80 (SEM 11), perfect 8/12
+    Spearman rho(D, set size) undefined (D constant)
+  Exp 2 infants:
+    set  3: model diff (trained-untrained) +0.0000 (SEM 0.0000), trained>untrained in 0/16, one-sample two-sided p 1   | human listening trained 6.74 untrained 6.79 diff -0.04 (SEM 0.57) s
+    set 12: model diff (trained-untrained) +0.0000 (SEM 0.0000), trained>untrained in 0/16, one-sample two-sided p 1   | human listening trained 7.46 untrained 7.12 diff +0.35 (SEM 0.83) s
+    set 24: model diff (trained-untrained) +0.0000 (SEM 0.0000), trained>untrained in 0/16, one-sample two-sided p 1   | human listening trained 5.23 untrained 7.3 diff -2.07 (SEM 0.4) s
+  Follow-up adults (equal exposure per string):
+    set  2: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 81% untrained 78% D 3 (SEM 8)
+    set  6: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 80% untrained 69% D 11 (SEM 5)
+    set 12: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 80% untrained 44% D 36 (SEM 14)
+    Spearman rho(D, set size) undefined (D constant)
+
+##### arm full, score B2 exemplar-count baseline #####
+  Exp 1 adults:
+    set  2: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 88% untrained 68% D 20 (SEM 11), perfect 2/12
+    set  6: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 87% untrained 54% D 33 (SEM 12), perfect 2/12
+    set 12: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 77% untrained 47% D 30 (SEM 14), perfect 3/12
+    set 24: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 100% untrained 20% D 80 (SEM 11), perfect 8/12
+    Spearman rho(D, set size) undefined (D constant)
+  Exp 2 infants:
+    set  3: model diff (trained-untrained) +8.0000 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 6.74 untrained 6.79 diff -0.04 (SEM 0.57) s
+    set 12: model diff (trained-untrained) +2.0000 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 7.46 untrained 7.12 diff +0.35 (SEM 0.83) s
+    set 24: model diff (trained-untrained) +1.0000 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 5.23 untrained 7.3 diff -2.07 (SEM 0.4) s
+  Follow-up adults (equal exposure per string):
+    set  2: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 81% untrained 78% D 3 (SEM 8)
+    set  6: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 80% untrained 69% D 11 (SEM 5)
+    set 12: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 80% untrained 44% D 36 (SEM 14)
+    Spearman rho(D, set size) undefined (D constant)
+
+##### arm conceptsoff, score span_w (PRIMARY) #####
+  Exp 1 adults:
+    set  2: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 88% untrained 68% D 20 (SEM 11), perfect 2/12
+    set  6: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 87% untrained 54% D 33 (SEM 12), perfect 2/12
+    set 12: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 77% untrained 47% D 30 (SEM 14), perfect 3/12
+    set 24: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 100% untrained 20% D 80 (SEM 11), perfect 8/12
+    Spearman rho(D, set size) undefined (D constant)
+  Exp 2 infants:
+    set  3: model diff (trained-untrained) +2.6667 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 6.74 untrained 6.79 diff -0.04 (SEM 0.57) s
+    set 12: model diff (trained-untrained) +0.6667 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 7.46 untrained 7.12 diff +0.35 (SEM 0.83) s
+    set 24: model diff (trained-untrained) +0.3333 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 5.23 untrained 7.3 diff -2.07 (SEM 0.4) s
+  Follow-up adults (equal exposure per string):
+    set  2: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 81% untrained 78% D 3 (SEM 8)
+    set  6: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 80% untrained 69% D 11 (SEM 5)
+    set 12: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 80% untrained 44% D 36 (SEM 14)
+    Spearman rho(D, set size) undefined (D constant)
+
+##### arm conceptsoff, score logZ/token (secondary) #####
+  Exp 1 adults:
+    set  2: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 88% untrained 68% D 20 (SEM 11), perfect 2/12
+    set  6: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 87% untrained 54% D 33 (SEM 12), perfect 2/12
+    set 12: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 77% untrained 47% D 30 (SEM 14), perfect 3/12
+    set 24: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 100% untrained 20% D 80 (SEM 11), perfect 8/12
+    Spearman rho(D, set size) undefined (D constant)
+  Exp 2 infants:
+    set  3: model diff (trained-untrained) +0.0000 (SEM 0.0000), trained>untrained in 0/16, one-sample two-sided p 1   | human listening trained 6.74 untrained 6.79 diff -0.04 (SEM 0.57) s
+    set 12: model diff (trained-untrained) +0.0000 (SEM 0.0000), trained>untrained in 0/16, one-sample two-sided p 1   | human listening trained 7.46 untrained 7.12 diff +0.35 (SEM 0.83) s
+    set 24: model diff (trained-untrained) +0.0036 (SEM 0.0036), trained>untrained in 1/16, one-sample two-sided p 0.333   | human listening trained 5.23 untrained 7.3 diff -2.07 (SEM 0.4) s
+  Follow-up adults (equal exposure per string):
+    set  2: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 81% untrained 78% D 3 (SEM 8)
+    set  6: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 80% untrained 69% D 11 (SEM 5)
+    set 12: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 80% untrained 44% D 36 (SEM 14)
+    Spearman rho(D, set size) undefined (D constant)
+
+##### arm conceptsoff, score B1 word-bigram TP baseline #####
+  Exp 1 adults:
+    set  2: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 88% untrained 68% D 20 (SEM 11), perfect 2/12
+    set  6: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 87% untrained 54% D 33 (SEM 12), perfect 2/12
+    set 12: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 77% untrained 47% D 30 (SEM 14), perfect 3/12
+    set 24: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 100% untrained 20% D 80 (SEM 11), perfect 8/12
+    Spearman rho(D, set size) undefined (D constant)
+  Exp 2 infants:
+    set  3: model diff (trained-untrained) +0.0000 (SEM 0.0000), trained>untrained in 0/16, one-sample two-sided p 1   | human listening trained 6.74 untrained 6.79 diff -0.04 (SEM 0.57) s
+    set 12: model diff (trained-untrained) +0.0000 (SEM 0.0000), trained>untrained in 0/16, one-sample two-sided p 1   | human listening trained 7.46 untrained 7.12 diff +0.35 (SEM 0.83) s
+    set 24: model diff (trained-untrained) +0.0000 (SEM 0.0000), trained>untrained in 0/16, one-sample two-sided p 1   | human listening trained 5.23 untrained 7.3 diff -2.07 (SEM 0.4) s
+  Follow-up adults (equal exposure per string):
+    set  2: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 81% untrained 78% D 3 (SEM 8)
+    set  6: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 80% untrained 69% D 11 (SEM 5)
+    set 12: model trained  50.0% untrained  50.0% D    0.0 (SEM 0.0), perfect 0/12   | human trained 80% untrained 44% D 36 (SEM 14)
+    Spearman rho(D, set size) undefined (D constant)
+
+##### arm conceptsoff, score B2 exemplar-count baseline #####
+  Exp 1 adults:
+    set  2: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 88% untrained 68% D 20 (SEM 11), perfect 2/12
+    set  6: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 87% untrained 54% D 33 (SEM 12), perfect 2/12
+    set 12: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 77% untrained 47% D 30 (SEM 14), perfect 3/12
+    set 24: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 100% untrained 20% D 80 (SEM 11), perfect 8/12
+    Spearman rho(D, set size) undefined (D constant)
+  Exp 2 infants:
+    set  3: model diff (trained-untrained) +8.0000 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 6.74 untrained 6.79 diff -0.04 (SEM 0.57) s
+    set 12: model diff (trained-untrained) +2.0000 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 7.46 untrained 7.12 diff +0.35 (SEM 0.83) s
+    set 24: model diff (trained-untrained) +1.0000 (SEM 0.0000), trained>untrained in 16/16, one-sample two-sided p 0   | human listening trained 5.23 untrained 7.3 diff -2.07 (SEM 0.4) s
+  Follow-up adults (equal exposure per string):
+    set  2: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 81% untrained 78% D 3 (SEM 8)
+    set  6: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 80% untrained 69% D 11 (SEM 5)
+    set 12: model trained 100.0% untrained   0.0% D  100.0 (SEM 0.0), perfect 12/12   | human trained 80% untrained 44% D 36 (SEM 14)
+    Spearman rho(D, set size) undefined (D constant)
+
+##### PRE-REGISTERED CRITERIA #####
+  G1 (Exp 1 abrupt rise 12 -> 24):
+    full        span_w : FAIL  mean D24 100.0 vs D12 100.0, Welch one-sided p 1; D24>0 one-sample p 0
+    full        logZ   : FAIL  mean D24 -2.8 vs D12 5.6, Welch one-sided p 0.724; D24>0 one-sample p 0.611
+    full        b1     : FAIL  mean D24 0.0 vs D12 0.0, Welch one-sided p 1; D24>0 one-sample p 1
+    full        b2     : FAIL  mean D24 100.0 vs D12 100.0, Welch one-sided p 1; D24>0 one-sample p 0
+    conceptsoff span_w : FAIL  mean D24 100.0 vs D12 100.0, Welch one-sided p 1; D24>0 one-sample p 0
+    conceptsoff logZ   : FAIL  mean D24 0.0 vs D12 0.0, Welch one-sided p 1; D24>0 one-sample p 1
+    conceptsoff b1     : FAIL  mean D24 0.0 vs D12 0.0, Welch one-sided p 1; D24>0 one-sample p 1
+    conceptsoff b2     : FAIL  mean D24 100.0 vs D12 100.0, Welch one-sided p 1; D24>0 one-sample p 0
+  G2 (Exp 1 no small-set advantage (D24 >= D2)):
+    full        span_w : PASS  mean D24 100.0 vs D2 100.0, one-sided Welch D2>D24 p 1
+    full        logZ   : PASS  mean D24 -2.8 vs D2 -5.6, one-sided Welch D2>D24 p 0.579
+    full        b1     : PASS  mean D24 0.0 vs D2 0.0, one-sided Welch D2>D24 p 1
+    full        b2     : PASS  mean D24 100.0 vs D2 100.0, one-sided Welch D2>D24 p 1
+    conceptsoff span_w : PASS  mean D24 100.0 vs D2 100.0, one-sided Welch D2>D24 p 1
+    conceptsoff logZ   : PASS  mean D24 0.0 vs D2 0.0, one-sided Welch D2>D24 p 1
+    conceptsoff b1     : PASS  mean D24 0.0 vs D2 0.0, one-sided Welch D2>D24 p 1
+    conceptsoff b2     : PASS  mean D24 100.0 vs D2 100.0, one-sided Welch D2>D24 p 1
+  G3 (Exp 2 discrimination only at 24):
+    full        span_w : FAIL  p(24) 4.26e-238 (need <.05), p(3) 0, p(12) 0 (need >=.05); |mean diff| 24 0.3333 vs 12 0.6667, Welch two-sided on |diff| p 4.26e-238
+    full        logZ   : FAIL  p(24) 0.466 (need <.05), p(3) 0.129, p(12) 0.435 (need >=.05); |mean diff| 24 2.955e-05 vs 12 0.0004633, Welch two-sided on |diff| p 0.29
+    full        b1     : FAIL  p(24) 1 (need <.05), p(3) 1, p(12) 1 (need >=.05); |mean diff| 24 0 vs 12 0, Welch two-sided on |diff| p 1
+    full        b2     : FAIL  p(24) 0 (need <.05), p(3) 0, p(12) 0 (need >=.05); |mean diff| 24 1 vs 12 2, Welch two-sided on |diff| p 0
+    conceptsoff span_w : FAIL  p(24) 0 (need <.05), p(3) 0, p(12) 0 (need >=.05); |mean diff| 24 0.3333 vs 12 0.6667, Welch two-sided on |diff| p 0
+    conceptsoff logZ   : FAIL  p(24) 0.333 (need <.05), p(3) 1, p(12) 1 (need >=.05); |mean diff| 24 0.003583 vs 12 0, Welch two-sided on |diff| p 0.333
+    conceptsoff b1     : FAIL  p(24) 1 (need <.05), p(3) 1, p(12) 1 (need >=.05); |mean diff| 24 0 vs 12 0, Welch two-sided on |diff| p 1
+    conceptsoff b2     : FAIL  p(24) 0 (need <.05), p(3) 0, p(12) 0 (need >=.05); |mean diff| 24 1 vs 12 2, Welch two-sided on |diff| p 0
+  G4 (follow-up: D24 (Exp 1) > D12 (follow-up)):
+    full        span_w : FAIL  mean D24 (Exp 1) 100.0 vs D12 (follow-up) 100.0, Welch one-sided p 1
+    full        logZ   : FAIL  mean D24 (Exp 1) -2.8 vs D12 (follow-up) 5.6, Welch one-sided p 0.724
+    full        b1     : FAIL  mean D24 (Exp 1) 0.0 vs D12 (follow-up) 0.0, Welch one-sided p 1
+    full        b2     : FAIL  mean D24 (Exp 1) 100.0 vs D12 (follow-up) 100.0, Welch one-sided p 1
+    conceptsoff span_w : FAIL  mean D24 (Exp 1) 100.0 vs D12 (follow-up) 100.0, Welch one-sided p 1
+    conceptsoff logZ   : FAIL  mean D24 (Exp 1) 0.0 vs D12 (follow-up) 0.0, Welch one-sided p 1
+    conceptsoff b1     : FAIL  mean D24 (Exp 1) 0.0 vs D12 (follow-up) 0.0, Welch one-sided p 1
+    conceptsoff b2     : FAIL  mean D24 (Exp 1) 100.0 vs D12 (follow-up) 100.0, Welch one-sided p 1
+
+C1 (concepts needed; span_w) and baseline flags
+  G1: full FAIL, conceptsoff FAIL -> neither; no baseline passes
+  G2: full PASS, conceptsoff PASS -> chunks suffice; baseline flag: also passed by B1, B2 (not evidence for chunks/concepts beyond that baseline)
+  G3: full FAIL, conceptsoff FAIL -> neither; no baseline passes
+  G4: full FAIL, conceptsoff FAIL -> neither; no baseline passes
+  (logZ, for reference: G1 full FAIL / conceptsoff FAIL; G2 full PASS / conceptsoff PASS; G3 full FAIL / conceptsoff FAIL; G4 full FAIL / conceptsoff FAIL)
+
+Verdicts are mechanical per protocol sec 6; any reading beyond them is post hoc.

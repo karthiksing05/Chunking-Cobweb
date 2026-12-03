@@ -144,7 +144,7 @@ bars) must be labelled in the paper.
 - The failure: people weigh systematic gaps by exposure (a size-principle or suspicious-coincidence account); TRELLIS's readouts do
   not. Name this as the missing mechanism.
 - Limitations: artificial grammars only; familiarity proxies, not looking times or ratings; the readout switch was post hoc and is
-  disclosed; Gomez 2002 not run (full text pending); figure-read human numbers.
+  disclosed; Gomez 2002 run (G02): a clear failure, see open item 2; figure-read human numbers.
 
 ## Figures and tables to make
 - Figure 1: TRELLIS schematic (new).
@@ -155,7 +155,7 @@ bars) must be labelled in the paper.
 
 ## Open items and decisions
 1. R22 test results (running; 24 jobs). They set section 5 and the title.
-2. Gomez 2002 full text (from the user), or leave it out.
+2. Gomez 2002 (DONE 2026-12-03, docs/G02_PROTOCOL.md, results/psych_g02): G1 G3 G4 FAIL, G2 passes only at ceiling. TRELLIS discriminates trained from untrained strings perfectly at EVERY set size (D = 100 vs human 20/33/30/80), in both arms, like an exemplar-memory baseline; logZ is at chance. It shows no set-size effect, so it misses the variability-driven switch to nonadjacent dependencies. Use it in the discussion as the second named failure, next to the exposure-weighting failure (no mechanism that discounts stable whole-string memory when the middle varies).
 3. Psych study count vs 6 pages: keep all of Table 1, with text for about 4 studies; the rest goes to the table and supplement.
 4. RESOLVED (user, 2026-12-02): the long TRELLIS v2 paper is dropped. This CogSci paper is the cognitive framing of TRELLIS v2, so
    P1-P4 are reported here as results. A final long paper will cover TRELLIS v3. Material from confs/trellis-v2/paper (section 9
