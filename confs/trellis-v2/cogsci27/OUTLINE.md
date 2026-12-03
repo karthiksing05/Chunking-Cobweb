@@ -109,9 +109,17 @@ bars) must be labelled in the paper.
   verbs (R21 D1; V-measure from R22 stats).
 - R22 registered test: frame classes vs the current learner vs scrambled classes. Six new seeds, 1,600 attempts per arm. Criteria:
   semantically consistent share up, syntactically consistent share no worse (-.03), no copying, beats scrambled classes.
-- Table 2: semantically and syntactically consistent shares per grammar and size, with CIs [PENDING]. Plus 3-4 example sentences.
-- If R22 fails: report the category-recovery positive (classes recover selectional categories from raw sentences) and the generation
-  null. Decide with the user after the results.
+- Table 2: semantically and syntactically consistent shares per grammar and size, with CIs. Plus 3-4 example sentences.
+- RESULT (R22, 2026-12-03; r240/r22_summary.txt; registered verdict FAIL because C1 fails at g2):
+  - g1: sem share +.083 +-.022 over the current learner (BASE .722). Object violations fall .268 -> .190. Frame classes beat
+    scrambled classes by +.069.
+  - g2: +.006 +-.013. Whole-sentence frames rarely recur on g2's longer sentences (8 vs 5 words), so 80% of verbs get no class
+    (r240/r22/diag.txt).
+  - Two registered follow-ups failed their corpus gates: class-level frames with hard linking over-merge (R23 D2), and graded Cobweb
+    clustering of frame evidence gives either coarse part-of-speech-level classes or pairs (R23 D3).
+  - Paper framing (needs user OK): a positive on the simpler grammar, an honest limit on the harder one, and the diagnosis as the
+    explanation (frame sparsity grows with sentence length). Report-only: the hierarchical generator on the frame-class learner reaches
+    sem per new sentence .826 on g1 (BASE .696).
 
 ## 6 General discussion (0.7 pp)
 - What chunks explain: familiarity in segmentation, infant grammar learning and phrase structure. Many of these effects are also TP

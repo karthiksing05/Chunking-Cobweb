@@ -1,0 +1,139 @@
+R22 test: seeds [641, 643, 647, 653, 659, 661], FC m=1, r=8; 5-gram tau=0.5.  Mean +-95% t(5) over 6 seeds; per 1,600 attempts, DISTINCT new sentences; syn share = (syn+sem)/distinct new; sem share = sem/(syn+sem);
+strong = sem with a new POS structure (g2) / word edit distance >= 2 from training (g1); new-str sem = sem sentences with a new POS structure
+
+grammar 1
+| n | arm | distinct new | syn+sem | sem | syn share | sem share | strong | sem ed>=2 share | mean length |
+|---|---|---|---|---|---|---|---|---|---|
+| 125 | BASE | 468 +-29 | 416 +-18 | 289 +-14 | 0.889 +-0.040 | 0.696 +-0.036 | 82.3 +-15.5 | 0.284 +-0.041 | 5.80 +-0.16 |
+| 125 | FC | 476 +-66 | 417 +-37 | 296 +-15 | 0.881 +-0.046 | 0.713 +-0.045 | 94.0 +-7.4 | 0.318 +-0.013 | 5.81 +-0.11 |
+| 125 | X-perm | 474 +-44 | 417 +-32 | 285 +-20 | 0.885 +-0.079 | 0.685 +-0.040 | 80.5 +-5.6 | 0.282 +-0.015 | 5.80 +-0.13 |
+| 125 | X-id | 425 +-29 | 403 +-16 | 278 +-30 | 0.950 +-0.032 | 0.690 +-0.069 | 80.7 +-20.6 | 0.286 +-0.049 | 5.78 +-0.21 |
+| 125 | X-cat | 468 +-29 | 416 +-18 | 289 +-14 | 0.889 +-0.040 | 0.696 +-0.036 | 82.3 +-15.5 | 0.284 +-0.041 | 5.80 +-0.16 |
+| 125 | R20-FC | 352 +-76 | 316 +-52 | 220 +-21 | 0.907 +-0.066 | 0.703 +-0.078 | 81.8 +-19.7 | 0.369 +-0.062 | 5.61 +-0.24 |
+| 125 | 5-gram (tau 0.5) | 137 +-18 | 94 +-15 | 86 +-14 | 0.684 +-0.051 | 0.921 +-0.028 | 37.7 +-6.9 | 0.436 +-0.039 | 5.66 +-0.19 |
+| 1000 | BASE | 1353 +-14 | 1304 +-15 | 942 +-25 | 0.964 +-0.006 | 0.722 +-0.018 | 190.0 +-17.0 | 0.202 +-0.018 | 5.91 +-0.03 |
+| 1000 | FC | 1342 +-19 | 1303 +-36 | 1048 +-17 | 0.971 +-0.016 | 0.805 +-0.015 | 221.0 +-9.0 | 0.211 +-0.009 | 5.92 +-0.04 |
+| 1000 | X-perm | 1295 +-25 | 1266 +-31 | 932 +-19 | 0.978 +-0.012 | 0.736 +-0.016 | 174.2 +-21.0 | 0.187 +-0.021 | 5.92 +-0.03 |
+| 1000 | X-id | 1298 +-8 | 1273 +-16 | 930 +-37 | 0.981 +-0.008 | 0.730 +-0.027 | 172.3 +-21.0 | 0.186 +-0.024 | 5.96 +-0.03 |
+| 1000 | X-cat | 1353 +-14 | 1304 +-15 | 942 +-25 | 0.964 +-0.006 | 0.722 +-0.018 | 190.0 +-17.0 | 0.202 +-0.018 | 5.91 +-0.03 |
+| 1000 | R20-FC | 1279 +-25 | 1245 +-23 | 1057 +-26 | 0.973 +-0.009 | 0.849 +-0.007 | 318.3 +-30.2 | 0.301 +-0.027 | 5.73 +-0.06 |
+| 1000 | 5-gram (tau 0.5) | 315 +-11 | 287 +-13 | 276 +-12 | 0.912 +-0.024 | 0.960 +-0.019 | 69.8 +-9.3 | 0.253 +-0.028 | 6.00 +-0.08 |
+
+grammar 2
+| n | arm | distinct new | syn+sem | sem | syn share | sem share | strong | sem ed>=2 share | mean length |
+|---|---|---|---|---|---|---|---|---|---|
+| 125 | BASE | 635 +-56 | 388 +-16 | 292 +-20 | 0.614 +-0.052 | 0.754 +-0.041 | 12.3 +-7.0 | 0.341 +-0.024 | 8.60 +-0.37 |
+| 125 | FC | 638 +-52 | 384 +-11 | 290 +-21 | 0.605 +-0.050 | 0.757 +-0.052 | 12.2 +-6.7 | 0.349 +-0.029 | 8.61 +-0.34 |
+| 125 | X-perm | 625 +-52 | 383 +-18 | 291 +-23 | 0.616 +-0.063 | 0.760 +-0.044 | 12.8 +-6.4 | 0.346 +-0.025 | 8.57 +-0.40 |
+| 125 | X-id | 593 +-36 | 368 +-20 | 281 +-17 | 0.622 +-0.042 | 0.764 +-0.025 | 13.2 +-8.5 | 0.359 +-0.050 | 8.35 +-0.31 |
+| 125 | X-cat | 635 +-56 | 388 +-16 | 292 +-20 | 0.614 +-0.052 | 0.754 +-0.041 | 12.3 +-7.0 | 0.341 +-0.024 | 8.60 +-0.37 |
+| 125 | R20-FC | 308 +-47 | 194 +-23 | 143 +-23 | 0.638 +-0.082 | 0.732 +-0.040 | 1.0 +-0.7 | 0.391 +-0.022 | 6.99 +-0.30 |
+| 125 | 5-gram (tau 0.5) | 336 +-30 | 188 +-20 | 172 +-19 | 0.562 +-0.034 | 0.910 +-0.027 | 29.3 +-7.6 | 0.712 +-0.035 | 8.35 +-0.13 |
+| 1000 | BASE | 1428 +-12 | 1060 +-18 | 828 +-20 | 0.742 +-0.018 | 0.781 +-0.017 | 11.2 +-3.5 | 0.390 +-0.020 | 8.88 +-0.16 |
+| 1000 | FC | 1420 +-18 | 1020 +-23 | 803 +-20 | 0.719 +-0.021 | 0.787 +-0.021 | 13.2 +-4.2 | 0.429 +-0.018 | 8.66 +-0.13 |
+| 1000 | X-perm | 1385 +-39 | 1032 +-29 | 794 +-33 | 0.746 +-0.024 | 0.769 +-0.020 | 8.8 +-5.2 | 0.419 +-0.042 | 8.62 +-0.17 |
+| 1000 | X-id | 1373 +-19 | 1058 +-32 | 830 +-39 | 0.771 +-0.026 | 0.784 +-0.031 | 9.3 +-4.7 | 0.429 +-0.039 | 8.43 +-0.16 |
+| 1000 | X-cat | 1428 +-12 | 1060 +-18 | 828 +-20 | 0.742 +-0.018 | 0.781 +-0.017 | 11.2 +-3.5 | 0.390 +-0.020 | 8.88 +-0.16 |
+| 1000 | R20-FC | not available |
+| 1000 | 5-gram (tau 0.5) | not available |
+
+CRITERIA
+C1 g2 n=1000: sem share FC - BASE = +0.0062 +-0.0127 (BASE 0.781) -> FAIL
+C1 g1 n=1000: sem share FC - BASE = +0.0829 +-0.0218 (BASE 0.722) -> PASS
+C1s g2 n=1000: structure-standardised sem share FC - BASE = +0.0113 +-0.0091 (per seed +0.023 +0.014 +0.007 -0.003 +0.010 +0.015) -> PASS
+C1s g1 n=1000: structure-standardised sem share FC - BASE = +0.0768 +-0.0194 (per seed +0.101 +0.085 +0.084 +0.051 +0.059 +0.081) -> PASS
+C2 g1 n=125: syn share FC - BASE = -0.0085 +-0.0594 (need mean >= -0.03) -> PASS
+C2 g1 n=1000: syn share FC - BASE = +0.0069 +-0.0103 (need mean >= -0.03) -> PASS
+C2 g2 n=125: syn share FC - BASE = -0.0093 +-0.0247 (need mean >= -0.03) -> PASS
+C2 g2 n=1000: syn share FC - BASE = -0.0234 +-0.0097 (need mean >= -0.03) -> PASS
+C3 g1 n=125: distinct new FC 476 vs BASE 468 (ratio 1.015, lowest seed ratio 0.936; need >= 0.8) -> PASS
+C3 g1 n=1000: distinct new FC 1342 vs BASE 1353 (ratio 0.992, lowest seed ratio 0.973; need >= 0.8) -> PASS
+C3 g1 n=1000: share of sem sentences at word edit distance >= 2: FC 0.211 vs BASE 0.202 (need FC >= BASE - 0.05) -> PASS
+C3 g2 n=125: distinct new FC 638 vs BASE 635 (ratio 1.004, lowest seed ratio 0.964; need >= 0.8) -> PASS
+C3 g2 n=1000: distinct new FC 1420 vs BASE 1428 (ratio 0.994, lowest seed ratio 0.987; need >= 0.8) -> PASS
+C3 g2 n=1000: share of sem sentences at word edit distance >= 2: FC 0.429 vs BASE 0.390 (need FC >= BASE - 0.05) -> PASS
+C4 g2 n=1000: sem share FC - X-perm = +0.0185 +-0.0172 -> PASS
+C4 g1 n=1000: sem share FC - X-perm = +0.0685 +-0.0262 -> PASS
+C1 FAIL | C1s PASS | C2 PASS | C3 PASS | C4 PASS  ->  ALL PASS (before the Opus review): False
+
+C5 (report only)
+- n=125 cells: sem share FC - BASE / FC - X-perm (mean +-95% t)
+    g1 n=125: FC-BASE 0.0170 +-0.0450 ; FC-X-perm 0.0276 +-0.0470
+    g2 n=125: FC-BASE 0.0031 +-0.0405 ; FC-X-perm -0.0029 +-0.0232
+- g2 new-structure sem count (mean per seed, n=1000 / n=125): BASE 11.2 +-3.5 / 12.3 +-7.0; FC 13.2 +-4.2 / 12.2 +-6.7; X-perm 8.8 +-5.2 / 12.8 +-6.4; X-id 9.3 +-4.7 / 13.2 +-8.5; X-cat 11.2 +-3.5 / 12.3 +-7.0
+- sem / distinct new (mean) per arm:
+    g1 n=125: BASE 0.619; FC 0.629; X-perm 0.606; X-id 0.655; X-cat 0.619; R20-FC 0.639; 5-gram (tau 0.5) 0.630
+    g1 n=1000: BASE 0.696; FC 0.781; X-perm 0.720; X-id 0.716; X-cat 0.696; R20-FC 0.826; 5-gram (tau 0.5) 0.875
+    g2 n=125: BASE 0.463; FC 0.458; X-perm 0.468; X-id 0.475; X-cat 0.463; R20-FC 0.468; 5-gram (tau 0.5) 0.511
+    g2 n=1000: BASE 0.580; FC 0.566; X-perm 0.573; X-id 0.604; X-cat 0.580
+- judge violation-reason histogram: sentences labelled syn (syntactically consistent, not semantically) carrying each reason, per distinct new sentence (mean over seeds); sem-share-relevant reasons only
+    g1 n=125 (reason: BASE / FC / X-perm)
+        subject     0.0000 / 0.0000 / 0.0000
+        object      0.2704 / 0.2519 / 0.2785
+        rc-subject  0.0000 / 0.0000 / 0.0000
+        rc-object   0.0000 / 0.0000 / 0.0000
+        with        0.0000 / 0.0000 / 0.0000
+        at          0.0000 / 0.0000 / 0.0000
+        adjective   0.0000 / 0.0000 / 0.0000
+    g1 n=1000 (reason: BASE / FC / X-perm)
+        subject     0.0000 / 0.0000 / 0.0000
+        object      0.2681 / 0.1897 / 0.2581
+        rc-subject  0.0000 / 0.0000 / 0.0000
+        rc-object   0.0000 / 0.0000 / 0.0000
+        with        0.0000 / 0.0000 / 0.0000
+        at          0.0000 / 0.0000 / 0.0000
+        adjective   0.0000 / 0.0000 / 0.0000
+    g2 n=125 (reason: BASE / FC / X-perm)
+        subject     0.0213 / 0.0222 / 0.0180
+        object      0.0995 / 0.0942 / 0.0997
+        rc-subject  0.0073 / 0.0067 / 0.0061
+        rc-object   0.0092 / 0.0081 / 0.0085
+        with        0.0110 / 0.0116 / 0.0124
+        at          0.0141 / 0.0138 / 0.0122
+        adjective   0.0000 / 0.0000 / 0.0000
+    g2 n=1000 (reason: BASE / FC / X-perm)
+        subject     0.0293 / 0.0240 / 0.0290
+        object      0.1074 / 0.1020 / 0.1173
+        rc-subject  0.0056 / 0.0070 / 0.0065
+        rc-object   0.0135 / 0.0161 / 0.0135
+        with        0.0056 / 0.0047 / 0.0057
+        at          0.0098 / 0.0113 / 0.0137
+        adjective   0.0000 / 0.0000 / 0.0000
+- category recovery of the final classes (V-measure vs semtype / vs syncat; over all types with singletons as own clusters | over typed types only), coverage = typed token share; stale share; frame-index bytes; re-keyed records
+    g1 n=125 FC      V(sem) all 0.755 typed 0.744 (hom 0.756, comp 0.741) | V(syn) all 0.614 typed 0.714 | coverage 0.377 typed types 16.8 classes 6.0 largest 4.5 | stale share 0.0000 rekeyed 94 of 109 marked | index 269869 bytes
+    g1 n=125 X-perm  V(sem) all 0.734 typed 0.619 (hom 0.563, comp 0.688) | V(syn) all 0.583 typed 0.493 | coverage 0.125 typed types 16.8 classes 6.0 largest 4.5 | stale share 0.0000 rekeyed 48 of 50 marked | index 269869 bytes
+    g1 n=1000 FC      V(sem) all 0.787 typed 0.765 (hom 0.677, comp 0.887) | V(syn) all 0.685 typed 0.684 | coverage 0.853 typed types 110.0 classes 13.2 largest 37.3 | stale share 0.0054 rekeyed 1634 of 1804 marked | index 2063129 bytes
+    g1 n=1000 X-perm  V(sem) all 0.466 typed 0.335 (hom 0.285, comp 0.408) | V(syn) all 0.353 typed 0.231 | coverage 0.785 typed types 110.0 classes 13.2 largest 37.3 | stale share 0.0022 rekeyed 2265 of 2566 marked | index 2063129 bytes
+    g2 n=125 FC      V(sem) all 0.745 typed 0.672 (hom 0.838, comp 0.755) | V(syn) all 0.616 typed 0.738 | coverage 0.066 typed types 4.5 classes 2.0 largest 2.0 | stale share 0.0173 rekeyed 28 of 50 marked | index 440648 bytes
+    g2 n=125 X-perm  V(sem) all 0.740 typed 0.482 (hom 0.381, comp 0.884) | V(syn) all 0.610 typed 0.566 | coverage 0.021 typed types 4.5 classes 2.0 largest 2.0 | stale share 0.0000 rekeyed 16 of 16 marked | index 440648 bytes
+    g2 n=1000 FC      V(sem) all 0.762 typed 0.755 (hom 0.773, comp 0.738) | V(syn) all 0.658 typed 0.734 | coverage 0.597 typed types 64.2 classes 13.3 largest 13.8 | stale share 0.0000 rekeyed 1623 of 1889 marked | index 3512163 bytes
+    g2 n=1000 X-perm  V(sem) all 0.633 typed 0.470 (hom 0.436, comp 0.510) | V(syn) all 0.507 typed 0.354 | coverage 0.425 typed types 64.2 classes 13.3 largest 13.8 | stale share 0.0002 rekeyed 1812 of 2159 marked | index 3512163 bytes
+- mechanism: same-semtype filler share at the occurrence leaf's parent / grandparent (content-word records; gold only scores)
+    g1 n=125: BASE 0.649 / 0.409; FC 0.673 / 0.419; X-perm 0.668 / 0.415; X-id 0.723 / 0.426  | FC-BASE parent 0.0237 +-0.0258 grandparent 0.0108 +-0.0303
+    g1 n=1000: BASE 0.658 / 0.469; FC 0.734 / 0.568; X-perm 0.736 / 0.522; X-id 0.778 / 0.540  | FC-BASE parent 0.0765 +-0.0141 grandparent 0.0984 +-0.0168
+    g2 n=125: BASE 0.648 / 0.371; FC 0.653 / 0.372; X-perm 0.650 / 0.368; X-id 0.723 / 0.414  | FC-BASE parent 0.0047 +-0.0086 grandparent 0.0009 +-0.0104
+    g2 n=1000: BASE 0.659 / 0.422; FC 0.727 / 0.493; X-perm 0.709 / 0.459; X-id 0.761 / 0.486  | FC-BASE parent 0.0678 +-0.0122 grandparent 0.0715 +-0.0110
+
+- 10 random FC and 10 random BASE distinct new sentences (g2 n=1000, pooled over seeds, rng 22), judge label
+  [FC] pool 8518
+      s643 sem  the cats that eat the big cakes go to some forests
+      s647 non  the hungry farmer that fix a book return to a school
+      s641 sem  a teacher that chases a fox eats a small apple
+      s661 non  a horse with the hat
+      s647 sem  a farmer with the cats buys the cups at the tall school
+      s643 sem  some girls that chase a dog sleep
+      s659 non  a baker cooks a big cakes at some small markets
+      s641 non  the sleepy pigs that helps the cakes chase the red coat
+      s647 non  the doctor with the pies with some tall farms
+      s653 non  a dog that lives in the tall house with some cookies
+  [BASE] pool 8570
+      s641 sem  the boy feeds the pig at the big garden
+      s653 sem  the girl bakes a apple with the cats
+      s647 sem  a boy walks to some schools with the books
+      s659 sem  the small boys work in the garden with a red ball at the house
+      s641 syn  the boy bakes a key at the big gardens
+      s641 sem  a quiet boy that eats a cake visits a farm
+      s653 syn  a boy eats the school at the big garden
+      s653 non  the cat walk to a farm
+      s659 syn  the man eats some hats
+      s647 sem  a girl that carries the hat works in the school with some rabbits

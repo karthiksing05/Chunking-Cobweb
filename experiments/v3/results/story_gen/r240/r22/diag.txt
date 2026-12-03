@@ -1,0 +1,116 @@
+== BASE sizes: distinct new sentences pooled over 6 seeds
+g1 base distinct new 8120 {'sem': 5650, 'syn': 2177, 'non': 293}
+g1 fc distinct new 8054 {'sem': 6291, 'non': 234, 'syn': 1529}
+g1 perm distinct new 7768 {'sem': 5593, 'syn': 2006, 'non': 169}
+g2 base distinct new 8570 {'syn': 1393, 'sem': 4967, 'non': 2210}
+g2 fc distinct new 8518 {'syn': 1304, 'sem': 4818, 'non': 2396}
+g2 perm distinct new 8310 {'sem': 4762, 'syn': 1432, 'non': 2116}
+
+== H-d: violation rate per distinct new sentence, by location (count / distinct new); parsed sentences only in 'among parsed'
+g1 base n=8120 parsed=7827 sem share=0.722 per-new: {'object': 0.268, 'rc-object': 0.0, 'with': 0.0, 'at': 0.0, 'subject': 0.0, 'rc-subject': 0.0, 'adjective': 0.0}
+   conditional: P(obj viol | main obj) 0.290 (n=7508); P(rc-obj viol | rc obj) 0.000 (n=0); P(with viol | with) 0.000 (n=0); P(at viol | at) 0.000 (n=0)
+   seen structure: n=8120  obj viol/new 0.268  any-viol share of parsed 0.278
+g1 fc n=8054 parsed=7820 sem share=0.804 per-new: {'object': 0.19, 'rc-object': 0.0, 'with': 0.0, 'at': 0.0, 'subject': 0.0, 'rc-subject': 0.0, 'adjective': 0.0}
+   conditional: P(obj viol | main obj) 0.207 (n=7388); P(rc-obj viol | rc obj) 0.000 (n=0); P(with viol | with) 0.000 (n=0); P(at viol | at) 0.000 (n=0)
+   seen structure: n=8054  obj viol/new 0.190  any-viol share of parsed 0.196
+g1 perm n=7768 parsed=7599 sem share=0.736 per-new: {'object': 0.258, 'rc-object': 0.0, 'with': 0.0, 'at': 0.0, 'subject': 0.0, 'rc-subject': 0.0, 'adjective': 0.0}
+   conditional: P(obj viol | main obj) 0.277 (n=7251); P(rc-obj viol | rc obj) 0.000 (n=0); P(with viol | with) 0.000 (n=0); P(at viol | at) 0.000 (n=0)
+   seen structure: n=7768  obj viol/new 0.258  any-viol share of parsed 0.264
+g2 base n=8570 parsed=6360 sem share=0.781 per-new: {'object': 0.107, 'rc-object': 0.014, 'with': 0.006, 'at': 0.01, 'subject': 0.029, 'rc-subject': 0.006, 'adjective': 0.0}
+   conditional: P(obj viol | main obj) 0.166 (n=5539); P(rc-obj viol | rc obj) 0.125 (n=931); P(with viol | with) 0.021 (n=2318); P(at viol | at) 0.047 (n=1800)
+   seen structure: n=5731  obj viol/new 0.140  any-viol share of parsed 0.218
+   new structure: n=2839  obj viol/new 0.041  any-viol share of parsed 0.224
+g2 fc n=8518 parsed=6122 sem share=0.787 per-new: {'object': 0.102, 'rc-object': 0.016, 'with': 0.005, 'at': 0.011, 'subject': 0.024, 'rc-subject': 0.007, 'adjective': 0.0}
+   conditional: P(obj viol | main obj) 0.166 (n=5224); P(rc-obj viol | rc obj) 0.144 (n=949); P(with viol | with) 0.020 (n=1968); P(at viol | at) 0.061 (n=1575)
+   seen structure: n=5302  obj viol/new 0.141  any-viol share of parsed 0.208
+   new structure: n=3216  obj viol/new 0.038  any-viol share of parsed 0.230
+g2 perm n=8310 parsed=6194 sem share=0.769 per-new: {'object': 0.117, 'rc-object': 0.014, 'with': 0.006, 'at': 0.014, 'subject': 0.029, 'rc-subject': 0.006, 'adjective': 0.0}
+   conditional: P(obj viol | main obj) 0.179 (n=5451); P(rc-obj viol | rc obj) 0.131 (n=860); P(with viol | with) 0.022 (n=2180); P(at viol | at) 0.074 (n=1543)
+   seen structure: n=5419  obj viol/new 0.156  any-viol share of parsed 0.230
+   new structure: n=2891  obj viol/new 0.044  any-viol share of parsed 0.238
+
+== H-b: distance (tokens) governor -> dependent noun; window = last 5 emitted words (verb inside iff dist <= 5)
+  g1 base main obj  viol  n=2177 mean 2.33 max 4 out-of-window 0.000  hist {2: 1464, 3: 707, 4: 6}
+  g1 base main obj  ok    n=5331 mean 2.84 max 4 out-of-window 0.000  hist {2: 1723, 3: 2721, 4: 887}
+  g1 fc main obj  viol  n=1529 mean 2.39 max 4 out-of-window 0.000  hist {2: 941, 3: 586, 4: 2}
+  g1 fc main obj  ok    n=5859 mean 2.78 max 4 out-of-window 0.000  hist {2: 2151, 3: 2833, 4: 875}
+  g1 perm main obj  viol  n=2006 mean 2.30 max 4 out-of-window 0.000  hist {2: 1408, 3: 593, 4: 5}
+  g1 perm main obj  ok    n=5245 mean 2.80 max 4 out-of-window 0.000  hist {2: 1862, 3: 2567, 4: 816}
+  g2 base main obj  viol  n= 920 mean 2.25 max 4 out-of-window 0.000  hist {2: 694, 3: 219, 4: 7}
+  g2 base main obj  ok    n=4619 mean 2.74 max 4 out-of-window 0.000  hist {2: 1786, 3: 2253, 4: 580}
+  g2 base rc obj    viol  n= 116 mean 2.30 max 3 out-of-window 0.000  hist {2: 81, 3: 35}
+  g2 base rc obj    ok    n= 815 mean 2.56 max 4 out-of-window 0.000  hist {2: 414, 3: 347, 4: 54}
+  g2 base with-noun viol  n=  46 mean 3.30 max 4 out-of-window 0.000  hist {3: 32, 4: 14}
+  g2 base with-noun ok    n=1217 mean 3.26 max 4 out-of-window 0.000  hist {3: 902, 4: 315}
+  g2 base at-noun   viol  n=  84 mean 6.39 max 10 out-of-window 0.690  hist {4: 2, 5: 24, 6: 27, 7: 14, 8: 5, 9: 11, 10: 1}
+  g2 base at-noun   ok    n=1716 mean 5.79 max 11 out-of-window 0.623  hist {3: 179, 4: 114, 5: 354, 6: 623, 7: 272, 8: 83, 9: 51, 10: 35, 11: 5}
+  g2 fc main obj  viol  n= 869 mean 2.28 max 4 out-of-window 0.000  hist {2: 633, 3: 229, 4: 7}
+  g2 fc main obj  ok    n=4355 mean 2.74 max 4 out-of-window 0.000  hist {2: 1705, 3: 2088, 4: 562}
+  g2 fc rc obj    viol  n= 137 mean 2.29 max 3 out-of-window 0.000  hist {2: 97, 3: 40}
+  g2 fc rc obj    ok    n= 812 mean 2.56 max 4 out-of-window 0.000  hist {2: 411, 3: 350, 4: 51}
+  g2 fc with-noun viol  n=  39 mean 3.38 max 4 out-of-window 0.000  hist {3: 24, 4: 15}
+  g2 fc with-noun ok    n= 961 mean 3.24 max 4 out-of-window 0.000  hist {3: 727, 4: 234}
+  g2 fc at-noun   viol  n=  96 mean 6.24 max 11 out-of-window 0.740  hist {3: 2, 4: 1, 5: 22, 6: 40, 7: 19, 8: 5, 9: 5, 10: 1, 11: 1}
+  g2 fc at-noun   ok    n=1479 mean 5.82 max 11 out-of-window 0.621  hist {3: 149, 4: 130, 5: 281, 6: 514, 7: 248, 8: 58, 9: 48, 10: 41, 11: 10}
+  g2 perm main obj  viol  n= 974 mean 2.28 max 4 out-of-window 0.000  hist {2: 703, 3: 268, 4: 3}
+  g2 perm main obj  ok    n=4477 mean 2.75 max 4 out-of-window 0.000  hist {2: 1721, 3: 2167, 4: 589}
+  g2 perm rc obj    viol  n= 113 mean 2.25 max 4 out-of-window 0.000  hist {2: 86, 3: 26, 4: 1}
+  g2 perm rc obj    ok    n= 747 mean 2.52 max 4 out-of-window 0.000  hist {2: 395, 3: 319, 4: 33}
+  g2 perm with-noun viol  n=  46 mean 3.35 max 4 out-of-window 0.000  hist {3: 30, 4: 16}
+  g2 perm with-noun ok    n=1012 mean 3.26 max 4 out-of-window 0.000  hist {3: 745, 4: 267}
+  g2 perm at-noun   viol  n= 114 mean 6.18 max 11 out-of-window 0.711  hist {3: 5, 4: 3, 5: 25, 6: 47, 7: 18, 8: 6, 9: 6, 10: 2, 11: 2}
+  g2 perm at-noun   ok    n=1429 mean 5.89 max 11 out-of-window 0.652  hist {3: 129, 4: 79, 5: 290, 6: 544, 7: 236, 8: 60, 9: 55, 10: 30, 11: 6}
+
+== H-a: typed share (word in a frame class of size >= 2).  violating object noun / verb vs non-violating (main objects of parsed sentences)
+  g1 fc main-obj viol  n=1529  typed: object noun 0.933  verb 0.469  subject noun 0.999
+  g1 fc main-obj ok    n=5859  typed: object noun 0.944  verb 0.547  subject noun 0.998
+  g1 perm main-obj viol  n=2006  typed: object noun 0.766  verb 0.700  subject noun 0.753
+  g1 perm main-obj ok    n=5245  typed: object noun 0.756  verb 0.715  subject noun 0.758
+  g2 fc main-obj viol  n= 869  typed: object noun 0.719  verb 0.109  subject noun 0.908
+  g2 fc main-obj ok    n=4355  typed: object noun 0.535  verb 0.078  subject noun 0.869
+  g2 perm main-obj viol  n= 974  typed: object noun 0.523  verb 0.452  subject noun 0.523
+  g2 perm main-obj ok    n=4477  typed: object noun 0.497  verb 0.471  subject noun 0.497
+  vocabulary level (pooled over seeds): share of types typed, by role; token coverage; classes
+   g1 token coverage 0.853 classes 13.2 largest 37.3 {'n': '441/478', 'v': '133/288', 'adj': '68/84', 'det': '18/18', 'prep': '0/12'}
+   g2 token coverage 0.597 classes 13.3 largest 13.8 {'n': '281/480', 'v': '59/288', 'adj': '27/84', 'det': '18/18', 'prep': '0/12'}
+
+== H-c: class composition by semtype (nouns only), per grammar, pooled over seeds; and violating main objects under FC
+  g1 seed 641 noun classes: {'dog': [('animal', 16), ('person', 16)], 'house': [('place', 10)], 'lemon': [('food', 14), ('object', 1)], 'hat': [('object', 9)], 'balls': [('object', 2)], 'houses': [('place', 3)]}
+  g1 typed-noun purity (largest semtype share) 0.553; classes mixing semtypes (noun classes, pooled): {('animal', 'person'): 6, ('food', 'object', 'place'): 4, ('food', 'object'): 2, ('object', 'place'): 1}
+  g2 seed 641 noun classes: {'farmer': [('animal', 6), ('person', 7)], 'cup': [('object', 6)], 'apple': [('food', 7)], 'apples': [('food', 5)], 'cats': [('animal', 4), ('person', 6)], 'balls': [('object', 4)], 'keys': [('object', 2)], 'forests': [('place', 2)]}
+  g2 typed-noun purity (largest semtype share) 0.730; classes mixing semtypes (noun classes, pooled): {('animal', 'person'): 13, ('food', 'object'): 2, ('food', 'object', 'place'): 1}
+  g1 fc violating main objects n=1529: {'noun typed': 1427, 'class mates all disallowed type': 722, 'class has same-semtype mate': 1420, 'class has an allowed-type mate': 705, 'noun untyped': 102}
+     top (violating noun type, mate types in its class): [(('object', ('food', 'object', 'place')), 198), (('food', ('food', 'object', 'place')), 178), (('place', ('food', 'object', 'place')), 142), (('person', ('animal', 'person')), 87), (('animal', ('animal', 'person')), 63), (('food', ('food', 'object')), 28)]
+  g2 fc violating main objects n=869: {'noun untyped': 244, 'noun typed': 625, 'class mates all disallowed type': 535, 'class has same-semtype mate': 620, 'class has an allowed-type mate': 90}
+     top (violating noun type, mate types in its class): [(('animal', ('animal', 'person')), 21), (('object', ('food', 'object')), 20), (('person', ('animal', 'person')), 14), (('food', ('food', 'object', 'place')), 14), (('food', ('food', 'object')), 10), (('object', ('food', 'object', 'place')), 9)]
+
+== other: verb classes (FC fval of verbs), and share of violating objects whose verb is the one the noun type is a stranger to
+   g1 main-obj by verb frame (vt/vpp): {('ok', 'vt'): 3301, ('ok', 'vpp'): 2558, ('viol', 'vt'): 1523, ('viol', 'vpp'): 6}
+   g2 main-obj by verb frame (vt/vpp): {('viol', 'vt'): 848, ('ok', 'vpp'): 1987, ('ok', 'vt'): 2368, ('viol', 'vpp'): 21}
+
+== frame statistics on the training stream (n=1000, 6 seeds, pooled): share of word occurrences whose whole-sentence frame is shared by >= 2 distinct filler types, mean sentence length
+   g1 mean len 5.30 {'n': '0.197', 'v': '0.123', 'adj': '0.055'}
+   g2 mean len 7.86 {'n': '0.044', 'v': '0.029', 'adj': '0.009'}
+
+== offline test of the local-frame alternative: classes from frames with k words each side (k=None whole sentence = R22 as run), link threshold m; 6 seeds mean
+   columns: share of noun / verb TYPES typed; noun-class purity vs semtype (largest-semtype share); V-measure vs semtype over typed nouns+verbs (hom, com, v); noun classes mixing person+animal / food+object+place counted as mixed
+  g1 k=None m=1  nouns typed 0.92 verbs typed 0.46 noun purity 0.56  V-meas(hom 0.68 com 0.86 v 0.76)
+  g1 k=2 m=1  nouns typed 1.00 verbs typed 0.69 noun purity 0.20  V-meas(hom 0.42 com 0.81 v 0.56)
+  g1 k=2 m=2  nouns typed 0.98 verbs typed 0.41 noun purity 0.20  V-meas(hom 0.34 com 0.82 v 0.48)
+  g1 k=2 m=3  nouns typed 0.92 verbs typed 0.32 noun purity 0.35  V-meas(hom 0.45 com 0.80 v 0.56)
+  g1 k=1 m=3  nouns typed 0.94 verbs typed 0.91 noun purity 0.21  V-meas(hom 0.40 com 0.75 v 0.52)
+  g1 k=1 m=5  nouns typed 0.69 verbs typed 0.85 noun purity 0.59  V-meas(hom 0.60 com 0.72 v 0.65)
+  g1 k=3 m=2  nouns typed 0.89 verbs typed 0.24 noun purity 0.72  V-meas(hom 0.77 com 0.86 v 0.81)
+  g2 k=None m=1  nouns typed 0.59 verbs typed 0.20 noun purity 0.73  V-meas(hom 0.75 com 0.70 v 0.72)
+  g2 k=2 m=1  nouns typed 1.00 verbs typed 0.80 noun purity 0.20  V-meas(hom 0.41 com 0.92 v 0.57)
+  g2 k=2 m=2  nouns typed 0.97 verbs typed 0.44 noun purity 0.21  V-meas(hom 0.35 com 0.90 v 0.50)
+  g2 k=2 m=3  nouns typed 0.90 verbs typed 0.24 noun purity 0.22  V-meas(hom 0.26 com 0.93 v 0.40)
+  g2 k=1 m=3  nouns typed 0.99 verbs typed 0.97 noun purity 0.20  V-meas(hom 0.40 com 0.93 v 0.55)
+  g2 k=1 m=5  nouns typed 0.89 verbs typed 0.86 noun purity 0.22  V-meas(hom 0.39 com 0.90 v 0.55)
+  g2 k=3 m=2  nouns typed 0.69 verbs typed 0.14 noun purity 0.73  V-meas(hom 0.72 com 0.79 v 0.75)
+
+== FC: P(main-object violation | main object) by whether the verb type / object noun type is in a class
+   g1 fc {'verb typed=False noun typed=False': '0.327 (n=205)', 'verb typed=False noun typed=True': '0.229 (n=3260)', 'verb typed=True noun typed=False': '0.157 (n=223)', 'verb typed=True noun typed=True': '0.184 (n=3700)'}
+   g1 perm {'verb typed=False noun typed=False': '0.247 (n=493)', 'verb typed=False noun typed=True': '0.299 (n=1601)', 'verb typed=True noun typed=False': '0.276 (n=1258)', 'verb typed=True noun typed=True': '0.271 (n=3899)'}
+   g2 fc {'verb typed=False noun typed=False': '0.102 (n=2123)', 'verb typed=False noun typed=True': '0.209 (n=2666)', 'verb typed=True noun typed=False': '0.193 (n=145)', 'verb typed=True noun typed=True': '0.231 (n=290)'}
+   g2 perm {'verb typed=False noun typed=False': '0.188 (n=1433)', 'verb typed=False noun typed=True': '0.180 (n=1470)', 'verb typed=True noun typed=False': '0.153 (n=1284)', 'verb typed=True noun typed=True': '0.193 (n=1264)'}

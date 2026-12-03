@@ -2346,3 +2346,176 @@ Nothing below has been implemented or run. Gold TAG / judge / semtype only score
 - The learner-level partition equals D1's word_classes in all 24 checked cells (m=1/2).
 - Orchestrator note, written before the test: the g2 dev gain is small and seed-variable, so C1 at g2 n=1000 is at risk; g1 shows the
   clearer dev gain. This is recorded so a later failure is not read as a surprise.
+
+## R22 result (orchestrator, 2026-12-03 01:43; aggregation r240/r22_summary.txt, .json)
+The aggregation ran through experiments/v3/diag/r240_r22_agg_b.py, an orchestrator copy of r240_r22_agg.py that only makes the C5
+category means skip seeds whose value is None; the original crashed there. The R20-FC and 5-gram g2 n=1000 arms were still running,
+and they are report-only.
+
+| Criterion | Cell | Value | Verdict |
+|---|---|---|---|
+| C1, sem share FC - BASE | g2 n=1000 | +.006 +-.013 (BASE .781) | FAIL |
+| C1, sem share FC - BASE | g1 n=1000 | +.083 +-.022 (BASE .722) | PASS |
+| C1s, structure-standardised | g2 / g1 | +.011 / +.077 | PASS |
+| C2, syn share FC - BASE | all four cells | worst g2 n=1000 -.023 | PASS |
+| C3, no copying | all cells | distinct ratio .99-1.02; edit-distance share holds | PASS |
+| C4, FC - X-perm | g2 / g1 | +.019 +-.017 / +.069 +-.026 | PASS |
+
+=> R22 FAILS as registered (C1 at g2). No Opus review is due.
+
+Orchestrator spot-checks:
+1. Per-seed C1 differences recomputed from the summary JSON agree: g1 .111/.085/.085/.054/.065/.096, g2 .023/.016/.011/-.004/-.006/-.003.
+2. Independent recount from the raw dump for g1 s641 n=1000 (judge re-run): BASE .706, FC .818, diff .112 (summary .111).
+
+C5 highlights (report-only):
+- On g1 the gain comes from object violations, which fall .268 -> .190 per distinct new sentence. On g2 object violations barely move
+  (.107 -> .102).
+- V(sem) of the typed classes is .765 for g1 and .755 for g2, against X-perm .335 / .470.
+- The mechanism share (same-semtype filler mass at the parent) rises by +.077 on g1 and +.068 on g2. The representation therefore
+  changes similarly on both grammars, but generation on g2 does not benefit.
+- R20-FC (hierarchical generator on the FC learner), g1 n=1000: sem per distinct new .826 vs FC word generator .781 vs BASE .696.
+  The g2 cell is pending.
+
+## R22 diagnosis (Sonnet, offline; r240/r22/diag.txt, experiments/v3/diag/r240_r22_diag.py) + orchestrator reading
+- Whole-sentence frames rarely recur on g2. Mean training length is 7.9 vs 5.3 on g1. The share of noun occurrences whose frame has
+  >= 2 filler types is .044 on g2 vs .197 on g1; for verbs it is .029 vs .123.
+- Hence on g2 only 20% of verb types get a class (g1 46%), and the verb of a violating main object is typed .11 of the time (g1 .47).
+- Rejected: the verb lying outside the read window (main objects are always within 4 tokens), and class confusion (g2 noun purity .73).
+- Violations are main-clause objects on seen structures. On g2 FC equals scrambled classes for typed-noun/untyped-verb cases.
+- Reading: the representation fails on g2 because the frame is the whole raw sentence, so any variation anywhere in a long sentence
+  breaks the match. The principled fix stays inside Harris/Clark distributional learning: compare frames AFTER rewriting the other
+  words into their current classes (class-level frames, bootstrapped online). Frames then recur across long sentences, and verbs are
+  classed by the classes of their arguments, i.e. by selection. This is the bootstrapping step D1 already defined, not a new
+  mechanism, and it makes the units concepts rather than raw tokens, which is the goal's direction.
+
+## R23 D2 registration (corpus-only check of class-level frames; before any code or run; orchestrator, 2026-12-03)
+- Statistic (same as R22's raw-frame union-find; seen online, one pass, in sentence order): for each sentence, every hole i forms
+  the frame (c(s[:i]), c(s[i+1:])). Here c(w) is the current class id of w (the word itself if unclassed), read BEFORE this
+  sentence's links are added. Then link[w,u] += 1 for every other filler u of that frame seen earlier, and link >= m joins the
+  classes. Variants: m in {1,2}. Also report raw frames (= R22) as the reference.
+- Data: training sentences of dev seeds 13/17/19, g1 and g2, n = 125 and 1000. Gold TAG / semtype / the grammar's verb selection
+  frames are used ONLY to score.
+- Scores: typed share of verb types and of noun types; noun purity vs semtype; verb purity vs the grammar's verb selection kind (the
+  (subject type, object type) restriction read from r234_grammar2 / r230_grammar); syncat purity of every class (no class mixing
+  parts of speech); largest class size.
+- GATES at g2 n=1000 (mean over the 3 seeds, for the best m; this choice is reported): verb typed share >= .50; verb selection purity
+  >= .70; noun semtype purity >= .70; syncat purity >= .95. g1 n=1000 must not get worse than R22's raw frames on noun purity by
+  more than .05.
+- Pass -> register R23 (learner mode with class-level frames, same arms/criteria/protocol as R22 on NEW test seeds) before building
+  it. Fail -> report, no learner built.
+
+## R23 D2 result (Sonnet, 2026-12-03; experiments/v3/diag/r240_r23d2.py; r240/r23/d2.txt, d2.json; dev seeds 13/17/19, means)
+Definitions chosen before scoring (full text at the head of d2.txt): typed = class of >= 2 word types; verb selection kind = G1.semtype(verb)
+= (subject types, object types); syncat = G1.syncat (includes number, verb frame/prep; g2 with/at/that = own category); purity pooled
+largest-share; stored frame keys are not rewritten when classes merge; best m = most gates passed, ties -> smaller m.
+g2 n=1000 (class-level / raw):
+| m | verb typed (>=.50) | verb selection purity (>=.70) | noun semtype purity (>=.70) | syncat purity (>=.95) | largest class |
+|---|---|---|---|---|---|
+| 1 class | .701 PASS | .443 FAIL | .427 FAIL | .658 FAIL | 49.7 |
+| 2 class | .111 FAIL | .556 FAIL | .791 PASS | .919 FAIL | 8.0 |
+| 1 raw (R22) | .188 | .515 | .729 | .897 | 20.0 |
+| 2 raw | .132 | .579 | .815 | .926 | 6.7 |
+g1 n=1000 noun purity: class m=1 .402 vs raw m=1 .536 (guard needs >= .486) FAIL; class m=2 .714 vs raw m=2 .740.
+Best m = 1 (1 of 4 g2 gates). Part-of-speech (G.TAG) purity is 1.000 in every cell; the syncat failures are sg/pl merges and
+verb-frame mixes, the semtype failures are noun types merging.
+Reading: class-level frames raise coverage at m=1 (verb typed .19 -> .70, noun typed .61 -> .84) but by transitive closure the largest
+class grows to ~50 types (g2 seed 13: 52 nouns spanning person/object/animal/food; 13 transitive verbs of mixed selection) and purity falls.
+At m=2 coverage does not improve (verb typed .11), so no m passes the gates.
+VERDICT: FAIL. No learner built; R23 is not registered.
+
+## R23 D3 registration (corpus-only check of graded frame clustering; before any code or run)
+Design: r240/R23_D3_PROPOSAL.md (Opus, 2026-12-03). Nothing below has been implemented or run. Planned code
+experiments/v3/diag/r240_r23d3.py; outputs r240/r23/d3.txt, d3.json. No learner and no generation. Gold TAG, semtype, syncat and
+the grammar's verb selection are used ONLY to score; the clustering sees raw tokens only.
+
+Why: D2 showed that hard transitive linking trades coverage for purity (m=1: verb typed .70, noun purity .43; m=2: verb typed .11).
+D3 keeps the frame evidence and replaces the hard link with graded similarity. A merge needs category utility, not one shared frame.
+
+Statistic (online, one pass, sentence order). Each word type is ONE instance (weight 1) in a separate type tree:
+- Tree: Python IncrementalCobwebTree from src/trellis2/incremental_cobweb.py; Fisher CU; merge/split on; exact_alone=True;
+  partial=False; seed = data seed.
+- Attributes: L1 L2 L3 R1 R2 R3, the tokens at offsets -1..-3 and +1..+3. Past the sentence edge the value is "<s>" or "</s>".
+  Each value is the type's normalised bag (distribution) over all its occurrences so far.
+- Memory: per type and offset, a Counter of RAW neighbour tokens, never rewritten. A description is rendered from it: raw values
+  as they are, or class-level values with neighbour u written as c(u).
+- c(u): the id of the read-out node of u, or u itself if u is unclassed or not yet in the tree.
+- Read-out on the path root..leaf(w), root excluded:
+  - basic cut: the node maximising P(C|root)·[EC(C) - EC(root)], EC = the tree's ec(); ties go to the shallower node.
+  - deep cut: the deepest node holding >= 2 types.
+  - A chosen node holding 1 type means w is unclassed.
+- Per sentence s:
+  1. Read c(.) once from the current tree and freeze it for s.
+  2. Add s's raw neighbours to memory.
+  3. Each distinct type of s: unfit the old description (if present), then ifit the new one.
+  4. Then at most r = 8 other types, least recently described first (round-robin), get the same unfit/ifit with the current c(.).
+     Skip one whose description is unchanged; this counts toward r.
+- Final partition: each type -> its read-out node (the type itself if unclassed), read once after the last sentence. There is no
+  extra pass.
+
+Variants (exactly 3; all else fixed; k = 3, r = 8):
+- S1 = raw values + basic cut. Removes bootstrapping (the Redington-style reference).
+- S2 = class-level values + basic cut. The proposal.
+- S3 = class-level values + deep cut. Removes the basic-level read-out.
+D2's hard union-find rows (raw/class, m = 1/2) are the removal control for graded clustering. They are copied from d2.txt, not re-run.
+
+Data: training sentences of dev seeds 13/17/19, g1 and g2, n = 125 and 1000 (the first n of the stream, loaded as in r240_r23d2.load).
+
+Scores: r240_r23d2.score() is imported UNCHANGED. The definitions are as written at the top of r240/r23/d2.txt:
+- typed = class of >= 2 word types;
+- noun semtype purity and verb selection purity = pooled largest share over typed nouns/verbs;
+- verb selection kind = G1.semtype(verb);
+- syncat purity = G1.syncat over all words in classes of >= 2 types (g2 function words ('f', w));
+- also POS purity, largest class, number of classes.
+Report-only additions: mean and median types per typed class; tree depth; ifit count; wall time.
+
+GATES at g2 n=1000 (mean over the 3 dev seeds, for the best setting):
+- verb typed share >= .50;
+- verb selection purity >= .70;
+- noun semtype purity >= .70;
+- syncat purity >= .95.
+g1 guard: g1 n=1000 noun semtype purity must be >= R22 raw-frame m=1 noun purity (.536, d2.txt) - .05 = .486.
+
+Best setting = the one passing the most g2 gates. Ties go to the earlier setting in the order S1, S2, S3. The choice is reported.
+n = 125 is report-only.
+
+Tests before scoring (same job):
+(a) Import audit: no TAG, gold, judge or grammar inside the clustering function.
+(b) Tree invariants (check_invariants) after every 100 sentences on g2 seed 13, n=1000, S2.
+(c) Each type is in the tree exactly once at the end.
+
+Rule:
+- PASS (all four g2 gates and the g1 guard, for the best setting): register the R23 learner test in this file BEFORE building it.
+  - It uses R22's protocol: arms FC / BASE / X-perm and the report-only arms; C1-C5 as registered for R22.
+  - It uses NEW test seeds, searched and stated at that registration.
+  - The class read-out becomes the cc facet f:<node>; R22's r = 8 re-key applies.
+- FAIL: report it here and stop this line; no learner is built.
+  - A stop here leaves the CogSci 2027 semantic-consistency claim resting on g1 only: R22 C1 +.083 on g1, +.006 on g2.
+  - The paper must then state that g2 failed.
+
+Cost: one CPU array job (36 runs) on overcap with explicit -p/-A, --exclude=sky1, 8G; about 2-3 CPU-h; aggregation on a compute node.
+Risks (from the proposal):
+- the basic cut may land on part of speech (full coverage, low purity);
+- the deep cut may give pairs (purity trivially high; class sizes are reported alongside);
+- order effects;
+- the semtype signal sits in low-share attributes (L2/L3, R1/R2), so CU may never split on it.
+Prior art: Redington et al. 1998; Finch & Chater 1992; Schütze 1993; Clark 2000/2003; Brown et al. 1992; Mintz 2003; Kiss 1973;
+Cartwright & Brent 1997; Fisher 1987; Gluck & Corter 1985. Only the combination inside TRELLIS is new.
+
+## R23 D3 result (Sonnet, 2026-12-03; experiments/v3/diag/r240_r23d3.py; r240/r23/d3.txt, d3.json; dev seeds 13/17/19, means)
+Implemented as registered: IncrementalCobwebTree (src/trellis2/incremental_cobweb.py; Fisher CU, merge/split on, exact_alone=True, partial=False, seed = data seed),
+one weight-1 instance per word type, attributes L1-L3/R1-R3 as normalised bags over raw-neighbour Counters, frozen c(.) per sentence, unfit+ifit of the
+sentence's types, then r=8 round-robin refreshes (unchanged descriptions skipped but counted; the refresh set reads c(.) from the tree after step 3).
+Basic cut = argmax P(C)[EC(C)-EC(root)] on root-excluded path, ties shallower; deep cut = deepest node with >= 2 types; 1-type node = unclassed. score() imported
+unchanged from r240_r23d2. Tests (a) import audit, (b) check_invariants every 100 sentences (g2 seed 13 n=1000 S2) and (c) one leaf slot per type: all passed.
+g2 n=1000 (D2 hard union-find rows copied from d2.json):
+| setting | verb typed (>=.50) | verb sel. purity (>=.70) | noun semtype purity (>=.70) | syncat purity (>=.95) | largest class | mean typed class size |
+|---|---|---|---|---|---|---|
+| S1 raw+basic | 1.000 PASS | .375 FAIL | .517 FAIL | .389 FAIL | 65.0 | 30.8 |
+| S2 class+basic | 1.000 PASS | .389 FAIL | .425 FAIL | .407 FAIL | 51.3 | 28.3 |
+| S3 class+deep | .889 PASS | .619 FAIL | .844 PASS | .688 FAIL | 4.3 | 2.5 |
+| D2 raw m=1 / m=2 | .188 / .132 | .515 / .579 | .729 / .815 | .897 / .926 | 20.0 / 6.7 | |
+| D2 class m=1 / m=2 | .701 / .111 | .443 / .556 | .427 / .791 | .658 / .919 | 49.7 / 8.0 | |
+g1 n=1000 guard (noun purity, threshold .486): S1 .517, S2 .575, S3 .864 (best S3: PASS).
+Best setting = S3 (2 of 4 g2 gates). Reading: the basic cut lands on coarse nodes (5 classes of ~30-65 types, POS purity ~.78: mixes nouns, verbs, function words), as risk 1 predicted; class-level values (S2)
+did not help over raw (S1). The deep cut gives pairs/triples (median size 2, largest ~4), coverage .89 but verb selection .62 and syncat .69 (singular/plural and verb-frame mixes), as risk 2 predicted.
+VERDICT: FAIL (best setting S3: verb typed, noun purity pass; verb selection purity .619 < .70, syncat purity .688 < .95). Stop this line; no learner is built.
