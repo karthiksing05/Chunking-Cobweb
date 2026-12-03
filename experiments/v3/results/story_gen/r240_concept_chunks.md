@@ -2761,3 +2761,49 @@ recombines only within the structures its rules were built from: a rule's parts 
 training structures. Strong generation needs a part to take material it has not been seen with (e.g. an NP part taking NP+with or NP+RC where only
 plain NPs appeared in that position); that is a rule-level / concept-level generalization R20 does not perform. This supersedes the R20 diagnosis and
 R25 readings as the account of the g2 failure. Next direction is the USER's call.
+
+## USER (2026-12-03): "The rule slot stuff should be well-defined by the representations, no?" / "Confused as to why we have to do more mechanisms"
+Orchestrator answer: agreed; R26 (union-find kinds) is an added mechanism and is NOT pursued. The representation-native question is whether some
+LEVEL of the existing trees gives the right slots. On learner memory coarse levels were tried (R5 k_c grid, R6 k_K grid) and failed because the
+units are left-edge fragments; on GOLD-unit memory only the finest level (k=2) was ever run (R24 Stage 0, R25c). USER: "Let's try a coarse level check".
+
+## R27 registration: coarse levels of the existing trees on gold-unit memory (orchestrator, 2026-12-03; diagnostic; before any code or run)
+No new mechanism: R20 unchanged; slot names are read at coarser levels via the existing count-naming threshold (a part's name = the first node on
+its leaf->root path whose committed subtree holds >= k distinct fillers; r240_cgen7.Gram7 k, r240_cgen8.Gram8 k_c).
+Memory: Trellis3R233(force="gold") (as R24 Stage 0). Levels: content naming k in {8, 32, 128, 512} (B=16 lc=0); context naming k_c in {8, 32, 128}
+with content k=2 (B=4 lc=0). References already measured at k=2: content 0.0, context 0.33 (Stage 0). Dev seeds 13/17/19, g2 n=1000, 1,600 attempts.
+Each level runs oracle off (primary) and with the R25c grammar-prefix word oracle (secondary: does the slot level let rules propose new structures?).
+Measures per seed: new-structure syntactically consistent distinct sentences (R20 amended H1 count), new-structure sentences any judge, distinct new
+TAG patterns, syn share, judge details.
+Reading rule (fixed now): REPRESENTATION DEFINES SLOTS (given phrase units) iff some level, oracle off, reaches mean >= 3.33 new-structure
+syntactically consistent sentences per seed with syn share >= .71 (word generator g2 n=1000 dev .743 - .03). Then g2 is a units problem (getting the
+learner to store phrases). Otherwise, if with the oracle no level proposes >= 10 new TAG patterns per seed, the trees do not organise phrases by role
+at any level and g2 syntax moves to the NeurIPS diffusion + token-splitter design. Mixed outcomes are reported as such. All levels are reported (no
+selection beyond the rule); a positive is a dev-seed ceiling and would need a held-out confirmation before any claim.
+
+## R27 result (2026-12-03; registered rule applied by r240_r27_agg.py, all 42 jobs complete, no errors)
+
+Summary: r240/r27/summary.txt / .json. Dev seeds 13/17/19, g2 n=1000, gold-unit memory (diagnostic only), R20 unchanged.
+New-structure syntactically consistent sentences per seed (mean), oracle off / R25c prefix oracle on; syn share oracle off:
+| level | ns syn-consistent o0 | o1 | new TAG patterns o0 / o1 | syn share o0 |
+| content k8 | 0.33 | 0.33 | 38.3 / 0.3 | .735 |
+| content k32 | 6.33 | 9.00 | 77.3 / 11.7 | .608 |
+| content k128 | 74.3 | 112.0 | 250.0 / 35.3 | .456 |
+| content k512 | 67.3 | 105.0 | 218.0 / 33.7 | .458 |
+| context k8 | 0.33 | 1.00 | 37.7 / 1.0 | .590 |
+| context k32 | 1.67 | 2.67 | 56.7 / 3.0 | .517 |
+| context k128 | 10.7 | 14.3 | 93.7 / 11.7 | .556 |
+(k=2 refs from R24 Stage 0: content 0.00, context 0.33.)
+RULE: no oracle-off level reaches >= 3.33 with syn share >= .71 (the only level with share >= .71, content k8, writes 0.33). Oracle-on levels with
+>= 10 new TAG patterns per seed: content k32/k128/k512, context k128. -> MIXED (registered wording: "some level proposes new structures with perfect
+words but not with the learner's word slots").
+Orchestrator verification (logs/r27_spot.py, compute node): independent re-judge of contentk128o0, contentk8o0, contextk128o0 on seeds 13 and 19
+reproduces ns_ok exactly (84/63, 0/0, 10/5); every sentence distinct, none in training, labels agree 100%. The k override took effect: content k8
+vs Stage 0 k=2 sentence sets overlap 202/1130 (s13), 148/992 (s19).
+Non detail at coarse levels: 'trailing' dominates (content k128 o0: 1,295 of ~2,100 non over 3 seeds), then 'verb' (552). With the oracle, trailing
+remains (480) -> the coarse slot admits phrases that end the sentence wrongly, not only wrong words.
+Reading (post hoc, labelled): the learner's own trees DO hold role-level slots, but at coarse levels (content k >= 32): with one global level the
+new-structure count rises from 0 to ~70 per seed while syn share falls from .74 to .46. New-structure precision (ns syn-consistent / ns any) at
+content k128 o0 is 74/693 = .107; word generator (test seeds, learner units, NOT paired) 13.3/205 = .065. R25c's "rule level only recombines
+training structures" holds at k=2 only; it does not hold for the representation as a whole. The open problem is which level each slot is read at,
+not whether the trees contain the slots. Not a pass of anything: dev seeds, gold units, one global k.

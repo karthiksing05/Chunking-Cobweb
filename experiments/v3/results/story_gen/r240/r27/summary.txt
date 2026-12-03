@@ -1,0 +1,36 @@
+R27: R20 on gold-unit memory, slot names at coarser levels; g2 n=1000, dev seeds 13/17/19
+refs at k=2 (R24 Stage 0, oracle off): content 0.00, context 0.33 new-structure syn-consistent per seed
+
+contentk8o0    seeds 3 | ns syn-consistent [0, 1, 0] mean 0.33 | ns any [165, 249, 168] | new patterns [36, 38, 41] mean 38.3 | syn share 0.735 | distinct new 1115
+               non detail {'verb': 405, 'object NP': 165, 'subject NP': 92, 'trailing': 79} | examples ['the girl with the apple goes to a big house at the school']
+contentk8o1    seeds 3 | ns syn-consistent [0, 1, 0] mean 0.33 | ns any [0, 2, 0] | new patterns [0, 1, 0] mean 0.3 | syn share 0.879 | distinct new 1031
+               non detail {'object NP': 214, 'agreement': 76, 'subject NP': 63, 'rc agreement': 12} | examples ['a old woman that chases the horse sleeps']
+contentk32o0   seeds 3 | ns syn-consistent [3, 11, 5] mean 6.33 | ns any [358, 335, 547] | new patterns [73, 72, 87] mean 77.3 | syn share 0.608 | distinct new 1310
+               non detail {'verb': 787, 'trailing': 286, 'object NP': 143, 'agreement': 85} | examples ['a teacher with the small cake visits the quiet school with the small ball', 'the farmer that chases the cow works in the small farm at some lemons', 'the farmer that feeds the old bird buys some farms at the garden']
+contentk32o1   seeds 3 | ns syn-consistent [9, 13, 5] mean 9.00 | ns any [13, 19, 11] | new patterns [10, 14, 11] mean 11.7 | syn share 0.871 | distinct new 1161
+               non detail {'object NP': 170, 'agreement': 120, 'rc agreement': 40, 'subject NP': 39} | examples ['a bird that chases some birds goes to the old forest with the bird', 'a dog that carries the red cookies cooks some lemons at a house', 'a man that feeds a cow cleans the gardens at the tall schools']
+contentk128o0  seeds 3 | ns syn-consistent [84, 76, 63] mean 74.33 | ns any [679, 645, 755] | new patterns [262, 206, 282] mean 250.0 | syn share 0.456 | distinct new 1402
+               non detail {'trailing': 1295, 'verb': 552, 'object NP': 109, 'agreement': 104} | examples ['a big boy cooks some pears with the red lemon at the small farm', 'a big dog with the old bird goes to some houses with some apples', 'a cat that chases some birds goes to the old market with the hat']
+contentk128o1  seeds 3 | ns syn-consistent [132, 111, 93] mean 112.00 | ns any [242, 216, 198] | new patterns [36, 37, 33] mean 35.3 | syn share 0.739 | distinct new 1207
+               non detail {'trailing': 480, 'agreement': 150, 'object NP': 112, 'rc agreement': 78} | examples ['a cat that chases some birds goes to the garden at the tall schools', 'a cat that chases the birds goes to the market at the tall houses', 'a cat that chases the birds goes to the quiet market at the apple']
+contentk512o0  seeds 3 | ns syn-consistent [74, 72, 56] mean 67.33 | ns any [695, 641, 702] | new patterns [233, 198, 223] mean 218.0 | syn share 0.458 | distinct new 1440
+               non detail {'trailing': 1302, 'verb': 558, 'agreement': 118, 'object NP': 112} | examples ['a baker that lives in the gardens bakes a pear at a quiet park', 'a cat that chases some birds goes to the garden at the big markets', 'a cat that chases some birds goes to the quiet market at the house']
+contentk512o1  seeds 3 | ns syn-consistent [109, 109, 97] mean 105.00 | ns any [255, 200, 249] | new patterns [35, 35, 31] mean 33.7 | syn share 0.716 | distinct new 1298
+               non detail {'trailing': 665, 'object NP': 141, 'agreement': 132, 'rc agreement': 54} | examples ['a bird that chases the apple walks to the quiet houses at the market', 'a cow with some red books returns to a garden with the hats', 'a dog returns to a house with a pie at some tall markets']
+contextk8o0    seeds 3 | ns syn-consistent [0, 1, 0] mean 0.33 | ns any [289, 405, 410] | new patterns [34, 38, 41] mean 37.7 | syn share 0.590 | distinct new 1168
+               non detail {'verb': 818, 'subject NP': 142, 'object NP': 119, 'agreement': 112} | examples ['a teacher that smiles visits a apple with the dog at some quiet farms']
+contextk8o1    seeds 3 | ns syn-consistent [0, 2, 1] mean 1.00 | ns any [0, 2, 1] | new patterns [0, 2, 1] mean 1.0 | syn share 0.866 | distinct new 1018
+               non detail {'object NP': 149, 'agreement': 121, 'subject NP': 83, 'rc agreement': 26} | examples ['a teacher that smiles visits a apple with the dog at some quiet farms', 'the small girls that buy the school laugh', 'the girl bakes a apple with a old rabbit at the forest']
+contextk32o0   seeds 3 | ns syn-consistent [3, 1, 1] mean 1.67 | ns any [504, 479, 530] | new patterns [56, 47, 67] mean 56.7 | syn share 0.517 | distinct new 1258
+               non detail {'verb': 1099, 'trailing': 197, 'rc agreement': 128, 'object NP': 107} | examples ['the cat that runs walks to some big gardens with some small hats', 'the farmer that chases the cow works in the parks at the quiet market', 'the kind baker with a pie carries a cake at the quiet houses']
+contextk32o1   seeds 3 | ns syn-consistent [3, 3, 2] mean 2.67 | ns any [4, 4, 3] | new patterns [4, 3, 2] mean 3.0 | syn share 0.861 | distinct new 1107
+               non detail {'object NP': 180, 'agreement': 132, 'subject NP': 56, 'rc agreement': 48} | examples ['the big girl feeds the dog with the ripe pear at the tall house', 'the cat that runs walks to some big gardens with some small hats', 'the dogs go to the gardens with the apple at some balls']
+contextk128o0  seeds 3 | ns syn-consistent [10, 17, 5] mean 10.67 | ns any [433, 476, 537] | new patterns [92, 98, 91] mean 93.7 | syn share 0.556 | distinct new 1301
+               non detail {'verb': 901, 'trailing': 368, 'object NP': 116, 'rc agreement': 96} | examples ['a farmer lives in a house with some pies at some houses', 'a farmer lives in a house with some small balls at the shop', 'a man helps the boys with the apple at a small park']
+contextk128o1  seeds 3 | ns syn-consistent [10, 29, 4] mean 14.33 | ns any [18, 37, 7] | new patterns [11, 17, 7] mean 11.7 | syn share 0.866 | distinct new 1218
+               non detail {'object NP': 148, 'agreement': 148, 'subject NP': 60, 'trailing': 55} | examples ['a farmer lives in a house with some pies at the parks', 'a small doctor that buys the boy carries the cow at some gardens', 'a small girl with the coat visits the house at a big forest']
+
+RULE: levels with oracle off reaching >= 3.33 and syn share >= .71: none
+      oracle-on levels with >= 10 new TAG patterns per seed: ['contentk32o1', 'contentk128o1', 'contentk512o1', 'contextk128o1']
+      -> MIXED: some level proposes new structures with perfect words but not with the learner's word slots
+      complete: 14 of 14 level x oracle cells
