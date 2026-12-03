@@ -2713,3 +2713,51 @@ Deviations from the registered spec: (1) the L3 follow-up (composition of the fi
   (11-40%): sub-rules whose only instance is a modifier. Both are the concepts' granularity / evidence (k=2 count naming on 1-2 instances), i.e. the
   "concepts" in "chunks made of concepts". This is the same root R8c named (word roles not separable in one window) and that R8-R12 / R21-R23 did not
   fix. Next direction is the USER's call; no new learner line started.
+
+## R25b registration: second ceiling, gold units + POS-pure word slots (orchestrator, 2026-12-03 ~07:50; diagnostic only; stated before any code or run)
+Question: if word-slot concepts were part-of-speech pure, would R20 write new g2 structures? (Tells the USER whether fixing word concepts is sufficient.)
+Oracle (diagnostic only, never a method): R20 exactly as Stage 0 (gold-unit memory, both namings, registered settings, dev seeds 13/17/19, g2 n=1000), except
+that a word slot may only be filled by words whose gold TAG equals the majority gold TAG of the training words filed under that slot concept (ties: any of the
+tied TAGs). Everything else unchanged. Also run the same filter on the CURRENT learner's memory (cfg_w5, Trellis3R233 force off) to separate the two ceilings.
+Measure: R20 amended H1 count (g2 n=1000 new-structure syntactically consistent distinct sentences) per seed, syn share, judge-detail histogram.
+Reading rule (fixed now): if the gold-units + POS-pure count >= 3.0 + Stage 0's (0.33) on the better naming, fixing word concepts (with units) is worth a
+learner line; if not, R20's generation procedure itself is the blocker. Same comparison for the current-learner + POS-pure arm vs R20 dev (1.0 / 0.0).
+
+ERRATUM (orchestrator, 2026-12-03 06:50 by `date`): the clock times in the headers "R24 orchestrator verification" (~07:00), "R25 diagnosis registration"
+(~07:05), "R25 orchestrator verification" (~07:45) and "R25b registration" (~07:50) were estimates and are wrong; all were written before 06:50. Order of
+the sections is correct (R25b registered before any R25b code; R25b jobs 4900123-29 started ~06:43).
+
+## R25b result (orchestrator, 2026-12-03 07:35; r240/r25b/summary.txt/.json; jobs 4900123-29; driver experiments/v3/diag/r240_r25b.py, agg r240_r25b_agg.py)
+Reproduction: gold memory, oracle off, seed 13 == Stage 0 dump for both namings (sentences, labels, counts, judge details, derivations identical).
+Amended H1 count per seed 13/17/19: gold+oracle content 0/0/0, context 0/1/0 (0.33); current learner+oracle content 1/1/1 (1.00), context 0/0/0.
+Registered rule: both BELOW the bar (3.33; 4.00).
+ORACLE INVALID for its question (orchestrator check, run on a compute node): verb errors remain (gold+oracle: content 38/50/62, context 115/122/140)
+and 90-95% of them contain NO verb at all ("a baker with a bird"). The registered filter keeps a slot concept's MAJORITY gold TAG; for the mixed concepts
+R25 found (e.g. {with 5, carries 3}) the majority is IN, so it removed the verbs and kept "with". The oracle therefore did not make word slots fit their
+role, and the registered reading ("R20's generation procedure itself is the blocker") is NOT supported by this run. Reported as a failed oracle, not as
+evidence either way.
+
+## R25c registration (orchestrator, 2026-12-03 07:35; diagnostic oracle only; stated before any code or run)
+Question unchanged: with perfect word choice, does R20 write new g2 structures? Oracle: during R20's fill, a word w may fill the next position only if the
+TAG sequence of (frozen words + w) is a prefix of some g2 structure, where the structure set = TAG patterns of 200,000 g2 sample sentences
+(r234_grammar2.sample_sentence, rng seed 777, as in grammar recovery stage 1; agreement / semantics NOT enforced). Empty fills follow R20's existing
+dead-end / backtracking path. Same arms, namings, seeds and outputs as R25b (gold-unit memory and current learner, dev 13/17/19, g2 n=1000).
+Reading rule (fixed now): if gold+prefix-oracle on the better naming reaches >= 3.33 new-structure syntactically consistent sentences per seed, word choice
+is the blocker (fixing word concepts is worth a learner line); if not, R20's choice of structures (its rules) never proposes new structures, and the blocker
+is the rule level / generation procedure. Also report the new-structure count among ALL sentences regardless of judge, to show whether R20 ever proposes a
+new TAG pattern at all.
+
+## R25c result (orchestrator, 2026-12-03 ~09:00; r240/r25c/summary.txt/.json; jobs 4900327-32; driver experiments/v3/diag/r240_r25c.py, agg r240_r25c_agg.py)
+Deviation: the structure set uses rng 240001 (grammar recovery stage 1's seed), not the "777" written in the registration; the registration's intent
+("as in grammar recovery stage 1") is followed. 193 structures, 490 prefixes (= recovery's 193).
+Oracle validity: it works as intended. 'verb' errors vanish entirely in all arms (non details now agreement / object NP / subject NP only), syn share
+rises to .88-.92; 2-5% of fills are changed, 1-3% emptied.
+New-structure counts per seed 13/17/19 (syntactically consistent | any judge | distinct new TAG patterns):
+  gold content 0/0/0 | 0/0/0 | 0/0/0; gold context 0/0/0 | 1/0/0 | 1/0/0; current content 0/1/0 | 0/3/0 | 0/2/0; current context 0/2/0 | 0/3/0 | 0/2/0.
+Registered rule: BELOW for both memories -> R20's rules never propose new structures; the blocker is the rule level / generation procedure.
+Reading: with perfect word choice, R20 (leftmost-first lazy top-down expansion of the learner's own rules) writes ~0 sentences with any TAG pattern
+outside training, on gold-unit memory and on the current learner alike. Every "new structure" it wrote before was a word-choice error. So R20
+recombines only within the structures its rules were built from: a rule's parts expand to the kinds of material seen in that rule, which reproduces
+training structures. Strong generation needs a part to take material it has not been seen with (e.g. an NP part taking NP+with or NP+RC where only
+plain NPs appeared in that position); that is a rule-level / concept-level generalization R20 does not perform. This supersedes the R20 diagnosis and
+R25 readings as the account of the g2 failure. Next direction is the USER's call.

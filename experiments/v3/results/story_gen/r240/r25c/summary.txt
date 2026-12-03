@@ -1,0 +1,21 @@
+R25c: R20 + grammar-prefix word oracle, g2 n=1000, dev seeds 13/17/19
+gold content ns syn-consistent [0, 0, 0] mean 0.00 | ns all [0, 0, 0] | ns patterns [0, 0, 0] | written [1600, 1600, 1600] | distinct new [1075, 1045, 1033] | syn share [0.893, 0.899, 0.908]
+     non detail summed {'object NP': 134, 'agreement': 95, 'subject NP': 38, 'at NP': 21, 'rc agreement': 26, 'rc object NP': 2}
+     examples []
+gold context ns syn-consistent [0, 0, 0] mean 0.00 | ns all [1, 0, 0] | ns patterns [1, 0, 0] | written [1599, 1598, 1600] | distinct new [1175, 1160, 1119] | syn share [0.894, 0.897, 0.901]
+     non detail summed {'agreement': 125, 'object NP': 141, 'subject NP': 40, 'at NP': 23, 'rc agreement': 22, 'trailing': 3, 'rc object NP': 2}
+     examples []
+     oracle stats gold s13: {"structures": 193, "prefixes": 490, "fill_calls": 89565, "fill_changed": 2078, "fill_emptied": 1309}
+     oracle stats gold s17: {"structures": 193, "prefixes": 490, "fill_calls": 115463, "fill_changed": 4001, "fill_emptied": 2703}
+     oracle stats gold s19: {"structures": 193, "prefixes": 490, "fill_calls": 106649, "fill_changed": 3681, "fill_emptied": 2170}
+cur  content ns syn-consistent [0, 1, 0] mean 0.33 | ns all [0, 3, 0] | ns patterns [0, 2, 0] | written [1600, 1600, 1600] | distinct new [1237, 1208, 1167] | syn share [0.888, 0.892, 0.881]
+     non detail summed {'agreement': 182, 'object NP': 120, 'rc agreement': 43, 'subject NP': 36, 'at NP': 19, 'rc object NP': 7, 'trailing': 1}
+     examples ['some doctors that bake some apples eat the pies with a horse']
+cur  context ns syn-consistent [0, 2, 0] mean 0.67 | ns all [0, 3, 0] | ns patterns [0, 2, 0] | written [1594, 1589, 1594] | distinct new [1211, 1178, 1175] | syn share [0.908, 0.9, 0.922]
+     non detail summed {'object NP': 113, 'agreement': 148, 'rc agreement': 22, 'subject NP': 23, 'trailing': 3, 'at NP': 9, 'rc object NP': 3}
+     examples ['some sleepy girls that buy the apple laugh', 'the small girls that chase the sleepy dogs sleep']
+     oracle stats cur s13: {"structures": 193, "prefixes": 490, "fill_calls": 128540, "fill_changed": 3764, "fill_emptied": 2458}
+     oracle stats cur s17: {"structures": 193, "prefixes": 490, "fill_calls": 143582, "fill_changed": 4437, "fill_emptied": 3267}
+     oracle stats cur s19: {"structures": 193, "prefixes": 490, "fill_calls": 142464, "fill_changed": 5483, "fill_emptied": 3831}
+RULE gold: better naming content 0.00 vs bar 3.00 -> BELOW: R20's rules never propose new structures (rule level / generation procedure)
+RULE cur: better naming context 0.67 vs bar 3.00 -> BELOW: R20's rules never propose new structures (rule level / generation procedure)

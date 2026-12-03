@@ -1,0 +1,271 @@
+{
+ "gold": {
+  "content": {
+   "13": {
+    "ns_synsem": 0,
+    "syn_share": 0.8575393154486587,
+    "distinct_new": 1081,
+    "syn_consistent": 927,
+    "non_detail": {
+     "at NP": 4,
+     "agreement": 32,
+     "object NP": 40,
+     "subject NP": 17,
+     "trailing": 17,
+     "verb": 38,
+     "rc agreement": 6
+    }
+   },
+   "17": {
+    "ns_synsem": 0,
+    "syn_share": 0.8400374181478016,
+    "distinct_new": 1069,
+    "syn_consistent": 898,
+    "non_detail": {
+     "object NP": 45,
+     "trailing": 10,
+     "rc agreement": 10,
+     "agreement": 34,
+     "verb": 50,
+     "subject NP": 19,
+     "at NP": 3
+    }
+   },
+   "19": {
+    "ns_synsem": 0,
+    "syn_share": 0.8422090729783037,
+    "distinct_new": 1014,
+    "syn_consistent": 854,
+    "non_detail": {
+     "verb": 62,
+     "at NP": 9,
+     "object NP": 37,
+     "subject NP": 8,
+     "agreement": 24,
+     "rc verb": 4,
+     "rc agreement": 5,
+     "trailing": 10,
+     "rc object NP": 1
+    }
+   }
+  },
+  "context": {
+   "13": {
+    "ns_synsem": 0,
+    "syn_share": 0.8023064250411862,
+    "distinct_new": 1214,
+    "syn_consistent": 974,
+    "non_detail": {
+     "agreement": 51,
+     "verb": 115,
+     "rc object NP": 1,
+     "rc agreement": 9,
+     "object NP": 33,
+     "subject NP": 14,
+     "at NP": 4,
+     "trailing": 9,
+     "rc verb": 4
+    }
+   },
+   "17": {
+    "ns_synsem": 1,
+    "syn_share": 0.7929042904290429,
+    "distinct_new": 1212,
+    "syn_consistent": 961,
+    "non_detail": {
+     "verb": 122,
+     "object NP": 57,
+     "agreement": 33,
+     "subject NP": 20,
+     "rc agreement": 11,
+     "trailing": 8
+    }
+   },
+   "19": {
+    "ns_synsem": 0,
+    "syn_share": 0.7843463780183181,
+    "distinct_new": 1201,
+    "syn_consistent": 942,
+    "non_detail": {
+     "subject NP": 18,
+     "verb": 140,
+     "agreement": 37,
+     "object NP": 31,
+     "rc verb": 5,
+     "rc agreement": 12,
+     "rc object NP": 3,
+     "at NP": 8,
+     "trailing": 5
+    }
+   }
+  }
+ },
+ "cur": {
+  "content": {
+   "13": {
+    "ns_synsem": 1,
+    "syn_share": 0.8223684210526315,
+    "distinct_new": 1216,
+    "syn_consistent": 1000,
+    "non_detail": {
+     "at NP": 10,
+     "subject NP": 25,
+     "agreement": 41,
+     "verb": 78,
+     "object NP": 38,
+     "trailing": 14,
+     "rc agreement": 7,
+     "rc object NP": 3
+    }
+   },
+   "17": {
+    "ns_synsem": 1,
+    "syn_share": 0.8502092050209205,
+    "distinct_new": 1195,
+    "syn_consistent": 1016,
+    "non_detail": {
+     "verb": 65,
+     "subject NP": 11,
+     "rc agreement": 17,
+     "agreement": 33,
+     "object NP": 35,
+     "trailing": 13,
+     "rc object NP": 2,
+     "at NP": 3
+    }
+   },
+   "19": {
+    "ns_synsem": 1,
+    "syn_share": 0.8213660245183888,
+    "distinct_new": 1142,
+    "syn_consistent": 938,
+    "non_detail": {
+     "verb": 82,
+     "rc agreement": 16,
+     "rc object NP": 3,
+     "object NP": 27,
+     "agreement": 32,
+     "trailing": 16,
+     "at NP": 3,
+     "subject NP": 24,
+     "rc verb": 1
+    }
+   }
+  },
+  "context": {
+   "13": {
+    "ns_synsem": 0,
+    "syn_share": 0.7441130298273155,
+    "distinct_new": 1274,
+    "syn_consistent": 948,
+    "non_detail": {
+     "trailing": 18,
+     "agreement": 48,
+     "verb": 186,
+     "object NP": 45,
+     "subject NP": 13,
+     "at NP": 3,
+     "rc object NP": 1,
+     "rc agreement": 10,
+     "rc verb": 2
+    }
+   },
+   "17": {
+    "ns_synsem": 0,
+    "syn_share": 0.792063492063492,
+    "distinct_new": 1260,
+    "syn_consistent": 998,
+    "non_detail": {
+     "verb": 154,
+     "at NP": 2,
+     "agreement": 39,
+     "trailing": 16,
+     "rc agreement": 13,
+     "object NP": 31,
+     "subject NP": 7
+    }
+   },
+   "19": {
+    "ns_synsem": 0,
+    "syn_share": 0.7931893687707641,
+    "distinct_new": 1204,
+    "syn_consistent": 955,
+    "non_detail": {
+     "verb": 140,
+     "object NP": 33,
+     "trailing": 14,
+     "rc agreement": 15,
+     "agreement": 37,
+     "subject NP": 6,
+     "at NP": 2,
+     "rc object NP": 1,
+     "rc verb": 1
+    }
+   }
+  }
+ },
+ "reproduction": {
+  "content": {
+   "same_sentences_labels": true,
+   "counts": {
+    "written": [
+     1600,
+     1600
+    ],
+    "distinct_new": [
+     1100,
+     1100
+    ],
+    "syn": [
+     220,
+     220
+    ],
+    "sem": [
+     714,
+     714
+    ],
+    "non": [
+     166,
+     166
+    ],
+    "syn_consistent": [
+     934,
+     934
+    ]
+   },
+   "same_non_detail": true,
+   "same_ders": true
+  },
+  "context": {
+   "same_sentences_labels": true,
+   "counts": {
+    "written": [
+     1599,
+     1599
+    ],
+    "distinct_new": [
+     1214,
+     1214
+    ],
+    "syn": [
+     223,
+     223
+    ],
+    "sem": [
+     716,
+     716
+    ],
+    "non": [
+     275,
+     275
+    ],
+    "syn_consistent": [
+     939,
+     939
+    ]
+   },
+   "same_non_detail": true,
+   "same_ders": true
+  }
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "gold": {
+  "content": [
+   {
+    "seed": 13,
+    "ns_synsem": 0,
+    "ns_all": 0,
+    "ns_patterns": 0,
+    "written": 1600,
+    "distinct_new": 1075,
+    "syn_share": 0.8930232558139535,
+    "non_detail": {
+     "object NP": 53,
+     "agreement": 35,
+     "subject NP": 15,
+     "at NP": 5,
+     "rc agreement": 7
+    },
+    "examples": []
+   },
+   {
+    "seed": 17,
+    "ns_synsem": 0,
+    "ns_all": 0,
+    "ns_patterns": 0,
+    "written": 1600,
+    "distinct_new": 1045,
+    "syn_share": 0.8985645933014355,
+    "non_detail": {
+     "rc agreement": 9,
+     "object NP": 49,
+     "agreement": 26,
+     "subject NP": 14,
+     "at NP": 8
+    },
+    "examples": []
+   },
+   {
+    "seed": 19,
+    "ns_synsem": 0,
+    "ns_all": 0,
+    "ns_patterns": 0,
+    "written": 1600,
+    "distinct_new": 1033,
+    "syn_share": 0.9080348499515973,
+    "non_detail": {
+     "agreement": 34,
+     "object NP": 32,
+     "subject NP": 9,
+     "rc agreement": 10,
+     "rc object NP": 2,
+     "at NP": 8
+    },
+    "examples": []
+   }
+  ],
+  "context": [
+   {
+    "seed": 13,
+    "ns_synsem": 0,
+    "ns_all": 1,
+    "ns_patterns": 1,
+    "written": 1599,
+    "distinct_new": 1175,
+    "syn_share": 0.8936170212765957,
+    "non_detail": {
+     "agreement": 55,
+     "object NP": 49,
+     "subject NP": 10,
+     "at NP": 5,
+     "rc agreement": 5,
+     "trailing": 1
+    },
+    "examples": []
+   },
+   {
+    "seed": 17,
+    "ns_synsem": 0,
+    "ns_all": 0,
+    "ns_patterns": 0,
+    "written": 1598,
+    "distinct_new": 1160,
+    "syn_share": 0.896551724137931,
+    "non_detail": {
+     "subject NP": 20,
+     "agreement": 27,
+     "object NP": 55,
+     "at NP": 7,
+     "rc agreement": 10,
+     "trailing": 1
+    },
+    "examples": []
+   },
+   {
+    "seed": 19,
+    "ns_synsem": 0,
+    "ns_all": 0,
+    "ns_patterns": 0,
+    "written": 1600,
+    "distinct_new": 1119,
+    "syn_share": 0.900804289544236,
+    "non_detail": {
+     "object NP": 37,
+     "agreement": 43,
+     "rc agreement": 7,
+     "at NP": 11,
+     "subject NP": 10,
+     "rc object NP": 2,
+     "trailing": 1
+    },
+    "examples": []
+   }
+  ]
+ },
+ "cur": {
+  "content": [
+   {
+    "seed": 13,
+    "ns_synsem": 0,
+    "ns_all": 0,
+    "ns_patterns": 0,
+    "written": 1600,
+    "distinct_new": 1237,
+    "syn_share": 0.8876313662085691,
+    "non_detail": {
+     "agreement": 63,
+     "object NP": 44,
+     "rc agreement": 10,
+     "subject NP": 14,
+     "at NP": 6,
+     "rc object NP": 2
+    },
+    "examples": []
+   },
+   {
+    "seed": 17,
+    "ns_synsem": 1,
+    "ns_all": 3,
+    "ns_patterns": 2,
+    "written": 1600,
+    "distinct_new": 1208,
+    "syn_share": 0.8923841059602649,
+    "non_detail": {
+     "agreement": 64,
+     "rc agreement": 19,
+     "object NP": 33,
+     "subject NP": 9,
+     "at NP": 2,
+     "rc object NP": 3
+    },
+    "examples": [
+     "some doctors that bake some apples eat the pies with a horse"
+    ]
+   },
+   {
+    "seed": 19,
+    "ns_synsem": 0,
+    "ns_all": 0,
+    "ns_patterns": 0,
+    "written": 1600,
+    "distinct_new": 1167,
+    "syn_share": 0.8808911739502999,
+    "non_detail": {
+     "object NP": 43,
+     "at NP": 11,
+     "agreement": 55,
+     "subject NP": 13,
+     "rc object NP": 2,
+     "rc agreement": 14,
+     "trailing": 1
+    },
+    "examples": []
+   }
+  ],
+  "context": [
+   {
+    "seed": 13,
+    "ns_synsem": 0,
+    "ns_all": 0,
+    "ns_patterns": 0,
+    "written": 1594,
+    "distinct_new": 1211,
+    "syn_share": 0.9083402146985962,
+    "non_detail": {
+     "object NP": 38,
+     "agreement": 47,
+     "rc agreement": 7,
+     "subject NP": 12,
+     "trailing": 2,
+     "at NP": 5
+    },
+    "examples": []
+   },
+   {
+    "seed": 17,
+    "ns_synsem": 2,
+    "ns_all": 3,
+    "ns_patterns": 2,
+    "written": 1589,
+    "distinct_new": 1178,
+    "syn_share": 0.8998302207130731,
+    "non_detail": {
+     "agreement": 56,
+     "rc agreement": 11,
+     "object NP": 43,
+     "rc object NP": 1,
+     "subject NP": 7
+    },
+    "examples": [
+     "some sleepy girls that buy the apple laugh",
+     "the small girls that chase the sleepy dogs sleep"
+    ]
+   },
+   {
+    "seed": 19,
+    "ns_synsem": 0,
+    "ns_all": 0,
+    "ns_patterns": 0,
+    "written": 1594,
+    "distinct_new": 1175,
+    "syn_share": 0.9217021276595745,
+    "non_detail": {
+     "object NP": 32,
+     "agreement": 45,
+     "subject NP": 4,
+     "rc agreement": 4,
+     "rc object NP": 2,
+     "at NP": 4,
+     "trailing": 1
+    },
+    "examples": []
+   }
+  ]
+ }
+}
