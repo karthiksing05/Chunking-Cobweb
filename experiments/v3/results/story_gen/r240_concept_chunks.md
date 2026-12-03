@@ -2604,3 +2604,30 @@ Reading: the learner's chunks are the grammar's units for short known structures
 wrong. Recombining these chunks cannot produce a modifier at a new position, and when R20 tries, it breaks the verb slot. This is a representation
 defect (chunk units), consistent with the USER's "fix representation, not machinery". Caveats: measured on R20's own successful outputs (selection bias);
 small RC / NP+with counts. Next direction is for the USER (registered stop on the g2 class line; this is a different defect).
+
+## R24 registration (Opus design agent, 2026-12-03 ~06:15; before any code or run): junction records, so memory knows where nothing stood
+Provenance: started overnight under the USER's standing /goal "heading to bed but keep iterating on our main goal" (2026-12-03), after the R20 failure
+diagnosis. NOT a USER approval of this specific line; the USER reviews it on waking. Orchestrator review: accepted; Stage 0's gold memory is a diagnostic
+ceiling only (as M3 / R11a / R17), never part of the method.
+Proposal: r240/R24_UNITS_PROPOSAL.md. Defect (R20 diagnosis): modifier units are missing (NP+with .27, RC .35) and 663/904 new-structure failures are verb errors,
+i.e. a modifier placed in the predicate slot ("a big boy with a fresh apple").
+Principle: memory also records where nothing stood (the surroundings of every junction between consecutive elements). A span whose surroundings are a familiar
+junction is then vouched for, by the unchanged context gain, as an insertable unit that attaches wherever that junction occurs.
+Mechanism: Trellis3R240S(Trellis3R233), src/trellis2/trellis3_r240s.py, junctions in {None, on, scrambled}. After super().learn(), store one record per boundary
+b=1..n (start excluded: nothing precedes it) in the ctx tree only. Description = _full({**_surface(tokens,b,b), cc:BLANK, pv:BLANK}, ctx_attrs), i.e. a word
+record with nothing in it. Weight 1; not in self.records; no FILL/LPART/RPART; content tree untouched. Parse, factor, storage, naming, cfg_w5, R20 and the word
+generator are unchanged. Raw tokens only, one pass, no revision.
+Arms: J (junctions on), B (removal = current learner, identity vs rep8 g2 s13 n=1000 .5117/.396/48,030 records), N (null: each junction's right half taken from
+another junction of the same experience by derangement; marginals and added mass kept, adjacency broken).
+Stage 0 (parallel, gold-memory ceiling): R20 (content B16 lc0, context B4 lc0) on Trellis3R233(force="gold"), dev 13/17/19, g2 n=1000. If the better naming's
+count < current-learner count (dev: content 1.0, context 0.0) + 3.0, Stage G is not run.
+Stage D (no generation; dev 13/17/19; g2 n=1000 gate, g1 n=1000 health; online committed parses of all training sentences; gold types via r240_r20_constituents.ctype):
+- For each of D1 NP+with, D1b with-PP, D2 RC: J >= max(.50, B + min(.15, (1-B)/2)); J > B on 3/3 seeds; J - N >= .10.
+- D1b also rises in both subject and object positions. VP: J >= B - .03. g1 committed recall: J >= B - .03 on every seed. Fail -> report and stop.
+Stage G (only if D passes and Stage 0 allows; full rules in the proposal sec 3): naming re-chosen on J by R20's amended dev rule; test seeds 673/677/683/691/701/709,
+g1/g2, n=125/1000; R20 on J, B, N; word generator on B. Paired t(5) 95% CIs. PASS needs all of H1a (g2 n=1000 new-structure syn-consistent count J > B), H2,
+H3 (J > N), H4 (g1 non-regression), H5 (D1/D1b/D2 J > B on test seeds), H7; then Opus adversarial review. H1b (J > word generator) = the goal criterion, reported
+alongside. Fail -> report and stop. Psych non-regression registered before any adoption.
+Falsified if: D1b/D2 do not rise, or N gives the same rise (J - N < .10); or D passes with a high Stage 0 ceiling but H1a fails.
+Compute: ~58 CPU-h (D 27 passes ~10 h; Stage 0 ~3 h; G ~45 h). Orchestrator rule for tonight: run Stage 0 + Stage D only; Stage G waits for the orchestrator's
+check of D and Stage 0.
