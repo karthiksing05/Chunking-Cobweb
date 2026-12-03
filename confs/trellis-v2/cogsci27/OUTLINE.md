@@ -79,17 +79,18 @@ Table 1 (the core of the paper): one row per study, with columns signature effec
 
 | Study | Signature | Human | TRELLIS (span_w) | Verdict |
 |---|---|---|---|---|
-| Chase & Simon 1973 chess (P1) | recall rises with skill; random positions flat | master middle 16, end 8 | K=7 middle 16.7, end 9.1 at 16k positions; random flat | replicates (paper 1) |
-| Saffran, Aslin & Newport 1996 / Frank et al. (P2) | familiarity of words over part-words | Frank r targets | r .93 / .90 (TP .76 / .75); Exp 3 wrong sign | replicates (paper 1) |
-| Chase & Ericsson digit span (P3) | span grows with practice to ~80 | DD 80+ | 16.6 at session 865 (held-out seeds) | partial (paper 1) |
+| Chase & Simon 1973 chess (P1) | recall rises with skill; random positions do not help | master middle 16, end 8; random 3.0/2.5/2.0 (figure-read) | K=7 middle 12.9 at 4k positions (master point), 16.7 at 16k (2 seeds); random RISES 4.2/5.5/6.0 | ordering yes, values partly |
+| Saffran, Aslin & Newport 1996 / Frank et al. (P2) | familiarity of words over part-words | Frank condition means (figure-read); published TP r .84/.43/-.99, lexical .94/.89/-.98 | r .93 / .90 / wrong sign on Exp 3 (our TP .76 / .75 / -.94) | two of three |
+| Chase & Ericsson digit span (P3) | span grows with practice | DD 7-9 -> ~80 by session 500 -> 104 at 865 | 16.6 at session 865 (held-out seeds, EPAM storage; P3f withdrawn); random-label control 16.0 | partial |
 | Knowlton & Squire 1996 AGL (P4) | grammaticality beyond chunk strength | +22 | +1.4 | negative (paper 1) |
 | Gomez & Gerken 1999 Exps 1-3 | infants prefer grammatical strings | 10, 12, 13 of 16 | 16/16 in each | replicates; TP and concepts off too |
 | Saffran 2001 | rule tests and phrase fragments above chance | adults and children above chance | 1/4 adult criteria; child test passes | mostly fails |
 | Thompson & Newport 2007 | phrase tests by TP dips; class size does not matter | figure reads | 11/15 criteria; class-size null reproduced (word TP predicts +61) | replicates most |
 | Reeder, Newport & Aslin 2013 | novel = familiar with full overlap; gap opens with systematic gaps and grows with exposure | R .07/.09 then .33/.28 | R .34/.53 then .81/.80 (logZ: ~0 everywhere) | fails E1, E2, E4; failure analysis |
 
-TODO: check every human number against the protocol files and drop or mark anything NOT VERIFIED. TN07 numbers are figure reads
-(+-1.5 pts).
+Checked 2026-12-03 (70 numbers): see TABLE1_VERIFIED.md for the corrected table, per-number provenance and LaTeX. The rows above
+are corrected for its 6 mismatches. Figure-read human numbers (chess random, Frank means, S01 control and child means, all TN07
+bars) must be labelled in the paper.
 
 - 4.1 Chunking in memory and segmentation (P1-P3, about 0.5 pp). These are first reported here, condensed from the dropped long v2
   draft (confs/trellis-v2/paper section 9, docs/CS1973_PROTOCOL.md, docs/SAN96_PROTOCOL.md, docs/PLAN_PSYCH_DS.md).
