@@ -1,0 +1,74 @@
+R22 dev (seeds 13/17/19; mean over seeds; per 1,600 attempts)
+
+g1 n=125  BASE: distinct new 472  syn share 0.863  sem share 0.665  ed2 share 0.275  new-struct sem 0.0
+   FC m=1: distinct new 429  syn share 0.895  sem share 0.684  gain +0.019 | C2 margin +0.062  C3 ratio margin +0.110  C3 ed2 margin n/a | typed types 19.0 classes 6.7 coverage 0.233 stale share 0.000 rekeyed 77
+      per-seed sem-share gains: +0.011 +0.009 +0.037
+   FC m=2: distinct new 462  syn share 0.860  sem share 0.673  gain +0.008 | C2 margin +0.027  C3 ratio margin +0.179  C3 ed2 margin n/a | typed types 0.7 classes 0.3 coverage 0.006 stale share 0.000 rekeyed 2
+      per-seed sem-share gains: +0.000 +0.024 +0.000
+   FC m=3: distinct new 472  syn share 0.863  sem share 0.665  gain +0.000 | C2 margin +0.030  C3 ratio margin +0.200  C3 ed2 margin n/a | typed types 0.0 classes 0.0 coverage 0.000 stale share 0.000 rekeyed 0
+      per-seed sem-share gains: +0.000 +0.000 +0.000
+   5-gram tau=0.5: distinct new 132  syn share 0.690  sem share 0.909
+   5-gram tau=0.7: distinct new 395  syn share 0.491  sem share 0.778
+   5-gram tau=1.0: distinct new 780  syn share 0.211  sem share 0.689
+g1 n=1000  BASE: distinct new 1344  syn share 0.968  sem share 0.729  ed2 share 0.200  new-struct sem 0.0
+   FC m=1: distinct new 1313  syn share 0.973  sem share 0.800  gain +0.071 | C2 margin +0.035  C3 ratio margin +0.177  C3 ed2 margin +0.054 | typed types 106.0 classes 14.0 coverage 0.832 stale share 0.016 rekeyed 1587
+      per-seed sem-share gains: +0.035 +0.067 +0.110
+   FC m=2: distinct new 1324  syn share 0.974  sem share 0.769  gain +0.040 | C2 margin +0.036  C3 ratio margin +0.185  C3 ed2 margin +0.069 | typed types 58.3 classes 11.7 coverage 0.659 stale share 0.000 rekeyed 1191
+      per-seed sem-share gains: +0.026 +0.021 +0.073
+   FC m=3: distinct new 1327  syn share 0.970  sem share 0.757  gain +0.028 | C2 margin +0.032  C3 ratio margin +0.187  C3 ed2 margin +0.063 | typed types 34.7 classes 6.3 coverage 0.552 stale share 0.000 rekeyed 1007
+      per-seed sem-share gains: +0.015 +0.023 +0.046
+   5-gram tau=0.5: distinct new 299  syn share 0.910  sem share 0.961
+   5-gram tau=0.7: distinct new 547  syn share 0.817  sem share 0.898
+   5-gram tau=1.0: distinct new 834  syn share 0.549  sem share 0.787
+
+g2 n=125  BASE: distinct new 637  syn share 0.611  sem share 0.718  ed2 share 0.374  new-struct sem 12.0
+   FC m=1: distinct new 650  syn share 0.631  sem share 0.732  gain +0.014 | C2 margin +0.051  C3 ratio margin +0.220  C3 ed2 margin n/a | typed types 7.3 classes 3.3 coverage 0.208 stale share 0.070 rekeyed 76
+      per-seed sem-share gains: +0.033 +0.000 +0.008
+   FC m=2: distinct new 637  syn share 0.611  sem share 0.718  gain +0.000 | C2 margin +0.030  C3 ratio margin +0.200  C3 ed2 margin n/a | typed types 0.0 classes 0.0 coverage 0.000 stale share 0.000 rekeyed 0
+      per-seed sem-share gains: +0.000 +0.000 +0.000
+   FC m=3: distinct new 637  syn share 0.611  sem share 0.718  gain +0.000 | C2 margin +0.030  C3 ratio margin +0.200  C3 ed2 margin n/a | typed types 0.0 classes 0.0 coverage 0.000 stale share 0.000 rekeyed 0
+      per-seed sem-share gains: +0.000 +0.000 +0.000
+   5-gram tau=0.5: distinct new 315  syn share 0.524  sem share 0.902
+   5-gram tau=0.7: distinct new 749  syn share 0.341  sem share 0.784
+   5-gram tau=1.0: distinct new 1068  syn share 0.122  sem share 0.589
+g2 n=1000  BASE: distinct new 1407  syn share 0.746  sem share 0.785  ed2 share 0.382  new-struct sem 9.3
+   FC m=1: distinct new 1406  syn share 0.734  sem share 0.792  gain +0.006 | C2 margin +0.018  C3 ratio margin +0.200  C3 ed2 margin +0.076 | typed types 64.7 classes 11.3 coverage 0.596 stale share 0.000 rekeyed 1574
+      per-seed sem-share gains: -0.001 -0.015 +0.034
+   FC m=2: distinct new 1430  syn share 0.731  sem share 0.795  gain +0.010 | C2 margin +0.016  C3 ratio margin +0.216  C3 ed2 margin +0.068 | typed types 27.7 classes 8.3 coverage 0.444 stale share 0.002 rekeyed 1189
+      per-seed sem-share gains: +0.031 -0.012 +0.010
+   FC m=3: distinct new 1419  syn share 0.713  sem share 0.785  gain -0.000 | C2 margin -0.003  C3 ratio margin +0.209  C3 ed2 margin +0.052 | typed types 9.3 classes 3.7 coverage 0.362 stale share 0.000 rekeyed 960
+      per-seed sem-share gains: +0.009 -0.003 -0.006
+   5-gram tau=0.5: distinct new 791  syn share 0.559  sem share 0.960
+   5-gram tau=0.7: distinct new 1079  syn share 0.494  sem share 0.903
+   5-gram tau=1.0: distinct new 1208  syn share 0.326  sem share 0.763
+
+Learner partition vs r240_r21d1.word_classes (raw frame):
+   g1 s13 n125 m1: equal=True
+   g1 s13 n125 m2: equal=True
+   g1 s17 n125 m1: equal=True
+   g1 s17 n125 m2: equal=True
+   g1 s19 n125 m1: equal=True
+   g1 s19 n125 m2: equal=True
+   g1 s13 n1000 m1: equal=True
+   g1 s13 n1000 m2: equal=True
+   g1 s17 n1000 m1: equal=True
+   g1 s17 n1000 m2: equal=True
+   g1 s19 n1000 m1: equal=True
+   g1 s19 n1000 m2: equal=True
+   g2 s13 n125 m1: equal=True
+   g2 s13 n125 m2: equal=True
+   g2 s17 n125 m1: equal=True
+   g2 s17 n125 m2: equal=True
+   g2 s19 n125 m1: equal=True
+   g2 s19 n125 m2: equal=True
+   g2 s13 n1000 m1: equal=True
+   g2 s13 n1000 m2: equal=True
+   g2 s17 n1000 m1: equal=True
+   g2 s17 n1000 m2: equal=True
+   g2 s19 n1000 m1: equal=True
+   g2 s19 n1000 m2: equal=True
+
+Guards (C2 and C3 in all four dev cells; margins >= 0): m=1 OK (min margin +0.018), m=2 OK (min margin +0.016), m=3 FAIL (min margin -0.003)
+Mean of (g1 n=1000, g2 n=1000) sem-share gains: m=1 +0.0386 (g1 +0.071, g2 +0.006), m=2 +0.0249 (g1 +0.040, g2 +0.010), m=3 +0.0140 (g1 +0.028, g2 -0.000)
+CHOICE: 1  (among guard-passing [1, 2] the largest gain 0.0386; ties within .005 go to the smaller m)
+5-gram tau matched to BASE g2 n=1000 syn share 0.746: |diff| {'0.5': 0.186, '0.7': 0.252, '1.0': 0.419} -> tau=0.5

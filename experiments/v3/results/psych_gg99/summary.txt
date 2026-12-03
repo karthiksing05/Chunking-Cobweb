@@ -1,0 +1,52 @@
+GG99 (Gomez & Gerken 1999) Exps 1-3, TRELLIS simulation, N=16 per experiment. Criteria: docs/GG99_PROTOCOL.md section 6. Primary score logZ/token (higher = more familiar). Exp 4 not built.
+Human: looking time (s) grammatical vs ungrammatical; k = infants longer to grammatical.
+
+##### Exp 1: human 6.71 s vs 4.61 s, F(1,15)=9.09, p=.009, 10/16, acquisition 66 s, r(acq, diff) = 0.2 #####
+  logZ (PRIMARY), arm full: G 1.5043  U 1.5839  diff -0.0796  d_z -2.00  paired one-sided p 1  k/16 prefer grammatical = 0 (ties 0)  r(T, diff) -0.06
+  logZ (PRIMARY), arm conceptsoff: G 0.5165  U 0.5216  diff -0.0050  d_z -1.33  paired one-sided p 1  k/16 prefer grammatical = 0 (ties 5)  r(T, diff) -0.93
+  span_w (secondary), arm full: G 1.8483  U 0.7655  diff +1.0828  d_z 3.67  paired one-sided p 1.33e-10  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) 0.99
+  span_w (secondary), arm conceptsoff: G 1.7358  U 0.8811  diff +0.8546  d_z 4.00  paired one-sided p 3.9e-11  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) 1.00
+  regen (secondary), arm full: G 23.3639  U 23.3890  diff -0.0250  d_z -0.15  paired one-sided p 0.721  k/16 prefer grammatical = 5 (ties 0)  r(T, diff) 0.60
+  regen (secondary), arm conceptsoff: G 22.4026  U 22.4553  diff -0.0527  d_z -0.56  paired one-sided p 0.98  k/16 prefer grammatical = 4 (ties 0)  r(T, diff) -0.28
+  word-bigram TP baseline (paper's own statistic): G 0.4189  U 0.2379  diff +0.1810  d_z 53.06  paired one-sided p 8.38e-28  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) -0.24
+
+##### Exp 2: human 8.00 s vs 5.99 s, F(1,15)=5.56, p=.032, 12/16, acquisition 76 s, r(acq, diff) = 0.1 #####
+  logZ (PRIMARY), arm full: G 1.5656  U 1.4361  diff +0.1295  d_z 2.34  paired one-sided p 6.03e-08  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) 0.57
+  logZ (PRIMARY), arm conceptsoff: G 0.5190  U 0.5111  diff +0.0079  d_z 1.27  paired one-sided p 6.77e-05  k/16 prefer grammatical = 12 (ties 4)  r(T, diff) 0.82
+  span_w (secondary), arm full: G 2.0472  U 0.4883  diff +1.5588  d_z 3.96  paired one-sided p 4.48e-11  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) 1.00
+  span_w (secondary), arm conceptsoff: G 1.9208  U 0.3988  diff +1.5220  d_z 3.96  paired one-sided p 4.49e-11  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) 1.00
+  regen (secondary), arm full: G 23.3918  U 23.2308  diff +0.1610  d_z 1.47  paired one-sided p 1.52e-05  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) -0.31
+  regen (secondary), arm conceptsoff: G 22.6836  U 22.6100  diff +0.0736  d_z 0.93  paired one-sided p 0.00103  k/16 prefer grammatical = 13 (ties 0)  r(T, diff) 0.05
+  word-bigram TP baseline (paper's own statistic): G 0.4176  U 0.0970  diff +0.3206  d_z 76.25  paired one-sided p 3.64e-30  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) 0.41
+
+##### Exp 3: human 8.82 s vs 6.45 s, F(1,12)=13.51, p=.003, 13/16, acquisition 77 s, r(acq, diff) = 0.03 #####
+  logZ (PRIMARY), arm full: G 1.8803  U 1.4275  diff +0.4528  d_z 0.84  paired one-sided p 0.00215  k/16 prefer grammatical = 8 (ties 0)  r(T, diff) 0.54
+  logZ (PRIMARY), arm conceptsoff: G 0.5221  U 0.5221  diff +0.0000  d_z 0.00  paired one-sided p 0.5  k/16 prefer grammatical = 8 (ties 0)  r(T, diff) 0.48
+  span_w (secondary), arm full: G 2.9351  U 0.0000  diff +2.9351  d_z 2.29  paired one-sided p 7.85e-08  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) 0.79
+  span_w (secondary), arm conceptsoff: G 2.5160  U 0.0000  diff +2.5160  d_z 2.52  paired one-sided p 2.2e-08  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) 0.83
+  regen (secondary), arm full: G 23.1692  U 23.5022  diff -0.3330  d_z -1.65  paired one-sided p 1  k/16 prefer grammatical = 0 (ties 0)  r(T, diff) -0.54
+  regen (secondary), arm conceptsoff: G 22.5526  U 22.5559  diff -0.0033  d_z -0.01  paired one-sided p 0.523  k/16 prefer grammatical = 9 (ties 0)  r(T, diff) 0.37
+  word-bigram TP baseline (paper's own statistic): G 0.5007  U 0.0000  diff +0.5007  d_z 4.65  paired one-sided p 4.44e-12  k/16 prefer grammatical = 16 (ties 0)  r(T, diff) 0.50
+  Exp 3 logZ full, G1-trained infants (n=8): mean diff -0.0615, k = 0/8
+  Exp 3 logZ full, G2-trained infants (n=8): mean diff +0.9671, k = 8/8
+
+##### PRE-REGISTERED CRITERIA #####
+  GG1 FAIL: paired p 1 (no), k=0/16 (no); model diff -0.0796, human 10/12/13 of 16 = 10/16
+  GG2 PASS: paired p 6.03e-08 (ok), k=16/16 (ok); model diff +0.1295, human 10/12/13 of 16 = 12/16
+  GG3 FAIL: paired p 0.00215 (ok), k=8/16 (no); both grammar halves positive (-0.0615, +0.9671) NO; model diff +0.4528, human 10/12/13 of 16 = 13/16
+
+Removal control C1 (span_w, both arms): concepts needed iff full passes and conceptsoff does not; chunks suffice iff both pass
+  Exp 1: chunks suffice; span_w full p 1.33e-10 k 16; conceptsoff p 3.9e-11 k 16
+    (conceptsoff logZ for reference: diff -0.0050, p 1, k 0, ties 5)
+  Exp 2: chunks suffice; span_w full p 4.48e-11 k 16; conceptsoff p 4.49e-11 k 16
+    (conceptsoff logZ for reference: diff +0.0079, p 6.77e-05, k 12, ties 4)
+  Exp 3: chunks suffice; span_w full p 7.85e-08 k 16; conceptsoff p 2.2e-08 k 16
+    (conceptsoff logZ for reference: diff +0.0000, p 0.5, k 8, ties 0)
+
+Chunk-free baseline TP, same rule as GG1-GG3 (if it passes, the criterion is not evidence for chunks/concepts beyond TP)
+  Exp 1 TP passes: p 8.38e-28, k 16/16, diff +0.1810
+  Exp 2 TP passes: p 3.64e-30, k 16/16, diff +0.3206
+  Exp 3 TP passes: p 4.44e-12, k 16/16, diff +0.5007
+
+POST HOC (descriptive, not a criterion): the registered primary logZ score fails GG1 (endpoint swap: ungrammatical strings score higher in all 16 infants) and GG3 (positive only for G2-trained infants, negative for G1-trained: the score depends on which string set is scored, since Exp 3 compares different strings, not matched swaps). The stored-span readout span_w passes in all three experiments in both arms with identical outcome, so the grammatical-string preference it shows is carried by stored word-pair/triple chunks that exist with concepts off, and the TP baseline passes everywhere by construction (the paper's own TP gap .42 vs .24, .42 vs .01, .40 vs 0). span_w is 0 for any unstored sub-span, so it reads shared stored fragments, not generalization beyond them.
+Exp 4 (new vocabulary) not simulated: needs token-identity abstraction (docs/GG99_PROTOCOL.md section 2). Deviations: docs/GG99_PROTOCOL.md section 7.

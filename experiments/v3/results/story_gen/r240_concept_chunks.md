@@ -2334,3 +2334,15 @@ Nothing below has been implemented or run. Gold TAG / judge / semtype only score
   n=125 sparsity (FC ~= BASE there by construction); copying (C3); structure shift (C1s); facet too weak among ~12 attributes
   (mechanism report; a null is reported as a null); staleness beyond r=8. Prior art: Harris; Clark & Eyraud 2007; Mintz 2003;
   Redington et al. 1998; Pereira et al. 1993; Elman 1990.
+
+## R22 dev: chosen setting (2026-12-02 21:47; r240/r22/r22_dev.txt, .json; aggregator run on a compute node; stated BEFORE any test job)
+- Guards (C2/C3 in all four dev cells): m=1 OK (min margin +.018), m=2 OK (+.016), m=3 FAIL (-.003).
+- Mean sem-share gain over BASE (g1 n=1000, g2 n=1000):
+  - m=1: +.039 (g1 +.071, g2 +.006; g2 per seed -.001 / -.015 / +.034);
+  - m=2: +.025 (g1 +.040, g2 +.010);
+  - m=3: +.014.
+- Stop rule did not fire (m=1 and m=2 gain at both grammars). CHOICE: m=1 (the largest gain among guard-passing settings).
+- 5-gram tau matched to BASE g2 n=1000 syn share .746: tau=.5. Its syn share is .559, so the match is poor; it stays report-only.
+- The learner-level partition equals D1's word_classes in all 24 checked cells (m=1/2).
+- Orchestrator note, written before the test: the g2 dev gain is small and seed-variable, so C1 at g2 n=1000 is at risk; g1 shows the
+  clearer dev gain. This is recorded so a later failure is not read as a surprise.
