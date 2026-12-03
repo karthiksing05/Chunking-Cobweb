@@ -2531,3 +2531,30 @@ VERDICT: FAIL (best setting S3: verb typed, noun purity pass; verb selection pur
   - It buys semantic consistency with low novelty.
 - FLAG: X-cat equals BASE to three decimals in every cell. The word_cc="cat" mode is probably a no-op in this harness, which is a
   report-only bug. It is not investigated; do not cite X-cat.
+
+## R22 g1 adversarial review (Opus, 2026-12-03; r240/r22/REVIEW.md, review.json; experiments/v3/diag/r240_r22_review.py)
+Verdict: the g1 claim STANDS WITH CAVEATS.
+- Judge: an independent g1 judge agrees on every sentence, and a hand check of 40 sentences finds them correct. Every g1 semantic
+  error is a verb-object selection error, so the gain is one restriction type spread over the 12 transitive verbs.
+- About half the gain (+.070 of +.085 per distinct new) comes from more one-word within-class swaps of training sentences. No outright
+  copies; 4-gram overlap is unchanged.
+- No leakage. Fairness holds (same job and node per seed; dev choice 21:47:03 < first test job 21:47:58).
+- X-cat is a no-op: type_names false -> _res_bag None -> [BLANK] (trellis3.py:562-564, 777-781). Its dumps are byte-identical to
+  BASE (orchestrator cmp confirmed in 2 cells). FC is wired correctly.
+- The X-perm control scrambles across parts of speech, so a within-part-of-speech scrambled control is MISSING.
+- The mechanism share does not track the gain (X-perm .736 = FC .734), so drop the "+.077 mechanism" line.
+- g1 n=1000: FC > BASE on all 6 seeds. g1 n=125: no effect. g2 n=1000: FC is slightly worse (syn -.023, sem per distinct new -.014).
+- R20-FC: .826 has a smaller denominator. It writes the same sem count as the FC word generator but 63 fewer distinct new sentences.
+- Allowed paper wording: see REVIEW.md (copied into the CogSci outline, section 5).
+
+## R22b registration (within-part-of-speech scrambled control for the g1 claim; orchestrator, 2026-12-03; before any code or run)
+Reason: the review found the only scrambled control (X-perm) permutes classes across parts of speech, so FC > X-perm could reflect
+keeping verbs apart from nouns rather than frame-specific membership.
+- New arm X-permPOS: identical to X-perm (online permutation, same partition and class sizes at every step, same re-keying) except
+  that the permutation maps each word type only to a type of the same gold part of speech (G.TAG). Gold labels only shape the null,
+  never the FC learner.
+- Seeds/cells: the same 6 R22 test seeds, g1 and g2, n=1000; same harness and 1,600 attempts. BASE and FC are re-run in the same job
+  for pairing, with an identity check against the R22 dumps (must be byte-identical; if not, use only the same-job values and state it).
+- Criterion (C4b): sem share FC - X-permPOS > 0 with the paired t(5) 95% CI excluding 0 at g1 n=1000. g2 is report-only.
+- Pass -> the paper may say frame-specific membership, not just part-of-speech separation, carries the g1 gain. Fail -> the paper says
+  the g1 gain is consistent with part-of-speech-level separation.

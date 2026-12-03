@@ -118,8 +118,21 @@ bars) must be labelled in the paper.
   - Two registered follow-ups failed their corpus gates: class-level frames with hard linking over-merge (R23 D2), and graded Cobweb
     clustering of frame evidence gives either coarse part-of-speech-level classes or pairs (R23 D3).
   - Paper framing (needs user OK): a positive on the simpler grammar, an honest limit on the harder one, and the diagnosis as the
-    explanation (frame sparsity grows with sentence length). Report-only: the hierarchical generator on the frame-class learner reaches
-    sem per new sentence .826 on g1 (BASE .696).
+    explanation (frame sparsity grows with sentence length).
+  - Opus adversarial review (r240/r22/REVIEW.md): the claim stands with caveats. Allowed wording:
+    "On grammar g1, with 1,000 training sentences, word classes learned online from shared whole-sentence frames raised the semantically
+    consistent share of TRELLIS's new syntactically consistent sentences from .722 to .805 (+.083, 95% CI +-.022, positive on all 6
+    held-out seeds), and by +.069+-.026 over the same classes with scrambled membership. Syntactic consistency (+.007+-.010) and the
+    number of distinct new sentences did not fall. On g1 every semantic error is a verb-object selection error; the gain is fewer such
+    errors (.268 -> .190 per distinct new sentence), about half of it from more one-word, within-class substitutions of training
+    sentences. There is no effect with 125 training sentences or on the longer grammar g2 (+.006+-.013, syntactic consistency -.023),
+    so the registered test failed. The hierarchical generator on the same learner reached .826 semantically consistent sentences per
+    distinct new sentence (baseline learner with the word generator: .696). It produced as many semantically consistent sentences as
+    the word generator on that learner, but 63 fewer distinct new ones."
+  - Call them "frame classes", not semantic categories, because they merge animal+person and food+object. Do not cite X-cat (a no-op)
+    or the mechanism share.
+  - Pending: R22b, a within-part-of-speech scrambled control. If it passes, add "frame-specific membership carries the gain"; if it
+    fails, say the gain is consistent with part-of-speech separation.
 
 ## 6 General discussion (0.7 pp)
 - What chunks explain: familiarity in segmentation, infant grammar learning and phrase structure. Many of these effects are also TP
