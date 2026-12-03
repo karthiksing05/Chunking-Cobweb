@@ -1,0 +1,36 @@
+{
+ "J_eq_B_first_experience": {
+  "records_equal": true,
+  "committed_equal": true,
+  "n_records": 129,
+  "junctions_stored": 9,
+  "n_tokens": 9
+ },
+ "scrambled_and_counts": {
+  "sentences": 125,
+  "violations": {
+   "left_halves": 0,
+   "right_multiset": 0,
+   "derangement": 0,
+   "count": 0,
+   "partner_right": 0,
+   "records_not_grown": 0
+  },
+  "junctions_identical_to_unscrambled": 0,
+  "junction_total": 934,
+  "tokens_total": 934,
+  "min_len": 3
+ },
+ "None_eq_R233": {
+  "records_equal": true,
+  "n_records": 6773,
+  "ctx_root_count_equal": true,
+  "stats_equal": true
+ },
+ "ctx_root_count": {
+  "B": 1742.271574820999,
+  "J": 2676.3293153809236,
+  "N": 2676.2069968445226
+ },
+ "all_pass": true
+}

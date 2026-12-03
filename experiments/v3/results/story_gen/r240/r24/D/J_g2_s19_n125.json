@@ -1,0 +1,229 @@
+{
+ "arm": "J",
+ "grammar": "g2",
+ "seed": 19,
+ "n": 125,
+ "learn_s": 15,
+ "records": 6615,
+ "junction_records": 980,
+ "Rc": {
+  "subj": 0.8,
+  "pred": 0.504,
+  "top_split": 0.344,
+  "gold_recall": 0.4722222222222222,
+  "precision": 0.3958904109589041,
+  "not_full_tree": 0
+ },
+ "prefix_share": 0.5356164383561643,
+ "online": {
+  "cnt": {
+   "NP": [
+    300,
+    176
+   ],
+   "VP": [
+    110,
+    36
+   ],
+   "RC": [
+    24,
+    0
+   ],
+   "NP+RC": [
+    24,
+    14
+   ],
+   "PP": [
+    109,
+    42
+   ],
+   "withPP": [
+    45,
+    7
+   ],
+   "withPP_subj": [
+    28,
+    0
+   ],
+   "NP+with": [
+    45,
+    21
+   ],
+   "NPwith_subj": [
+    28,
+    15
+   ],
+   "NPwith_obj": [
+    17,
+    6
+   ],
+   "withPP_obj": [
+    17,
+    7
+   ]
+  },
+  "attach": {
+   "withPP": [
+    7,
+    4
+   ],
+   "RC": [
+    0,
+    0
+   ]
+  }
+ },
+ "reparse_train": {
+  "Rc": {
+   "subj": 0.744,
+   "pred": 0.472,
+   "top_split": 0.272,
+   "gold_recall": 0.4738562091503268,
+   "precision": 0.3972602739726027
+  },
+  "types": {
+   "cnt": {
+    "NP": [
+     300,
+     187
+    ],
+    "VP": [
+     110,
+     32
+    ],
+    "RC": [
+     24,
+     0
+    ],
+    "NP+RC": [
+     24,
+     11
+    ],
+    "PP": [
+     109,
+     48
+    ],
+    "withPP": [
+     45,
+     11
+    ],
+    "withPP_subj": [
+     28,
+     0
+    ],
+    "NP+with": [
+     45,
+     12
+    ],
+    "NPwith_subj": [
+     28,
+     9
+    ],
+    "NPwith_obj": [
+     17,
+     3
+    ],
+    "withPP_obj": [
+     17,
+     11
+    ]
+   },
+   "attach": {
+    "withPP": [
+     11,
+     7
+    ],
+    "RC": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "reparse_held": {
+  "Rc": {
+   "subj": 0.79,
+   "pred": 0.49666666666666665,
+   "top_split": 0.3,
+   "gold_recall": 0.4668470906630582,
+   "precision": 0.3929384965831435
+  },
+  "types": {
+   "cnt": {
+    "NP": [
+     726,
+     427
+    ],
+    "VP": [
+     281,
+     93
+    ],
+    "PP": [
+     247,
+     101
+    ],
+    "NP+RC": [
+     61,
+     28
+    ],
+    "RC": [
+     61,
+     0
+    ],
+    "NP+with": [
+     102,
+     41
+    ],
+    "NPwith_subj": [
+     61,
+     31
+    ],
+    "withPP": [
+     102,
+     24
+    ],
+    "withPP_subj": [
+     61,
+     0
+    ],
+    "NPwith_obj": [
+     41,
+     10
+    ],
+    "withPP_obj": [
+     41,
+     24
+    ]
+   },
+   "attach": {
+    "withPP": [
+     24,
+     18
+    ],
+    "RC": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "junction_share": {
+  "withPP": {
+   "mean_share": 0.5626820548097978,
+   "n": 45
+  },
+  "RC": {
+   "mean_share": 0.5098958448911571,
+   "n": 24
+  },
+  "VPmain": {
+   "mean_share": 0.37884078856078096,
+   "n": 125
+  },
+  "NPwith": {
+   "mean_share": 0.11059329496628911,
+   "n": 45
+  }
+ },
+ "total_s": 44
+}

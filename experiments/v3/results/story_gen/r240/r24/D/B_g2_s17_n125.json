@@ -1,0 +1,211 @@
+{
+ "arm": "B",
+ "grammar": "g2",
+ "seed": 17,
+ "n": 125,
+ "learn_s": 15,
+ "records": 7449,
+ "junction_records": 0,
+ "Rc": {
+  "subj": 0.64,
+  "pred": 0.648,
+  "top_split": 0.352,
+  "gold_recall": 0.484984984984985,
+  "precision": 0.4167741935483871,
+  "not_full_tree": 0
+ },
+ "prefix_share": 0.4464516129032258,
+ "online": {
+  "cnt": {
+   "VP": [
+    131,
+    64
+   ],
+   "NP": [
+    324,
+    187
+   ],
+   "PP": [
+    105,
+    38
+   ],
+   "NP+with": [
+    46,
+    22
+   ],
+   "NPwith_subj": [
+    27,
+    12
+   ],
+   "withPP": [
+    46,
+    10
+   ],
+   "withPP_subj": [
+    27,
+    0
+   ],
+   "withPP_obj": [
+    19,
+    10
+   ],
+   "NPwith_obj": [
+    19,
+    10
+   ],
+   "NP+RC": [
+    30,
+    11
+   ],
+   "RC": [
+    30,
+    1
+   ]
+  },
+  "attach": {
+   "withPP": [
+    10,
+    8
+   ],
+   "RC": [
+    1,
+    0
+   ]
+  }
+ },
+ "reparse_train": {
+  "Rc": {
+   "subj": 0.744,
+   "pred": 0.672,
+   "top_split": 0.432,
+   "gold_recall": 0.5435435435435435,
+   "precision": 0.4670967741935484
+  },
+  "types": {
+   "cnt": {
+    "VP": [
+     131,
+     67
+    ],
+    "NP": [
+     324,
+     218
+    ],
+    "PP": [
+     105,
+     42
+    ],
+    "NP+with": [
+     46,
+     21
+    ],
+    "NPwith_subj": [
+     27,
+     13
+    ],
+    "withPP": [
+     46,
+     9
+    ],
+    "withPP_subj": [
+     27,
+     0
+    ],
+    "withPP_obj": [
+     19,
+     9
+    ],
+    "NPwith_obj": [
+     19,
+     8
+    ],
+    "NP+RC": [
+     30,
+     12
+    ],
+    "RC": [
+     30,
+     2
+    ]
+   },
+   "attach": {
+    "withPP": [
+     9,
+     7
+    ],
+    "RC": [
+     2,
+     1
+    ]
+   }
+  }
+ },
+ "reparse_held": {
+  "Rc": {
+   "subj": 0.75,
+   "pred": 0.6533333333333333,
+   "top_split": 0.41333333333333333,
+   "gold_recall": 0.5602094240837696,
+   "precision": 0.48279751833051326
+  },
+  "types": {
+   "cnt": {
+    "PP": [
+     280,
+     150
+    ],
+    "NP": [
+     747,
+     488
+    ],
+    "NP+RC": [
+     54,
+     23
+    ],
+    "RC": [
+     54,
+     1
+    ],
+    "VP": [
+     290,
+     147
+    ],
+    "NP+with": [
+     103,
+     47
+    ],
+    "NPwith_obj": [
+     40,
+     18
+    ],
+    "withPP": [
+     103,
+     28
+    ],
+    "withPP_obj": [
+     40,
+     28
+    ],
+    "withPP_subj": [
+     63,
+     0
+    ],
+    "NPwith_subj": [
+     63,
+     29
+    ]
+   },
+   "attach": {
+    "withPP": [
+     28,
+     19
+    ],
+    "RC": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "total_s": 43
+}

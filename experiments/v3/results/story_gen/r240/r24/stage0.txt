@@ -1,0 +1,4 @@
+R24 Stage 0: R20 on a gold-unit memory (Trellis3R233 force=gold), g2 n=1000, dev seeds 13/17/19; count = new-structure syntactically consistent (syn or sem) distinct sentences
+content  ceiling (gold memory): per seed [0, 0, 0] | mean 0.00   reference (current learner): per seed [0, 1, 2] | mean 1.00   (distinct new 1073 / 1240; syn-consistent 885.7 / 981.3; new-structure non 90.0 / 142.3)
+context  ceiling (gold memory): per seed [0, 0, 1] | mean 0.33   reference (current learner): per seed [0, 0, 0] | mean 0.00   (distinct new 1235 / 1276; syn-consistent 935.3 / 949.7; new-structure non 214.0 / 235.3)
+better naming: context; ceiling 0.33 vs reference 0.00 + 3.0 = 3.00 -> BELOW: units are not R20's bottleneck; Stage G is NOT run even if D passes

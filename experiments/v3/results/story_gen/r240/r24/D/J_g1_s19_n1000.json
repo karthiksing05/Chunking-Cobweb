@@ -1,0 +1,37 @@
+{
+ "arm": "J",
+ "grammar": "g1",
+ "seed": 19,
+ "n": 1000,
+ "learn_s": 98,
+ "records": 22969,
+ "junction_records": 5267,
+ "Rc": {
+  "subj": 0.997,
+  "pred": 0.377,
+  "top_split": 0.376,
+  "gold_recall": 0.7422044960116027,
+  "precision": 0.6265687174778084,
+  "not_full_tree": 0
+ },
+ "prefix_share": 0.6060606060606061,
+ "reparse_train": {
+  "Rc": {
+   "subj": 1.0,
+   "pred": 0.4266666666666667,
+   "top_split": 0.4266666666666667,
+   "gold_recall": 0.7873918417799752,
+   "precision": 0.6594202898550725
+  }
+ },
+ "reparse_held": {
+  "Rc": {
+   "subj": 1.0,
+   "pred": 0.4066666666666667,
+   "top_split": 0.4066666666666667,
+   "gold_recall": 0.7829268292682927,
+   "precision": 0.6531027466937945
+  }
+ },
+ "total_s": 109
+}

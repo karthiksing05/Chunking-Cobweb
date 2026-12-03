@@ -1,0 +1,100 @@
+{
+ "ceiling": {
+  "content": {
+   "13": {
+    "distinct_new": 1100,
+    "syn_consistent": 934,
+    "ns_synsem": 0,
+    "ns_sem": 0,
+    "ns_non": 69
+   },
+   "17": {
+    "distinct_new": 1073,
+    "syn_consistent": 857,
+    "ns_synsem": 0,
+    "ns_sem": 0,
+    "ns_non": 115
+   },
+   "19": {
+    "distinct_new": 1046,
+    "syn_consistent": 866,
+    "ns_synsem": 0,
+    "ns_sem": 0,
+    "ns_non": 86
+   }
+  },
+  "context": {
+   "13": {
+    "distinct_new": 1214,
+    "syn_consistent": 939,
+    "ns_synsem": 0,
+    "ns_sem": 0,
+    "ns_non": 181
+   },
+   "17": {
+    "distinct_new": 1265,
+    "syn_consistent": 903,
+    "ns_synsem": 0,
+    "ns_sem": 0,
+    "ns_non": 272
+   },
+   "19": {
+    "distinct_new": 1226,
+    "syn_consistent": 964,
+    "ns_synsem": 1,
+    "ns_sem": 0,
+    "ns_non": 189
+   }
+  }
+ },
+ "reference": {
+  "content": {
+   "13": {
+    "distinct_new": 1278,
+    "syn_consistent": 1013,
+    "ns_synsem": 0,
+    "ns_sem": 0,
+    "ns_non": 161
+   },
+   "17": {
+    "distinct_new": 1253,
+    "syn_consistent": 997,
+    "ns_synsem": 1,
+    "ns_sem": 1,
+    "ns_non": 125
+   },
+   "19": {
+    "distinct_new": 1189,
+    "syn_consistent": 934,
+    "ns_synsem": 2,
+    "ns_sem": 2,
+    "ns_non": 141
+   }
+  },
+  "context": {
+   "13": {
+    "distinct_new": 1302,
+    "syn_consistent": 968,
+    "ns_synsem": 0,
+    "ns_sem": 0,
+    "ns_non": 245
+   },
+   "17": {
+    "distinct_new": 1276,
+    "syn_consistent": 921,
+    "ns_synsem": 0,
+    "ns_sem": 0,
+    "ns_non": 263
+   },
+   "19": {
+    "distinct_new": 1251,
+    "syn_consistent": 960,
+    "ns_synsem": 0,
+    "ns_sem": 0,
+    "ns_non": 198
+   }
+  }
+ },
+ "better": "context",
+ "rule_stop": true
+}

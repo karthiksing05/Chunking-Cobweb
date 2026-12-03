@@ -1,0 +1,37 @@
+{
+ "arm": "B",
+ "grammar": "g1",
+ "seed": 13,
+ "n": 1000,
+ "learn_s": 106,
+ "records": 23880,
+ "junction_records": 0,
+ "Rc": {
+  "subj": 0.99,
+  "pred": 0.531,
+  "top_split": 0.53,
+  "gold_recall": 0.8002253098009764,
+  "precision": 0.6694941878730757,
+  "not_full_tree": 0
+ },
+ "prefix_share": 0.5585925227772541,
+ "reparse_train": {
+  "Rc": {
+   "subj": 1.0,
+   "pred": 0.7266666666666667,
+   "top_split": 0.7266666666666667,
+   "gold_recall": 0.8955974842767296,
+   "precision": 0.7463312368972747
+  }
+ },
+ "reparse_held": {
+  "Rc": {
+   "subj": 1.0,
+   "pred": 0.69,
+   "top_split": 0.69,
+   "gold_recall": 0.8904593639575972,
+   "precision": 0.7706422018348624
+  }
+ },
+ "total_s": 118
+}

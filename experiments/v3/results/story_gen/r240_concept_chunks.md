@@ -2631,3 +2631,53 @@ alongside. Fail -> report and stop. Psych non-regression registered before any a
 Falsified if: D1b/D2 do not rise, or N gives the same rise (J - N < .10); or D passes with a high Stage 0 ceiling but H1a fails.
 Compute: ~58 CPU-h (D 27 passes ~10 h; Stage 0 ~3 h; G ~45 h). Orchestrator rule for tonight: run Stage 0 + Stage D only; Stage G waits for the orchestrator's
 check of D and Stage 0.
+
+## R24 Stage D result (Sonnet orchestrated run, 2026-12-03; code src/trellis2/trellis3_r240s.py, experiments/v3/diag/r240_r24d.py, r240_r24d_agg.py, r240_r24_tests.py; results r240/r24/stageD.txt, stageD.json, D/*.json, tests.json; dev seeds 13/17/19; 27 learner passes, all finished)
+Unit tests (r24/tests.json, g2 s13, 125 sentences): ALL PASS. J == B on the first experience (129 records equal in span/token/weight/ctx/rid/passive counts, committed trees equal, 9 junctions for 9 tokens);
+junction count == n on every one of 125 experiences (934 = total tokens); junction records never in self.records; scrambled keeps every left half, keeps the multiset of right halves, the permutation is a
+derangement, each junction's right half = its partner's (0 violations in 125 experiences, min length 3); None arm identical to Trellis3R233 (records, ctx root count, stats).
+Identity check: B on g2 s13 n=1000 = rep8 base cell exactly: committed recall .5117 (0.5116851168511685 both), top split .396, 48,030 records. PASSED.
+Implementation notes (deviations/choices stated plainly): the junction record is an Elem with token "" (a word-like record; Elem(token=None) would be treated as a composite by the refresh code and crash), rid None, weight 1, ctx tree only,
+registered in _at["ctx"]. Committed analyses are read as the proposal's `chosen`: records of the experience carrying FILL ("c", rid) (as r240_rep8.cell, which is what reproduces .5117).
+Scores, g2 n=1000, realised share of gold spans, per seed 13/17/19 (mean):
+- D1 NP+with:  J .475/.514/.472 (.487)  B .390/.420/.391 (.400)  N .493/.577/.478 (.516)
+- D1b with-PP: J .370/.363/.353 (.362)  B .252/.290/.319 (.287)  N .243/.299/.362 (.302)
+  - subject position: J .098/.071/.000 (.056)  B .039/.015/.045 (.033)  N (.037); object position: J .779/.785/.801 (.789)  B .574/.689/.667 (.643)  N (.672)
+- D2 RC: J .018/.074/.005 (.032)  B .024/.021/.081 (.042)  N .006/.000/.038 (.015)   (RC is rare: about 8 gold RCs per seed in the committed count basis; attachment n=6)
+- D4 VP: J .608/.591/.299 (.499)  B .532/.560/.585 (.559)  N (.388)
+- g1 n=1000 committed recall: J .787/.785/.742 (.771)  B .800/.835/.911 (.849)  N (.732)
+GATE D (all rules as registered):
+- D1: J .487 < threshold .550 -> FAIL (J > B on 3/3 seeds yes; J - N = -.029 < .10 FAIL)
+- D1b: J .362 < threshold .500 FAIL; J > B 3/3 yes; J - N = +.060 < .10 FAIL
+- D2: J .032 < .500 FAIL; J > B on 0/3... on 1/3 seeds only (J .032 < B .042); J - N = +.018 FAIL
+- D1b both positions rise over B (subject .056 vs .033, object .789 vs .643): PASS (the subject-position share stays near zero)
+- D4: J .499 vs B .559 (needs J >= B - .03): FAIL (seed 19 J .299)
+- g1 recall: J below B - .03 on all 3 seeds (.787/.785/.742 vs .800/.835/.911): FAIL
+- GATE D: FAIL. Per the registration: report and stop; Stage G not run.
+Report-only (means): g2 n=1000 recall J .559 / B .524 / N .504; precision .475 / .445 / .429; top split .454 / .389 / .327; prefix share .489 / .431 / .482. g1 n=1000 top split J .451 / B .665 / N .549, recall .771 / .849 / .732.
+g2 n=125 (report only): D1 J .447 B .402 N .513; D1b J .261 B .232 N .224; D2 J .022 B .025; D4 J .449 B .475.
+Attachment (realised with-PP, committed parent = NP+mod or N-bar+mod span), g2 n=1000: J .679 (n=120/seed) B .646 (n=95) N .710 (n=99); RC J .563 (n=6) B .466 (n=8).
+Quiet final-memory re-parse (300 train / 300 held-out, g2 n=1000): D1 .470/.518 (J) vs .404/.399 (B); D1b .328/.358 vs .238/.301; D4 .524/.506 vs .569/.554.
+Mechanism read-out (J, g2 n=1000, 300 training sentences, window = surface description with cc/pv blank, junction share of the deepest concept with count >= 3): with-PP .629, RC .597, whole NP+with .261, main predicate [V ...] .302.
+Same read-out on N: with-PP .418, RC .489, NP+with .265, main predicate .548. The falsification clause "junction share at gold-modifier concepts above that at predicate concepts" holds for J (.63 / .60 vs .30), but N shows the share is
+not specific to adjacency in the opposite sense for predicates (.55 on N) and D1/D1b rise equally or nearly equally under N (D1 N .516 > J .487; D1b J - N = +.06). Per the registered falsification rule (J - N < .10) the principle is not supported for this learner.
+Not done (stated): context-gain read-out of gold spans vs their competitors; the R8 share of "with" / "that" in the main-verb slot class at R20's k=2 count name.
+Side effects seen: J raises g2 top split (.389 -> .454) and recall (.524 -> .559) but lowers g1 recall by .08 and g1 top split by .21; N also lowers g1 (recall .732), so the g1 harm is partly the extra marker-free mass, not adjacency.
+
+## R24 Stage 0 result (Sonnet orchestrated run, 2026-12-03; experiments/v3/diag/r240_r24s0.py + r240_r24s0_agg.py; results r240/r24/stage0.txt, stage0.json, stage0/*.json; dev seeds 13/17/19, g2 n=1000)
+R20 at registered settings (content B=16 lc=0, context B=4 lc=0) on Trellis3R233(force="gold", force_gold=r234_grammar2.gold) memory (14,540 records, seed 13). Count = R20's amended H1 count (new-structure sentences judged syn or sem).
+Reference recomputed from the existing dev dumps: content 1.00 (per seed 0/1/2), context 0.00 (0/0/0), which equals r20_dev2.json (1.0 / 0.0): sanity OK.
+Ceiling (gold units): content 0.00 (0/0/0), context 0.33 (0/0/1). Better naming = context: 0.33 < reference 0.00 + 3.0 = 3.00 -> rule: units are NOT R20's bottleneck; Stage G is not run even if D had passed.
+Other numbers: distinct new sentences content 1073 (gold memory) vs 1240 (current), syn-consistent 885.7 vs 981.3, new-structure "non" 90 vs 142; context 1235 vs 1276, 935 vs 950, 214 vs 235.
+Combined verdict: Stage D FAIL and Stage 0 BELOW the ceiling bar; R24 stops here, no re-tuning, Stage G not run.
+Erratum to the R24 sections above (append-only): D2 J > B on exactly 1 of 3 seeds (seed 17 only). The "about 8 gold RCs per seed" remark was not measured; the measured fact is attachment n = 6 (J) / 8 (B) realised RCs per seed. The mechanism sentence is clearer as: junction share at the with-PP / RC windows is higher on J (.63 / .60) than at predicates (.30), but the matched null N gives D1 .516 (>= J .487) and D1b within .06 of J, so the D1 / D1b rise is not shown to come from adjacency.
+
+## R24 orchestrator verification + reading (2026-12-03 ~07:00)
+- Stage 0 checked in the raw dumps (r24/stage0/r20_s0_g2_s17_n1000.json): gold-memory derivations carry gold-shaped units ([the farmer] [with [a apple]],
+  [a pig [that [helps [the apples]]]]), so the ceiling memory is what it claims. R20 on it still writes e.g. "the farmer with a apple": the top rule's second
+  slot (the predicate position) is filled by a with-PP unit. Judge details: 'verb' errors stay the largest class with gold units (context naming 158/235/150,
+  content naming 56/97/63 per seed 13/17/19).
+- Verdict: R24 STOPS as registered (GATE D fail; Stage 0 below the bar). The registered R20 diagnosis reading ("chunk units are the g2 blocker") is
+  CORRECTED by Stage 0: even gold units give R20 ~0 new structures. The blocker is upstream of units: the slot concepts that name a rule's parts admit a
+  with-PP / RC unit where a VP belongs (both follow an NP and can precede the end), i.e. the concepts in "chunks made of concepts", not the chunks.
+- Junction records also hurt g1 (recall .771 vs .849) and the null arm matches J on D1, so the mechanism is not supported even as a unit learner.
