@@ -135,7 +135,7 @@ bars) must be labelled in the paper.
     only among words of the same part of speech removes most of the gain: frame classes beat that control by +.062 (95% CI +-.021,
     positive on all 6 seeds), so frame-specific membership, not part-of-speech separation alone, carries it. Part-of-speech
     separation by itself adds +.021+-.009 over the baseline." (r240/r22b_summary.txt; orchestrator recount of 2 seeds matched.)
-    g2 numbers are report-only and pending.
+    g2 (report-only): FC .787 vs BASE .781; both scrambled controls are slightly below BASE (.766, .769), so g2 stays "no effect".
 
 ## 6 General discussion (0.7 pp)
 - What chunks explain: familiarity in segmentation, infant grammar learning and phrase structure. Many of these effects are also TP

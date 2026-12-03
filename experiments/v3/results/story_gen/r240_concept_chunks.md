@@ -2574,3 +2574,9 @@ Independent recount (logs/r240_r22b_recount.py: distinct generated sentences not
 and 653 reproduces the per-seed sem shares exactly: s641 BASE .706 FC .818 X-permPOS .733 (diff +.085); s653 .736 / .790 / .762 (diff +.028).
 Identity files for all 6 g1 cells read: BASE and FC byte-identical to r22/test. C4b PASS stands. Paper wording (CogSci outline sec 5): frame-specific
 membership, not part-of-speech separation alone, carries the g1 gain; part-of-speech separation alone adds +.021+-.009 over BASE.
+
+## R22b result, g2 part (report-only; orchestrator, 2026-12-03 05:15; jobs 4897916-21 finished 05:04; r22b_summary.txt/.json rewritten)
+Identity: g2, all 6 seeds, BASE and FC arm0/refs byte-identical to r22/test.  Sem share BASE .781, FC .787, X-permPOS .766, X-perm .769.
+FC - X-permPOS +0.0211 +-0.0174 (CI [+.004, +.039], 5/6 seeds positive); X-permPOS - BASE -0.0150 +-0.0157 (CI includes 0); FC - X-perm +0.0185 +-0.0172.
+Reading: on g2 frame classes still do not beat BASE (+.006, as in R22); their small edge over the scrambled controls comes from the scrambled classes
+slightly hurting, not from FC helping. No change to the paper claim: g1 positive, g2 no effect.

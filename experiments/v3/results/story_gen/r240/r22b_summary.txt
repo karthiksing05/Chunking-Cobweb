@@ -5,18 +5,18 @@ g1 FC        distinct new 1342 +-19  syn share 0.971 +-0.016  sem share 0.805 +-
 g1 X-permPOS distinct new 1338 +-8  syn share 0.962 +-0.010  sem share 0.743 +-0.015  per-seed sem share 0.733 0.755 0.727 0.762 0.748 0.733
 g1 X-perm    distinct new 1295 +-25  syn share 0.978 +-0.012  sem share 0.736 +-0.016  per-seed sem share 0.721 0.738 0.730 0.760 0.748 0.721
 g2 BASE      distinct new 1428 +-12  syn share 0.742 +-0.018  sem share 0.781 +-0.017  per-seed sem share 0.779 0.802 0.756 0.772 0.784 0.793
-g2 FC        not available
-g2 X-permPOS not available
+g2 FC        distinct new 1420 +-18  syn share 0.719 +-0.021  sem share 0.787 +-0.021  per-seed sem share 0.801 0.818 0.767 0.768 0.778 0.790
+g2 X-permPOS distinct new 1413 +-23  syn share 0.703 +-0.020  sem share 0.766 +-0.021  per-seed sem share 0.762 0.789 0.758 0.732 0.782 0.773
 g2 X-perm    distinct new 1385 +-39  syn share 0.746 +-0.024  sem share 0.769 +-0.020  per-seed sem share 0.774 0.799 0.759 0.762 0.774 0.744
 
 C4b (CRITERION) g1 n=1000: sem share FC - X-permPOS = +0.0618 +-0.0214 (t=7.43; CI [+0.0404, +0.0832]) per seed +0.085 +0.072 +0.072 +0.028 +0.049 +0.065 -> PASS
-report-only g2 n=1000: FC - X-permPOS not available
+report-only g2 n=1000: sem share FC - X-permPOS = +0.0211 +-0.0174 (t=3.13; CI [+0.0038, +0.0385]) per seed +0.039 +0.029 +0.009 +0.036 -0.004 +0.018
 report-only g1 n=1000: sem share X-permPOS - BASE = +0.0210 +-0.0085 (t=6.34; CI [+0.0125, +0.0296]) per seed +0.026 +0.013 +0.013 +0.026 +0.016 +0.032
-report-only g2 n=1000: X-permPOS - BASE not available
+report-only g2 n=1000: sem share X-permPOS - BASE = -0.0150 +-0.0157 (t=-2.44; CI [-0.0307, +0.0008]) per seed -0.016 -0.013 +0.003 -0.040 -0.003 -0.020
 report-only g1 n=1000: sem share FC - X-perm = +0.0685 +-0.0262 (t=6.73; CI [+0.0424, +0.0947]) per seed +0.096 +0.089 +0.069 +0.030 +0.049 +0.077
-report-only g2 n=1000: FC - X-perm not available
+report-only g2 n=1000: sem share FC - X-perm = +0.0185 +-0.0172 (t=2.76; CI [+0.0013, +0.0357]) per seed +0.027 +0.019 +0.008 +0.006 +0.004 +0.047
 report-only g1 n=1000: sem share X-permPOS - X-perm = +0.0067 +-0.0084 (t=2.06; CI [-0.0017, +0.0151]) per seed +0.011 +0.017 -0.003 +0.002 +0.000 +0.013
-report-only g2 n=1000: X-permPOS - X-perm not available
+report-only g2 n=1000: sem share X-permPOS - X-perm = -0.0027 +-0.0209 (t=-0.33; CI [-0.0236, +0.0182]) per seed -0.012 -0.010 -0.001 -0.030 +0.008 +0.029
 
 Identity of BASE/FC dumps vs r22/test:
   g1_s641: base story_s641_n1000_arm0.jsonl IDENTICAL; base story_s641_n1000_refs.jsonl IDENTICAL; fc story_s641_n1000_arm0.jsonl IDENTICAL; fc story_s641_n1000_refs.jsonl IDENTICAL
@@ -25,9 +25,9 @@ Identity of BASE/FC dumps vs r22/test:
   g1_s653: base story_s653_n1000_arm0.jsonl IDENTICAL; base story_s653_n1000_refs.jsonl IDENTICAL; fc story_s653_n1000_arm0.jsonl IDENTICAL; fc story_s653_n1000_refs.jsonl IDENTICAL
   g1_s659: base story_s659_n1000_arm0.jsonl IDENTICAL; base story_s659_n1000_refs.jsonl IDENTICAL; fc story_s659_n1000_arm0.jsonl IDENTICAL; fc story_s659_n1000_refs.jsonl IDENTICAL
   g1_s661: base story_s661_n1000_arm0.jsonl IDENTICAL; base story_s661_n1000_refs.jsonl IDENTICAL; fc story_s661_n1000_arm0.jsonl IDENTICAL; fc story_s661_n1000_refs.jsonl IDENTICAL
-  g2_s641: missing
-  g2_s643: missing
-  g2_s647: missing
-  g2_s653: missing
-  g2_s659: missing
-  g2_s661: missing
+  g2_s641: base story_s641_n1000_arm0.jsonl IDENTICAL; base story_s641_n1000_refs.jsonl IDENTICAL; fc story_s641_n1000_arm0.jsonl IDENTICAL; fc story_s641_n1000_refs.jsonl IDENTICAL
+  g2_s643: base story_s643_n1000_arm0.jsonl IDENTICAL; base story_s643_n1000_refs.jsonl IDENTICAL; fc story_s643_n1000_arm0.jsonl IDENTICAL; fc story_s643_n1000_refs.jsonl IDENTICAL
+  g2_s647: base story_s647_n1000_arm0.jsonl IDENTICAL; base story_s647_n1000_refs.jsonl IDENTICAL; fc story_s647_n1000_arm0.jsonl IDENTICAL; fc story_s647_n1000_refs.jsonl IDENTICAL
+  g2_s653: base story_s653_n1000_arm0.jsonl IDENTICAL; base story_s653_n1000_refs.jsonl IDENTICAL; fc story_s653_n1000_arm0.jsonl IDENTICAL; fc story_s653_n1000_refs.jsonl IDENTICAL
+  g2_s659: base story_s659_n1000_arm0.jsonl IDENTICAL; base story_s659_n1000_refs.jsonl IDENTICAL; fc story_s659_n1000_arm0.jsonl IDENTICAL; fc story_s659_n1000_refs.jsonl IDENTICAL
+  g2_s661: base story_s661_n1000_arm0.jsonl IDENTICAL; base story_s661_n1000_refs.jsonl IDENTICAL; fc story_s661_n1000_arm0.jsonl IDENTICAL; fc story_s661_n1000_refs.jsonl IDENTICAL
