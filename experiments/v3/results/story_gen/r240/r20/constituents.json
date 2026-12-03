@@ -1,0 +1,494 @@
+{
+ "433": {
+  "n_sentences": 594,
+  "prec": {
+   "K": 0.7563111798042246,
+   "left": 0.32251416795466253,
+   "right": 0.5687789799072643,
+   "random": 0.357032457496136
+  },
+  "rec": {
+   "K": 0.8210290827740492,
+   "left": 0.35011185682326623,
+   "right": 0.6174496644295302,
+   "random": 0.3875838926174497
+  },
+  "type_realized": {
+   "NP": 0.7738317757009345,
+   "VP": 0.9422222222222222,
+   "PP": 0.9,
+   "RC": 0.0,
+   "NP+RC": 1.0,
+   "NP+with": 0.11538461538461539
+  },
+  "type_n": {
+   "NP": 1070,
+   "VP": 450,
+   "PP": 230,
+   "RC": 6,
+   "NP+RC": 6,
+   "NP+with": 26
+  },
+  "nonconst_K": [
+   [
+    "non-constituent K starting NN, ending NN",
+    173
+   ],
+   [
+    "non-constituent K starting JJ, ending NN",
+    117
+   ],
+   [
+    "non-constituent K starting NN, ending VB",
+    61
+   ],
+   [
+    "non-constituent K starting DT, ending VB",
+    49
+   ],
+   [
+    "non-constituent K starting JJ, ending VB",
+    35
+   ],
+   [
+    "non-constituent K starting IN, ending VB",
+    22
+   ],
+   [
+    "non-constituent K starting VB, ending DT",
+    8
+   ],
+   [
+    "non-constituent K starting DT, ending WDT",
+    6
+   ]
+  ],
+  "non_newstruct": {
+   "verb": 104,
+   "trailing": 22,
+   "rc verb": 7,
+   "rc agreement": 5,
+   "subject NP": 4,
+   "object NP": 1,
+   "rc object NP": 2
+  },
+  "non_knownstruct": {
+   "agreement": 26,
+   "object NP": 25,
+   "rc agreement": 8,
+   "subject NP": 10,
+   "at NP": 1,
+   "rc object NP": 4
+  },
+  "newstruct_syn_consistent": 1
+ },
+ "439": {
+  "n_sentences": 628,
+  "prec": {
+   "K": 0.7332005973120955,
+   "left": 0.3255350920856147,
+   "right": 0.5739173718267795,
+   "random": 0.39223494275759085
+  },
+  "rec": {
+   "K": 0.7996742671009772,
+   "left": 0.3550488599348534,
+   "right": 0.6259500542888164,
+   "random": 0.42779587404994573
+  },
+  "type_realized": {
+   "NP": 0.7235915492957746,
+   "VP": 0.9218436873747495,
+   "PP": 0.9573170731707317,
+   "NP+RC": 1.0,
+   "RC": 0.8235294117647058,
+   "NP+with": 0.3333333333333333
+  },
+  "type_n": {
+   "NP": 1136,
+   "VP": 499,
+   "PP": 164,
+   "NP+RC": 17,
+   "RC": 17,
+   "NP+with": 9
+  },
+  "nonconst_K": [
+   [
+    "non-constituent K starting NN, ending NN",
+    208
+   ],
+   [
+    "non-constituent K starting JJ, ending NN",
+    94
+   ],
+   [
+    "non-constituent K starting VB, ending DT",
+    81
+   ],
+   [
+    "non-constituent K starting DT, ending JJ",
+    74
+   ],
+   [
+    "non-constituent K starting DT, ending DT",
+    35
+   ],
+   [
+    "non-constituent K starting DT, ending VB",
+    18
+   ],
+   [
+    "non-constituent K starting NN, ending VB",
+    13
+   ],
+   [
+    "non-constituent K starting IN, ending VB",
+    4
+   ]
+  ],
+  "non_newstruct": {
+   "verb": 112,
+   "subject NP": 6,
+   "trailing": 14,
+   "rc verb": 5,
+   "rc agreement": 3,
+   "object NP": 1
+  },
+  "non_knownstruct": {
+   "agreement": 40,
+   "object NP": 25,
+   "rc agreement": 24,
+   "rc object NP": 2,
+   "at NP": 5,
+   "subject NP": 9
+  },
+  "newstruct_syn_consistent": 0
+ },
+ "443": {
+  "n_sentences": 592,
+  "prec": {
+   "K": 0.44113110539845757,
+   "left": 0.3295629820051414,
+   "right": 0.5557840616966581,
+   "random": 0.3629820051413882
+  },
+  "rec": {
+   "K": 0.4795975405254332,
+   "left": 0.3583007266629402,
+   "right": 0.6042481833426495,
+   "random": 0.3946338736724427
+  },
+  "type_realized": {
+   "NP": 0.7354301572617946,
+   "VP": 0.059447983014861996,
+   "RC": 0.0,
+   "NP+RC": 0.9354838709677419,
+   "PP": 0.006369426751592357,
+   "NP+with": 0.2777777777777778
+  },
+  "type_n": {
+   "NP": 1081,
+   "VP": 471,
+   "RC": 31,
+   "NP+RC": 31,
+   "PP": 157,
+   "NP+with": 18
+  },
+  "nonconst_K": [
+   [
+    "non-constituent K starting DT, ending VB",
+    435
+   ],
+   [
+    "non-constituent K starting DT, ending DT",
+    280
+   ],
+   [
+    "non-constituent K starting DT, ending IN",
+    154
+   ],
+   [
+    "non-constituent K starting DT, ending JJ",
+    110
+   ],
+   [
+    "non-constituent K starting JJ, ending NN",
+    46
+   ],
+   [
+    "non-constituent K starting DT, ending WDT",
+    31
+   ],
+   [
+    "non-constituent K starting NN, ending VB",
+    15
+   ],
+   [
+    "non-constituent K starting VB, ending DT",
+    7
+   ]
+  ],
+  "non_newstruct": {
+   "rc agreement": 2,
+   "verb": 110,
+   "trailing": 46,
+   "subject NP": 6,
+   "rc object NP": 2,
+   "object NP": 3,
+   "agreement": 1,
+   "rc verb": 1
+  },
+  "non_knownstruct": {
+   "at NP": 17,
+   "object NP": 36,
+   "agreement": 46,
+   "subject NP": 11,
+   "rc agreement": 4,
+   "rc object NP": 3
+  },
+  "newstruct_syn_consistent": 2
+ },
+ "449": {
+  "n_sentences": 687,
+  "prec": {
+   "K": 0.4184481393507522,
+   "left": 0.276326207442597,
+   "right": 0.5581947743467933,
+   "random": 0.33729216152019004
+  },
+  "rec": {
+   "K": 0.47612612612612615,
+   "left": 0.3144144144144144,
+   "right": 0.6351351351351351,
+   "random": 0.3837837837837838
+  },
+  "type_realized": {
+   "NP": 0.6805555555555556,
+   "VP": 0.015517241379310345,
+   "PP": 0.4230769230769231,
+   "NP+with": 0.6,
+   "NP+RC": 1.0,
+   "RC": 0.0
+  },
+  "type_n": {
+   "NP": 1368,
+   "VP": 580,
+   "PP": 260,
+   "NP+with": 10,
+   "NP+RC": 1,
+   "RC": 1
+  },
+  "nonconst_K": [
+   [
+    "non-constituent K starting DT, ending VB",
+    546
+   ],
+   [
+    "non-constituent K starting DT, ending DT",
+    400
+   ],
+   [
+    "non-constituent K starting DT, ending JJ",
+    149
+   ],
+   [
+    "non-constituent K starting DT, ending IN",
+    146
+   ],
+   [
+    "non-constituent K starting NN, ending NN",
+    98
+   ],
+   [
+    "non-constituent K starting JJ, ending NN",
+    66
+   ],
+   [
+    "non-constituent K starting IN, ending DT",
+    32
+   ],
+   [
+    "non-constituent K starting VB, ending DT",
+    13
+   ]
+  ],
+  "non_newstruct": {
+   "verb": 104,
+   "trailing": 24,
+   "subject NP": 3,
+   "rc agreement": 6,
+   "object NP": 1,
+   "rc object NP": 2
+  },
+  "non_knownstruct": {
+   "agreement": 32,
+   "rc agreement": 11,
+   "object NP": 14,
+   "subject NP": 6,
+   "rc object NP": 1,
+   "at NP": 1
+  },
+  "newstruct_syn_consistent": 1
+ },
+ "457": {
+  "n_sentences": 789,
+  "prec": {
+   "K": 0.7307951482479784,
+   "left": 0.28234501347708896,
+   "right": 0.5599730458221024,
+   "random": 0.3247978436657682
+  },
+  "rec": {
+   "K": 0.8329493087557603,
+   "left": 0.32181259600614437,
+   "right": 0.6382488479262672,
+   "random": 0.37019969278033793
+  },
+  "type_realized": {
+   "NP": 0.7955145118733509,
+   "VP": 0.8839285714285714,
+   "PP": 0.9848942598187311,
+   "NP+with": 0.23076923076923078,
+   "NP+RC": 0.8611111111111112,
+   "RC": 0.25
+  },
+  "type_n": {
+   "NP": 1516,
+   "VP": 672,
+   "PP": 331,
+   "NP+with": 13,
+   "NP+RC": 36,
+   "RC": 36
+  },
+  "nonconst_K": [
+   [
+    "non-constituent K starting NN, ending NN",
+    276
+   ],
+   [
+    "non-constituent K starting JJ, ending NN",
+    177
+   ],
+   [
+    "non-constituent K starting DT, ending JJ",
+    139
+   ],
+   [
+    "non-constituent K starting DT, ending VB",
+    81
+   ],
+   [
+    "non-constituent K starting DT, ending DT",
+    38
+   ],
+   [
+    "non-constituent K starting NN, ending VB",
+    26
+   ],
+   [
+    "non-constituent K starting DT, ending WDT",
+    25
+   ],
+   [
+    "non-constituent K starting IN, ending VB",
+    10
+   ]
+  ],
+  "non_newstruct": {
+   "verb": 114,
+   "trailing": 23,
+   "rc agreement": 4,
+   "subject NP": 9,
+   "agreement": 1
+  },
+  "non_knownstruct": {
+   "agreement": 41,
+   "at NP": 5,
+   "rc agreement": 8,
+   "object NP": 21,
+   "subject NP": 8
+  },
+  "newstruct_syn_consistent": 0
+ },
+ "461": {
+  "n_sentences": 751,
+  "prec": {
+   "K": 0.6926070038910506,
+   "left": 0.2737884683409975,
+   "right": 0.559957552175451,
+   "random": 0.32720198089847896
+  },
+  "rec": {
+   "K": 0.7914308811641068,
+   "left": 0.3128536782538399,
+   "right": 0.6398544866612773,
+   "random": 0.37388843977364594
+  },
+  "type_realized": {
+   "NP": 0.7333333333333333,
+   "VP": 0.8688,
+   "PP": 0.943502824858757,
+   "NP+with": 0.047619047619047616,
+   "NP+RC": 0.0,
+   "RC": 1.0
+  },
+  "type_n": {
+   "NP": 1470,
+   "VP": 625,
+   "PP": 354,
+   "NP+with": 21,
+   "NP+RC": 2,
+   "RC": 2
+  },
+  "nonconst_K": [
+   [
+    "non-constituent K starting NN, ending NN",
+    305
+   ],
+   [
+    "non-constituent K starting DT, ending JJ",
+    132
+   ],
+   [
+    "non-constituent K starting JJ, ending NN",
+    117
+   ],
+   [
+    "non-constituent K starting DT, ending VB",
+    102
+   ],
+   [
+    "non-constituent K starting NN, ending VB",
+    61
+   ],
+   [
+    "non-constituent K starting DT, ending DT",
+    58
+   ],
+   [
+    "non-constituent K starting JJ, ending VB",
+    31
+   ],
+   [
+    "non-constituent K starting IN, ending DT",
+    26
+   ]
+  ],
+  "non_newstruct": {
+   "verb": 119,
+   "trailing": 28,
+   "object NP": 1,
+   "subject NP": 4,
+   "rc agreement": 4
+  },
+  "non_knownstruct": {
+   "rc object NP": 2,
+   "subject NP": 7,
+   "agreement": 34,
+   "object NP": 20,
+   "at NP": 5,
+   "rc agreement": 15
+  },
+  "newstruct_syn_consistent": 0
+ }
+}

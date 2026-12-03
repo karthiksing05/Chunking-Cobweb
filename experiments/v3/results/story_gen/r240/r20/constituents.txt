@@ -1,0 +1,19 @@
+R20 failure diagnosis: K-node constituency (g2 n=1000, R20-content, test seeds [433, 439, 443, 449, 457, 461]); spans len>=2 excl. whole sentence; mean +- t(5) 95% half-width
+sentences used per seed (syntactically consistent, pattern with unique gold): [594, 628, 592, 687, 789, 751]
+
+K       precision 0.629 +-0.163  recall 0.700 +-0.181
+left    precision 0.302 +-0.028  recall 0.335 +-0.022
+right   precision 0.563 +-0.007  recall 0.627 +-0.015
+random  precision 0.350 +-0.027  recall 0.390 +-0.022
+
+gold NP         realized as one K node: 0.740 +-0.042  (gold count/seed 1274)
+gold NP+RC      realized as one K node: 0.799 +-0.415  (gold count/seed 16)
+gold NP+with    realized as one K node: 0.267 +-0.203  (gold count/seed 16)
+gold PP         realized as one K node: 0.703 +-0.421  (gold count/seed 249)
+gold RC         realized as one K node: 0.346 +-0.475  (gold count/seed 16)
+gold VP         realized as one K node: 0.615 +-0.471  (gold count/seed 550)
+
+most common non-constituent K spans (seed 433): [('non-constituent K starting NN, ending NN', 173), ('non-constituent K starting JJ, ending NN', 117), ('non-constituent K starting NN, ending VB', 61), ('non-constituent K starting DT, ending VB', 49), ('non-constituent K starting JJ, ending VB', 35), ('non-constituent K starting IN, ending VB', 22), ('non-constituent K starting VB, ending DT', 8), ('non-constituent K starting DT, ending WDT', 6)]
+judge detail, new-structure non (summed over seeds): [('verb', 663), ('trailing', 157), ('subject NP', 32), ('rc agreement', 24), ('rc verb', 13), ('object NP', 7), ('rc object NP', 6), ('agreement', 2)]
+judge detail, known-structure non (summed over seeds): [('agreement', 219), ('object NP', 141), ('rc agreement', 70), ('subject NP', 51), ('at NP', 34), ('rc object NP', 12)]
+new-structure syntactically consistent sentences per seed: [1, 0, 2, 1, 0, 0]

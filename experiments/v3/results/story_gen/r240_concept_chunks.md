@@ -2580,3 +2580,27 @@ Identity: g2, all 6 seeds, BASE and FC arm0/refs byte-identical to r22/test.  Se
 FC - X-permPOS +0.0211 +-0.0174 (CI [+.004, +.039], 5/6 seeds positive); X-permPOS - BASE -0.0150 +-0.0157 (CI includes 0); FC - X-perm +0.0185 +-0.0172.
 Reading: on g2 frame classes still do not beat BASE (+.006, as in R22); their small edge over the scrambled controls comes from the scrambled classes
 slightly hurting, not from FC helping. No change to the paper claim: g1 positive, g2 no effect.
+
+## R20 failure diagnosis (orchestrator, 2026-12-03 05:30; analysis of existing R20 test dumps only; no learner or generator change; stated before running)
+Question: R20 writes ~0 new syntactically consistent g2 structures. Are the learner's rule units (K nodes in R20 derivations) constituents of the grammar?
+If they are not, recombining them cannot build new structures, which points at the representation (USER 2026-12-02: fix representation, not machinery).
+Data: r240/r20/r20_test_g2_s{433..461}_n1000.json, arm h:content:16:0 (the chosen arm). Gold brackets only score: a generated syntactically
+consistent sentence takes the gold bracketing of corpus sentences with the same POS pattern (pattern kept only if all its corpus sentences agree).
+Measures per seed: (A) span precision / recall of K nodes vs gold constituents (spans of length >= 2, whole sentence excluded), with left-branching,
+right-branching and uniform random binary trees on the same sentences as reference points; (B) for each gold constituent type (NP, NP+with, PP with/at,
+relative clause "that VP", VP), the share realized as exactly one K node; (C) judge-detail histogram of new-structure vs known-structure 'non' sentences.
+Script: experiments/v3/diag/r240_r20_constituents.py; output r240/r20/constituents.txt/.json. No pass/fail: a diagnosis to inform the user's g2 decision.
+
+## R20 failure diagnosis: result (orchestrator, 2026-12-03 05:45; r240/r20/constituents.txt/.json; sanity: new-structure syn-consistent counts 1/0/2/1/0/0 = the R20 spot-check)
+Units: K nodes of R20-content derivations on its own syntactically consistent g2 n=1000 sentences (592-789 per seed with a unique gold pattern bracketing).
+- Span precision vs gold: K .629 +-.163, right-branching .563, random .350, left-branching .302. Bimodal by seed: 4 seeds (433/439/457/461) K .69-.76
+  with VP realized as one unit .87-.94 and PP .90-.98; 2 seeds (443/449) K .42-.44, VP .02-.06: their top split is subject+verb ([DT .. VB] units).
+- Modifier constituents are rarely single units: NP+with .27 +-.20 (per seed .05-.60), RC "that VP" .35 +-.48 (16 gold per seed; noisy); plain NP .74, NP+RC .80.
+- Most common non-constituent units: [NN .. NN] (a noun plus the following modifier material, e.g. "boys with the lemons") on 4 seeds; [DT .. VB] on 2.
+  [JJ NN] counts as non-constituent only by the gold convention (no N-bar); read precision with that in mind.
+- R20's new-structure failures are verb errors (663 of 904 summed over seeds) and trailing material (157); known-structure failures are agreement / object NP.
+Reading: the learner's chunks are the grammar's units for short known structures on most seeds, but the units a new g2 structure needs (a "with NP" or
+"that VP" modifier as one piece that can attach to any noun phrase) are mostly not learned as units, and on 2 of 6 seeds the subject-verb split itself is
+wrong. Recombining these chunks cannot produce a modifier at a new position, and when R20 tries, it breaks the verb slot. This is a representation
+defect (chunk units), consistent with the USER's "fix representation, not machinery". Caveats: measured on R20's own successful outputs (selection bias);
+small RC / NP+with counts. Next direction is for the USER (registered stop on the g2 class line; this is a different defect).
