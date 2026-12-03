@@ -1,0 +1,69 @@
+{
+ "g1": {
+  "steps": 1000,
+  "types": 147,
+  "mismatching_size_multiset_steps": 0,
+  "tag_violations_total": 0,
+  "non_bijection_steps": 0,
+  "moved_types": 146,
+  "tag_groups": {
+   "DT": 3,
+   "NN": 80,
+   "VB": 48,
+   "IN": 2,
+   "JJ": 14
+  },
+  "final_group_sizes": [
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   6,
+   9,
+   32,
+   32
+  ]
+ },
+ "g2": {
+  "steps": 1000,
+  "types": 150,
+  "mismatching_size_multiset_steps": 0,
+  "tag_violations_total": 0,
+  "non_bijection_steps": 0,
+  "moved_types": 141,
+  "tag_groups": {
+   "DT": 3,
+   "NN": 80,
+   "VB": 48,
+   "IN": 4,
+   "JJ": 14,
+   "WDT": 1
+  },
+  "final_group_sizes": [
+   2,
+   3,
+   3,
+   3,
+   4,
+   4,
+   5,
+   5,
+   6,
+   7,
+   23
+  ]
+ },
+ "learner_imports": [
+  "from __future__ import annotations",
+  "import random",
+  "from .trellis3_r240i import FrameClasses, Trellis3R240i"
+ ],
+ "pass": true
+}

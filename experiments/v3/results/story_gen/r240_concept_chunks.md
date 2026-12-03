@@ -2558,3 +2558,19 @@ keeping verbs apart from nouns rather than frame-specific membership.
 - Criterion (C4b): sem share FC - X-permPOS > 0 with the paired t(5) 95% CI excluding 0 at g1 n=1000. g2 is report-only.
 - Pass -> the paper may say frame-specific membership, not just part-of-speech separation, carries the g1 gain. Fail -> the paper says
   the g1 gain is consistent with part-of-speech-level separation.
+
+## R22b result, g1 part (orchestrator-run agent, 2026-12-03 03:55; r240/r22b_summary.txt/.json; g2 jobs 4897916-21 still running at this time)
+Implemented: src/trellis2/trellis3_r240j.py (FrameClassesPOS: inside-out Fisher-Yates applied separately within each gold TAG group, seeded; tags passed
+in by the driver, only the control's permutation sees them), experiments/v3/diag/r240_r22b.py (arm permpos), logs/r240_r22b_cell.sh / _submit.sh,
+experiments/v3/diag/r240_r22b_tests.py, r240_r22b_agg.py.  Unit checks (g1 and g2, seed 13, n=1000, m=1; r240/r22b/tests_c.json): X-permPOS class-size
+multiset == FC's after all 1,000 sentences (0 mismatches), pi a bijection at every step, every type maps to a same-TAG type (0 violations), 141+ types moved.
+Identity: g1, all 6 seeds, BASE and FC dumps (arm0.jsonl and refs.jsonl) byte-identical to r22/test.
+C4b (g1 n=1000): sem share FC - X-permPOS = +0.0618 +-0.0214, 95% t(5) CI [+0.0404, +0.0832], per seed +.085 +.072 +.072 +.028 +.049 +.065 -> PASS.
+Report-only g1: X-permPOS - BASE +0.0210 +-0.0085 (so part of the gain over BASE is part-of-speech-level); FC - X-perm +0.0685 +-0.0262; sem share
+BASE/X-perm/X-permPOS/FC = see summary (X-permPOS .743, FC .805).  g2 numbers and g2 identity are appended below when its jobs finish.
+
+## R22b g1 verification (orchestrator, 2026-12-03 04:10)
+Independent recount (logs/r240_r22b_recount.py: distinct generated sentences not in training, length >= 3, judged with r230_grammar.judge) on seeds 641
+and 653 reproduces the per-seed sem shares exactly: s641 BASE .706 FC .818 X-permPOS .733 (diff +.085); s653 .736 / .790 / .762 (diff +.028).
+Identity files for all 6 g1 cells read: BASE and FC byte-identical to r22/test. C4b PASS stands. Paper wording (CogSci outline sec 5): frame-specific
+membership, not part-of-speech separation alone, carries the g1 gain; part-of-speech separation alone adds +.021+-.009 over BASE.

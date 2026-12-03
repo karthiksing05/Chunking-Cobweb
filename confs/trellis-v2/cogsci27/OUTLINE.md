@@ -131,8 +131,11 @@ bars) must be labelled in the paper.
     the word generator on that learner, but 63 fewer distinct new ones."
   - Call them "frame classes", not semantic categories, because they merge animal+person and food+object. Do not cite X-cat (a no-op)
     or the mechanism share.
-  - Pending: R22b, a within-part-of-speech scrambled control. If it passes, add "frame-specific membership carries the gain"; if it
-    fails, say the gain is consistent with part-of-speech separation.
+  - R22b, within-part-of-speech scrambled control (registered C4b): PASS on g1. Add to the paragraph: "Scrambling class membership
+    only among words of the same part of speech removes most of the gain: frame classes beat that control by +.062 (95% CI +-.021,
+    positive on all 6 seeds), so frame-specific membership, not part-of-speech separation alone, carries it. Part-of-speech
+    separation by itself adds +.021+-.009 over the baseline." (r240/r22b_summary.txt; orchestrator recount of 2 seeds matched.)
+    g2 numbers are report-only and pending.
 
 ## 6 General discussion (0.7 pp)
 - What chunks explain: familiarity in segmentation, infant grammar learning and phrase structure. Many of these effects are also TP
