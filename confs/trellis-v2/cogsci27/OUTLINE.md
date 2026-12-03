@@ -91,7 +91,8 @@ Table 1 (the core of the paper): one row per study, with columns signature effec
 TODO: check every human number against the protocol files and drop or mark anything NOT VERIFIED. TN07 numbers are figure reads
 (+-1.5 pts).
 
-- 4.1 Chunking in memory and segmentation (P1-P3, about 0.5 pp; condensed from paper 1, cited). Decide the overlap first (open item 4).
+- 4.1 Chunking in memory and segmentation (P1-P3, about 0.5 pp). These are first reported here, condensed from the dropped long v2
+  draft (confs/trellis-v2/paper section 9, docs/CS1973_PROTOCOL.md, docs/SAN96_PROTOCOL.md, docs/PLAN_PSYCH_DS.md).
 - 4.2 Learning phrase structure (GG99, TN07, S01; about 1.1 pp). The TN07 class-size null is the strongest positive, because chunks
   match humans where word-level TP does not. GG99 is clean but TP-explainable. S01 is reported honestly as failing.
 - 4.3 Categories and conservatism (Reeder; about 0.7 pp). Concepts reduce the familiar-novel gap (M1/M2) but not enough. Neither
@@ -131,8 +132,9 @@ TODO: check every human number against the protocol files and drop or mark anyth
 1. R22 test results (running; 24 jobs). They set section 5 and the title.
 2. Gomez 2002 full text (from the user), or leave it out.
 3. Psych study count vs 6 pages: keep all of Table 1, with text for about 4 studies; the rest goes to the table and supplement.
-4. Overlap with the long TRELLIS v2 paper (confs/trellis-v2/paper, 32 pp, which has P1-P4 in section 9): what is its venue and
-   status? CogSci's dual-submission rules must be checked before P1-P4 appear as results here rather than citations.
+4. RESOLVED (user, 2026-12-02): the long TRELLIS v2 paper is dropped. This CogSci paper is the cognitive framing of TRELLIS v2, so
+   P1-P4 are reported here as results. A final long paper will cover TRELLIS v3. Material from confs/trellis-v2/paper (section 9
+   psych text, chess figures, "meaning before grammar") may be reused directly.
 5. Check the CogSci 2027 CFP for anonymization and the template (cogsci.sty), and the AI-use policy.
 6. Bib: verify every reference. Paper 1 marked 7 entries NOT RE-CHECKED.
 7. The human numbers marked NOT VERIFIED or "read from figure" in docs/*_PROTOCOL.md must be resolved or labelled in the paper.
