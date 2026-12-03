@@ -153,6 +153,17 @@ class Trellis3Seg(Trellis3R225):
         return (log_prob(node, x, root, self.alpha) - log_prob(root, x, root, self.alpha)) / LN2
 
 
+# default-off flag --read backoff (docs/PSYCH_FIX_EVIDENCE.md): the parser's concept read becomes the hierarchical back-off read
+READ = "default"
+
+
+def _learner_cls():
+    if READ == "backoff":
+        from trellis2.trellis3_backoff import with_backoff
+        return with_backoff(Trellis3Seg)
+    return Trellis3Seg
+
+
 def buffers(utt, W=W_BUF, rng=None):
     """[(tokens, left_edge_is_true, right_edge_is_true)] for one utterance.
 
@@ -350,7 +361,7 @@ def run_one(exp, cond, arm, seed, outdir):
     res["tp_luce_pairs"] = tpl
     if arm != "tp":
         kw = {"concepts_off": True, "concepts_off_parse": True} if arm == "conceptsoff" else {}
-        L = Trellis3Seg(seed=seed, **CFG, **kw)
+        L = _learner_cls()(seed=seed, **CFG, **kw)
         nbuf = 0
         tl = time.time()
         brng = random.Random(seed * 7919 + 1)          # buffer phase, independent of the stimulus rng
@@ -397,6 +408,8 @@ if __name__ == "__main__":
     ap.add_argument("--arm", default="full", choices=["full", "conceptsoff", "tp"])
     ap.add_argument("--seeds", default="1")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--read", default="default", choices=["default", "backoff"])
     a = ap.parse_args()
+    READ = a.read
     for s in [int(x) for x in a.seeds.split(",")]:
         run_one(a.exp, a.cond, a.arm, s, a.out)

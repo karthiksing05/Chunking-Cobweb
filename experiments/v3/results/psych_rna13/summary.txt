@@ -1,0 +1,151 @@
+RNA13 (Reeder, Newport & Aslin 2013) Exps 1-4, TRELLIS simulation. Criteria: docs/RNA13_PROTOCOL.md section 5. Primary score logZ/token, min-max scaled to 1-5 per participant.
+Human means from docs/PSYCH2_CANDIDATES.md section 1 (Exp 1 SEs: familiar .11, novel .10, ungram .10; other SEs not in the doc).
+
+=== score logZ (PRIMARY), arm full ===
+  Exp 1:
+    model scaled mean +- SE: familiar 4.68+-0.05  novel 4.68+-0.06  ungram 2.32+-0.14   (N=17)
+    human 1-5 rating:       familiar 3.78  novel 3.69  ungram 2.58   (human gap fam-nov 0.09, nov-ung 1.11, R 0.07)
+    model gap fam-nov 0.00, nov-ung 2.36, R 0.00; paired one-sided p: fam>nov 0.497, nov>fam 0.503, nov>ung 6.16e-12, fam>ung 1.32e-12; Spearman(27 item means, human type mean) 0.70
+  Exp 2:
+    model scaled mean +- SE: familiar 4.65+-0.07  novel 4.69+-0.06  ungram 2.00+-0.19   (N=16)
+    human 1-5 rating:       familiar 3.54  novel 3.47  ungram 2.74   (human gap fam-nov 0.07, nov-ung 0.73, R 0.09)
+    model gap fam-nov -0.03, nov-ung 2.69, R -0.01; paired one-sided p: fam>nov 0.978, nov>fam 0.0219, nov>ung 5.45e-10, fam>ung 7.45e-10; Spearman(27 item means, human type mean) 0.64
+  Exp 3:
+    model scaled mean +- SE: familiar 4.62+-0.08  novel 4.69+-0.06  ungram 2.20+-0.15   (N=24)
+    human 1-5 rating:       familiar 3.79  novel 3.48  ungram 2.85   (human gap fam-nov 0.31, nov-ung 0.63, R 0.33)
+    model gap fam-nov -0.07, nov-ung 2.49, R -0.03; paired one-sided p: fam>nov 0.982, nov>fam 0.0179, nov>ung 4.78e-14, fam>ung 2.58e-13; Spearman(27 item means, human type mean) 0.54
+  Exp 4:
+    model scaled mean +- SE: familiar 4.71+-0.05  novel 4.79+-0.03  ungram 2.66+-0.14   (N=16)
+    human 1-5 rating:       familiar 4.01  novel 3.46  ungram 2.01   (human gap fam-nov 0.55, nov-ung 1.44, R 0.28)
+    model gap fam-nov -0.09, nov-ung 2.13, R -0.04; paired one-sided p: fam>nov 0.994, nov>fam 0.0056, nov>ung 3.61e-11, fam>ung 7.36e-11; Spearman(27 item means, human type mean) 0.52
+
+=== score logZ (PRIMARY), arm conceptsoff ===
+  Exp 1:
+    model scaled mean +- SE: familiar 3.00+-0.00  novel 3.00+-0.00  ungram 3.00+-0.00   (N=17)
+    human 1-5 rating:       familiar 3.78  novel 3.69  ungram 2.58   (human gap fam-nov 0.09, nov-ung 1.11, R 0.07)
+    model gap fam-nov 0.00, nov-ung 0.00, R nan; paired one-sided p: fam>nov 1, nov>fam 1, nov>ung 1, fam>ung 1; Spearman(27 item means, human type mean) nan
+  Exp 2:
+    model scaled mean +- SE: familiar 3.00+-0.00  novel 3.00+-0.00  ungram 3.00+-0.00   (N=16)
+    human 1-5 rating:       familiar 3.54  novel 3.47  ungram 2.74   (human gap fam-nov 0.07, nov-ung 0.73, R 0.09)
+    model gap fam-nov 0.00, nov-ung 0.00, R nan; paired one-sided p: fam>nov 1, nov>fam 1, nov>ung 1, fam>ung 1; Spearman(27 item means, human type mean) nan
+  Exp 3:
+    model scaled mean +- SE: familiar 3.00+-0.00  novel 3.00+-0.00  ungram 3.00+-0.00   (N=24)
+    human 1-5 rating:       familiar 3.79  novel 3.48  ungram 2.85   (human gap fam-nov 0.31, nov-ung 0.63, R 0.33)
+    model gap fam-nov 0.00, nov-ung 0.00, R nan; paired one-sided p: fam>nov 1, nov>fam 1, nov>ung 1, fam>ung 1; Spearman(27 item means, human type mean) nan
+  Exp 4:
+    model scaled mean +- SE: familiar 3.00+-0.00  novel 3.00+-0.00  ungram 3.00+-0.00   (N=16)
+    human 1-5 rating:       familiar 4.01  novel 3.46  ungram 2.01   (human gap fam-nov 0.55, nov-ung 1.44, R 0.28)
+    model gap fam-nov 0.00, nov-ung 0.00, R nan; paired one-sided p: fam>nov 1, nov>fam 1, nov>ung 1, fam>ung 1; Spearman(27 item means, human type mean) nan
+
+=== score span_w (secondary/baseline), arm full ===
+  Exp 1:
+    model scaled mean +- SE: familiar 4.82+-0.02  novel 3.68+-0.03  ungram 1.52+-0.09   (N=17)
+    human 1-5 rating:       familiar 3.78  novel 3.69  ungram 2.58   (human gap fam-nov 0.09, nov-ung 1.11, R 0.07)
+    model gap fam-nov 1.15, nov-ung 2.16, R 0.35; paired one-sided p: fam>nov 1.94e-17, nov>fam 1, nov>ung 8.32e-17, fam>ung 4.3e-17; Spearman(27 item means, human type mean) 0.94
+  Exp 2:
+    model scaled mean +- SE: familiar 4.82+-0.01  novel 2.96+-0.03  ungram 1.32+-0.06   (N=16)
+    human 1-5 rating:       familiar 3.54  novel 3.47  ungram 2.74   (human gap fam-nov 0.07, nov-ung 0.73, R 0.09)
+    model gap fam-nov 1.86, nov-ung 1.65, R 0.53; paired one-sided p: fam>nov 6.74e-20, nov>fam 1, nov>ung 3.29e-19, fam>ung 9.81e-20; Spearman(27 item means, human type mean) 0.94
+  Exp 3:
+    model scaled mean +- SE: familiar 4.33+-0.01  novel 1.80+-0.03  ungram 1.80+-0.03   (N=24)
+    human 1-5 rating:       familiar 3.79  novel 3.48  ungram 2.85   (human gap fam-nov 0.31, nov-ung 0.63, R 0.33)
+    model gap fam-nov 2.53, nov-ung -0.00, R 1.00; paired one-sided p: fam>nov 2.71e-30, nov>fam 1, nov>ung 0.62, fam>ung 7.26e-32; Spearman(27 item means, human type mean) 0.70
+  Exp 4:
+    model scaled mean +- SE: familiar 4.35+-0.01  novel 1.93+-0.05  ungram 1.92+-0.04   (N=16)
+    human 1-5 rating:       familiar 4.01  novel 3.46  ungram 2.01   (human gap fam-nov 0.55, nov-ung 1.44, R 0.28)
+    model gap fam-nov 2.42, nov-ung 0.00, R 1.00; paired one-sided p: fam>nov 3.31e-19, nov>fam 1, nov>ung 0.484, fam>ung 5.81e-21; Spearman(27 item means, human type mean) 0.71
+
+=== score span_w (secondary/baseline), arm conceptsoff ===
+  Exp 1:
+    model scaled mean +- SE: familiar 5.00+-0.00  novel 3.46+-0.00  ungram 1.00+-0.00   (N=17)
+    human 1-5 rating:       familiar 3.78  novel 3.69  ungram 2.58   (human gap fam-nov 0.09, nov-ung 1.11, R 0.07)
+    model gap fam-nov 1.54, nov-ung 2.46, R 0.39; paired one-sided p: fam>nov 2e-255, nov>fam 1, nov>ung 1.21e-258, fam>ung 3.22e-257; Spearman(27 item means, human type mean) 1.00
+  Exp 2:
+    model scaled mean +- SE: familiar 5.00+-0.00  novel 2.77+-0.00  ungram 1.00+-0.00   (N=16)
+    human 1-5 rating:       familiar 3.54  novel 3.47  ungram 2.74   (human gap fam-nov 0.07, nov-ung 0.73, R 0.09)
+    model gap fam-nov 2.23, nov-ung 1.77, R 0.56; paired one-sided p: fam>nov 3.77e-233, nov>fam 1, nov>ung 1.15e-238, fam>ung 7.02e-236; Spearman(27 item means, human type mean) 0.98
+  Exp 3:
+    model scaled mean +- SE: familiar 4.37+-0.00  novel 1.63+-0.00  ungram 1.63+-0.00   (N=24)
+    human 1-5 rating:       familiar 3.79  novel 3.48  ungram 2.85   (human gap fam-nov 0.31, nov-ung 0.63, R 0.33)
+    model gap fam-nov 2.75, nov-ung 0.00, R 1.00; paired one-sided p: fam>nov 0, nov>fam 1, nov>ung 1, fam>ung 0; Spearman(27 item means, human type mean) 0.68
+  Exp 4:
+    model scaled mean +- SE: familiar 4.37+-0.00  novel 1.63+-0.00  ungram 1.63+-0.00   (N=16)
+    human 1-5 rating:       familiar 4.01  novel 3.46  ungram 2.01   (human gap fam-nov 0.55, nov-ung 1.44, R 0.28)
+    model gap fam-nov 2.75, nov-ung 0.00, R 1.00; paired one-sided p: fam>nov 1.82e-240, nov>fam 1, nov>ung 3.24e-12, fam>ung 0; Spearman(27 item means, human type mean) 0.76
+
+=== score regen (secondary/baseline), arm full ===
+  Exp 1:
+    model scaled mean +- SE: familiar 2.80+-0.11  novel 2.86+-0.12  ungram 3.31+-0.11   (N=17)
+    human 1-5 rating:       familiar 3.78  novel 3.69  ungram 2.58   (human gap fam-nov 0.09, nov-ung 1.11, R 0.07)
+    model gap fam-nov -0.06, nov-ung -0.44, R 0.12; paired one-sided p: fam>nov 0.834, nov>fam 0.166, nov>ung 0.995, fam>ung 0.999; Spearman(27 item means, human type mean) -0.73
+  Exp 2:
+    model scaled mean +- SE: familiar 2.84+-0.22  novel 2.89+-0.22  ungram 3.14+-0.12   (N=16)
+    human 1-5 rating:       familiar 3.54  novel 3.47  ungram 2.74   (human gap fam-nov 0.07, nov-ung 0.73, R 0.09)
+    model gap fam-nov -0.05, nov-ung -0.25, R 0.17; paired one-sided p: fam>nov 0.738, nov>fam 0.262, nov>ung 0.851, fam>ung 0.912; Spearman(27 item means, human type mean) -0.51
+  Exp 3:
+    model scaled mean +- SE: familiar 2.72+-0.14  novel 2.82+-0.17  ungram 3.21+-0.10   (N=24)
+    human 1-5 rating:       familiar 3.79  novel 3.48  ungram 2.85   (human gap fam-nov 0.31, nov-ung 0.63, R 0.33)
+    model gap fam-nov -0.10, nov-ung -0.40, R 0.20; paired one-sided p: fam>nov 0.888, nov>fam 0.112, nov>ung 0.984, fam>ung 1; Spearman(27 item means, human type mean) -0.73
+  Exp 4:
+    model scaled mean +- SE: familiar 2.59+-0.14  novel 2.76+-0.13  ungram 3.00+-0.10   (N=16)
+    human 1-5 rating:       familiar 4.01  novel 3.46  ungram 2.01   (human gap fam-nov 0.55, nov-ung 1.44, R 0.28)
+    model gap fam-nov -0.17, nov-ung -0.24, R 0.41; paired one-sided p: fam>nov 0.991, nov>fam 0.00891, nov>ung 0.942, fam>ung 0.995; Spearman(27 item means, human type mean) -0.55
+
+=== score regen (secondary/baseline), arm conceptsoff ===
+  Exp 1:
+    model scaled mean +- SE: familiar 3.08+-0.16  novel 3.10+-0.16  ungram 3.40+-0.12   (N=17)
+    human 1-5 rating:       familiar 3.78  novel 3.69  ungram 2.58   (human gap fam-nov 0.09, nov-ung 1.11, R 0.07)
+    model gap fam-nov -0.03, nov-ung -0.29, R 0.09; paired one-sided p: fam>nov 0.608, nov>fam 0.392, nov>ung 0.941, fam>ung 0.969; Spearman(27 item means, human type mean) -0.24
+  Exp 2:
+    model scaled mean +- SE: familiar 2.87+-0.17  novel 2.89+-0.13  ungram 3.31+-0.11   (N=16)
+    human 1-5 rating:       familiar 3.54  novel 3.47  ungram 2.74   (human gap fam-nov 0.07, nov-ung 0.73, R 0.09)
+    model gap fam-nov -0.02, nov-ung -0.42, R 0.05; paired one-sided p: fam>nov 0.628, nov>fam 0.372, nov>ung 0.998, fam>ung 0.997; Spearman(27 item means, human type mean) -0.40
+  Exp 3:
+    model scaled mean +- SE: familiar 2.75+-0.09  novel 2.93+-0.08  ungram 3.10+-0.07   (N=24)
+    human 1-5 rating:       familiar 3.79  novel 3.48  ungram 2.85   (human gap fam-nov 0.31, nov-ung 0.63, R 0.33)
+    model gap fam-nov -0.19, nov-ung -0.17, R 0.53; paired one-sided p: fam>nov 0.993, nov>fam 0.00704, nov>ung 0.97, fam>ung 1; Spearman(27 item means, human type mean) -0.31
+  Exp 4:
+    model scaled mean +- SE: familiar 2.87+-0.11  novel 2.74+-0.09  ungram 3.20+-0.06   (N=16)
+    human 1-5 rating:       familiar 4.01  novel 3.46  ungram 2.01   (human gap fam-nov 0.55, nov-ung 1.44, R 0.28)
+    model gap fam-nov 0.14, nov-ung -0.46, R -0.42; paired one-sided p: fam>nov 0.00714, nov>fam 0.993, nov>ung 1, fam>ung 0.993; Spearman(27 item means, human type mean) -0.26
+
+=== score tp (secondary/baseline), arm word-bigram TP baseline ===
+  Exp 1:
+    model scaled mean +- SE: familiar 5.00+-0.00  novel 5.00+-0.00  ungram 1.00+-0.00   (N=17)
+    human 1-5 rating:       familiar 3.78  novel 3.69  ungram 2.58   (human gap fam-nov 0.09, nov-ung 1.11, R 0.07)
+    model gap fam-nov 0.00, nov-ung 4.00, R 0.00; paired one-sided p: fam>nov 1, nov>fam 1, nov>ung 0, fam>ung 0; Spearman(27 item means, human type mean) 0.87
+  Exp 2:
+    model scaled mean +- SE: familiar 5.00+-0.00  novel 5.00+-0.00  ungram 1.00+-0.00   (N=16)
+    human 1-5 rating:       familiar 3.54  novel 3.47  ungram 2.74   (human gap fam-nov 0.07, nov-ung 0.73, R 0.09)
+    model gap fam-nov 0.00, nov-ung 4.00, R 0.00; paired one-sided p: fam>nov 1, nov>fam 1, nov>ung 0, fam>ung 0; Spearman(27 item means, human type mean) 0.87
+  Exp 3:
+    model scaled mean +- SE: familiar 4.11+-0.00  novel 1.89+-0.00  ungram 1.89+-0.00   (N=24)
+    human 1-5 rating:       familiar 3.79  novel 3.48  ungram 2.85   (human gap fam-nov 0.31, nov-ung 0.63, R 0.33)
+    model gap fam-nov 2.22, nov-ung 0.00, R 1.00; paired one-sided p: fam>nov 0, nov>fam 1, nov>ung 1, fam>ung 0; Spearman(27 item means, human type mean) 0.75
+  Exp 4:
+    model scaled mean +- SE: familiar 4.11+-0.00  novel 1.89+-0.00  ungram 1.89+-0.00   (N=16)
+    human 1-5 rating:       familiar 4.01  novel 3.46  ungram 2.01   (human gap fam-nov 0.55, nov-ung 1.44, R 0.28)
+    model gap fam-nov 2.22, nov-ung 0.00, R 1.00; paired one-sided p: fam>nov 0, nov>fam 1, nov>ung 1, fam>ung 0; Spearman(27 item means, human type mean) 0.75
+
+##### PRE-REGISTERED CRITERIA (primary score logZ) #####
+  [full] E1 PASS: (a) nov>ung 2.36 p=6.16e-12 ok; (b) fam>ung 2.36 p=1.32e-12 ok; (c) |R|=0.00<.25 ok
+  [full] E2 PASS: (a) nov>ung 2.69 p=5.45e-10 ok; (b) fam>ung 2.66 p=7.45e-10 ok; (c) |R|=0.01<.25 ok
+  [full] E3 FAIL: fam>nov p=0.982 no; nov>ung p=4.78e-14 ok; gap E3 -0.07 > E2 -0.03 Welch p=0.849 no
+  [full] E4 FAIL: fam>nov p=0.994 no; nov>ung p=3.61e-11 ok; gap E4 -0.09 > E3 -0.07 Welch p=0.644 no
+
+Removal control M1/M2: gap(conceptsoff) > gap(full), Welch one-sided p<.05
+  M1 Exp 1 FAIL: gap conceptsoff 0.00 vs full 0.00, p=0.503
+  M2 Exp 2 PASS: gap conceptsoff 0.00 vs full -0.03, p=0.0219
+
+Descriptive: same criteria applied to the removal arm and to the chunk-free baseline (if it passes, the criterion is not evidence for concepts/chunks)
+  [conceptsoff] E1 FAIL: (a) nov>ung 0.00 p=1 no; (b) fam>ung 0.00 p=1 no; (c) |R|=nan<.25 no
+  [conceptsoff] E2 FAIL: (a) nov>ung 0.00 p=1 no; (b) fam>ung 0.00 p=1 no; (c) |R|=nan<.25 no
+  [conceptsoff] E3 FAIL: fam>nov p=1 no; nov>ung p=1 no; gap E3 0.00 > E2 0.00 Welch p=nan no
+  [conceptsoff] E4 FAIL: fam>nov p=1 no; nov>ung p=1 no; gap E4 0.00 > E3 0.00 Welch p=nan no
+  [word-bigram TP] E1 PASS: (a) nov>ung 4.00 p=0 ok; (b) fam>ung 4.00 p=0 ok; (c) |R|=0.00<.25 ok
+  [word-bigram TP] E2 PASS: (a) nov>ung 4.00 p=0 ok; (b) fam>ung 4.00 p=0 ok; (c) |R|=0.00<.25 ok
+  [word-bigram TP] E3 FAIL: fam>nov p=0 ok; nov>ung p=1 no; gap E3 2.22 > E2 0.00 Welch p=0 ok
+  [word-bigram TP] E4 FAIL: fam>nov p=0 ok; nov>ung p=1 no; gap E4 2.22 > E3 2.22 Welch p=nan no
+
+NOTE (post hoc, descriptive): with concepts off the primary logZ score is the same constant for every string (all 27 items equal, scaled 3.00), so the primary score cannot discriminate in that arm; M1 and M2 are therefore not informative under the registered score (M2's nominal PASS comes from full's own slightly negative gap, not from a conceptsoff gap). The secondary span_w rows above are the only conceptsoff readout. The word-bigram TP score is deterministic given the stream (zero variance across participants in a language), so its p-values are 0 or 1 by convention.
+Exp 5 not run (design details not in docs/PSYCH2_CANDIDATES.md; see RNA13_PROTOCOL.md section 1).

@@ -1,0 +1,544 @@
+r240 recover, dev seeds [13, 17, 19].  Distinct NEW (non-training) generated sentences, 1,600 attempts per arm; syntactically consistent = judge syn|sem.
+Grammar sample: 200000 draws; g1 10 structures (top50 mass 1.000, top200 1.000); g2 193 structures (top50 mass 0.797, top200 1.000).
+Cells: mean over seeds [95% percentile bootstrap over seeds, 10000 resamples; with 3 dev seeds the interval only spans the 3 seed values].
+
+Re-judged labels vs stored labels (R20 dumps): 0 mismatches in total.
+
+BUDGET: g1 word generator s13 n1000 attempts=1600; g1 word generator s13 n125 attempts=1600; g2 word generator s13 n1000 attempts=1600; g2 word generator s13 n125 attempts=1599
+
+=== g1 n=125 ===
+  precision               
+      word generator         0.863 [0.814, 0.919]
+      h:content:16:0         0.882 [0.855, 0.916]   diff vs wg 0.019 [-0.003, 0.041]
+      h:content:16:1         0.883 [0.832, 0.929]   diff vs wg 0.020 [0.010, 0.030]
+      h:content:4:0          0.883 [0.834, 0.918]   diff vs wg 0.020 [-0.001, 0.040]
+      h:content:4:1          0.876 [0.822, 0.929]   diff vs wg 0.013 [0.008, 0.022]
+      h:context:16:0         0.911 [0.871, 0.955]   diff vs wg 0.048 [0.036, 0.058]
+      h:context:16:1         0.904 [0.865, 0.928]   diff vs wg 0.041 [0.001, 0.072]
+      h:context:4:0          0.901 [0.881, 0.918]   diff vs wg 0.038 [-0.001, 0.067]
+      h:context:4:1          0.891 [0.862, 0.919]   diff vs wg 0.028 [-0.000, 0.049]
+  precision_newstruct     
+      word generator         n/a
+      h:content:16:0         n/a   diff vs wg n/a
+      h:content:16:1         n/a   diff vs wg n/a
+      h:content:4:0          n/a   diff vs wg n/a
+      h:content:4:1          n/a   diff vs wg n/a
+      h:context:16:0         n/a   diff vs wg n/a
+      h:context:16:1         n/a   diff vs wg n/a
+      h:context:4:0          n/a   diff vs wg n/a
+      h:context:4:1          n/a   diff vs wg n/a
+  mass_recall             
+      word generator         1.000 [1.000, 1.000]
+      h:content:16:0         0.985 [0.954, 1.000]   diff vs wg -0.015 [-0.046, 0.000]
+      h:content:16:1         0.985 [0.954, 1.000]   diff vs wg -0.015 [-0.046, 0.000]
+      h:content:4:0          0.985 [0.954, 1.000]   diff vs wg -0.015 [-0.046, 0.000]
+      h:content:4:1          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:0         0.985 [0.954, 1.000]   diff vs wg -0.015 [-0.046, 0.000]
+      h:context:16:1         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:0          0.985 [0.954, 1.000]   diff vs wg -0.015 [-0.046, 0.000]
+      h:context:4:1          0.985 [0.954, 1.000]   diff vs wg -0.015 [-0.046, 0.000]
+  top50_recall            
+      word generator         1.000 [1.000, 1.000]
+      h:content:16:0         0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:content:16:1         0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:content:4:0          0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:content:4:1          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:0         0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:context:16:1         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:0          0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:context:4:1          0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+  top200_recall           
+      word generator         1.000 [1.000, 1.000]
+      h:content:16:0         0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:content:16:1         0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:content:4:0          0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:content:4:1          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:0         0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:context:16:1         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:0          0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+      h:context:4:1          0.967 [0.900, 1.000]   diff vs wg -0.033 [-0.100, 0.000]
+  newstruct_mass_recall   
+      word generator         n/a
+      h:content:16:0         n/a   diff vs wg n/a
+      h:content:16:1         n/a   diff vs wg n/a
+      h:content:4:0          n/a   diff vs wg n/a
+      h:content:4:1          n/a   diff vs wg n/a
+      h:context:16:0         n/a   diff vs wg n/a
+      h:context:16:1         n/a   diff vs wg n/a
+      h:context:4:0          n/a   diff vs wg n/a
+      h:context:4:1          n/a   diff vs wg n/a
+  newstruct_type_recall   
+      word generator         n/a
+      h:content:16:0         n/a   diff vs wg n/a
+      h:content:16:1         n/a   diff vs wg n/a
+      h:content:4:0          n/a   diff vs wg n/a
+      h:content:4:1          n/a   diff vs wg n/a
+      h:context:16:0         n/a   diff vs wg n/a
+      h:context:16:1         n/a   diff vs wg n/a
+      h:context:4:0          n/a   diff vs wg n/a
+      h:context:4:1          n/a   diff vs wg n/a
+  newcombo_mass_recall    
+      word generator         0.333 [0.000, 1.000]
+      h:content:16:0         0.333 [0.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:16:1         0.333 [0.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:4:0          0.333 [0.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:4:1          0.333 [0.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:0         0.333 [0.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:1         0.333 [0.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:0          0.333 [0.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:1          0.333 [0.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+  counts (mean over seeds):
+      word generator         distinct_new=472.0  syn_consistent=406.7  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=2.3
+      h:content:16:0         distinct_new=339.0  syn_consistent=298.3  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=9.7  offsample_structs=0.0  outputs_new_combo=3.0
+      h:content:16:1         distinct_new=331.3  syn_consistent=292.0  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=9.7  offsample_structs=0.0  outputs_new_combo=2.3
+      h:content:4:0          distinct_new=342.0  syn_consistent=301.3  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=9.7  offsample_structs=0.0  outputs_new_combo=3.0
+      h:content:4:1          distinct_new=338.7  syn_consistent=296.3  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=1.3
+      h:context:16:0         distinct_new=434.7  syn_consistent=396.3  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=9.7  offsample_structs=0.0  outputs_new_combo=0.7
+      h:context:16:1         distinct_new=396.3  syn_consistent=358.3  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.7
+      h:context:4:0          distinct_new=425.3  syn_consistent=383.3  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=9.7  offsample_structs=0.0  outputs_new_combo=1.7
+      h:context:4:1          distinct_new=393.3  syn_consistent=350.7  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=9.7  offsample_structs=0.0  outputs_new_combo=0.3
+
+=== g1 n=1000 ===
+  precision               
+      word generator         0.968 [0.967, 0.970]
+      h:content:16:0         0.972 [0.970, 0.976]   diff vs wg 0.004 [-0.000, 0.008]
+      h:content:16:1         0.975 [0.970, 0.979]   diff vs wg 0.007 [0.003, 0.009]
+      h:content:4:0          0.973 [0.968, 0.976]   diff vs wg 0.005 [-0.002, 0.010]
+      h:content:4:1          0.969 [0.963, 0.975]   diff vs wg 0.001 [-0.003, 0.007]
+      h:context:16:0         0.977 [0.976, 0.979]   diff vs wg 0.009 [0.009, 0.010]
+      h:context:16:1         0.979 [0.977, 0.980]   diff vs wg 0.011 [0.008, 0.014]
+      h:context:4:0          0.975 [0.966, 0.983]   diff vs wg 0.007 [-0.000, 0.015]
+      h:context:4:1          0.980 [0.977, 0.982]   diff vs wg 0.012 [0.011, 0.013]
+  precision_newstruct     
+      word generator         n/a
+      h:content:16:0         n/a   diff vs wg n/a
+      h:content:16:1         n/a   diff vs wg n/a
+      h:content:4:0          n/a   diff vs wg n/a
+      h:content:4:1          n/a   diff vs wg n/a
+      h:context:16:0         n/a   diff vs wg n/a
+      h:context:16:1         n/a   diff vs wg n/a
+      h:context:4:0          n/a   diff vs wg n/a
+      h:context:4:1          n/a   diff vs wg n/a
+  mass_recall             
+      word generator         1.000 [1.000, 1.000]
+      h:content:16:0         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:16:1         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:4:0          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:4:1          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:0         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:1         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:0          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:1          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+  top50_recall            
+      word generator         1.000 [1.000, 1.000]
+      h:content:16:0         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:16:1         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:4:0          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:4:1          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:0         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:1         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:0          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:1          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+  top200_recall           
+      word generator         1.000 [1.000, 1.000]
+      h:content:16:0         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:16:1         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:4:0          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:content:4:1          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:0         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:16:1         1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:0          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+      h:context:4:1          1.000 [1.000, 1.000]   diff vs wg 0.000 [0.000, 0.000]
+  newstruct_mass_recall   
+      word generator         n/a
+      h:content:16:0         n/a   diff vs wg n/a
+      h:content:16:1         n/a   diff vs wg n/a
+      h:content:4:0          n/a   diff vs wg n/a
+      h:content:4:1          n/a   diff vs wg n/a
+      h:context:16:0         n/a   diff vs wg n/a
+      h:context:16:1         n/a   diff vs wg n/a
+      h:context:4:0          n/a   diff vs wg n/a
+      h:context:4:1          n/a   diff vs wg n/a
+  newstruct_type_recall   
+      word generator         n/a
+      h:content:16:0         n/a   diff vs wg n/a
+      h:content:16:1         n/a   diff vs wg n/a
+      h:content:4:0          n/a   diff vs wg n/a
+      h:content:4:1          n/a   diff vs wg n/a
+      h:context:16:0         n/a   diff vs wg n/a
+      h:context:16:1         n/a   diff vs wg n/a
+      h:context:4:0          n/a   diff vs wg n/a
+      h:context:4:1          n/a   diff vs wg n/a
+  newcombo_mass_recall    
+      word generator         n/a
+      h:content:16:0         n/a   diff vs wg n/a
+      h:content:16:1         n/a   diff vs wg n/a
+      h:content:4:0          n/a   diff vs wg n/a
+      h:content:4:1          n/a   diff vs wg n/a
+      h:context:16:0         n/a   diff vs wg n/a
+      h:context:16:1         n/a   diff vs wg n/a
+      h:context:4:0          n/a   diff vs wg n/a
+      h:context:4:1          n/a   diff vs wg n/a
+  counts (mean over seeds):
+      word generator         distinct_new=1344.0  syn_consistent=1301.0  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:content:16:0         distinct_new=1237.7  syn_consistent=1203.0  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:content:16:1         distinct_new=1203.0  syn_consistent=1173.0  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:content:4:0          distinct_new=1220.0  syn_consistent=1187.7  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:content:4:1          distinct_new=1206.3  syn_consistent=1169.0  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:context:16:0         distinct_new=1315.0  syn_consistent=1285.0  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:context:16:1         distinct_new=1272.7  syn_consistent=1246.0  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:context:4:0          distinct_new=1327.7  syn_consistent=1294.0  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:context:4:1          distinct_new=1267.3  syn_consistent=1241.7  newstruct_outputs=0.0  newstruct_syn=0.0  n_gen_structs=10.0  offsample_structs=0.0  outputs_new_combo=0.0
+
+=== g2 n=125 ===
+  precision               
+      word generator         0.611 [0.574, 0.651]
+      h:content:16:0         0.699 [0.687, 0.706]   diff vs wg 0.088 [0.055, 0.113]
+      h:content:16:1         0.685 [0.663, 0.710]   diff vs wg 0.075 [0.032, 0.104]
+      h:content:4:0          0.704 [0.678, 0.721]   diff vs wg 0.094 [0.063, 0.115]
+      h:content:4:1          0.708 [0.686, 0.747]   diff vs wg 0.097 [0.036, 0.141]
+      h:context:16:0         0.572 [0.541, 0.596]   diff vs wg -0.039 [-0.066, 0.003]
+      h:context:16:1         0.577 [0.566, 0.595]   diff vs wg -0.034 [-0.081, 0.021]
+      h:context:4:0          0.579 [0.528, 0.644]   diff vs wg -0.031 [-0.122, 0.070]
+      h:context:4:1          0.577 [0.546, 0.594]   diff vs wg -0.034 [-0.060, 0.017]
+  precision_newstruct     
+      word generator         0.113 [0.072, 0.140]
+      h:content:16:0         0.017 [0.000, 0.030]   diff vs wg -0.096 [-0.120, -0.072]
+      h:content:16:1         0.005 [0.000, 0.016]   diff vs wg -0.107 [-0.126, -0.072]
+      h:content:4:0          0.016 [0.000, 0.030]   diff vs wg -0.097 [-0.122, -0.072]
+      h:content:4:1          0.006 [0.000, 0.019]   diff vs wg -0.106 [-0.126, -0.072]
+      h:context:16:0         0.017 [0.000, 0.042]   diff vs wg -0.096 [-0.140, -0.065]
+      h:context:16:1         0.023 [0.009, 0.040]   diff vs wg -0.090 [-0.121, -0.063]
+      h:context:4:0          0.003 [0.000, 0.010]   diff vs wg -0.109 [-0.140, -0.072]
+      h:context:4:1          0.015 [0.010, 0.019]   diff vs wg -0.098 [-0.120, -0.057]
+  mass_recall             
+      word generator         0.747 [0.738, 0.756]
+      h:content:16:0         0.573 [0.544, 0.600]   diff vs wg -0.174 [-0.194, -0.147]
+      h:content:16:1         0.594 [0.568, 0.627]   diff vs wg -0.154 [-0.170, -0.129]
+      h:content:4:0          0.572 [0.546, 0.620]   diff vs wg -0.175 [-0.210, -0.127]
+      h:content:4:1          0.600 [0.574, 0.618]   diff vs wg -0.147 [-0.164, -0.129]
+      h:context:16:0         0.591 [0.578, 0.600]   diff vs wg -0.156 [-0.169, -0.138]
+      h:context:16:1         0.570 [0.561, 0.578]   diff vs wg -0.177 [-0.195, -0.165]
+      h:context:4:0          0.518 [0.492, 0.533]   diff vs wg -0.229 [-0.264, -0.208]
+      h:context:4:1          0.579 [0.573, 0.585]   diff vs wg -0.168 [-0.176, -0.162]
+  top50_recall            
+      word generator         0.733 [0.700, 0.780]
+      h:content:16:0         0.440 [0.420, 0.460]   diff vs wg -0.293 [-0.320, -0.280]
+      h:content:16:1         0.480 [0.420, 0.560]   diff vs wg -0.253 [-0.280, -0.220]
+      h:content:4:0          0.447 [0.420, 0.460]   diff vs wg -0.287 [-0.360, -0.240]
+      h:content:4:1          0.507 [0.480, 0.560]   diff vs wg -0.227 [-0.240, -0.220]
+      h:context:16:0         0.447 [0.400, 0.500]   diff vs wg -0.287 [-0.340, -0.220]
+      h:context:16:1         0.420 [0.380, 0.440]   diff vs wg -0.313 [-0.340, -0.280]
+      h:context:4:0          0.327 [0.300, 0.360]   diff vs wg -0.407 [-0.460, -0.360]
+      h:context:4:1          0.427 [0.380, 0.460]   diff vs wg -0.307 [-0.320, -0.280]
+  top200_recall           
+      word generator         0.333 [0.316, 0.347]
+      h:content:16:0         0.149 [0.135, 0.155]   diff vs wg -0.185 [-0.192, -0.181]
+      h:content:16:1         0.171 [0.145, 0.187]   diff vs wg -0.162 [-0.171, -0.155]
+      h:content:4:0          0.140 [0.135, 0.150]   diff vs wg -0.193 [-0.202, -0.181]
+      h:content:4:1          0.173 [0.145, 0.197]   diff vs wg -0.161 [-0.171, -0.150]
+      h:context:16:0         0.124 [0.104, 0.145]   diff vs wg -0.209 [-0.212, -0.202]
+      h:context:16:1         0.123 [0.109, 0.135]   diff vs wg -0.211 [-0.212, -0.207]
+      h:context:4:0          0.086 [0.078, 0.093]   diff vs wg -0.247 [-0.254, -0.238]
+      h:context:4:1          0.124 [0.124, 0.124]   diff vs wg -0.209 [-0.223, -0.192]
+  newstruct_mass_recall   
+      word generator         0.164 [0.117, 0.195]
+      h:content:16:0         0.006 [0.000, 0.011]   diff vs wg -0.158 [-0.188, -0.117]
+      h:content:16:1         0.012 [0.000, 0.037]   diff vs wg -0.152 [-0.195, -0.117]
+      h:content:4:0          0.006 [0.000, 0.011]   diff vs wg -0.158 [-0.189, -0.117]
+      h:content:4:1          0.012 [0.000, 0.037]   diff vs wg -0.152 [-0.195, -0.117]
+      h:context:16:0         0.053 [0.000, 0.129]   diff vs wg -0.111 [-0.180, -0.065]
+      h:context:16:1         0.046 [0.017, 0.091]   diff vs wg -0.118 [-0.164, -0.087]
+      h:context:4:0          0.022 [0.000, 0.065]   diff vs wg -0.142 [-0.180, -0.117]
+      h:context:4:1          0.047 [0.037, 0.065]   diff vs wg -0.117 [-0.144, -0.078]
+  newstruct_type_recall   
+      word generator         0.079 [0.072, 0.090]
+      h:content:16:0         0.005 [0.000, 0.008]   diff vs wg -0.074 [-0.082, -0.068]
+      h:content:16:1         0.002 [0.000, 0.007]   diff vs wg -0.077 [-0.082, -0.072]
+      h:content:4:0          0.005 [0.000, 0.008]   diff vs wg -0.074 [-0.082, -0.068]
+      h:content:4:1          0.002 [0.000, 0.007]   diff vs wg -0.077 [-0.082, -0.072]
+      h:context:16:0         0.012 [0.000, 0.030]   diff vs wg -0.067 [-0.090, -0.045]
+      h:context:16:1         0.015 [0.007, 0.023]   diff vs wg -0.064 [-0.075, -0.053]
+      h:context:4:0          0.003 [0.000, 0.008]   diff vs wg -0.077 [-0.090, -0.068]
+      h:context:4:1          0.010 [0.007, 0.014]   diff vs wg -0.069 [-0.082, -0.058]
+  newcombo_mass_recall    
+      word generator         0.055 [0.000, 0.099]
+      h:content:16:0         0.039 [0.000, 0.095]   diff vs wg -0.016 [-0.099, 0.095]
+      h:content:16:1         0.000 [0.000, 0.000]   diff vs wg -0.055 [-0.099, 0.000]
+      h:content:4:0          0.000 [0.000, 0.000]   diff vs wg -0.055 [-0.099, 0.000]
+      h:content:4:1          0.000 [0.000, 0.000]   diff vs wg -0.055 [-0.099, 0.000]
+      h:context:16:0         0.072 [0.000, 0.173]   diff vs wg 0.017 [-0.099, 0.173]
+      h:context:16:1         0.056 [0.000, 0.095]   diff vs wg 0.001 [-0.099, 0.095]
+      h:context:4:0          0.000 [0.000, 0.000]   diff vs wg -0.055 [-0.099, 0.000]
+      h:context:4:1          0.067 [0.000, 0.105]   diff vs wg 0.012 [-0.066, 0.095]
+  counts (mean over seeds):
+      word generator         distinct_new=637.0  syn_consistent=388.3  newstruct_outputs=167.0  newstruct_syn=19.3  n_gen_structs=64.3  offsample_structs=0.0  outputs_new_combo=1.3
+      h:content:16:0         distinct_new=264.0  syn_consistent=184.3  newstruct_outputs=38.3  newstruct_syn=0.7  n_gen_structs=28.7  offsample_structs=0.0  outputs_new_combo=0.7
+      h:content:16:1         distinct_new=280.0  syn_consistent=191.7  newstruct_outputs=45.7  newstruct_syn=0.3  n_gen_structs=33.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:content:4:0          distinct_new=261.3  syn_consistent=184.0  newstruct_outputs=39.3  newstruct_syn=0.7  n_gen_structs=27.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:content:4:1          distinct_new=281.0  syn_consistent=198.3  newstruct_outputs=40.0  newstruct_syn=0.3  n_gen_structs=33.3  offsample_structs=0.0  outputs_new_combo=0.0
+      h:context:16:0         distinct_new=340.3  syn_consistent=194.3  newstruct_outputs=113.0  newstruct_syn=1.7  n_gen_structs=24.0  offsample_structs=0.0  outputs_new_combo=1.0
+      h:context:16:1         distinct_new=324.3  syn_consistent=187.0  newstruct_outputs=106.3  newstruct_syn=2.3  n_gen_structs=23.7  offsample_structs=0.0  outputs_new_combo=1.3
+      h:context:4:0          distinct_new=287.3  syn_consistent=166.0  newstruct_outputs=96.0  newstruct_syn=0.3  n_gen_structs=16.7  offsample_structs=0.0  outputs_new_combo=0.0
+      h:context:4:1          distinct_new=339.3  syn_consistent=195.3  newstruct_outputs=111.3  newstruct_syn=1.7  n_gen_structs=24.0  offsample_structs=0.0  outputs_new_combo=0.7
+
+=== g2 n=1000 ===
+  precision               
+      word generator         0.746 [0.729, 0.758]
+      h:content:16:0         0.791 [0.786, 0.796]   diff vs wg 0.046 [0.038, 0.057]
+      h:content:16:1         0.805 [0.801, 0.813]   diff vs wg 0.059 [0.051, 0.072]
+      h:content:4:0          0.808 [0.801, 0.812]   diff vs wg 0.063 [0.051, 0.083]
+      h:content:4:1          0.808 [0.802, 0.813]   diff vs wg 0.062 [0.052, 0.080]
+      h:context:16:0         0.719 [0.693, 0.747]   diff vs wg -0.027 [-0.057, 0.018]
+      h:context:16:1         0.736 [0.718, 0.752]   diff vs wg -0.010 [-0.032, 0.009]
+      h:context:4:0          0.744 [0.722, 0.767]   diff vs wg -0.001 [-0.036, 0.039]
+      h:context:4:1          0.737 [0.728, 0.748]   diff vs wg -0.009 [-0.023, 0.019]
+  precision_newstruct     
+      word generator         0.058 [0.021, 0.090]
+      h:content:16:0         0.007 [0.000, 0.014]   diff vs wg -0.051 [-0.082, -0.021]
+      h:content:16:1         0.003 [0.000, 0.008]   diff vs wg -0.055 [-0.090, -0.021]
+      h:content:4:0          0.000 [0.000, 0.000]   diff vs wg -0.058 [-0.090, -0.021]
+      h:content:4:1          0.008 [0.008, 0.009]   diff vs wg -0.050 [-0.081, -0.014]
+      h:context:16:0         0.001 [0.000, 0.003]   diff vs wg -0.057 [-0.090, -0.018]
+      h:context:16:1         0.005 [0.000, 0.009]   diff vs wg -0.053 [-0.081, -0.014]
+      h:context:4:0          0.000 [0.000, 0.000]   diff vs wg -0.058 [-0.090, -0.021]
+      h:context:4:1          0.003 [0.000, 0.008]   diff vs wg -0.056 [-0.090, -0.014]
+  mass_recall             
+      word generator         0.935 [0.932, 0.938]
+      h:content:16:0         0.781 [0.768, 0.802]   diff vs wg -0.154 [-0.170, -0.130]
+      h:content:16:1         0.796 [0.790, 0.805]   diff vs wg -0.140 [-0.146, -0.131]
+      h:content:4:0          0.789 [0.774, 0.800]   diff vs wg -0.146 [-0.162, -0.132]
+      h:content:4:1          0.785 [0.773, 0.792]   diff vs wg -0.150 [-0.165, -0.140]
+      h:context:16:0         0.721 [0.714, 0.727]   diff vs wg -0.214 [-0.224, -0.205]
+      h:context:16:1         0.755 [0.739, 0.774]   diff vs wg -0.180 [-0.197, -0.164]
+      h:context:4:0          0.730 [0.705, 0.748]   diff vs wg -0.205 [-0.231, -0.189]
+      h:context:4:1          0.751 [0.743, 0.764]   diff vs wg -0.184 [-0.195, -0.168]
+  top50_recall            
+      word generator         0.967 [0.940, 0.980]
+      h:content:16:0         0.800 [0.780, 0.840]   diff vs wg -0.167 [-0.200, -0.100]
+      h:content:16:1         0.827 [0.780, 0.860]   diff vs wg -0.140 [-0.160, -0.120]
+      h:content:4:0          0.820 [0.780, 0.840]   diff vs wg -0.147 [-0.200, -0.100]
+      h:content:4:1          0.813 [0.780, 0.840]   diff vs wg -0.153 [-0.200, -0.120]
+      h:context:16:0         0.680 [0.660, 0.700]   diff vs wg -0.287 [-0.320, -0.240]
+      h:context:16:1         0.760 [0.720, 0.800]   diff vs wg -0.207 [-0.260, -0.180]
+      h:context:4:0          0.700 [0.640, 0.740]   diff vs wg -0.267 [-0.340, -0.220]
+      h:context:4:1          0.753 [0.720, 0.800]   diff vs wg -0.213 [-0.260, -0.140]
+  top200_recall           
+      word generator         0.687 [0.684, 0.689]
+      h:content:16:0         0.297 [0.269, 0.326]   diff vs wg -0.390 [-0.420, -0.363]
+      h:content:16:1         0.321 [0.306, 0.342]   diff vs wg -0.366 [-0.383, -0.342]
+      h:content:4:0          0.288 [0.275, 0.301]   diff vs wg -0.399 [-0.409, -0.389]
+      h:content:4:1          0.302 [0.295, 0.311]   diff vs wg -0.385 [-0.394, -0.373]
+      h:context:16:0         0.212 [0.207, 0.223]   diff vs wg -0.475 [-0.482, -0.461]
+      h:context:16:1         0.254 [0.238, 0.264]   diff vs wg -0.434 [-0.446, -0.425]
+      h:context:4:0          0.214 [0.202, 0.228]   diff vs wg -0.473 [-0.482, -0.461]
+      h:context:4:1          0.250 [0.244, 0.259]   diff vs wg -0.437 [-0.440, -0.430]
+  newstruct_mass_recall   
+      word generator         0.201 [0.096, 0.327]
+      h:content:16:0         0.029 [0.000, 0.073]   diff vs wg -0.172 [-0.312, -0.096]
+      h:content:16:1         0.004 [0.000, 0.011]   diff vs wg -0.198 [-0.327, -0.096]
+      h:content:4:0          0.000 [0.000, 0.000]   diff vs wg -0.201 [-0.327, -0.096]
+      h:content:4:1          0.013 [0.008, 0.016]   diff vs wg -0.188 [-0.311, -0.081]
+      h:context:16:0         0.013 [0.000, 0.040]   diff vs wg -0.188 [-0.327, -0.056]
+      h:context:16:1         0.037 [0.000, 0.094]   diff vs wg -0.165 [-0.232, -0.080]
+      h:context:4:0          0.000 [0.000, 0.000]   diff vs wg -0.201 [-0.327, -0.096]
+      h:context:4:1          0.018 [0.000, 0.055]   diff vs wg -0.183 [-0.327, -0.041]
+  newstruct_type_recall   
+      word generator         0.147 [0.087, 0.235]
+      h:content:16:0         0.020 [0.000, 0.039]   diff vs wg -0.127 [-0.216, -0.078]
+      h:content:16:1         0.007 [0.000, 0.020]   diff vs wg -0.140 [-0.235, -0.087]
+      h:content:4:0          0.000 [0.000, 0.000]   diff vs wg -0.147 [-0.235, -0.087]
+      h:content:4:1          0.020 [0.020, 0.022]   diff vs wg -0.126 [-0.216, -0.065]
+      h:context:16:0         0.007 [0.000, 0.022]   diff vs wg -0.139 [-0.235, -0.065]
+      h:context:16:1         0.020 [0.000, 0.039]   diff vs wg -0.126 [-0.196, -0.065]
+      h:context:4:0          0.000 [0.000, 0.000]   diff vs wg -0.147 [-0.235, -0.087]
+      h:context:4:1          0.014 [0.000, 0.043]   diff vs wg -0.132 [-0.235, -0.043]
+  newcombo_mass_recall    
+      word generator         0.183 [0.009, 0.303]
+      h:content:16:0         0.000 [0.000, 0.000]   diff vs wg -0.183 [-0.303, -0.009]
+      h:content:16:1         0.000 [0.000, 0.000]   diff vs wg -0.183 [-0.303, -0.009]
+      h:content:4:0          0.000 [0.000, 0.000]   diff vs wg -0.183 [-0.303, -0.009]
+      h:content:4:1          0.000 [0.000, 0.000]   diff vs wg -0.183 [-0.303, -0.009]
+      h:context:16:0         0.000 [0.000, 0.000]   diff vs wg -0.183 [-0.303, -0.009]
+      h:context:16:1         0.061 [0.000, 0.182]   diff vs wg -0.122 [-0.303, 0.172]
+      h:context:4:0          0.061 [0.000, 0.182]   diff vs wg -0.122 [-0.303, 0.172]
+      h:context:4:1          0.000 [0.000, 0.000]   diff vs wg -0.183 [-0.303, -0.009]
+  counts (mean over seeds):
+      word generator         distinct_new=1407.0  syn_consistent=1049.0  newstruct_outputs=194.3  newstruct_syn=11.3  n_gen_structs=132.7  offsample_structs=0.0  outputs_new_combo=2.7
+      h:content:16:0         distinct_new=1240.0  syn_consistent=981.3  newstruct_outputs=143.3  newstruct_syn=1.0  n_gen_structs=57.3  offsample_structs=0.0  outputs_new_combo=0.0
+      h:content:16:1         distinct_new=1196.7  syn_consistent=963.3  newstruct_outputs=123.3  newstruct_syn=0.3  n_gen_structs=62.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:content:4:0          distinct_new=1223.0  syn_consistent=988.3  newstruct_outputs=127.7  newstruct_syn=0.0  n_gen_structs=55.7  offsample_structs=0.0  outputs_new_combo=0.0
+      h:content:4:1          distinct_new=1183.7  syn_consistent=956.0  newstruct_outputs=121.0  newstruct_syn=1.0  n_gen_structs=58.3  offsample_structs=0.0  outputs_new_combo=0.0
+      h:context:16:0         distinct_new=1307.0  syn_consistent=939.3  newstruct_outputs=267.3  newstruct_syn=0.3  n_gen_structs=41.0  offsample_structs=0.0  outputs_new_combo=0.0
+      h:context:16:1         distinct_new=1283.7  syn_consistent=944.0  newstruct_outputs=244.7  newstruct_syn=1.3  n_gen_structs=49.0  offsample_structs=0.0  outputs_new_combo=0.3
+      h:context:4:0          distinct_new=1276.3  syn_consistent=949.7  newstruct_outputs=235.3  newstruct_syn=0.0  n_gen_structs=41.3  offsample_structs=0.0  outputs_new_combo=0.3
+      h:context:4:1          distinct_new=1288.0  syn_consistent=948.7  newstruct_outputs=235.3  newstruct_syn=0.7  n_gen_structs=48.3  offsample_structs=0.0  outputs_new_combo=0.0
+
+=== rule-level view (diagnostic): syntactically consistent outputs, pooled over seeds; share containing a construction | of those, share whose combination (frame, number, rc frame, with-PP subj/obj, at-PP) is absent from that seed's training sentences ===
+  g1 n=125 h:content:16:0         outputs=895  newcombo outputs=9  distinct gen combos(mean)=17.7 newcombo_mass_recall=0.333 [0.000, 1.000]  | plural agreement 0.31/0.00
+  g1 n=125 h:content:16:1         outputs=876  newcombo outputs=7  distinct gen combos(mean)=17.3 newcombo_mass_recall=0.333 [0.000, 1.000]  | plural agreement 0.31/0.00
+  g1 n=125 h:content:4:0          outputs=904  newcombo outputs=9  distinct gen combos(mean)=17.7 newcombo_mass_recall=0.333 [0.000, 1.000]  | plural agreement 0.31/0.00
+  g1 n=125 h:content:4:1          outputs=889  newcombo outputs=4  distinct gen combos(mean)=17.7 newcombo_mass_recall=0.333 [0.000, 1.000]  | plural agreement 0.31/0.00
+  g1 n=125 h:context:16:0         outputs=1189  newcombo outputs=2  distinct gen combos(mean)=18.3 newcombo_mass_recall=0.333 [0.000, 1.000]  | plural agreement 0.28/0.00
+  g1 n=125 h:context:16:1         outputs=1075  newcombo outputs=2  distinct gen combos(mean)=17.0 newcombo_mass_recall=0.333 [0.000, 1.000]  | plural agreement 0.28/0.00
+  g1 n=125 h:context:4:0          outputs=1150  newcombo outputs=5  distinct gen combos(mean)=17.0 newcombo_mass_recall=0.333 [0.000, 1.000]  | plural agreement 0.27/0.00
+  g1 n=125 h:context:4:1          outputs=1052  newcombo outputs=1  distinct gen combos(mean)=17.3 newcombo_mass_recall=0.333 [0.000, 1.000]  | plural agreement 0.29/0.00
+  g1 n=125 word generator         outputs=1220  newcombo outputs=7  distinct gen combos(mean)=19.0 newcombo_mass_recall=0.333 [0.000, 1.000]  | plural agreement 0.29/0.00
+  g1 n=1000 h:content:16:0         outputs=3609  newcombo outputs=0  distinct gen combos(mean)=20.0 newcombo_mass_recall=n/a  | plural agreement 0.36/0.00
+  g1 n=1000 h:content:16:1         outputs=3519  newcombo outputs=0  distinct gen combos(mean)=20.0 newcombo_mass_recall=n/a  | plural agreement 0.36/0.00
+  g1 n=1000 h:content:4:0          outputs=3563  newcombo outputs=0  distinct gen combos(mean)=20.0 newcombo_mass_recall=n/a  | plural agreement 0.37/0.00
+  g1 n=1000 h:content:4:1          outputs=3507  newcombo outputs=0  distinct gen combos(mean)=20.0 newcombo_mass_recall=n/a  | plural agreement 0.37/0.00
+  g1 n=1000 h:context:16:0         outputs=3855  newcombo outputs=0  distinct gen combos(mean)=20.0 newcombo_mass_recall=n/a  | plural agreement 0.37/0.00
+  g1 n=1000 h:context:16:1         outputs=3738  newcombo outputs=0  distinct gen combos(mean)=20.0 newcombo_mass_recall=n/a  | plural agreement 0.35/0.00
+  g1 n=1000 h:context:4:0          outputs=3882  newcombo outputs=0  distinct gen combos(mean)=20.0 newcombo_mass_recall=n/a  | plural agreement 0.36/0.00
+  g1 n=1000 h:context:4:1          outputs=3725  newcombo outputs=0  distinct gen combos(mean)=20.0 newcombo_mass_recall=n/a  | plural agreement 0.35/0.00
+  g1 n=1000 word generator         outputs=3903  newcombo outputs=0  distinct gen combos(mean)=20.0 newcombo_mass_recall=n/a  | plural agreement 0.37/0.00
+  g2 n=125 h:content:16:0         outputs=553  newcombo outputs=2  distinct gen combos(mean)=28.3 newcombo_mass_recall=0.039 [0.000, 0.095]  | rc(subject) 0.12/0.01; with-PP(on subject) 0.16/0.00; with-PP(on object) 0.06/0.06; at-PP 0.12/0.00; plural agreement 0.31/0.01
+  g2 n=125 h:content:16:1         outputs=575  newcombo outputs=0  distinct gen combos(mean)=29.7 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.14/0.00; with-PP(on subject) 0.18/0.00; with-PP(on object) 0.05/0.00; at-PP 0.12/0.00; plural agreement 0.33/0.00
+  g2 n=125 h:content:4:0          outputs=552  newcombo outputs=0  distinct gen combos(mean)=26.3 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.11/0.00; with-PP(on subject) 0.15/0.00; with-PP(on object) 0.04/0.00; at-PP 0.12/0.00; plural agreement 0.31/0.00
+  g2 n=125 h:content:4:1          outputs=595  newcombo outputs=0  distinct gen combos(mean)=30.0 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.14/0.00; with-PP(on subject) 0.19/0.00; with-PP(on object) 0.07/0.00; at-PP 0.13/0.00; plural agreement 0.32/0.00
+  g2 n=125 h:context:16:0         outputs=583  newcombo outputs=3  distinct gen combos(mean)=22.7 newcombo_mass_recall=0.072 [0.000, 0.173]  | rc(subject) 0.06/0.06; with-PP(on subject) 0.11/0.00; with-PP(on object) 0.02/0.08; at-PP 0.08/0.00; plural agreement 0.36/0.00
+  g2 n=125 h:context:16:1         outputs=561  newcombo outputs=4  distinct gen combos(mean)=23.0 newcombo_mass_recall=0.056 [0.000, 0.095]  | rc(subject) 0.06/0.08; with-PP(on subject) 0.13/0.00; with-PP(on object) 0.03/0.06; at-PP 0.10/0.00; plural agreement 0.35/0.02
+  g2 n=125 h:context:4:0          outputs=498  newcombo outputs=0  distinct gen combos(mean)=17.0 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.03/0.00; with-PP(on subject) 0.08/0.00; with-PP(on object) 0.01/0.00; at-PP 0.07/0.00; plural agreement 0.33/0.00
+  g2 n=125 h:context:4:1          outputs=586  newcombo outputs=2  distinct gen combos(mean)=22.7 newcombo_mass_recall=0.067 [0.000, 0.105]  | rc(subject) 0.05/0.00; with-PP(on subject) 0.14/0.00; with-PP(on object) 0.03/0.07; at-PP 0.09/0.02; plural agreement 0.33/0.01
+  g2 n=125 word generator         outputs=1165  newcombo outputs=4  distinct gen combos(mean)=44.0 newcombo_mass_recall=0.055 [0.000, 0.099]  | rc(subject) 0.23/0.01; with-PP(on subject) 0.27/0.01; with-PP(on object) 0.21/0.00; at-PP 0.26/0.01; plural agreement 0.33/0.01
+  g2 n=1000 h:content:16:0         outputs=2944  newcombo outputs=0  distinct gen combos(mean)=47.0 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.08/0.00; with-PP(on subject) 0.07/0.00; with-PP(on object) 0.05/0.00; at-PP 0.15/0.00; plural agreement 0.35/0.00
+  g2 n=1000 h:content:16:1         outputs=2890  newcombo outputs=0  distinct gen combos(mean)=47.7 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.08/0.00; with-PP(on subject) 0.08/0.00; with-PP(on object) 0.05/0.00; at-PP 0.14/0.00; plural agreement 0.35/0.00
+  g2 n=1000 h:content:4:0          outputs=2965  newcombo outputs=0  distinct gen combos(mean)=43.0 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.07/0.00; with-PP(on subject) 0.07/0.00; with-PP(on object) 0.05/0.00; at-PP 0.13/0.00; plural agreement 0.36/0.00
+  g2 n=1000 h:content:4:1          outputs=2868  newcombo outputs=0  distinct gen combos(mean)=44.0 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.08/0.00; with-PP(on subject) 0.08/0.00; with-PP(on object) 0.06/0.00; at-PP 0.14/0.00; plural agreement 0.36/0.00
+  g2 n=1000 h:context:16:0         outputs=2818  newcombo outputs=0  distinct gen combos(mean)=36.7 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.03/0.00; with-PP(on subject) 0.05/0.00; with-PP(on object) 0.03/0.00; at-PP 0.14/0.00; plural agreement 0.35/0.00
+  g2 n=1000 h:context:16:1         outputs=2832  newcombo outputs=1  distinct gen combos(mean)=39.3 newcombo_mass_recall=0.061 [0.000, 0.182]  | rc(subject) 0.04/0.01; with-PP(on subject) 0.06/0.00; with-PP(on object) 0.04/0.00; at-PP 0.13/0.00; plural agreement 0.34/0.00
+  g2 n=1000 h:context:4:0          outputs=2849  newcombo outputs=1  distinct gen combos(mean)=35.3 newcombo_mass_recall=0.061 [0.000, 0.182]  | rc(subject) 0.03/0.01; with-PP(on subject) 0.05/0.00; with-PP(on object) 0.03/0.00; at-PP 0.11/0.00; plural agreement 0.35/0.00
+  g2 n=1000 h:context:4:1          outputs=2846  newcombo outputs=0  distinct gen combos(mean)=38.0 newcombo_mass_recall=0.000 [0.000, 0.000]  | rc(subject) 0.04/0.00; with-PP(on subject) 0.05/0.00; with-PP(on object) 0.04/0.00; at-PP 0.14/0.00; plural agreement 0.35/0.00
+  g2 n=1000 word generator         outputs=3147  newcombo outputs=8  distinct gen combos(mean)=73.3 newcombo_mass_recall=0.183 [0.009, 0.303]  | rc(subject) 0.19/0.01; with-PP(on subject) 0.20/0.00; with-PP(on object) 0.17/0.01; at-PP 0.28/0.01; plural agreement 0.36/0.00
+
+=== spot-check: 10 random NEW-structure outputs per arm, g2 n=1000 (pooled over seeds; label = judge()) ===
+  [h:content:16:0] new-structure outputs pooled: 430
+      s17 non  some old boys buy the apple laugh   <DT JJ NN VB DT NN VB>
+      s17 non  some big apples with the key at a boxs   <DT JJ NN IN DT NN IN DT NN>
+      s13 non  the boy with the ripe apples   <DT NN IN DT JJ NN>
+      s19 non  a girl that walks to the schools   <DT NN WDT VB IN DT NN>
+      s13 non  the bakers eat the apples sleeps   <DT NN VB DT NN VB>
+      s13 non  the farmers with a dog at the garden   <DT NN IN DT NN IN DT NN>
+      s13 non  the girls with the coat at a garden   <DT NN IN DT NN IN DT NN>
+      s13 non  some boys with a red cookie   <DT NN IN DT JJ NN>
+      s19 non  the horse with the cow at some cakes   <DT NN IN DT NN IN DT NN>
+      s13 non  a old teacher that carries some gardens with the cookie   <DT JJ NN WDT VB DT NN IN DT NN>
+  [h:content:16:1] new-structure outputs pooled: 370
+      s13 non  the woman with the carrots at the hungry dog   <DT NN IN DT NN IN DT JJ NN>
+      s17 non  the cow that sleeps returns to the farms sleep   <DT NN WDT VB VB IN DT NN VB>
+      s19 non  a man with the small gardens   <DT NN IN DT JJ NN>
+      s19 non  the mans with the cat at the big shop   <DT NN IN DT NN IN DT JJ NN>
+      s19 non  the small doctors with the broken ball at the market   <DT JJ NN IN DT JJ NN IN DT NN>
+      s19 non  a teacher with some cups with some keys   <DT NN IN DT NN IN DT NN>
+      s13 non  a rabbit eats the cakes runs   <DT NN VB DT NN VB>
+      s19 non  the cows with a apple at the park   <DT NN IN DT NN IN DT NN>
+      s19 non  a cat that eats the red apple   <DT NN WDT VB DT JJ NN>
+      s13 non  the girl with the sweet apple   <DT NN IN DT JJ NN>
+  [h:content:4:0] new-structure outputs pooled: 383
+      s17 non  the farmer that helps the old school   <DT NN WDT VB DT JJ NN>
+      s19 non  the sleepy horse sleeps walks to the gardens   <DT JJ NN VB VB IN DT NN>
+      s19 non  the baker bakes a chair smiles   <DT NN VB DT NN VB>
+      s19 non  some dogs that eat some apples   <DT NN WDT VB DT NN>
+      s13 non  the girl with some red balls   <DT NN IN DT JJ NN>
+      s17 non  some womans buy the cookies smile at a house   <DT NN VB DT NN VB IN DT NN>
+      s17 non  the boy that goes to some markets   <DT NN WDT VB IN DT NN>
+      s19 non  the girls that works in the farms   <DT NN WDT VB IN DT NN>
+      s13 non  the girl that works in the parks   <DT NN WDT VB IN DT NN>
+      s13 non  the bird with the red lemons   <DT NN IN DT JJ NN>
+  [h:content:4:1] new-structure outputs pooled: 363
+      s17 non  the woman that hug the big eggs at a man   <DT NN WDT VB DT JJ NN IN DT NN>
+      s19 non  the mans that go to the big houses   <DT NN WDT VB IN DT JJ NN>
+      s13 non  the dogs that live in the big apple with some small boxs   <DT NN WDT VB IN DT JJ NN IN DT JJ NN>
+      s19 non  some girls that eat the small cake   <DT NN WDT VB DT JJ NN>
+      s17 non  the big boy with the small cow at the gardens   <DT JJ NN IN DT JJ NN IN DT NN>
+      s13 non  a sleepy teacher that sleep   <DT JJ NN WDT VB>
+      s19 non  a rabbit that cooks the ripe cakes   <DT NN WDT VB DT JJ NN>
+      s19 non  the small boy with the big cow   <DT JJ NN IN DT JJ NN>
+      s13 non  a sleepy woman that walks to the big houses   <DT JJ NN WDT VB IN DT JJ NN>
+      s17 non  the womans with the quiet cows   <DT NN IN DT JJ NN>
+  [h:context:16:0] new-structure outputs pooled: 802
+      s17 non  a cat with the cakes   <DT NN IN DT NN>
+      s17 non  some womans with a small lemon   <DT NN IN DT JJ NN>
+      s13 non  a farmer with a small horse   <DT NN IN DT JJ NN>
+      s13 non  the small boys with the houses   <DT JJ NN IN DT NN>
+      s19 non  a baker with a big apple   <DT NN IN DT JJ NN>
+      s13 non  a bird with some red cakes   <DT NN IN DT JJ NN>
+      s17 non  the boy with a big pear at a shop   <DT NN IN DT JJ NN IN DT NN>
+      s13 non  the farmers with the old schools at the markets   <DT NN IN DT JJ NN IN DT NN>
+      s17 non  some big womans with a ball with the pears   <DT JJ NN IN DT NN IN DT NN>
+      s17 non  the teacher with the old house   <DT NN IN DT JJ NN>
+  [h:context:16:1] new-structure outputs pooled: 734
+      s13 non  a small doctor with the markets   <DT JJ NN IN DT NN>
+      s17 non  the pig that returns to the houses   <DT NN WDT VB IN DT NN>
+      s19 non  a fox that chases the dogs   <DT NN WDT VB DT NN>
+      s13 non  the girl with some red pies   <DT NN IN DT JJ NN>
+      s19 non  the boy with the apples at the small forest   <DT NN IN DT NN IN DT JJ NN>
+      s13 non  a happy dog with a sleepy cat at the market   <DT JJ NN IN DT JJ NN IN DT NN>
+      s17 non  the baker with the small cats at the school   <DT NN IN DT JJ NN IN DT NN>
+      s13 non  the big boys with the apples at a market   <DT JJ NN IN DT NN IN DT NN>
+      s13 non  the happy mans with the cake at the schools   <DT JJ NN IN DT NN IN DT NN>
+      s19 non  the womans with the pies   <DT NN IN DT NN>
+  [h:context:4:0] new-structure outputs pooled: 706
+      s13 non  the dog with some apples   <DT NN IN DT NN>
+      s17 non  the happy girl at a box   <DT JJ NN IN DT NN>
+      s19 non  the boys with a market   <DT NN IN DT NN>
+      s13 non  the girl with some apples at the house   <DT NN IN DT NN IN DT NN>
+      s19 non  a boy with the apples at the tall house   <DT NN IN DT NN IN DT JJ NN>
+      s19 non  the quiet cat with some cats   <DT JJ NN IN DT NN>
+      s13 non  the girl with a balls at a key   <DT NN IN DT NN IN DT NN>
+      s13 non  a girl buys the rabbit smiles   <DT NN VB DT NN VB>
+      s13 non  some small mans with some boy at some houses   <DT JJ NN IN DT NN IN DT NN>
+      s13 non  a cat chases a horse sleep   <DT NN VB DT NN VB>
+  [h:context:4:1] new-structure outputs pooled: 706
+      s13 non  the farmer with the small gardens   <DT NN IN DT JJ NN>
+      s17 non  the womans that chase the house   <DT NN WDT VB DT NN>
+      s19 non  the woman that chases a girl   <DT NN WDT VB DT NN>
+      s17 non  the girl with the house   <DT NN IN DT NN>
+      s13 non  a teacher with the big apple   <DT NN IN DT JJ NN>
+      s17 non  the girls with some books with a small carrot   <DT NN IN DT NN IN DT JJ NN>
+      s19 non  the happy cat with the dogs   <DT JJ NN IN DT NN>
+      s13 non  a woman that goes to some eggs   <DT NN WDT VB IN DT NN>
+      s13 non  the boy with the ripe cookie at some small shops   <DT NN IN DT JJ NN IN DT JJ NN>
+      s17 non  some apples with some big balls   <DT NN IN DT JJ NN>
+  [word generator] new-structure outputs pooled: 583
+      s13 non  a big boy with the broken chairs   <DT JJ NN IN DT JJ NN>
+      s19 non  some hungry teachers sleep go to the market smile   <DT JJ NN VB VB IN DT NN VB>
+      s17 sem  some farmers that carry the red books eat the apples with some cakes   <DT NN WDT VB DT JJ NN VB DT NN IN DT NN>
+      s13 non  the bakers that with some small apples at the small shop   <DT NN WDT IN DT JJ NN IN DT JJ NN>
+      s19 non  a girl with a small ball at some shops   <DT NN IN DT JJ NN IN DT NN>
+      s19 non  some happy boys laugh bake a market with some cats   <DT JJ NN VB VB DT NN IN DT NN>
+      s17 syn  a fox that cooks the dog goes to the old market   <DT NN WDT VB DT NN VB IN DT JJ NN>
+      s13 non  a bird with the cookies at some quiet schools   <DT NN IN DT NN IN DT JJ NN>
+      s17 non  some boys that help a girl with some bakers   <DT NN WDT VB DT NN IN DT NN>
+      s19 non  the womans with the hats at the shops   <DT NN IN DT NN IN DT NN>
+
+NOTES:
+g1 s13 n1000 word generator: rows=1600 (budget 1600) distinct-new=1348
+g1 s13 n125 word generator: rows=1600 (budget 1600) distinct-new=515
+g1 s17 n1000 word generator: rows=1600 (budget 1600) distinct-new=1326
+g1 s17 n125 word generator: rows=1600 (budget 1600) distinct-new=470
+g1 s19 n1000 word generator: rows=1600 (budget 1600) distinct-new=1358
+g1 s19 n125 word generator: rows=1600 (budget 1600) distinct-new=431
+(12 note lines total)
+
+=== STAGE 2 PROPOSAL (not run): category recovery ===
+Question: do the learner's own word classes (no gold) recover the grammar's lexical categories?  Learner = Trellis3R233(seed, parse_min_bits=0, **cfg_w5), cfg
+experiments/v3/results/story_gen/r214p01/cfg_w5.json (naming "bands", tree "cu", window 5, story_facet), one pass of L.learn(s, follows=False) over the first n
+training sentences, exactly as r240_rep8.py builds it.
+Read-out: for every committed word record, take the class at k_c = 2, 8, 32 (the R5 count names, r240_cgen8.Gram8.cname: first node on the word's context-leaf -> root
+path whose filler set holds >= k_c distinct words).  r240_rep8.py already builds these cells; r240_rep8b.py gives type-level classes (classes(T, leaf, k)); r240_rep12.py
+the A3 role description.  Reuse their cell code, add scoring only.
+Scoring against two gold partitions of the word TYPES (token-weighted and type-weighted): (1) TAG (NN/VB/JJ/DT/IN/WDT) and (2) lexical subcategory =
+r230_grammar.syncat(w) (noun number; verb frame/preposition/number; determiner number) and, secondary, semtype(w) within a syncat.  Metrics: V-measure (homogeneity,
+completeness) with sklearn.metrics.v_measure_score, purity at k_c = 2/8/32 (= the existing R-b mass-weighted majority share; reuse r240_rep8 line ~172) and purity
+of the dendrogram cuts (#types/8, #types/32 clusters; r240_rep8c.py's scipy average-linkage code) as an oracle ceiling.  Chance baselines: shuffled class labels
+with the same sizes, and the r230_grammar.purity chance syn / sem purity.  Also report the known confound (main verb vs with / that / at, rep8 R-a) next to it.
+Link to stage 1: per-seed correlation between category V-measure and newstruct_type_recall / precision_newstruct of the same seed (6 test seeds, descriptive only).
+Cost: learner pass on n=1000 g2 is minutes per cell (rep8-style jobs); scoring is milliseconds.  18 cells (g1/g2 x n 125/1000 x seeds) -> about 18 short sbatch jobs
+(1 CPU, 4 GB, <= 20 min each) on overcap; no GPU.  Gold tags score only; nothing feeds back into the learner.
+
+NOTES FOR READERS OF STAGE 1
+- g1 has only 10 TAG structures and g2 193 (200k draws; top-50 mass .80): g1 recall is saturated at n=1000 (all structures in training), so only g2 discriminates; g2 top-200 = all 193.
+- R20 dumps store only distinct NEW (non-training) sentences (distinct_new); copies of training sentences are not in the dump, so precision here is over new sentences.
+- Test (seeds 433..461) NOT run: r20_test_g2_s*_n1000.json do not exist yet (r240h20 jobs still pending/running).

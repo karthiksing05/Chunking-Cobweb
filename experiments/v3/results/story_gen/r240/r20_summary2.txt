@@ -1,0 +1,193 @@
+R20 test, fresh seeds (433, 439, 443, 449, 457, 461); content setting B:lc 16:0, context setting B:lc 4:0 (dev choices); chosen arm content; mean +-95% t (t(5)=2.571); per 1,600 attempts, DISTINCT new sentences; strong = sem with a new POS structure (g2) / word edit distance >= 2 (g1)
+
+grammar 1
+| n | condition | distinct new | syn+sem | sem | syn share | sem share | strong | mean length |
+|---|---|---|---|---|---|---|---|---|
+| 125 | R20-content (R4 names k=2, B:lc 16:0) | 304 +-59 | 278 +-47 | 202 +-51 | 0.917 +-0.037 | 0.720 +-0.082 | 65.2 +-27.2 | 5.61 +-0.13 |
+| 125 | R20-context (R5 names 2,2, B:lc 4:0) | 364 +-56 | 340 +-50 | 234 +-58 | 0.935 +-0.038 | 0.681 +-0.080 | 86.8 +-27.6 | 5.49 +-0.08 |
+| 125 | R20 leaf names, content tables | 22 +-7 | 22 +-7 | 18 +-5 | 0.992 +-0.021 | 0.833 +-0.096 | 2.0 +-1.1 | 5.37 +-0.19 |
+| 125 | R20 leaf names, context tables | 22 +-6 | 22 +-6 | 18 +-5 | 0.992 +-0.020 | 0.840 +-0.089 | 2.0 +-1.5 | 5.34 +-0.21 |
+| 125 | R4 frame generator (k=2) | 266 +-60 | 245 +-52 | 176 +-54 | 0.923 +-0.032 | 0.712 +-0.084 | 48.5 +-21.8 | 5.43 +-0.14 |
+| 125 | R5 frame generator (2,2) | 284 +-74 | 268 +-71 | 184 +-68 | 0.942 +-0.032 | 0.674 +-0.084 | 59.2 +-25.5 | 5.30 +-0.13 |
+| 125 | word generator | 440 +-31 | 396 +-29 | 272 +-35 | 0.902 +-0.027 | 0.684 +-0.052 | 74.3 +-9.3 | 5.80 +-0.11 |
+| 1000 | R20-content (R4 names k=2, B:lc 16:0) | 1260 +-32 | 1228 +-34 | 948 +-53 | 0.974 +-0.011 | 0.772 +-0.038 | 259.8 +-45.2 | 5.64 +-0.09 |
+| 1000 | R20-context (R5 names 2,2, B:lc 4:0) | 1317 +-20 | 1288 +-31 | 1004 +-48 | 0.978 +-0.010 | 0.780 +-0.044 | 294.7 +-35.4 | 5.57 +-0.07 |
+| 1000 | R20 leaf names, content tables | 757 +-73 | 756 +-72 | 583 +-85 | 0.998 +-0.002 | 0.769 +-0.059 | 64.8 +-22.0 | 5.67 +-0.04 |
+| 1000 | R20 leaf names, context tables | 759 +-78 | 758 +-77 | 585 +-89 | 0.998 +-0.002 | 0.769 +-0.061 | 62.5 +-18.4 | 5.65 +-0.04 |
+| 1000 | R4 frame generator (k=2) | 1203 +-21 | 1176 +-16 | 902 +-55 | 0.978 +-0.008 | 0.767 +-0.046 | 194.2 +-22.9 | 5.47 +-0.08 |
+| 1000 | R5 frame generator (2,2) | 1230 +-24 | 1209 +-28 | 926 +-50 | 0.983 +-0.007 | 0.766 +-0.050 | 211.5 +-40.6 | 5.35 +-0.06 |
+| 1000 | word generator | 1336 +-19 | 1289 +-20 | 954 +-43 | 0.965 +-0.010 | 0.740 +-0.031 | 187.2 +-21.0 | 5.91 +-0.04 |
+
+grammar 2
+| n | condition | distinct new | syn+sem | sem | syn share | sem share | strong | mean length |
+|---|---|---|---|---|---|---|---|---|
+| 125 | R20-content (R4 names k=2, B:lc 16:0) | 282 +-57 | 185 +-35 | 130 +-29 | 0.659 +-0.048 | 0.697 +-0.064 | 0.5 +-0.9 | 6.94 +-0.55 |
+| 125 | R20-context (R5 names 2,2, B:lc 4:0) | 323 +-83 | 190 +-46 | 131 +-43 | 0.593 +-0.049 | 0.684 +-0.113 | 0.5 +-0.6 | 6.07 +-0.28 |
+| 125 | R20 leaf names, content tables | 20 +-11 | 19 +-10 | 14 +-8 | 0.932 +-0.033 | 0.717 +-0.122 | 0.0 +-0.0 | 7.93 +-0.59 |
+| 125 | R20 leaf names, context tables | 20 +-11 | 19 +-10 | 13 +-7 | 0.918 +-0.036 | 0.713 +-0.121 | 0.0 +-0.0 | 7.91 +-0.57 |
+| 125 | R4 frame generator (k=2) | 212 +-51 | 147 +-35 | 105 +-31 | 0.698 +-0.079 | 0.708 +-0.090 | 0.3 +-0.5 | 6.52 +-0.47 |
+| 125 | R5 frame generator (2,2) | 204 +-42 | 122 +-24 | 84 +-23 | 0.606 +-0.078 | 0.681 +-0.103 | 0.2 +-0.4 | 5.68 +-0.29 |
+| 125 | word generator | 644 +-64 | 406 +-68 | 301 +-49 | 0.629 +-0.073 | 0.743 +-0.053 | 13.5 +-9.1 | 8.84 +-0.34 |
+| 1000 | R20-content (R4 names k=2, B:lc 16:0) | 1202 +-42 | 964 +-34 | 734 +-42 | 0.802 +-0.021 | 0.761 +-0.024 | 0.5 +-0.9 | 6.71 +-0.14 |
+| 1000 | R20-context (R5 names 2,2, B:lc 4:0) | 1239 +-82 | 889 +-60 | 656 +-62 | 0.717 +-0.021 | 0.738 +-0.042 | 0.0 +-0.0 | 6.08 +-0.14 |
+| 1000 | R20 leaf names, content tables | 531 +-58 | 477 +-48 | 391 +-40 | 0.899 +-0.018 | 0.819 +-0.022 | 0.0 +-0.0 | 7.99 +-0.26 |
+| 1000 | R20 leaf names, context tables | 536 +-64 | 480 +-51 | 391 +-46 | 0.896 +-0.023 | 0.815 +-0.018 | 0.0 +-0.0 | 7.93 +-0.29 |
+| 1000 | R4 frame generator (k=2) | 1097 +-41 | 905 +-23 | 682 +-27 | 0.825 +-0.017 | 0.754 +-0.024 | 0.0 +-0.0 | 6.26 +-0.17 |
+| 1000 | R5 frame generator (2,2) | 1050 +-77 | 809 +-51 | 587 +-32 | 0.771 +-0.019 | 0.727 +-0.056 | 0.0 +-0.0 | 5.62 +-0.13 |
+| 1000 | word generator | 1426 +-17 | 1059 +-29 | 823 +-29 | 0.743 +-0.023 | 0.777 +-0.013 | 10.3 +-6.1 | 8.83 +-0.15 |
+
+H1 FAIL: g2 n=1000 new-structure syn+sem (amended): R20-content 0.7 +-0.9 minus word generator 13.3 +-7.3 = -12.7 +-6.7 (need CI excl. 0, above)
+H4 FAIL: g2 n=1000 new-structure syn+sem (amended): R20-content 0.7 +-0.9 minus leaf-named R20 0.0 +-0.0 = 0.7 +-0.9 (need CI excl. 0, above)
+H5 FAIL: g2 n=1000 new-structure syn+sem (amended): R20-content 0.7 +-0.9 minus frame generator R4 0.0 +-0.0 = 0.7 +-0.9 (need CI excl. 0, above)
+H2 PASS: g1 n=125 0.917 +-0.037 vs wg 0.902 +-0.027, diff 0.015 +-0.030; g1 n=1000 0.974 +-0.011 vs wg 0.965 +-0.010, diff 0.009 +-0.008; g2 n=125 0.659 +-0.048 vs wg 0.629 +-0.073, diff 0.030 +-0.080; g2 n=1000 0.802 +-0.021 vs wg 0.743 +-0.023, diff 0.059 +-0.025 (need mean diff >= -.03 in every cell)
+H3r FAIL: g1 n=125 0.720 +-0.082 vs wg 0.684 +-0.052, diff 0.036 +-0.044; g1 n=1000 0.772 +-0.038 vs wg 0.740 +-0.031, diff 0.032 +-0.021; g2 n=125 0.697 +-0.064 vs wg 0.743 +-0.053, diff -0.046 +-0.044; g2 n=1000 0.761 +-0.024 vs wg 0.777 +-0.013, diff -0.016 +-0.022 (need mean diff >= -.03 in every cell) [H3 is REPORT-ONLY under the amendment]
+H6 PASS: g2 n=125 same-pattern identical-bracketing rate, generated 0.657 +-0.083 vs training 0.620 +-0.124, diff 0.037 +-0.056 over 15.3 +-2.7 patterns/seed; new-structure patterns (no training reference): 0.603 +-0.174 over 8.0 +-3.0 patterns/seed; g2 n=1000 same-pattern identical-bracketing rate, generated 0.617 +-0.033 vs training 0.573 +-0.059, diff 0.044 +-0.030 over 48.2 +-2.8 patterns/seed; new-structure patterns (no training reference): 0.631 +-0.104 over 19.5 +-1.7 patterns/seed (need mean diff >= 0 at both sizes)
+H7 PASS: g2 n=1000 R20-content new-structure syn+sem sentences at word edit distance >= 2: 0.833 +-0.717 (need >= .50); per seed (seed, count, share) [(433, 1, 1.0), (439, 0, None), (443, 2, 0.5), (449, 1, 1.0), (457, 0, None), (461, 0, None)]
+ALL PASS (H3 report-only, before the Opus review): False
+
+New-structure counts on g2 (mean +-95% t over seeds): syn+sem | non | sem
+  n=125 R20-content (R4 names k=2, B:lc 16:0)            0.8 +-1.2 | 55.7 +-25.4 | 0.5 +-0.9
+  n=125 R20-context (R5 names 2,2, B:lc 4:0)             1.2 +-2.0 | 104.3 +-34.8 | 0.5 +-0.6
+  n=125 R20 leaf names, content tables                   0.0 +-0.0 | 0.5 +-0.6 | 0.0 +-0.0
+  n=125 R20 leaf names, context tables                   0.0 +-0.0 | 0.7 +-0.9 | 0.0 +-0.0
+  n=125 R4 frame generator (k=2)                         0.3 +-0.5 | 36.2 +-17.9 | 0.3 +-0.5
+  n=125 R5 frame generator (2,2)                         0.2 +-0.4 | 66.5 +-22.6 | 0.2 +-0.4
+  n=125 word generator                                   19.0 +-10.4 | 120.7 +-26.0 | 13.5 +-9.1
+  n=1000 R20-content (R4 names k=2, B:lc 16:0)            0.7 +-0.9 | 150.7 +-12.3 | 0.5 +-0.9
+  n=1000 R20-context (R5 names 2,2, B:lc 4:0)             0.5 +-0.6 | 266.5 +-31.0 | 0.0 +-0.0
+  n=1000 R20 leaf names, content tables                   0.0 +-0.0 | 11.7 +-2.6 | 0.0 +-0.0
+  n=1000 R20 leaf names, context tables                   0.0 +-0.0 | 10.7 +-4.3 | 0.0 +-0.0
+  n=1000 R4 frame generator (k=2)                         0.0 +-0.0 | 118.0 +-13.9 | 0.0 +-0.0
+  n=1000 R5 frame generator (2,2)                         0.0 +-0.0 | 180.3 +-33.6 | 0.0 +-0.0
+  n=1000 word generator                                   13.3 +-7.3 | 191.8 +-23.0 | 10.3 +-6.1
+
+R20 expansions over the distinct generated sentences (summed over seeds): context parts -> word | -> chunk (chunk share) | rule expansions | mean re-draws per sentence | share with >= 1 re-draw
+  g1 n=125 R20-content (R4 names k=2, B:lc 16:0)            10271 | 120 (0.012) | 8444 | 1.04 | 0.353
+  g1 n=125 R20-context (R5 names 2,2, B:lc 4:0)             12020 | 7646 (0.389) | 9833 | 1.01 | 0.489
+  g1 n=125 R20 leaf names, content tables                   720 | 0 (0.000) | 586 | 0.09 | 0.067
+  g1 n=125 R20 leaf names, context tables                   724 | 454 (0.385) | 589 | 0.10 | 0.089
+  g1 n=1000 R20-content (R4 names k=2, B:lc 16:0)            42615 | 586 (0.014) | 35056 | 0.33 | 0.157
+  g1 n=1000 R20-context (R5 names 2,2, B:lc 4:0)             43993 | 28193 (0.391) | 36093 | 0.56 | 0.290
+  g1 n=1000 R20 leaf names, content tables                   25749 | 0 (0.000) | 21205 | 0.07 | 0.064
+  g1 n=1000 R20 leaf names, context tables                   25737 | 16627 (0.392) | 21182 | 0.08 | 0.068
+  g2 n=125 R20-content (R4 names k=2, B:lc 16:0)            11841 | 170 (0.014) | 10148 | 1.51 | 0.486
+  g2 n=125 R20-context (R5 names 2,2, B:lc 4:0)             11803 | 7931 (0.402) | 9867 | 1.32 | 0.591
+  g2 n=125 R20 leaf names, content tables                   935 | 0 (0.000) | 814 | 0.15 | 0.132
+  g2 n=125 R20 leaf names, context tables                   934 | 692 (0.426) | 813 | 0.19 | 0.140
+  g2 n=1000 R20-content (R4 names k=2, B:lc 16:0)            48423 | 150 (0.003) | 41208 | 0.58 | 0.307
+  g2 n=1000 R20-context (R5 names 2,2, B:lc 4:0)             45217 | 30345 (0.402) | 37781 | 0.94 | 0.434
+  g2 n=1000 R20 leaf names, content tables                   25494 | 0 (0.000) | 22307 | 0.17 | 0.140
+  g2 n=1000 R20 leaf names, context tables                   25563 | 19125 (0.428) | 22344 | 0.16 | 0.132
+
+Try statistics, g2 n=1000 (summed over seeds): R20-content (R4 names k=2, B:lc 16:0) {"tries": 62832, "ok_try": 16310, "dead_end": 102884, "redraws": 56362, "fill_reject": 101972, "fail_budget": 508, "fail_exhausted": 46014, "short": 0, "failed_attempts": 5}; R20-context (R5 names 2,2, B:lc 4:0) {"tries": 92203, "ok_try": 16195, "dead_end": 198734, "redraws": 122726, "fill_reject": 196572, "fail_budget": 19474, "fail_exhausted": 56534, "short": 0, "failed_attempts": 44}; R20 leaf names, content tables {"tries": 67248, "ok_try": 52011, "dead_end": 23505, "redraws": 8268, "fill_reject": 15889, "fail_budget": 0, "fail_exhausted": 15237, "short": 0, "failed_attempts": 8}; R20 leaf names, context tables {"tries": 67232, "ok_try": 51981, "dead_end": 23666, "redraws": 8415, "fill_reject": 15924, "fail_budget": 52, "fail_exhausted": 15199, "short": 0, "failed_attempts": 7}
+
+'non' detail, distinct new summed over 6 seeds, g2 n=1000:
+  R20-content (R4 names k=2, B:lc 16:0)            {"verb": 663, "agreement": 221, "trailing": 157, "object NP": 148, "rc agreement": 94, "subject NP": 83, "at NP": 34, "rc object NP": 18, "rc verb": 13}
+  R20-context (R5 names 2,2, B:lc 4:0)             {"verb": 1280, "agreement": 278, "trailing": 177, "rc agreement": 118, "object NP": 112, "subject NP": 82, "at NP": 29, "rc object NP": 16, "rc verb": 11}
+  R20 leaf names, content tables                   {"agreement": 152, "rc agreement": 99, "trailing": 35, "verb": 33, "rc object NP": 3, "subject NP": 1}
+  R20 leaf names, context tables                   {"agreement": 158, "rc agreement": 116, "verb": 33, "trailing": 29, "rc object NP": 4}
+  R4 frame generator (k=2)                         {"verb": 534, "agreement": 176, "object NP": 146, "trailing": 124, "rc agreement": 79, "subject NP": 57, "at NP": 26, "rc object NP": 8, "rc verb": 2}
+  R5 frame generator (2,2)                         {"verb": 884, "agreement": 196, "trailing": 108, "object NP": 102, "rc agreement": 80, "subject NP": 50, "rc verb": 9, "rc object NP": 8, "at NP": 8}
+  word generator                                   {"verb": 717, "agreement": 367, "rc agreement": 318, "trailing": 247, "object NP": 227, "subject NP": 178, "rc object NP": 82, "at NP": 37, "rc verb": 25}
+
+15 random new-structure syn+sem sentences of R20-content (g2 n=1000, pooled over seeds; 4 in the pool): seed | edit distance to nearest training (3 = >=3) | sentence | POS
+  433 | 3 | some boys that run chase the pies with the pigs at the park | DT NN WDT VB VB DT NN IN DT NN IN DT NN
+  449 | 3 | the happy bird that stays in a market eats the pie at the park | DT JJ NN WDT VB IN DT NN VB DT NN IN DT NN
+  443 | 3 | a sleepy girl with the ball cleans the quiet forest at some tall markets | DT JJ NN IN DT NN VB DT JJ NN IN DT JJ NN
+  443 | 1 | the old boys go to the garden at the quiet farm | DT JJ NN VB IN DT NN IN DT JJ NN
+5 derivations of new-structure syn+sem sentences (K<id>[<y>y] content concept with y distinct yields; C<id>[<w>w]:word = slot of context concept with w fillers; C<id>{..} = context part expanded to a chunk; redraws = backtracking re-draws in that try):
+  some boys that run chase the pies with the pigs at the park  <=  K203771[2y](K208617[3y](K208431[3y](K69212[3y](K69200[2y](C174547[2w]:some C174549[2w]:boys) C161252[9w]:that) K58018[2y](C165271[2w]:run C165273[3w]:chase)) C146541[3w]:the) K214889[16y](C193346[3w]:pies K173341[2y](C108571[3w]:with K178151[2y](C212109[4w]:the K141046[3y](C193351[8w]:pigs K59700[5y](C144092[2w]:at K159342[2y](C154065[3w]:the C88918[5w]:park)))))))   (words 13, chunk expansions 0, rules 12, redraws 1)
+  the happy bird that stays in a market eats the pie at the park  <=  K137665[3y](K88747[8y](K155998[2y](K176633[3y](K227249[2y](C189339[3w]:the C211666[2w]:happy) C164907[3w]:bird) C164909[3w]:that) C198513{K74176[9y](C174995[3w]:stays C104056[7w]:in)}) K148106[2y](C145224[5w]:a K90677[2y](C111419[3w]:market K118672[6y](C70966[6w]:eats K215247[3y](C80616[13w]:the K204515[2y](C83392[4w]:pie K129378[15y](C73558[13w]:at K174338[2y](C114396[2w]:the C204018[4w]:park))))))))   (words 14, chunk expansions 1, rules 13, redraws 4)
+  a sleepy girl with the ball cleans the quiet forest at some tall markets  <=  K42816[3y](K42604[2y](K180600[3y](K183955[3y](K37321[4y](C153040[2w]:a C137806[6w]:sleepy) C209809[3w]:girl) C209811[4w]:with) C19113[3w]:the) K161299[2y](C189942[3w]:ball K216457[3y](C189945[3w]:cleans K185885[2y](C124632[3w]:the K127383[3y](C189948[3w]:quiet K210646[3y](C189950[3w]:forest K133383[3y](K133355[2y](C189952[3w]:at K221921[2y](C189954[2w]:some C195595[3w]:tall)) C210322[3w]:markets)))))))   (words 14, chunk expansions 0, rules 13, redraws 3)
+  the old boys go to the garden at the quiet farm  <=  K171051[3y](K121262[4y](K170981[5y](K203725[2y](C208188[2w]:the C118356[3w]:old) C163328[2w]:boys) K125031[2y](C209510[4w]:go C163331[3w]:to)) K171018[2y](C92282[4w]:the K171006[3y](C163334[3w]:garden K170991[2y](C163336[2w]:at K133953[2y](C45738{K153440[2y](C176463[3w]:the C121581[2w]:quiet)} C19561[4w]:farm)))))   (words 11, chunk expansions 1, rules 10, redraws 0)
+
+Samples g2 n=1000 seed 433 (15 random distinct new per condition; label, NEW = structure absent from training):
+  [R20-content (R4 names k=2, B:lc 16:0)]
+    sem  old  the boy fixes the balls
+    sem  old  the mans go to the forest
+    sem  old  the teachers go to the park
+    sem  old  the womans walk to a park
+    sem  old  some boys walk to a quiet farm
+    sem  old  the boys run at the schools
+    sem  old  some girls that sleep go to a park
+    sem  old  the womans bake a apple
+    sem  old  the quiet dogs walk to the garden
+    non  NEW  the happy boy with a old farm
+    sem  old  the quiet girl with some balls eats the apple at the park
+    non  NEW  the boy fixes the dog laughs
+    sem  old  a girl laughs at the school
+    sem  old  the small dog runs
+    sem  old  a boy with a red coat sleeps
+  [R20-context (R5 names 2,2, B:lc 4:0)]
+    sem  old  the womans walk to the forests
+    non  NEW  a teacher bakes the dog sleeps
+    sem  old  a rabbit that runs returns to some houses
+    sem  old  some boys bake a apple
+    syn  old  the boy fixes the pies
+    sem  old  the small girls run
+    sem  old  a book breaks
+    non  NEW  the teacher that return to the park
+    non  old  the teachers with the books works in a house
+    syn  old  a happy dog breaks
+    non  NEW  a doctor with the old rabbits
+    sem  old  the boy runs at the houses
+    sem  old  some kind farmers cook a ripe carrot
+    syn  old  a man cleans the doctors
+    non  NEW  some doctors with a apple
+  [R4 frame generator (k=2)]
+    non  NEW  a boy with the red pie
+    sem  old  a girl bakes some pies at the schools
+    syn  old  the hungry teachers eat a cat
+    sem  old  some horses go to the forest
+    sem  old  the rabbit runs
+    sem  old  some hungry farmers go to a school
+    sem  old  a boy with a egg hugs the baker
+    sem  old  the kind girl runs
+    sem  old  the boy works in some markets
+    non  old  the boy with some cake sleeps
+    syn  old  some farmers feed the cats at the lemons
+    sem  old  some girls that sleep go to the big gardens at the forest
+    non  NEW  some girls that visit the farm at some old houses
+    sem  old  a boy returns to the quiet houses
+    syn  old  the cow eats the cake with a house
+  [R5 frame generator (2,2)]
+    syn  old  the big boy bakes a bird
+    syn  old  the small farmers cook the ball
+    syn  old  the dog breaks
+    syn  old  a woman cleans a lemon
+    sem  old  the sleepy bakers go to a school
+    non  NEW  the girls with a market
+    syn  old  a woman cooks some parks
+    sem  old  a bird sleeps
+    sem  old  a man with the dog sleeps
+    sem  old  some girls bake the apple
+    syn  old  some girls clean the apples
+    non  old  the boy bakes some apple
+    sem  old  some boys run
+    syn  old  the womans clean a cat
+    sem  old  the farmers laugh
+  [word generator]
+    sem  NEW  some boys that sleep cook the apple with some dogs at some tall schools
+    sem  old  some bakers chase the dog at the old house
+    sem  old  some sleepy girls that bake some small eggs sleep
+    sem  old  a teacher with some eggs smiles
+    sem  old  the boy works in some big markets at the parks
+    non  NEW  the womans that with a cup smile
+    sem  old  some dogs walk to the schools
+    syn  old  the boy that feeds the girl walks to the farm
+    syn  old  the tall girls visit some horses with a quiet fox
+    sem  old  some cakes with the apples spoil at the forests
+    sem  old  a cat goes to the garden
+    non  NEW  the baker with a books sleeps feeds a cat
+    syn  old  a big man that laughs hugs the big pears
+    sem  old  a girl fixes a book with some red hats
+    sem  old  some mans return to a park
+
+H6 examples (g2 n=1000 seed 433, R20-content): pattern | generated bracketings | training bracketings
+  DT JJ NN IN DT JJ NN VB DT JJ NN (new=False, gen n=2 agree 0.00, train n=6 agree 0.27): [[[[[a sleepy] baker] [with the]] small] [foxs [[carries some] [fresh lemons]]]] ; [[[[[[a sleepy] girl] with] the] hungry] [rabbits [carries [some [old balls]]]]] || [[[[[[a kind] girl] with] the] hungry] [rabbits [carries [some [old balls]]]]] ; [[[[[[the hungry] baker] with] the] big] [[[dogs buys] [the small]] eggs]]
+  DT JJ NN IN DT JJ NN VB IN DT NN (new=False, gen n=2 agree 0.00, train n=2 agree 0.00): [[[[[the big] fox] [with a]] small] [[cookie [goes [to the]]] house]] ; [[[[[a big] boy] [with some]] sweet] [[[carrots run] [at the]] school]] || [[[[[a big] man] [with the]] big] [[[book works] [in some]] houses]] ; [[[[[the small] pigs] with] [some red]] [[[cakes run] [at the]] parks]]
+  DT JJ NN IN DT NN VB DT JJ NN (new=False, gen n=3 agree 0.33, train n=6 agree 0.27): [[[[[the kind] farmers] with] a] [apple [bakes [[a ripe] carrot]]]] ; [[[[[the hungry] boys] with] the] [egg [[help [some big]] gardens]]] || [[[[[[the happy] womans] with] a] dog] [fix [the [broken ball]]]] ; [[[[[the quiet] teachers] with] the] [book [chase [a [happy dog]]]]]
+  DT JJ NN IN DT NN VB DT NN IN DT NN (new=False, gen n=2 agree 0.00, train n=5 agree 0.00): [[[[[[the quiet] girl] with] the] cookie] [buy [[the [ball [at some]]] houses]]] ; [[[[[[the quiet] girl] with] some] balls] [eats [the [apple [[at the] park]]]]] || [[[[[[a small] man] with] the] cookies] [[fixes [the hat]] [[at a] farm]]] ; [[[[[[[a quiet] dog] with] the] box] chases] [a [bird [with [a cat]]]]]
+  DT JJ NN IN DT JJ NN (new=True, gen n=8 agree 0.57, train n=0 agree -): [[[a big] boy] [with [a [fresh apple]]]] ; [[[a big] boy] [with [a [small house]]]] || 
+  DT JJ NN IN DT JJ NN IN DT NN (new=True, gen n=2 agree 1.00, train n=0 agree -): [[[[[the hungry] farmer] with] the] [big [[markets [at the]] houses]]] ; [[[[[the quiet] boy] with] the] [fresh [[carrots [at a]] school]]] || 
+  DT JJ NN IN DT NN IN DT NN (new=True, gen n=4 agree 1.00, train n=0 agree -): [[[[the small] farmer] with] [the [dogs [[at some] gardens]]]] ; [[[[the sleepy] boys] with] [the [egg [[with a] house]]]] || 

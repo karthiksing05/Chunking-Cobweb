@@ -44,6 +44,17 @@ sys.path.insert(0, os.path.join("experiments", "v3"))
 from psych_segment import CFG, Trellis3Seg  # noqa: E402
 
 OUT = os.path.join("experiments", "v3", "results", "psych_agl")
+
+# default-off flag --read backoff (docs/PSYCH_FIX_EVIDENCE.md): the parser's concept read becomes the hierarchical back-off read
+READ = "default"
+
+
+def _learner_cls():
+    if READ == "backoff":
+        from trellis2.trellis3_backoff import with_backoff
+        return with_backoff(Trellis3Seg)
+    return Trellis3Seg
+
 SEEDS = list(range(13, 31))
 
 TRAIN26 = ("XXVT XXVXJJ VXJJ XVJTVJ XXVXJ XVX VXJJJJ XVT XXXVT VJ XVXJJJ VJTVTV "
@@ -113,7 +124,7 @@ def run_one(arm, seed, outdir, train):
         scores["tp"] = tp_scores(seq)
     else:
         kw = {"concepts_off": True, "concepts_off_parse": True} if arm == "conceptsoff" else {}
-        L = Trellis3Seg(seed=seed, **CFG, **kw)
+        L = _learner_cls()(seed=seed, **CFG, **kw)
         tl = time.time()
         for s in seq:
             L.learn_buf(list(s))
@@ -291,7 +302,7 @@ def run_mv(exp, arm, seed, outdir, twice=False):
         scores["tp"] = tp_scores(seq, items)
     else:
         kw = {"concepts_off": True, "concepts_off_parse": True} if arm == "conceptsoff" else {}
-        L = Trellis3Seg(seed=seed, **CFG, **kw)
+        L = _learner_cls()(seed=seed, **CFG, **kw)
         tl = time.time()
         if arm == "limit":
             clock, nl, nr, nskip = 0.0, 0, 0, 0
@@ -430,7 +441,9 @@ if __name__ == "__main__":
     ap.add_argument("--train26", action="store_true")
     ap.add_argument("--twice", action="store_true", help="mvdl2b sensitivity: show the 125 strings twice (full arm only)")
     ap.add_argument("--out", default=OUT)
+    ap.add_argument("--read", default="default", choices=["default", "backoff"])
     a = ap.parse_args()
+    READ = a.read
     if a.mode == "summary":
         if a.exp == "ks96":
             summary(a.out)

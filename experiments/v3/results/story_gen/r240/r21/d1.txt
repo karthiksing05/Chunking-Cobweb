@@ -1,0 +1,79 @@
+R21 D1 (dev seeds 13/17/19; mean over seeds; gates judged per seed at n=1000)
+| grammar | n | m | R-a | with/that in MV class | word coverage | multiword purity | AUC | gold has sub | prefix has sub | w5 R-a | w5 coverage | w5 with/that |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| g2 | 125 | 1 | 0.000 | 0.000 | 0.208 | 0.045 | 0.420 | 0.111 | 0.270 | 0.000 | 0.208 | 0.000 |
+| g2 | 125 | 2 | 0.000 | 0.000 | 0.000 | 0.000 | 0.500 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| g2 | 1000 | 1 | 0.000 | 0.000 | 0.596 | 0.084 | 0.401 | 0.380 | 0.578 | 0.000 | 0.627 | 0.000 |
+| g2 | 1000 | 2 | 0.000 | 0.000 | 0.444 | 0.962 | 0.509 | 0.025 | 0.007 | 0.000 | 0.459 | 0.000 |
+| g1 | 125 | 1 | 0.000 | 0.000 | 0.233 | 0.214 | 0.457 | 0.362 | 0.447 | 0.000 | 0.233 | 0.000 |
+| g1 | 125 | 2 | 0.000 | 0.000 | 0.006 | 0.667 | 0.503 | 0.008 | 0.002 | 0.000 | 0.006 | 0.000 |
+| g1 | 1000 | 1 | 0.000 | 0.000 | 0.832 | 0.329 | 0.493 | 0.966 | 0.979 | 0.000 | 0.833 | 0.000 |
+| g1 | 1000 | 2 | 0.000 | 0.000 | 0.659 | 0.931 | 0.647 | 0.426 | 0.132 | 0.000 | 0.665 | 0.000 |
+
+Gates (n=1000, all three seeds):
+  g2 m=1: R-a<=.31 PASS | coverage>=.90 FAIL | purity>=.90 FAIL | AUC>=.60 FAIL -> FAIL
+  g2 m=2: R-a<=.31 PASS | coverage>=.90 FAIL | purity>=.90 PASS | AUC>=.60 FAIL -> FAIL
+  g1 m=1: R-a<=.31 PASS | coverage>=.90 FAIL | purity>=.90 FAIL | AUC>=.60 FAIL -> FAIL
+  g1 m=2: R-a<=.31 PASS | coverage>=.90 FAIL | purity>=.90 PASS | AUC>=.60 PASS -> FAIL
+
+Per-seed n=1000 (R-a / coverage / purity / AUC):
+  g2 m=1 s13: 0.000 / 0.606 / 0.093 / 0.393 (largest word class 23, max frame fillers 962)
+  g2 m=1 s17: 0.000 / 0.584 / 0.076 / 0.394 (largest word class 16, max frame fillers 962)
+  g2 m=1 s19: 0.000 / 0.598 / 0.082 / 0.415 (largest word class 21, max frame fillers 964)
+  g2 m=2 s13: 0.000 / 0.449 / 1.000 / 0.507 (largest word class 6, max frame fillers 962)
+  g2 m=2 s17: 0.000 / 0.429 / 0.969 / 0.509 (largest word class 6, max frame fillers 962)
+  g2 m=2 s19: 0.000 / 0.453 / 0.917 / 0.512 (largest word class 8, max frame fillers 964)
+  g1 m=1 s13: 0.000 / 0.837 / 0.312 / 0.496 (largest word class 32, max frame fillers 865)
+  g1 m=1 s17: 0.000 / 0.856 / 0.312 / 0.490 (largest word class 39, max frame fillers 899)
+  g1 m=1 s19: 0.000 / 0.803 / 0.363 / 0.495 (largest word class 31, max frame fillers 894)
+  g1 m=2 s13: 0.000 / 0.637 / 0.942 / 0.634 (largest word class 14, max frame fillers 865)
+  g1 m=2 s17: 0.000 / 0.700 / 0.914 / 0.655 (largest word class 15, max frame fillers 899)
+  g1 m=2 s19: 0.000 / 0.639 / 0.937 / 0.653 (largest word class 15, max frame fillers 894)
+
+Top 10 word substitution classes, g2 seed 13 n=1000 m=1 (largest first; TAG = token mass):
+  size 23  {'NN': 906}  e.g. boy boys dog man cat dogs girls mans
+  size 7  {'NN': 112}  e.g. balls books chairs hats boxs keys cups
+  size 6  {'NN': 109}  e.g. ball book hat chair box coat
+  size 5  {'JJ': 413}  e.g. small big old hungry kind
+  size 5  {'NN': 192}  e.g. apple cake pie pear egg
+  size 4  {'VB': 142}  e.g. sleeps runs laughs smiles
+  size 4  {'VB': 100}  e.g. sleep laugh run smile
+  size 3  {'DT': 2420}  e.g. the a some
+  size 3  {'NN': 109}  e.g. garden market farm
+  size 3  {'NN': 94}  e.g. apples cakes cookies
+
+Top 10 word substitution classes, g2 seed 13 n=1000 m=2 (largest first; TAG = token mass):
+  size 6  {'NN': 268}  e.g. boys dogs girls cats womans bakers
+  size 5  {'NN': 272}  e.g. boy man farmer bird fox
+  size 4  {'NN': 180}  e.g. dog cat horse rabbit
+  size 4  {'NN': 52}  e.g. books boxs keys cups
+  size 4  {'VB': 100}  e.g. sleep laugh run smile
+  size 3  {'DT': 2420}  e.g. the a some
+  size 3  {'VB': 104}  e.g. sleeps laughs smiles
+  size 2  {'NN': 74}  e.g. apples cakes
+  size 2  {'NN': 22}  e.g. hat coat
+  size 1  {'VB': 26}  e.g. works
+
+Top 10 word substitution classes, g1 seed 13 n=1000 m=1 (largest first; TAG = token mass):
+  size 32  {'NN': 1066}  e.g. boy boys girl man dog teacher girls dogs
+  size 32  {'NN': 459}  e.g. house apple cake gardens houses apples egg cookie
+  size 9  {'JJ': 457}  e.g. small big old quiet tall hungry sleepy happy
+  size 6  {'NN': 51}  e.g. balls boxs hats hat chairs books
+  size 4  {'VB': 82}  e.g. sleep run laugh smile
+  size 4  {'VB': 144}  e.g. sleeps runs laughs smiles
+  size 3  {'DT': 1705}  e.g. the a some
+  size 3  {'VB': 54}  e.g. chases feeds hugs
+  size 3  {'NN': 63}  e.g. garden school farm
+  size 3  {'VB': 71}  e.g. cooks bakes carries
+
+Top 10 word substitution classes, g1 seed 13 n=1000 m=2 (largest first; TAG = token mass):
+  size 14  {'NN': 623}  e.g. boy girl man dog teacher woman baker farmer
+  size 11  {'NN': 345}  e.g. boys girls dogs mans cats doctors horses bakers
+  size 6  {'NN': 122}  e.g. apple cake egg cookie pie lemon
+  size 5  {'NN': 45}  e.g. balls boxs hats chairs books
+  size 4  {'VB': 82}  e.g. sleep run laugh smile
+  size 4  {'VB': 144}  e.g. sleeps runs laughs smiles
+  size 3  {'DT': 1705}  e.g. the a some
+  size 2  {'JJ': 96}  e.g. quiet sleepy
+  size 2  {'NN': 23}  e.g. book cup
+  size 2  {'NN': 17}  e.g. pears carrots

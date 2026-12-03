@@ -2057,3 +2057,280 @@ DRIFT NOTE: R13-R19 were gated on gold-phrase recall, although the user's criter
 criterion: chunk generation of new g2 structures from the learner's own units (the R11a generator barrier) and consistency.
 Status: goal NOT met. Open: (a) units that support new-structure generation without gold; (b) the chunk-frame generator barrier
 (R11a); (c) role representation works only on phrase-like units (R10 stage 1 vs R10-R12).
+
+## USER DIRECTION + R20 registration (2026-12-02; r240 resumed; before any R20 code or run): hierarchical generation, frozen left to right
+USER: "Want a hierarchical approach to generation, I think it's absolutely possible, maybe a bias towards freezing tokens from
+left-to-right first but the goal is that grammatical generation is definitely possible with hierarchical generation".
+Judged by the user's g2 criterion (2026-11-28): syntactically / semantically consistent NEW sentences (new structures on g2) +
+parse consistency; gold brackets only secondary.
+R20 = top-down expansion of concept chunks (content concepts own rules; parts named as in R4 (content) or R5 (context) — both
+run as settings), expanded LEFTMOST-FIRST and LAZILY: the derivation is a stack of pending parts; the leftmost pending part is
+expanded next; a word slot is filled (R4/R5 PoE fill: slot concept x the word generator's reader on the FROZEN left context x
+pair gate) and frozen immediately; a chunk part chooses its rule by committed counts weighted by how well the rule's left
+corner fits the frozen left context (reader on the left-corner word; state the exact rule); on a dead end (no acceptable word),
+retry the most recent choice (bounded local backtracking, budget stated), never redraw the whole frame; end when the stack
+empties (no separate end rule). No prefix state, no new statistics: only the learner's rules, concepts, FILL/LPART/RPART and
+the word generator's reader. Learner: cfg_w5 (the learner's own units; no gold anywhere).
+Arms: R20-content (R4 naming k=2), R20-context (R5 naming 2,2), the original frame generators R4 / R5 (same seeds), word
+generator, R20 with leaf names (concepts-needed control). Dev seeds 13/17/19 (settings: backtracking budget, left-corner weight
+on/off; <= 4 cells, chosen on dev by g2 n=1000 new-structure sem count subject to syn share >= word generator's - .03); test on
+NEW seeds 433/439/443/449/457/461, g1 and g2, n=125/1000.
+PASS (all): H1 g2 n=1000 new-structure sem count of the chosen R20 arm > word generator's (paired 95% CI excl. 0);
+H2 syn share >= word generator's - .03 in every cell; H3 sem share >= word generator's - .03 in every cell;
+H4 > leaf-named R20 on H1's count (CI excl. 0); H5 > the frame generator with the same naming on H1's count (CI excl. 0);
+H6 parse consistency: re-parsing R20's distinct new g2 sentences with the learner, same-POS-pattern sentences get the same
+bracketing at a rate >= the learner's rate on training sentences of those patterns; H7 not copying: >= 50% of new-structure
+sem sentences at word edit distance >= 2 from training. Then an Opus adversarial review before counting a pass.
+
+## R20 implementation readings (experiments/v3/diag/r240_hgen.py, r240_hgen_agg.py, logs/r240_hgen_job.sh, logs/r240_wg20_job.sh; written after the smoke test, BEFORE any dev run; nothing tuned on the smoke)
+- Learner: Trellis3R233(seed, parse_min_bits=0, cfg_w5), learned once per (grammar, seed, n); every arm of a job (R20 arms, leaf controls, the R4 / R5 frame generators) reads the same memory; reader R2b.Reader with edge_exact on (as R4-R6). No gold anywhere in generation; gold TAG / judge only score.
+- Grammars, unchanged: R20-content = r240_cgen7.Gram7 k=2 (rules owned by content concepts, word parts named by context count names, composite parts by content count names); R20-context = r240_cgen8.Gram8 kc=2, k=2 (every part a context count name); leaf controls = the same tables with own leaves (Gram7 k=inf; Gram8 kc=k=inf). Tables used: rules[K][(pl, pr)], roots[K], words[C], chunks[C][K] (committed counts only).
+- Derivation = a stack of pending parts, leftmost on top, starting from ROOT. The top part is expanded: ROOT -> a content concept K (options roots[K]); K -> a rule (pl, pr) (options rules[K]); a context part C -> its word slot (option weight = total committed word count under C, as R2b.frame) or a chunk K (weight chunks[C][K]). Choosing a K or a rule pushes its parts; nothing to the right is expanded until everything left of it is words.
+- Word slot: the R4/R5 fill unchanged (r240_cgen6.Gated6): weights P_C(w) x M(w | frozen left context l1..l5) / P_root(w) over the slot concept's words passing the pair gate; the end read (r1 = </s>) is used iff the stack is empty after this slot; accepted with probability min(1, Z); the drawn word is frozen at once.
+- Left-corner weight (setting lc): LC(part) = distribution of the first word the grammar's own tables give the part, least fixed point of LC(C) = [sum_w words[C][w] e_w + sum_K chunks[C][K] LC(K)] / (word total + chunk total), LC(K) = sum over rules rules[K][(pl,pr)] LC(pl) / total (scipy sparse iteration to max change 1e-10; computed from the same committed tables, no new counts). Fit of an option = sum_w LC(option)(w) M(w | frozen left context) / P_root(w) gate(l1, w) (the fill's Z with the option's left-corner distribution in place of a slot's words; the option's left corner is the next word). lc=1: option weight = committed count x fit (word-slot option: count x the slot's own Z with its end flag); lc=0: committed count alone.
+- Feasibility (weight 0, not a choice): an option whose pending parts cannot fit the length limit (words so far + minimum yields of the new stack > 8 on g1 / 14 on g2; minimum yield 1 for C, 2 for K), depth > 12 (g1) / 20 (g2) as R4-R6, or a K / C with no rules / fillers.
+- Dead end = the top part has no feasible untried option, or the fill is rejected (the min(1, Z) draw fails, or Z = 0). Backtracking: the most recent choice point after the last frozen word is re-drawn among its UNTRIED options (an option, once tried, is excluded at that point; a point with none left is dropped and the one before it is retried); frozen words are never revisited, so backtracking cannot cross a word. Budget B = re-draws per try; budget spent or no choice point left -> the try fails. The sentence ends when the stack empties (no end rule); fewer than 3 words -> the try fails. Same loop as R4-R6: up to 50 tries per attempt until a sentence not in training, 1,600 attempts, lengths 3-8 g1 / 3-14 g2.
+- Dev grid (4 cells per naming, both namings run): B in {4, 16} x lc in {0, 1}. Choice: per naming, the setting maximising the g2 n=1000 new-structure sem count (mean over dev seeds 13/17/19) among settings with syn share >= word generator's - .03 in every (grammar, size) cell (word generator = the wg7 dumps of the dev seeds); ties -> larger syn+sem total over the four cells; none qualifies -> largest minimum margin (R6 fallback, stated). The chosen R20 arm (for H1/H4/H5/H6/H7) = the naming whose chosen setting has the larger g2 n=1000 count (qualifying settings first; ties -> syn+sem). Leaf control and frame generator for H4 / H5 = the chosen naming's (content -> R4 frame k=2, contextleaf / context -> R5 frame (2,2)), leaf at the chosen setting.
+- Test: seeds 433/439/443/449/457/461, g1 and g2, n=125/1000; per cell one job running R20-content, R20-context (each at its dev setting), both leaf controls, R4 frame (RNG stream "full:2", identical to r240_cgen7.py) and R5 frame ("full:2:2", identical to r240_cgen8.py); word generator = new wg20 dumps (r240_wg9_job.sh copy). Sums and t(5) CIs as r240_cgen8_agg.py; H2 / H3 = mean over seeds of (R20 share - word generator share) >= -.03 in every (grammar, size) cell.
+- H6 definition: after generation, the learner re-parses quietly (L._quiet, edge_exact off as in learning; nothing stored) the R20 arm's distinct new g2 sentences (all labels). Per POS pattern with >= 2 generated sentences: the share of sentence pairs with identical bracketings (span sets of the chosen tree), over up to 20 sentences sampled per pattern; the same on up to 20 distinct training sentences of that pattern (same sample for every arm). Rate = mean over patterns that have >= 2 generated AND >= 2 training sentences; H6 passes if the mean over seeds of (generated - training) >= 0 at both g2 sizes. The rate over new-structure patterns (no training reference) is reported.
+- H7: per seed, share of the chosen arm's g2 n=1000 new-structure sem sentences at word edit distance >= 2 from the nearest training sentence (r240_novelty6); mean over seeds with >= 1 such sentence >= .50 (no such sentence on any seed -> FAIL).
+- Logged per distinct sentence: derivation (concept ids per node: K<id>[<distinct yields>y](...), C<id>[<fillers>w]:word, C<id>{chunk}), counts of word / chunk expansions of context parts and of rule expansions, re-draws used and dead ends in that try.
+- Smoke (seed 13, n=125, both grammars; conds content/context/contextleaf at B=4 lc=1, content B=16 lc=0, R4, R5): all ran (g2 6 conds + H6 in ~2 min). g2: R20-content 253 distinct new, syn+sem 189, new-structure sem 0; R20-context 368, 201, 2 (e.g. "the farmer that sleeps walks to the houses"); contextleaf 18 distinct (copies); R4 frame 195 / 144 / 0; R5 frame 158 / 89 / 0. Most failed tries end with no choice point left after a rejected fill right after a frozen word (fail_exhausted 18,300 of 23,499 tries for R20-content B=4 lc=1), so B rarely binds at B=4. H6 smoke rates (generated vs training): content .80 vs .73, context .86 vs .83 over 15-17 patterns.
+
+## R20 dev: chosen settings (2026-12-02; dev seeds 13/17/19, 24 cells present; from r240/r20/r20_dev.txt, .json; stated BEFORE any test job)
+- Grid (g2 n=1000 new-structure sem count, mean over seeds; word generator 9.3): content B=4 lc=0: 0.0; B=4 lc=1: 0.3; B=16 lc=0: 1.0; B=16 lc=1: 0.3. Context: B=4 lc=0: 0.0; B=4 lc=1: 0.7; B=16 lc=0: 0.3; B=16 lc=1: 1.3. Syn-share rule (>= word generator - .03 in every cell) met by all four content settings; by NO context setting (min margins -0.002 to -0.009).
+- CHOSEN content: B=16 lc=0 (rule met; count 1.0). CHOSEN context: B=4 lc=0 (no setting met the rule; fallback = largest minimum margin -0.002, as registered; count 0.0). Chosen R20 arm (qualifying settings first): content (B=16 lc=0). Leaf control = contextleaf-style naming of the chosen naming = content leaf (Gram7 k=inf) at B=16 lc=0; frame generator = R4 k=2. Bc=16 lcc=0, Bx=4 lcx=0.
+- Dev reading: on the dev seeds every R20 arm has about 0-1 new-structure sem sentences at g2 n=1000 against the word generator's 9.3, so H1 is expected to fail; criteria unchanged and the test runs as registered.
+
+## R20 AMENDMENT (USER, 2026-12-02, during dev, BEFORE the dev choice and before any test job)
+USER: "If we don't write semantically consistent structures at all with hierarchical generation, that's probably fine".
+Amended criteria (the old sem-based versions are still reported, as secondary):
+- Dev choice: maximise the g2 n=1000 count of distinct NEW-STRUCTURE SYNTACTICALLY CONSISTENT sentences (judge 'syn' or
+  'sem'), subject to syn share >= word generator's - .03 (unchanged).
+- H1: g2 n=1000 new-structure syntactically consistent count of the chosen R20 arm > word generator's (paired CI excl. 0).
+- H3 (sem share) becomes report-only. H4, H5: on H1's amended count. H7: on new-structure syntactically consistent sentences.
+- H2, H6 unchanged.
+CORRECTION to the heading above (orchestrator): the amendment was written AFTER "R20 dev: chosen settings" (sem-based) had been
+appended, and after test jobs were submitted; it was not before the dev choice. Handling: the amended dev choice is recomputed
+from the existing dev JSON (same rule, syntactically consistent new-structure count). If it equals the sem-based choice, the
+running test proceeds as primary. If it differs, the amended setting is also run on the same test seeds and reported as
+primary, with the sem-based choice reported alongside; both are stated here before their test results are read.
+
+## USER DIRECTION (2026-12-02, while the R20 test runs): paper 2 = syntactic consistency + grammar recovery + psych set; paper 3 = semantics
+USER: "Goal is to ensure we achieve syntactic consistency and can recover the grammar (and also want to put together a set of
+psychological experiments). Paper 3 will be about semantic extensions, but we should see lightly what the results are of a
+potential semantically consistent implementation from constraining the representation".
+Consequences (orchestrator):
+- Paper 2 success = (a) generated sentences syntactically consistent, including NEW structures; (b) the grammar is RECOVERED,
+  measured as language precision (syn share of generations) + language recall (share of the grammar's structures the learner
+  generates / parses consistently on held-out sentences) + category recovery (learned word classes vs the grammar's lexical
+  categories); gold brackets stay a secondary diagnostic, never a training signal; (c) a psychological-experiment set on
+  grammar learning from raw sequences.
+- Semantic consistency (judge 'sem') is report-only for paper 2. One light, report-only probe for paper 3: a constrained
+  representation aimed at semantic consistency (registered separately before it runs).
+- Dev-side observation already on file (r20_dev.txt, read before any test result): R20 new-structure syn+sem on g2 n=1000 equals
+  its sem count (0-1.3); the context arms write 235-267 NEW-structure sentences per seed and nearly all are syntactically
+  inconsistent. So R20's new structures are not grammar-consistent; within known structures its syn share (.79-.81) is above the
+  word generator's (.746).
+
+## R20 dev: amended choice (2026-12-02; recomputed from the existing dev JSON with the amended rule; stated BEFORE any test result is read)
+- New script diag/r240_hgen_agg2.py (copy of r240_hgen_agg.py; r240_hgen_agg.py untouched): dev target = g2 n=1000 new-structure syntactically consistent count (judge syn or sem; the dev JSON's ns_synsem), same syn-share rule, same fallback and tie-break (larger syn+sem total); test: H1/H4/H5/H7 on that count (H7 over new-structure sentences judged syn or sem), H3 report-only (printed as H3r), outputs r240/r20_summary2.txt and r20/r20_test2.json; the sem-based aggregation (r240_hgen_agg.py -> r20_summary.txt) is kept as secondary. Dev output: r20/r20_dev2.txt/.json.
+- Amended counts (new-structure syn+sem, g2 n=1000, mean of 3 dev seeds): content B4 lc0 0.0; B4 lc1 1.0; B16 lc0 1.0; B16 lc1 0.3. Context B4 lc0 0.0; B4 lc1 0.7; B16 lc0 0.3; B16 lc1 1.3 (the last three context settings fail the syn-share rule; none qualifies, so the fallback = largest minimum margin applies exactly as before).
+- AMENDED CHOICE = the sem-based choice: content B=16 lc=0 (tie with B=4 lc=1 at 1.0, broken by larger syn+sem total as registered); context B=4 lc=0 (fallback); chosen arm content. Because the settings are identical, the running test jobs (h:content:16:0, h:context:4:0 and their leaf controls, R4, R5) are primary under the amendment; no extra test jobs are needed. Test aggregation runs both r240_hgen_agg2.py (primary) and r240_hgen_agg.py (secondary).
+
+## Grammar recovery, stage 1, DEV seeds (r240/recover/recover_stage1.txt, .json; experiments/v3/diag/r240_recover.py; Sonnet; orchestrator spot-check)
+g2, mean of 3 dev seeds, 1,600 attempts per arm. Precision = syntactically consistent share of distinct new sentences. Mass recall = grammar
+probability mass of the TAG structures produced syntactically consistently. Grammar: 193 structures in 200k draws.
+
+| Cell | Arm | Precision | Mass recall | Structures covered | New-structure mass recall |
+|---|---|---|---|---|---|
+| n=1000 | word generator | .746 | .935 | ~133 | .201 |
+| n=1000 | R20 content 16:0 | .791 | .781 | ~55 | .029 |
+| n=1000 | R20 context 4:0 | .744 | .730 | ~55 | .000 |
+
+g1 is saturated: 10 structures, all of them in training.
+
+Orchestrator spot-check (independent recount from r20_dev_g2_s*_n1000_*.json against load_corpus train TAG sequences):
+- Content: new-structure syntactically consistent outputs 0/1/2 (mean 1.0), precision s13 .793. Matches.
+- Context: 0/0/0 out of 198-263 new-structure outputs.
+
+Reading:
+- R20 reproduces a narrower set of training structures than the left-to-right word generator.
+- Its new structures are fragments, such as verb-less noun phrases with a PP or relative clause, or a stray second verb.
+- Hierarchical expansion recombines the learner's units. Those units are not the grammar's constituents (R13-R19), so the
+  grammar is not recovered.
+
+## USER DIRECTION: venues (2026-12-02)
+USER: "Goal is to submit the semantic-consistency and psychological benchmarks version to Cog-Sci and then submit a more
+comprehensive, syntactic-consistency (maybe even neural version with this interweaved style of composition and abstraction) to
+NeurIPS (pull in Chunkformer ideas)".
+- CogSci 2027 (Feb 1): semantic consistency (constrained representation; R21 F then F-lex) + psych benchmarks (docs/PSYCH2_CANDIDATES.md).
+- NeurIPS 2027 (provisional ~May): comprehensive syntactic consistency / grammar recovery, possibly a neural interleaved version.
+- Consequence: the R21 semantic probe (F-lex) moves from report-only to a CogSci deliverable. It must be registered with its own
+  criteria before it runs. R21 D1 (corpus-only) is the gate for both F and F-lex.
+
+## R21 D1 registration (corpus-only diagnostic; before any run)
+Scope: ONLY D1 of results/story_gen/r240/R21_PROPOSAL.md. No learner. Code: experiments/v3/diag/r240_r21d1.py; outputs results/story_gen/r240/r21/. Gold TAG, gold spans and gold trees are used ONLY to score the diagnostic (R-a, purity, AUC, TAG composition of classes), never as input to the frame graph, which sees raw tokens only. Dev seeds 13/17/19 only; g1 and g2; n = 125 and 1000 (training sentences = the first n of the grammar's stream, as r240_rep8); support m in {1, 2}. Wording: "syntactically consistent", never "grammatical".
+Definitions (most literal readings, written before running):
+- Word frame: for a one-token hole at i, the whole-sentence frame (s[:i], s[i+1:]) on raw tokens (so the start and end are anchored by the tuple lengths). Two word types are linked when they filled >= m identical (distinct) frames; word classes = connected components (union-find). A type with no link is a singleton class.
+- Word coverage: share of word tokens whose type sits in a class of size >= 2 (has a link).
+- R-a: reused definitions of r240_rep8 (is_verb, mv_index: main verb = last verb of the sentence; relative-clause verbs count as verbs). Over classes holding a main-verb occurrence, the share of word-token mass that is a non-verb. "with"/"that" share = share of their tokens whose class holds a main-verb occurrence.
+- Bootstrapping step: rewrite each frame's words into their class ids (singletons keep their own id); for every span (i, j), 1 <= j-i < n, the class-level frame is (classes of s[:i], classes of s[j:]). Fillers (token tuples, words and multiword spans) sharing a class-level frame are linked; with m = 2 a pair must share >= 2 distinct class-level frames.
+- Multiword purity: over linked pairs of distinct multiword fillers (co-occurring in a class-level frame, pair share >= m), the share whose two fillers have the same gold category. Category: gold constituent (in gold(s)) by first-token TAG: DT/JJ -> NP, IN -> PP, VB -> VP, WDT -> RC; a non-gold span (distituent) is typed by its TAG string ("X:" + tags), so a distituent only matches a distituent with the identical TAG string.
+- AUC: score = "has an attested substitute" (1 if another filler type, word or span, shares its class-level frame with pair share >= m, else 0; ties count 1/2, Mann-Whitney). Positives = every gold constituent (width >= 2, < n) of the n training sentences. Negatives = the R14 "committed prefix" has no learner here, so the proxy is every NON-gold prefix (0, j), 2 <= j < n. This is the one place the R14 definition cannot be reused literally.
+- Window-5 comparison (report-only): the same word-stage statistics with frames = 5 tokens left and right (padded with <s>, </s>) under exact identity. The rep8c graded clustering reference is the existing base numbers (base R-a k8 .701 g2 / .617 g1 per the proposal), not recomputed.
+Gates (n = 1000, must hold on ALL THREE seeds, for a given m, per grammar; g2 is the primary grammar, g1 is reported with the same gates): R-a <= .31; word token coverage >= .90; multiword purity >= .90; AUC >= .60. Fail -> stop and report (proposal: "If D1 fails, stop"). n = 125 is report-only.
+
+## R21 D1 result (2026-12-02; dev seeds 13/17/19; r240/r21/d1.txt, d1_<gr>_s<seed>.json; jobs 4894022 array)
+Registered gates, n = 1000, all three seeds: R-a <= .31, word coverage >= .90, multiword purity >= .90, AUC >= .60. VERDICT: GATE FAIL for every (grammar, m) -> per the proposal, stop and report. Reading: word classes by whole-sentence frames are TAG-pure (R-a 0 in every cell, "with"/"that" are never linked to verbs), but R-a is 0 largely because the graph is sparse: coverage is .60 (g2 m=1) / .44 (g2 m=2) and 'with', 'that', 'at', 'to', 'in' stay singletons. m=1 merges spans of different gold categories (g2 purity .08); m=2 is pure (.96) but gold spans find substitutes only 2.5% of the time (AUC .51). Table is the mean over seeds; w5 = 5-token-window exact identity (report-only). Per-seed values and gates are in d1.txt. Means:
+```
+
+```
+(The code block above came out empty because of a path slip while appending; the table and examples follow, copied from r240/r21/d1.txt.)
+```
+| grammar | n | m | R-a | with/that in MV class | word coverage | multiword purity | AUC | gold has sub | prefix has sub | w5 R-a | w5 coverage | w5 with/that |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| g2 | 125 | 1 | 0.000 | 0.000 | 0.208 | 0.045 | 0.420 | 0.111 | 0.270 | 0.000 | 0.208 | 0.000 |
+| g2 | 125 | 2 | 0.000 | 0.000 | 0.000 | 0.000 | 0.500 | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 |
+| g2 | 1000 | 1 | 0.000 | 0.000 | 0.596 | 0.084 | 0.401 | 0.380 | 0.578 | 0.000 | 0.627 | 0.000 |
+| g2 | 1000 | 2 | 0.000 | 0.000 | 0.444 | 0.962 | 0.509 | 0.025 | 0.007 | 0.000 | 0.459 | 0.000 |
+| g1 | 125 | 1 | 0.000 | 0.000 | 0.233 | 0.214 | 0.457 | 0.362 | 0.447 | 0.000 | 0.233 | 0.000 |
+| g1 | 125 | 2 | 0.000 | 0.000 | 0.006 | 0.667 | 0.503 | 0.008 | 0.002 | 0.000 | 0.006 | 0.000 |
+| g1 | 1000 | 1 | 0.000 | 0.000 | 0.832 | 0.329 | 0.493 | 0.966 | 0.979 | 0.000 | 0.833 | 0.000 |
+| g1 | 1000 | 2 | 0.000 | 0.000 | 0.659 | 0.931 | 0.647 | 0.426 | 0.132 | 0.000 | 0.665 | 0.000 |
+
+Gates (n=1000, all three seeds):
+  g2 m=1: R-a<=.31 PASS | coverage>=.90 FAIL | purity>=.90 FAIL | AUC>=.60 FAIL -> FAIL
+  g2 m=2: R-a<=.31 PASS | coverage>=.90 FAIL | purity>=.90 PASS | AUC>=.60 FAIL -> FAIL
+  g1 m=1: R-a<=.31 PASS | coverage>=.90 FAIL | purity>=.90 FAIL | AUC>=.60 FAIL -> FAIL
+  g1 m=2: R-a<=.31 PASS | coverage>=.90 FAIL | purity>=.90 PASS | AUC>=.60 PASS -> FAIL
+
+Per-seed n=1000 (R-a / coverage / purity / AUC):
+  g2 m=1 s13: 0.000 / 0.606 / 0.093 / 0.393 (largest word class 23, max frame fillers 962)
+
+Top 10 word substitution classes, g2 seed 13 n=1000 m=1 (largest first; TAG = token mass):
+  size 23  {'NN': 906}  e.g. boy boys dog man cat dogs girls mans
+  size 7  {'NN': 112}  e.g. balls books chairs hats boxs keys cups
+  size 6  {'NN': 109}  e.g. ball book hat chair box coat
+  size 5  {'JJ': 413}  e.g. small big old hungry kind
+  size 5  {'NN': 192}  e.g. apple cake pie pear egg
+  size 4  {'VB': 142}  e.g. sleeps runs laughs smiles
+  size 4  {'VB': 100}  e.g. sleep laugh run smile
+  size 3  {'DT': 2420}  e.g. the a some
+  size 3  {'NN': 109}  e.g. garden market farm
+  size 3  {'NN': 94}  e.g. apples cakes cookies
+
+Top 10 word substitution classes, g2 seed 13 n=1000 m=2 (largest first; TAG = token mass):
+  size 6  {'NN': 268}  e.g. boys dogs girls cats womans bakers
+  size 5  {'NN': 272}  e.g. boy man farmer bird fox
+  size 4  {'NN': 180}  e.g. dog cat horse rabbit
+  size 4  {'NN': 52}  e.g. books boxs keys cups
+  size 4  {'VB': 100}  e.g. sleep laugh run smile
+  size 3  {'DT': 2420}  e.g. the a some
+  size 3  {'VB': 104}  e.g. sleeps laughs smiles
+  size 2  {'NN': 74}  e.g. apples cakes
+  size 2  {'NN': 22}  e.g. hat coat
+  size 1  {'VB': 26}  e.g. works
+
+Top 10 word substitution classes, g1 seed 13 n=1000 m=1 (largest first; TAG = token mass):
+  size 32  {'NN': 1066}  e.g. boy boys girl man dog teacher girls dogs
+  size 32  {'NN': 459}  e.g. house apple cake gardens houses apples egg cookie
+  size 9  {'JJ': 457}  e.g. small big old quiet tall hungry sleepy happy
+  size 6  {'NN': 51}  e.g. balls boxs hats hat chairs books
+  size 4  {'VB': 82}  e.g. sleep run laugh smile
+  size 4  {'VB': 144}  e.g. sleeps runs laughs smiles
+  size 3  {'DT': 1705}  e.g. the a some
+  size 3  {'VB': 54}  e.g. chases feeds hugs
+  size 3  {'NN': 63}  e.g. garden school farm
+  size 3  {'VB': 71}  e.g. cooks bakes carries
+
+Top 10 word substitution classes, g1 seed 13 n=1000 m=2 (largest first; TAG = token mass):
+  size 14  {'NN': 623}  e.g. boy girl man dog teacher woman baker farmer
+  size 11  {'NN': 345}  e.g. boys girls dogs mans cats doctors horses bakers
+  size 6  {'NN': 122}  e.g. apple cake egg cookie pie lemon
+  size 5  {'NN': 45}  e.g. balls boxs hats chairs books
+  size 4  {'VB': 82}  e.g. sleep run laugh smile
+  size 4  {'VB': 144}  e.g. sleeps runs laughs smiles
+  size 3  {'DT': 1705}  e.g. the a some
+  size 2  {'JJ': 96}  e.g. quiet sleepy
+  size 2  {'NN': 23}  e.g. book cup
+  size 2  {'NN': 17}  e.g. pears carrots
+```
+
+## R21 D1 orchestrator spot-check + verdict (2026-12-02)
+- Spot-check: read r240/r21/d1.txt, including the per-seed rows. It matches the registry table.
+- Verdict: D1 FAILS its registered gates in every cell. Coverage is .44-.83, below .90. AUC on g2 is .40-.51. So change F, as
+  proposed, is NOT built.
+- Observation, report-only (not a gate): at m=1 on g2, the exact whole-sentence frame word classes are TAG-pure, and they also
+  split by meaning:
+  - animate nouns {boy, dog, man, cat, ...};
+  - objects {ball, book, hat, ...}, with singular and plural in separate classes;
+  - food {apple, cake, pie, ...}.
+  These are the selectional classes the 'sem' judge checks, which bears on the CogSci semantic-consistency line.
+- Multiword substitution is the failure: purity is .08 at m=1, and fillers are too sparse at m=2. Function words stay
+  singletons, as their grammar categories are.
+
+## R20 result (2026-12-02; test seeds 433/439/443/449/457/461; content B=16 lc=0, context B=4 lc=0; chosen arm content; files r240/r20_summary2.txt + r20/r20_test2.json = amended PRIMARY; r240/r20_summary.txt + r20/r20_test.json = sem-based secondary)
+Paired 95% CIs, t(5)=2.571, mean +- half-width over 6 seeds.
+AMENDED (primary): H1 FAIL (g2 n=1000 new-structure syn+sem: R20-content 0.7 +-0.9 vs word generator 13.3 +-7.3, diff -12.7 +-6.7); H2 PASS (syn share minus word generator: g1 125 +.015, g1 1000 +.009, g2 125 +.030 +-.080, g2 1000 +.059 +-.025; all >= -.03); H3 report-only (sem share diff g1 +.036/+.032, g2 125 -.046 +-.044, g2 1000 -.016); H4 FAIL (0.7 vs leaf 0.0, diff 0.7 +-0.9); H5 FAIL (0.7 vs R4 frame 0.0, diff 0.7 +-0.9); H6 PASS (g2 same-POS-pattern identical-bracketing, generated vs training: n=125 .657 vs .620, diff +.037 +-.056; n=1000 .617 vs .573, diff +.044 +-.030; new-structure patterns .603 / .631); H7 PASS but vacuous (0.833 +-0.717 of 4 sentences over 3 seeds at edit distance >= 2; 3 seeds had none). Overall: NOT ALL PASS (H1, H4, H5 fail).
+SEM-BASED (secondary): H1 FAIL (0.5 vs 10.3, diff -9.8 +-5.7); H4 FAIL (diff 0.5 +-0.9); H5 FAIL (diff 0.5 +-0.9); H2 PASS; H3 FAIL (g2 125 diff -.046); H6 PASS; H7 PASS vacuous (0.750, 3 sentences).
+Per-arm g2 n=1000 new-structure syn+sem / non / sem (mean over seeds): R20-content 0.7 / 150.7 / 0.5; R20-context 0.5 / 266.5 / 0.0; content leaf 0.0 / 11.7 / 0.0; context leaf 0.0 / 10.7 / 0.0; R4 frame 0.0 / 118.0 / 0.0; R5 frame 0.0 / 180.3 / 0.0; word generator 13.3 / 191.8 / 10.3. (n=125: R20-content 0.8/55.7/0.5; R20-context 1.2/104.3/0.5; R4 0.3/36.2/0.3; R5 0.2/66.5/0.2; word generator 19.0/120.7/13.5.)
+Syn share g2 n=1000: R20-content .802, R20-context .717, R4 .825, R5 .771, leaf .899, word generator .743. Leaf-named R20 copies training (531 distinct new at n=1000 vs 1,200; 20 at n=125). Expansion shares: content-named R20 expands context parts to chunks 0.3-1.4% of the time, context-named 39-43%; g2 n=1000 re-draws per sentence .58 (content) / .94 (context).
+Reading: hierarchical leftmost-first generation with the learner's own concepts is more syntactically consistent than the word generator within known structures (H2, H6), but it writes essentially no new syntactically consistent structures (0.7 vs 13.3); every new structure it writes is syntactically inconsistent (non 151-267). Only 4 new-structure syn+sem sentences exist over 6 seeds for the chosen arm (e.g. "some boys that run chase the pies with the pigs at the park"). Opus adversarial review not run (criteria failed).
+
+## R20 orchestrator spot-check + USER decisions (2026-12-02)
+- Spot-check: I recounted H1 for R20-content from r20/r20_test_g2_s*_n1000.json against each seed's train TAG sequences:
+  1/0/2/1/0/0, mean 0.67. This matches "0.7". R20 FAIL is confirmed: H1, H4 and H5 fail; H2 and H6 pass.
+- USER chose:
+  - CogSci semantic route: "Yes, register it". The constrained representation is word classes from shared sentence frames,
+    learned incrementally from raw tokens. It is judged by sem share up and syn share no worse, on held-out seeds.
+    The registration is written by an Opus design agent BEFORE any run.
+  - Reeder 2013 Exps 3-4: "One principled fix". It must be registered and applied to the whole psych suite under one fixed config.
+
+## R22 registration (semantic consistency via frame word classes; before any code or run)
+USER (2026-12-02): register "word classes from shared sentence frames" as the constrained representation, "measured by the
+semantically consistent share of generated sentences against the current learner". Design: r240/R22_SEM_PROPOSAL.md (Opus).
+Nothing below has been implemented or run. Gold TAG / judge / semtype only score; the learner sees raw tokens only.
+- Change (representation only; generator, query, read, pair-gate code, window and cfg unchanged): new learner mode
+  word_cc="frame" (Trellis3R240i(Trellis3R233), new file src/trellis2/trellis3_r240i.py). A word occurrence's own-content facet
+  cc in its CONTEXT description = its type's frame class f:<root>; a type with no attested substitute keeps exactly the value the
+  current recipe (word_cc off) writes. Classes are learned online, one pass: before learn(s), for every hole i the whole-sentence
+  frame (s[:i], s[i+1:]) is looked up in a frame index (key -> filler types); a new filler w adds 1 to link[w,u] for every
+  other filler u of that frame; link >= m joins the classes (union-find by size). After learn(s), at most r=8 oldest records with
+  a stale (absorbed) class id are re-described via Trellis3._move(e, "ctx", new) (bounded per-experience revision, no batch).
+  Final partition must equal r240_r21d1.word_classes(train, m, raw_frame) (unit test).
+- Arms (one job per (grammar, seed, n) running all arms on one node; 1,600 attempts each; wg20 arm
+  {"causal":1,"units":"words","new":true,"temp":1.0,"edge":"exact","wreach":5,"wemit":"leaf","pair":"gate"}, R240_MAXLEN 8/14):
+  FC = cfg_w5 + word_cc="frame" (m from dev, r=8) + wg20 arm; BASE = cfg_w5 + wg20 arm (re-run, same job);
+  X-perm (REMOVAL CONTROL) = FC with each word's facet = the class of pi(w), pi an online uniform permutation of the types seen so
+  far (inside-out Fisher-Yates, seeded; identical partition, class sizes, re-key and attribute count);
+  report-only: X-id (word_cc=True), X-cat (word_cc="cat"; dropped and stated if the mode fails unmodified), R20-FC (R20 content
+  B=16 lc=0 on FC's learner), 5-gram Kneser-Ney sampler (tau in {.5,.7,1} picked on dev to match BASE g2 n=1000 syn share).
+- Dev: seeds 13/17/19; settings m in {1, 2, 3} (exactly 3; all else fixed). Rule: among settings meeting the C2 and C3 guards in
+  all four dev cells (3-seed means), the largest mean of (g1 n=1000, g2 n=1000) sem-share gain over BASE; ties within .005 ->
+  smaller m; none qualifies -> largest minimum guard margin (stated). STOP before test if no setting has a positive mean gain at
+  both g1 and g2 n=1000 (test seeds then stay unused). The choice is written here before any test job.
+- Test: NEW seeds 641/643/647/653/659/661 (not used in story_gen: searched *.md/*.txt/*.json, r240 dir names, logs/*.sh; hits
+  are decimals only; avoids 433-461 and R21's 601-631). g1 and g2, n = 125 and 1000.
+- Definitions: unit = distinct new sentences (not in training) of 1,600 attempts; syn share = (syn+sem)/distinct new;
+  sem share = sem/(syn+sem) (as r240/r20_summary.txt; BASE refs from wg20 on R20 seeds: g2 n=1000 .777 +-.013, g1 n=1000
+  .740 +-.031). Paired t(5) 95% CI over 6 seeds.
+- PASS (all, then an Opus adversarial review before counting):
+  C1 sem share FC - BASE > 0, CI excl. 0, at g2 n=1000 AND g1 n=1000.
+  C1s structure-standardised sem share (per TAG structure, BASE's structure weights, structures with >= 1 syn+sem sentence in
+      both arms): mean diff > 0 at g2 n=1000 and g1 n=1000 (guards against a shift to structures with fewer restrictions).
+  C2 syn share FC >= BASE - .03 (mean diff) in all four (grammar, n) cells.
+  C3 distinct new FC >= 0.8 x BASE in every cell, AND share of FC's sem sentences at word edit distance >= 2 from training
+      >= BASE's - .05 at both n=1000 cells (added to the brief's C3: near-copies would otherwise pass C1).
+  C4 sem share FC - X-perm > 0, CI excl. 0, at g2 n=1000 AND g1 n=1000.
+- C5 report-only: g2 new-structure sem share; n=125 cells of C1/C4; sem/distinct new; judge reason histogram (prediction:
+  object and adjective fall most); r240_recover.py metrics (via a copy pointed at r22 dumps; original untouched); category
+  recovery = V-measure of final classes vs r230_grammar.semtype and vs syncat, plus coverage; mechanism = same-semtype filler
+  share at the occurrence leaf's parent and grandparent, FC vs BASE; stale-id share; frame-index bytes; X-id, X-cat, R20-FC, 5-gram.
+- Tests before dev (one job): (a) m = inf -> generation byte-identical to BASE; (b) online partition == D1's (seed 13, g2
+  n=1000, m=1/2); (c) X-perm class-size multiset == FC's at every step; (d) import audit: no TAG/gold/judge in the learner.
+- Cost: ~39 CPU jobs (1 test, 12 dev, 24 test, 2 aggregation), ~90 CPU-h, overcap with explicit -p/-A, --exclude=sky1, 32G.
+- Risks (stated before running): m=1 over-merge by transitive closure (D1: g1 m=1 food+place+object, g2 person+animal);
+  n=125 sparsity (FC ~= BASE there by construction); copying (C3); structure shift (C1s); facet too weak among ~12 attributes
+  (mechanism report; a null is reported as a null); staleness beyond r=8. Prior art: Harris; Clark & Eyraud 2007; Mintz 2003;
+  Redington et al. 1998; Pereira et al. 1993; Elman 1990.

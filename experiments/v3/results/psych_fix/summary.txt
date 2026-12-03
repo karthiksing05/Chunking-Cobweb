@@ -1,0 +1,38 @@
+PSYCH_FIX_EVIDENCE step 1: back-off concept read (read=backoff), registered criteria docs/PSYCH_FIX_EVIDENCE.md section 5.
+
+== Reeder et al. 2013, corrected materials (psych_rna13b); model = logZ/token, min-max scaled ==
+current read: E1 PASS, E2 PASS, E3 FAIL, E4 FAIL
+back-off read: E1 FAIL, E2 FAIL, E3 PASS, E4 FAIL
+  [full] E1 FAIL: (a) nov>ung 0.81 p=1.61e-05 ok; (b) fam>ung 1.35 p=2.27e-11 ok; (c) |R|=0.40<.25 no
+  [full] E2 FAIL: (a) nov>ung 0.95 p=1.47e-06 ok; (b) fam>ung 1.40 p=3.33e-09 ok; (c) |R|=0.32<.25 no
+  [full] E3 PASS: fam>nov p=7.37e-11 ok; nov>ung p=4.4e-12 ok; gap E3 0.59 > E2 0.45 Welch p=0.0474 ok
+  [full] E4 FAIL: fam>nov p=5.59e-09 ok; nov>ung p=2.84e-07 ok; gap E4 0.53 > E3 0.59 Welch p=0.811 no
+  M1 Exp 1 PASS: gap conceptsoff 1.03 vs full 0.53, p=0.00185
+  M2 Exp 2 PASS: gap conceptsoff 1.22 vs full 0.45, p=6.29e-06
+Exp 4 familiar-novel gap: new 0.53 (N=16) vs current -0.06 (N=16), Welch one-sided p=1.4e-10
+REMOVAL-CONTROL CRITERION: current fails E3 or E4 = True; new passes E3 and E4 = False; gap(new) > gap(current) p<.05 = True -> NOT MET
+E1-E4 all pass with the new read: False
+
+== Frank et al. 2010 / Saffran, Aslin & Newport 1996 (psych_segment, back-off read); full tables: psych_fix/segment/SUMMARY.txt ==
+Frank Exp 1 Pearson r (full Luce vs human means) 0.80 (old .93; need >= .78): PASS
+Frank Exp 2 r 0.98 (old .90; need >= .75): PASS
+Frank Exp 2 r(full) - r(conceptsoff) = 0.98 - 0.84 = 0.14 (old .27; need >= .15): FAIL
+Frank Exp 3 (reported, not a criterion): full r -0.96, conceptsoff r -0.97 (old -.96 / -.99)
+Infants i1: words more familiar in 16/16, one-sided sign test p=0.0000 (need >= 12/16 and p<.05): PASS
+Infants i2: words more familiar in 11/16, one-sided sign test p=0.1051 (need >= 12/16 and p<.05): FAIL
+
+== Knowlton & Squire 1996 / Meulemans & Van der Linden 1997 (psych_agl, back-off read); full: psych_fix/agl/SUMMARY*.txt ==
+KS96 interaction 6.9 (old 23.6; need >= 12): FAIL
+KS96 Pearson r 0.62 (old .64; need >= .49): PASS
+MVdL 2a Pearson r 0.99 (old .93; need >= .78): PASS
+P4 / P4b verdicts by their own rules (old: KS96 full grammaticality effect 1.4 'exceeds' acs and conceptsoff; MVdL 'CRITERION DOES NOT HOLD'):
+  KS96: Pre-registered mechanism criterion (primary score; grammaticality effect within CS cells, mean of G-NG within H and within L):
+  KS96: full 4.2 (H 0.7, L 7.6) vs acs -10.4 (H -10.4, L -10.4) -> exceeds
+  KS96: full 4.2 (H 0.7, L 7.6) vs conceptsoff -2.1 (H -9.0, L 4.9) -> exceeds
+  MVdL: Claim: concepts carry the shift. Holds if the full model's grammaticality shift (2b - 2a) is positive and larger than conceptsoff's and acs's.
+  MVdL: full span_w grammaticality shift +4.4 +- 4.4 -> positive
+  MVdL: CRITERION HOLDS (point estimates; the SEs above say whether the margins exceed across-seed noise).
+
+== DECISION (registered rule: adopt iff E1-E4 all pass AND every keep criterion holds; else a registered negative, keep the current configuration) ==
+E1-E4 all pass: False; keep criteria all hold: False (F2d, i2, K1); removal-control criterion: NOT MET
+DECISION: REGISTERED NEGATIVE: do not adopt; keep the current configuration
