@@ -1,0 +1,280 @@
+{
+ "seed": 19,
+ "namings": {
+  "content": {
+   "verb_errors_L3": {
+    "n": 62,
+    "first_word_concept_mixed": 0.7258064516129032,
+    "first_word_concept_has_func": 0.967741935483871,
+    "mean_func_share_of_concept": 0.5767537122375832,
+    "mean_vb_share_of_concept": 0.36948284690220173,
+    "first_word_is_func": 0.967741935483871,
+    "first_word_counts": {
+     "with": 43,
+     "at": 9,
+     "that": 8,
+     "chair": 1,
+     "pears": 1
+    }
+   },
+   "verb_errors_all": {
+    "n": 63,
+    "first_word_concept_mixed": 0.7142857142857143,
+    "first_word_concept_has_func": 0.9523809523809523,
+    "mean_func_share_of_concept": 0.5675988914084152,
+    "mean_vb_share_of_concept": 0.37949105568153185,
+    "first_word_is_func": 0.9523809523809523,
+    "first_word_counts": {
+     "with": 43,
+     "at": 9,
+     "that": 8,
+     "chair": 1,
+     "pears": 1,
+     "go": 1
+    }
+   },
+   "consistent": {
+    "n": 866,
+    "first_word_concept_mixed": 0.061200923787528866,
+    "first_word_concept_has_func": 0.06235565819861432,
+    "mean_func_share_of_concept": 0.02860854503464203,
+    "mean_vb_share_of_concept": 0.9431554492466733,
+    "first_word_is_func": 0.006928406466512702,
+    "first_word_counts": {
+     "cooks": 51,
+     "return": 48,
+     "bakes": 44,
+     "runs": 43,
+     "eats": 42,
+     "go": 41
+    }
+   },
+   "top_concepts_in_L3": [
+    {
+     "concept": [
+      "C",
+      9009
+     ],
+     "n": 9,
+     "tokens": 8.0,
+     "types": 2,
+     "vb": 0.25,
+     "func": 0.75,
+     "mixed": true,
+     "words": {
+      "with": 6.0,
+      "bakes": 2.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      13520
+     ],
+     "n": 7,
+     "tokens": 3.0,
+     "types": 3,
+     "vb": 0.6666666666666666,
+     "func": 0.3333333333333333,
+     "mixed": true,
+     "words": {
+      "visits": 1.0,
+      "with": 1.0,
+      "cleans": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      28644
+     ],
+     "n": 4,
+     "tokens": 2.0,
+     "types": 2,
+     "vb": 0.0,
+     "func": 0.5,
+     "mixed": false,
+     "words": {
+      "dogs": 1.0,
+      "that": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      28203
+     ],
+     "n": 4,
+     "tokens": 3.0,
+     "types": 3,
+     "vb": 0.6666666666666666,
+     "func": 0.3333333333333333,
+     "mixed": true,
+     "words": {
+      "with": 1.0,
+      "eat": 1.0,
+      "bake": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      30087
+     ],
+     "n": 3,
+     "tokens": 2.0,
+     "types": 2,
+     "vb": 0.5,
+     "func": 0.5,
+     "mixed": true,
+     "words": {
+      "buys": 1.0,
+      "with": 1.0
+     }
+    }
+   ],
+   "grammar": {
+    "word_concepts": 2683,
+    "mixed_vb_func_concepts": 149,
+    "token_share_in_mixed_concepts": 0.07324635060069759
+   }
+  },
+  "context": {
+   "verb_errors_L3": {
+    "n": 129,
+    "first_word_concept_mixed": 0.6976744186046512,
+    "first_word_concept_has_func": 0.9922480620155039,
+    "mean_func_share_of_concept": 0.6796327057954965,
+    "mean_vb_share_of_concept": 0.2582595053525286,
+    "first_word_is_func": 0.9922480620155039,
+    "first_word_counts": {
+     "with": 99,
+     "at": 15,
+     "that": 14,
+     "boy": 1
+    }
+   },
+   "verb_errors_all": {
+    "n": 150,
+    "first_word_concept_mixed": 0.6266666666666667,
+    "first_word_concept_has_func": 0.88,
+    "mean_func_share_of_concept": 0.5946693121693122,
+    "mean_vb_share_of_concept": 0.3426058201058201,
+    "first_word_is_func": 0.8533333333333334,
+    "first_word_counts": {
+     "with": 99,
+     "at": 15,
+     "that": 14,
+     "go": 4,
+     "bakes": 2,
+     "cooks": 2
+    }
+   },
+   "consistent": {
+    "n": 964,
+    "first_word_concept_mixed": 0.06224066390041494,
+    "first_word_concept_has_func": 0.06224066390041494,
+    "mean_func_share_of_concept": 0.02454225120200224,
+    "mean_vb_share_of_concept": 0.952681452940789,
+    "first_word_is_func": 0.002074688796680498,
+    "first_word_counts": {
+     "bakes": 56,
+     "runs": 56,
+     "sleeps": 54,
+     "returns": 52,
+     "eats": 52,
+     "cooks": 47
+    }
+   },
+   "top_concepts_in_L3": [
+    {
+     "concept": [
+      "C",
+      29731
+     ],
+     "n": 10,
+     "tokens": 5.0,
+     "types": 2,
+     "vb": 0.2,
+     "func": 0.8,
+     "mixed": true,
+     "words": {
+      "with": 4.0,
+      "bake": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      28922
+     ],
+     "n": 6,
+     "tokens": 5.0,
+     "types": 2,
+     "vb": 0.2,
+     "func": 0.8,
+     "mixed": true,
+     "words": {
+      "with": 4.0,
+      "eat": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      28203
+     ],
+     "n": 5,
+     "tokens": 3.0,
+     "types": 3,
+     "vb": 0.6666666666666666,
+     "func": 0.3333333333333333,
+     "mixed": true,
+     "words": {
+      "with": 1.0,
+      "eat": 1.0,
+      "bake": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      10845
+     ],
+     "n": 5,
+     "tokens": 8.0,
+     "types": 3,
+     "vb": 0.125,
+     "func": 0.875,
+     "mixed": true,
+     "words": {
+      "with": 5.0,
+      "at": 2.0,
+      "cook": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      30087
+     ],
+     "n": 4,
+     "tokens": 2.0,
+     "types": 2,
+     "vb": 0.5,
+     "func": 0.5,
+     "mixed": true,
+     "words": {
+      "buys": 1.0,
+      "with": 1.0
+     }
+    }
+   ],
+   "grammar": {
+    "word_concepts": 2758,
+    "mixed_vb_func_concepts": 144,
+    "token_share_in_mixed_concepts": 0.06988761141971321
+   }
+  }
+ }
+}

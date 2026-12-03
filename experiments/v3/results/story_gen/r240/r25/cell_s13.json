@@ -1,0 +1,3212 @@
+{
+ "seed": 13,
+ "records": 14540,
+ "namings": {
+  "content": {
+   "cond": "h:content:16:0",
+   "L1": {
+    "top_rules": 549,
+    "top_rule_mass": 567,
+    "predicate_concepts": 307,
+    "pooled_units": 620,
+    "pooled_dist": {
+     "VP": 0.9161290322580645,
+     "with-PP": 0.004838709677419355,
+     "RC": 0.0032258064516129032,
+     "NP": 0.0,
+     "other": 0.07580645161290323
+    },
+    "pooled_raw": {
+     "VP": 568,
+     "other(NN)": 32,
+     "RC": 2,
+     "at-PP": 15,
+     "with-PP": 3
+    },
+    "top_rule_mass_weighted_dist": {
+     "VP": 0.8620853279583436,
+     "with-PP": 0.0020576131687242796,
+     "RC": 0.003527336860670194,
+     "NP": 0.0,
+     "other": 0.031800621483161165
+    },
+    "mass_concepts_nonvp_majority": 0.02292768959435626,
+    "mass_concepts_nonvp_any": 0.07583774250440917,
+    "per_concept_top10": [
+     {
+      "concept": [
+       "C",
+       1883
+      ],
+      "top_rule_count": 14,
+      "units": 14,
+      "dist": {
+       "VP": 14,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 14
+      }
+     },
+     {
+      "concept": [
+       "C",
+       1836
+      ],
+      "top_rule_count": 10,
+      "units": 10,
+      "dist": {
+       "VP": 10,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 10
+      }
+     },
+     {
+      "concept": [
+       "C",
+       3093
+      ],
+      "top_rule_count": 7,
+      "units": 7,
+      "dist": {
+       "VP": 7,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 7
+      }
+     },
+     {
+      "concept": [
+       "C",
+       1020
+      ],
+      "top_rule_count": 5,
+      "units": 5,
+      "dist": {
+       "VP": 5,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 5
+      }
+     },
+     {
+      "concept": [
+       "C",
+       26753
+      ],
+      "top_rule_count": 5,
+      "units": 5,
+      "dist": {
+       "VP": 5,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 5
+      }
+     },
+     {
+      "concept": [
+       "C",
+       18986
+      ],
+      "top_rule_count": 4,
+      "units": 4,
+      "dist": {
+       "VP": 4,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 4
+      }
+     },
+     {
+      "concept": [
+       "C",
+       12384
+      ],
+      "top_rule_count": 4,
+      "units": 4,
+      "dist": {
+       "VP": 4,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 4
+      }
+     },
+     {
+      "concept": [
+       "K",
+       9918
+      ],
+      "top_rule_count": 4,
+      "units": 4,
+      "dist": {
+       "VP": 4,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 4
+      }
+     },
+     {
+      "concept": [
+       "C",
+       4444
+      ],
+      "top_rule_count": 4,
+      "units": 5,
+      "dist": {
+       "VP": 5,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 5
+      }
+     },
+     {
+      "concept": [
+       "C",
+       12842
+      ],
+      "top_rule_count": 4,
+      "units": 7,
+      "dist": {
+       "VP": 4,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 3
+      },
+      "raw": {
+       "VP": 4,
+       "other(NN)": 3
+      }
+     }
+    ],
+    "nongold_composites": {
+     "composite_not_gold_span": 1414
+    }
+   },
+   "verb_errors": {
+    "n": 56,
+    "exclusive": {
+     "L2": 6,
+     "L3": 48,
+     "L3w": 2,
+     "other": 0,
+     "no_root_rule": 0
+    },
+    "exclusive_share": {
+     "L2": 0.10714285714285714,
+     "L3": 0.8571428571428571,
+     "L3w": 0.03571428571428571,
+     "other": 0.0,
+     "no_root_rule": 0.0
+    },
+    "L1_concept_nonvp_gt0": 0.14285714285714285,
+    "L1_concept_nonvp_ge_half": 0.125,
+    "L1_concept_nonvp_mean": 0.11777210884353741,
+    "pred_is_rule": 0.9642857142857143,
+    "L2_rule_nonvp_majority": 0.10714285714285714,
+    "L3_rule_vpmaj_first_not_verb": 0.8571428571428571,
+    "pred_first_token_not_verb": 1.0,
+    "pred_first_token": {
+     "with": 46,
+     "at": 3,
+     "that": 3,
+     "boy": 1,
+     "boxs": 1,
+     "dogs": 1,
+     "woman": 1
+    },
+    "L3_first_word_in_with_that_det": 0.7678571428571429,
+    "judge_verb_position_token": {
+     "end": 40,
+     "at": 14,
+     "with": 2
+    },
+    "judge_verb_position_equals_pred_start": 0.07142857142857142
+   },
+   "consistent": {
+    "n": 934,
+    "exclusive": {
+     "L2": 1,
+     "L3": 4,
+     "L3w": 2,
+     "other": 927,
+     "no_root_rule": 0
+    },
+    "exclusive_share": {
+     "L2": 0.0010706638115631692,
+     "L3": 0.004282655246252677,
+     "L3w": 0.0021413276231263384,
+     "other": 0.9925053533190579,
+     "no_root_rule": 0.0
+    },
+    "L1_concept_nonvp_gt0": 0.03961456102783726,
+    "L1_concept_nonvp_ge_half": 0.014989293361884369,
+    "L1_concept_nonvp_mean": 0.01659019068012644,
+    "pred_is_rule": 0.8554603854389722,
+    "L2_rule_nonvp_majority": 0.0010706638115631692,
+    "L3_rule_vpmaj_first_not_verb": 0.004282655246252677,
+    "pred_first_token_not_verb": 0.007494646680942184,
+    "pred_first_token": {
+     "<verb>": 927,
+     "with": 3,
+     "at": 2,
+     "cup": 1,
+     "book": 1
+    },
+    "L3_first_word_in_with_that_det": 0.0032119914346895075
+   },
+   "all_non": {
+    "n": 166,
+    "exclusive": {
+     "L2": 6,
+     "L3": 49,
+     "L3w": 2,
+     "other": 109,
+     "no_root_rule": 0
+    },
+    "exclusive_share": {
+     "L2": 0.03614457831325301,
+     "L3": 0.29518072289156627,
+     "L3w": 0.012048192771084338,
+     "other": 0.6566265060240963,
+     "no_root_rule": 0.0
+    },
+    "L1_concept_nonvp_gt0": 0.19879518072289157,
+    "L1_concept_nonvp_ge_half": 0.08433734939759036,
+    "L1_concept_nonvp_mean": 0.09989959839357429,
+    "pred_is_rule": 0.8554216867469879,
+    "L2_rule_nonvp_majority": 0.03614457831325301,
+    "L3_rule_vpmaj_first_not_verb": 0.29518072289156627,
+    "pred_first_token_not_verb": 0.3433734939759036,
+    "pred_first_token": {
+     "<verb>": 109,
+     "with": 47,
+     "at": 3,
+     "that": 3,
+     "boy": 1,
+     "boxs": 1,
+     "dogs": 1,
+     "woman": 1
+    },
+    "L3_first_word_in_with_that_det": 0.26506024096385544,
+    "judge_verb_position_token": {
+     "end": 40,
+     "at": 14,
+     "with": 2
+    },
+    "judge_verb_position_equals_pred_start": 0.024096385542168676
+   },
+   "id_check": {},
+   "n_sentences": 1100,
+   "examples": {
+    "L2": [
+     {
+      "s": "the woman with some dogs",
+      "label": "non",
+      "detail": "verb",
+      "der": "K19369[9y](K19350[2y](C16830[3w]:the C22952[2w]:woman) K19359[5y](C28313[3w]:with K17655[2y](C28315[3w]:some C16821[5w]:dogs)))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       19359
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 1.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        19359
+       ],
+       [
+        "C",
+        28313
+       ],
+       [
+        "K",
+        17655
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "with-PP": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "a teacher that stays in the park",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18650[2y](K15007[4y](C17365[3w]:a C27147[5w]:teacher) K11282[9y](C23311[4w]:that K14161[3y](C4474[8w]:stays K14083[2y](C23512[3w]:in K9211[4y](C25896[4w]:the C25675[6w]:park)))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       11282
+      ],
+      "pred_first": "that",
+      "pred_first_tag": "WDT",
+      "l1_nonvp": 1.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        11282
+       ],
+       [
+        "C",
+        23311
+       ],
+       [
+        "K",
+        14161
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "RC": 1
+      },
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     },
+     {
+      "s": "the kind boys that buy some houses",
+      "label": "non",
+      "detail": "verb",
+      "der": "K15577[3y](K15570[2y](C29129[3w]:the K18575[10y](C21757[3w]:kind C21759[2w]:boys)) K15576[2y](C9562[11w]:that K15573[2y](C23975[2w]:buy K9211[4y](C13212[5w]:some C22439[4w]:houses))))",
+      "subj_len": 3,
+      "pred_concept": [
+       "K",
+       15576
+      ],
+      "pred_first": "that",
+      "pred_first_tag": "WDT",
+      "l1_nonvp": 0.5,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        15576
+       ],
+       [
+        "C",
+        9562
+       ],
+       [
+        "K",
+        15573
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "RC": 1
+      },
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     },
+     {
+      "s": "some horses with a fox",
+      "label": "non",
+      "detail": "verb",
+      "der": "K16973[6y](K16205[4y](C26946[2w]:some C22576[6w]:horses) K19200[2y](C26949[4w]:with K19185[3y](C28057[2w]:a C12326[9w]:fox)))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       19200
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 1.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        19200
+       ],
+       [
+        "C",
+        26949
+       ],
+       [
+        "K",
+        19185
+       ]
+      ],
+      "rule_n": 2,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "with-PP": 2
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "the bakers that cook some small apples",
+      "label": "non",
+      "detail": "verb",
+      "der": "K20353[7y](K14384[5y](C10274[2w]:the C27792[2w]:bakers) K16638[3y](C22621[2w]:that K19013[3y](C27796[2w]:cook K19011[5y](C19771[5w]:some K19008[5y](C27799[2w]:small C27801[4w]:apples)))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       16638
+      ],
+      "pred_first": "that",
+      "pred_first_tag": "WDT",
+      "l1_nonvp": 1.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        16638
+       ],
+       [
+        "C",
+        22621
+       ],
+       [
+        "K",
+        19013
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "RC": 1
+      },
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     },
+     {
+      "s": "the boys with a fresh cookie",
+      "label": "non",
+      "detail": "verb",
+      "der": "K9986[10y](K16601[4y](C30151[2w]:the C29614[4w]:boys) K20805[3y](C23169[5w]:with K5724[9y](C23171[2w]:a C3844{K20791[2y](C30514[2w]:fresh C30516[2w]:cookie)})))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       20805
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 1.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        20805
+       ],
+       [
+        "C",
+        23169
+       ],
+       [
+        "K",
+        5724
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "with-PP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     }
+    ],
+    "L3": [
+     {
+      "s": "the girl with the big apples",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18242[2y](K17117[5y](C28495[2w]:the C28497[2w]:girl) K20669[4y](C22099[10w]:with K7887[15y](C20330[2w]:the K19930[15y](C16548[8w]:big C18832[2w]:apples))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       20669
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        20669
+       ],
+       [
+        "C",
+        22099
+       ],
+       [
+        "K",
+        7887
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "a farmer with the big apple",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18691[2y](K17464[13y](C18843[3w]:a C27630[4w]:farmer) K15854[4y](C22099[10w]:with K20628[5y](C6233[3w]:the K11586[6y](C30282[2w]:big C18832[2w]:apple))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       15854
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        15854
+       ],
+       [
+        "C",
+        22099
+       ],
+       [
+        "K",
+        20628
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the man with the red lemons",
+      "label": "non",
+      "detail": "verb",
+      "der": "K19369[9y](K17653[7y](C22660[3w]:the C24772[2w]:man) K18378[3y](C28313[3w]:with K7624[2y](C26852[3w]:the K8616[3y](C15440[5w]:red C12844[5w]:lemons))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       18378
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        18378
+       ],
+       [
+        "C",
+        28313
+       ],
+       [
+        "K",
+        7624
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the girl with the dog at a pig",
+      "label": "non",
+      "detail": "verb",
+      "der": "K20177[2y](K19152[3y](K11873[2y](C26114[3w]:the C12999[2w]:girl) K11876[3y](C16617[2w]:with K9541[3y](C25328[3w]:the C17342[2w]:dog))) K11928[3y](C17966[3w]:at K9325[2y](C14746[3w]:a C14046[6w]:pig)))",
+      "subj_len": 5,
+      "pred_concept": [
+       "K",
+       11928
+      ],
+      "pred_first": "at",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        11928
+       ],
+       [
+        "C",
+        17966
+       ],
+       [
+        "K",
+        9325
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       5,
+       "at"
+      ]
+     },
+     {
+      "s": "the farmers with the red lemons",
+      "label": "non",
+      "detail": "verb",
+      "der": "K17473[2y](K15771[2y](C27318[3w]:the C30275[4w]:farmers) K12198[2y](C22099[10w]:with K12957[4y](C29618[4w]:the K20666[3y](C17764[2w]:red C23472[3w]:lemons))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       12198
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        12198
+       ],
+       [
+        "C",
+        22099
+       ],
+       [
+        "K",
+        12957
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "some boys with the pie at a small school",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18777[2y](K17241[5y](C18193[3w]:some C19580[7w]:boys) K18742[4y](C24717[2w]:with K15294[9y](K12228[2y](C30102[2w]:the C16621[4w]:pie) K7014[3y](C28014[4w]:at K19405[2y](C21306[3w]:a K11128[4y](C12725[2w]:small C20711[3w]:school))))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       18742
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        18742
+       ],
+       [
+        "C",
+        24717
+       ],
+       [
+        "K",
+        15294
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       5,
+       "at"
+      ]
+     },
+     {
+      "s": "a boy with a big apple",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18348[3y](K19030[2y](C26519[2w]:a C26521[3w]:boy) K14407[2y](C29243[6w]:with K2590[3y](C28315[3w]:a K9510[3y](C26855[10w]:big C27300[4w]:apple))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       14407
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        14407
+       ],
+       [
+        "C",
+        29243
+       ],
+       [
+        "K",
+        2590
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the boy with the fresh apples",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18352[4y](K20664[3y](C4064[2w]:the C30338[2w]:boy) K13611[2y](C21674[2w]:with K14702[2y](C20330[2w]:the K13228[2y](C18174[2w]:fresh C25490[4w]:apples))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       13611
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        13611
+       ],
+       [
+        "C",
+        21674
+       ],
+       [
+        "K",
+        14702
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the cow with the big apples",
+      "label": "non",
+      "detail": "verb",
+      "der": "K20555[3y](K16999[3y](C14124[3w]:the C21672[2w]:cow) K15854[4y](C22099[10w]:with K20628[5y](C6233[3w]:the K19930[15y](C16548[8w]:big C18832[2w]:apples))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       15854
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        15854
+       ],
+       [
+        "C",
+        22099
+       ],
+       [
+        "K",
+        20628
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the boys with the hungry dogs",
+      "label": "non",
+      "detail": "verb",
+      "der": "K17366[2y](K20258[4y](C29012[2w]:the C22576[6w]:boys) K9977[2y](C26949[4w]:with K5524[2y](C28630[5w]:the K8381[2y](C13259[2w]:hungry C24133[2w]:dogs))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       9977
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        9977
+       ],
+       [
+        "C",
+        26949
+       ],
+       [
+        "K",
+        5524
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     }
+    ],
+    "L3w": [
+     {
+      "s": "the girl with the old dogs",
+      "label": "non",
+      "detail": "verb",
+      "der": "K10129[2y](K19979[3y](K8438[3y](C11302[2w]:the C29444[2w]:girl) K19192[2y](C22099[10w]:with K20674[2y](C20644[3w]:the C9253[6w]:old))) C28194[3w]:dogs)",
+      "subj_len": 5,
+      "pred_concept": [
+       "C",
+       28194
+      ],
+      "pred_first": "dogs",
+      "pred_first_tag": "NN",
+      "l1_nonvp": 0.6666666666666666,
+      "pred_kind": "word",
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "some happy mans with some small boxs",
+      "label": "non",
+      "detail": "verb",
+      "der": "K16735[12y](K18465[2y](K18600[5y](C26784[2w]:some K14268[5y](C26786[2w]:happy C24232[3w]:mans)) K7557[8y](C28156[2w]:with K20790[6y](C27429[2w]:some C27431[3w]:small))) C12842[14w]:boxs)",
+      "subj_len": 6,
+      "pred_concept": [
+       "C",
+       12842
+      ],
+      "pred_first": "boxs",
+      "pred_first_tag": "NN",
+      "l1_nonvp": 0.42857142857142855,
+      "pred_kind": "word",
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     }
+    ],
+    "other": [],
+    "reference_syn_consistent": [
+     {
+      "s": "a man returns to the markets",
+      "label": "sem",
+      "detail": null,
+      "der": "K19465[2y](K16259[2y](C19792[2w]:a C18352[3w]:man) K15436[2y](C15707[4w]:returns K9087[3y](C28502[3w]:to K20087[4y](C23440[2w]:the C21536[4w]:markets))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       15436
+      ],
+      "pred_first": "returns",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        15436
+       ],
+       [
+        "C",
+        15707
+       ],
+       [
+        "K",
+        9087
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "a bird sleeps at a garden",
+      "label": "sem",
+      "detail": null,
+      "der": "K6243[4y](K14788[2y](C19542[2w]:a C28209[2w]:bird) K17596[2y](C24033[3w]:sleeps K13840[4y](C18231[2w]:at K19990[6y](C11067[3w]:a C6445[2w]:garden))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       17596
+      ],
+      "pred_first": "sleeps",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        17596
+       ],
+       [
+        "C",
+        24033
+       ],
+       [
+        "K",
+        13840
+       ]
+      ],
+      "rule_n": 3,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 3
+      }
+     },
+     {
+      "s": "a girl visits some houses",
+      "label": "sem",
+      "detail": null,
+      "der": "K18930[7y](K14549[6y](C19572[2w]:a C6249[3w]:girl) K17094[8y](C16816[4w]:visits K10275[10y](C27996[3w]:some C16821[5w]:houses)))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       17094
+      ],
+      "pred_first": "visits",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        17094
+       ],
+       [
+        "C",
+        16816
+       ],
+       [
+        "K",
+        10275
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "a small doctor carries a chair",
+      "label": "sem",
+      "detail": null,
+      "der": "K19995[2y](K8138[2y](C15334[3w]:a K16278[2y](C29289[2w]:small C29291[3w]:doctor)) K19993[2y](C29293[2w]:carries K8136[2y](C21831[10w]:a C21092[3w]:chair)))",
+      "subj_len": 3,
+      "pred_concept": [
+       "K",
+       19993
+      ],
+      "pred_first": "carries",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        19993
+       ],
+       [
+        "C",
+        29293
+       ],
+       [
+        "K",
+        8136
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "the dogs run at the gardens",
+      "label": "sem",
+      "detail": null,
+      "der": "K16168[4y](K17639[3y](C28569[2w]:the C28571[2w]:dogs) K19556[14y](C28574[2w]:run K19554[7y](C19332[2w]:at K19552[2y](C28577[2w]:the C28540[9w]:gardens))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       19556
+      ],
+      "pred_first": "run",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        19556
+       ],
+       [
+        "C",
+        28574
+       ],
+       [
+        "K",
+        19554
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "a baker eats a carrot",
+      "label": "sem",
+      "detail": null,
+      "der": "K9986[10y](K18513[3y](C20137[2w]:a C26666[7w]:baker) K6981[3y](C7637[9w]:eats K2985[6y](C26102[2w]:a C26673[7w]:carrot)))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       6981
+      ],
+      "pred_first": "eats",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        6981
+       ],
+       [
+        "C",
+        7637
+       ],
+       [
+        "K",
+        2985
+       ]
+      ],
+      "rule_n": 3,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 3
+      }
+     },
+     {
+      "s": "a farmer with the book smiles",
+      "label": "sem",
+      "detail": null,
+      "der": "K5733[2y](K20113[2y](K20640[2y](C27517[3w]:a C29426[3w]:farmer) K19194[2y](C22099[10w]:with K17335[2y](C20644[3w]:the C26371[2w]:book))) C29405[9w]:smiles)",
+      "subj_len": 5,
+      "pred_concept": [
+       "C",
+       29405
+      ],
+      "pred_first": "smiles",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.25,
+      "pred_kind": "word"
+     },
+     {
+      "s": "the farmer visits a apple",
+      "label": "syn",
+      "detail": null,
+      "der": "K19129[3y](K11864[6y](C19572[2w]:the C3965[2w]:farmer) K6981[3y](C7637[9w]:visits K2985[6y](C8366[2w]:a C20029[4w]:apple)))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       6981
+      ],
+      "pred_first": "visits",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        6981
+       ],
+       [
+        "C",
+        7637
+       ],
+       [
+        "K",
+        2985
+       ]
+      ],
+      "rule_n": 3,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 3
+      }
+     },
+     {
+      "s": "a teacher helps a cake",
+      "label": "syn",
+      "detail": null,
+      "der": "K19126[2y](K19827[2y](C28349[2w]:a C27975[2w]:teacher) K19123[3y](C27977[2w]:helps K19121[2y](C27662[2w]:a C26855[10w]:cake)))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       19123
+      ],
+      "pred_first": "helps",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        19123
+       ],
+       [
+        "C",
+        27977
+       ],
+       [
+        "K",
+        19121
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "the rabbits walk to the parks at some houses",
+      "label": "sem",
+      "detail": null,
+      "der": "K11199[2y](K20055[16y](C28432[2w]:the C28941[2w]:rabbits) K12836[3y](C29096[3w]:walk K19881[2y](K19877[3y](C20531[3w]:to K19874[2y](C20397[3w]:the C29103[2w]:parks)) K19879[3y](C12633[4w]:at K6316[6y](C20326[2w]:some C20913[8w]:houses)))))",
+      "subj_len": 2,
+      "pred_concept": [
+       "K",
+       12836
+      ],
+      "pred_first": "walk",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        12836
+       ],
+       [
+        "C",
+        29096
+       ],
+       [
+        "K",
+        19881
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     }
+    ]
+   }
+  },
+  "context": {
+   "cond": "h:context:4:0",
+   "L1": {
+    "top_rules": 543,
+    "top_rule_mass": 567,
+    "predicate_concepts": 199,
+    "pooled_units": 669,
+    "pooled_dist": {
+     "VP": 0.8968609865470852,
+     "with-PP": 0.007473841554559043,
+     "RC": 0.0,
+     "NP": 0.01195814648729447,
+     "other": 0.08370702541106129
+    },
+    "pooled_raw": {
+     "VP": 600,
+     "with-PP": 5,
+     "other(NN)": 32,
+     "at-PP": 24,
+     "NP+with": 1,
+     "NP": 7
+    },
+    "top_rule_mass_weighted_dist": {
+     "VP": 0.9501511715797432,
+     "with-PP": 0.004320987654320988,
+     "RC": 0.0,
+     "NP": 0.0022780717225161667,
+     "other": 0.037958763752414554
+    },
+    "mass_concepts_nonvp_majority": 0.024691358024691357,
+    "mass_concepts_nonvp_any": 0.1111111111111111,
+    "per_concept_top10": [
+     {
+      "concept": [
+       "C",
+       19970
+      ],
+      "top_rule_count": 15,
+      "units": 13,
+      "dist": {
+       "VP": 13,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 13
+      }
+     },
+     {
+      "concept": [
+       "C",
+       1883
+      ],
+      "top_rule_count": 14,
+      "units": 14,
+      "dist": {
+       "VP": 14,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 14
+      }
+     },
+     {
+      "concept": [
+       "C",
+       14634
+      ],
+      "top_rule_count": 13,
+      "units": 13,
+      "dist": {
+       "VP": 13,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 13
+      }
+     },
+     {
+      "concept": [
+       "C",
+       4873
+      ],
+      "top_rule_count": 13,
+      "units": 11,
+      "dist": {
+       "VP": 11,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 11
+      }
+     },
+     {
+      "concept": [
+       "C",
+       4655
+      ],
+      "top_rule_count": 12,
+      "units": 13,
+      "dist": {
+       "VP": 13,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 13
+      }
+     },
+     {
+      "concept": [
+       "C",
+       5694
+      ],
+      "top_rule_count": 11,
+      "units": 12,
+      "dist": {
+       "VP": 11,
+       "with-PP": 1,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 11,
+       "with-PP": 1
+      }
+     },
+     {
+      "concept": [
+       "C",
+       3960
+      ],
+      "top_rule_count": 11,
+      "units": 12,
+      "dist": {
+       "VP": 12,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 12
+      }
+     },
+     {
+      "concept": [
+       "C",
+       16795
+      ],
+      "top_rule_count": 11,
+      "units": 7,
+      "dist": {
+       "VP": 7,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 7
+      }
+     },
+     {
+      "concept": [
+       "C",
+       1836
+      ],
+      "top_rule_count": 10,
+      "units": 10,
+      "dist": {
+       "VP": 10,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 10
+      }
+     },
+     {
+      "concept": [
+       "C",
+       7928
+      ],
+      "top_rule_count": 8,
+      "units": 7,
+      "dist": {
+       "VP": 7,
+       "with-PP": 0,
+       "RC": 0,
+       "NP": 0,
+       "other": 0
+      },
+      "raw": {
+       "VP": 7
+      }
+     }
+    ],
+    "nongold_composites": {
+     "composite_not_gold_span": 1414
+    }
+   },
+   "verb_errors": {
+    "n": 158,
+    "exclusive": {
+     "L2": 32,
+     "L3": 109,
+     "L3w": 3,
+     "other": 14,
+     "no_root_rule": 0
+    },
+    "exclusive_share": {
+     "L2": 0.20253164556962025,
+     "L3": 0.689873417721519,
+     "L3w": 0.0189873417721519,
+     "other": 0.08860759493670886,
+     "no_root_rule": 0.0
+    },
+    "L1_concept_nonvp_gt0": 0.23417721518987342,
+    "L1_concept_nonvp_ge_half": 0.1518987341772152,
+    "L1_concept_nonvp_mean": 0.11782700421940928,
+    "pred_is_rule": 0.9810126582278481,
+    "L2_rule_nonvp_majority": 0.20253164556962025,
+    "L3_rule_vpmaj_first_not_verb": 0.689873417721519,
+    "pred_first_token_not_verb": 0.9113924050632911,
+    "pred_first_token": {
+     "with": 119,
+     "<verb>": 14,
+     "at": 12,
+     "that": 8,
+     "dogs": 1,
+     "horse": 1,
+     "pear": 1,
+     "in": 1
+    },
+    "L3_first_word_in_with_that_det": 0.6645569620253164,
+    "judge_verb_position_token": {
+     "end": 135,
+     "at": 18,
+     "with": 5
+    },
+    "judge_verb_position_equals_pred_start": 0.10759493670886076
+   },
+   "consistent": {
+    "n": 939,
+    "exclusive": {
+     "L2": 14,
+     "L3": 2,
+     "L3w": 0,
+     "other": 923,
+     "no_root_rule": 0
+    },
+    "exclusive_share": {
+     "L2": 0.014909478168264111,
+     "L3": 0.002129925452609159,
+     "L3w": 0.0,
+     "other": 0.9829605963791267,
+     "no_root_rule": 0.0
+    },
+    "L1_concept_nonvp_gt0": 0.07028753993610223,
+    "L1_concept_nonvp_ge_half": 0.022364217252396165,
+    "L1_concept_nonvp_mean": 0.02370049191135453,
+    "pred_is_rule": 0.853035143769968,
+    "L2_rule_nonvp_majority": 0.014909478168264111,
+    "L3_rule_vpmaj_first_not_verb": 0.002129925452609159,
+    "pred_first_token_not_verb": 0.006389776357827476,
+    "pred_first_token": {
+     "<verb>": 933,
+     "to": 4,
+     "that": 1,
+     "with": 1
+    },
+    "L3_first_word_in_with_that_det": 0.002129925452609159
+   },
+   "all_non": {
+    "n": 275,
+    "exclusive": {
+     "L2": 35,
+     "L3": 120,
+     "L3w": 3,
+     "other": 117,
+     "no_root_rule": 0
+    },
+    "exclusive_share": {
+     "L2": 0.12727272727272726,
+     "L3": 0.43636363636363634,
+     "L3w": 0.01090909090909091,
+     "other": 0.4254545454545455,
+     "no_root_rule": 0.0
+    },
+    "L1_concept_nonvp_gt0": 0.20363636363636364,
+    "L1_concept_nonvp_ge_half": 0.11272727272727273,
+    "L1_concept_nonvp_mean": 0.09163636363636363,
+    "pred_is_rule": 0.8727272727272727,
+    "L2_rule_nonvp_majority": 0.12727272727272726,
+    "L3_rule_vpmaj_first_not_verb": 0.43636363636363634,
+    "pred_first_token_not_verb": 0.5709090909090909,
+    "pred_first_token": {
+     "with": 129,
+     "<verb>": 118,
+     "at": 12,
+     "that": 10,
+     "dogs": 1,
+     "woman": 1,
+     "horse": 1,
+     "pear": 1
+    },
+    "L3_first_word_in_with_that_det": 0.41818181818181815,
+    "judge_verb_position_token": {
+     "end": 135,
+     "at": 18,
+     "with": 5
+    },
+    "judge_verb_position_equals_pred_start": 0.06181818181818182
+   },
+   "id_check": {},
+   "n_sentences": 1214,
+   "examples": {
+    "L2": [
+     {
+      "s": "some hungry doctors with a horse",
+      "label": "non",
+      "detail": "verb",
+      "der": "K9986[10y](C26801{K18600[5y](C26784[2w]:some C19839{K18594[3y](C17057[4w]:hungry C27066[2w]:doctors)})} C21684{K20805[3y](C23169[5w]:with C21683{K5724[9y](C23171[2w]:a C23173[3w]:horse)})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       21684
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 1.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        20805
+       ],
+       [
+        "C",
+        23169
+       ],
+       [
+        "C",
+        21683
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "with-PP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the woman with the egg",
+      "label": "non",
+      "detail": "verb",
+      "der": "K16973[6y](C28164{K2565[3y](C28851[2w]:the C23341[10w]:woman)} C19122{K19199[3y](C26949[4w]:with C28167{K19185[3y](C28057[2w]:the C28059[2w]:egg)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       19122
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 1.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        19199
+       ],
+       [
+        "C",
+        26949
+       ],
+       [
+        "C",
+        28167
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "with-PP": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "a man with some red balls",
+      "label": "non",
+      "detail": "verb",
+      "der": "K17078[7y](C26800{K17352[2y](C21824[2w]:a C24772[2w]:man)} C13228{K13700[2y](C27796[2w]:with C13226{K19010[12y](C23413[3w]:some C28402{K16719[3y](C25896[4w]:red C9277[7w]:balls)})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       13228
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 1.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        13700
+       ],
+       [
+        "C",
+        27796
+       ],
+       [
+        "C",
+        13226
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "with-PP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the teacher with a house",
+      "label": "non",
+      "detail": "verb",
+      "der": "K6487[4y](C13740{K19848[6y](C30096[2w]:the C11484[4w]:teacher)} C28874{K14574[2y](C18104[2w]:with C18305{K5071[2y](C21864[3w]:a C25533[5w]:house)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       28874
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.5,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        14574
+       ],
+       [
+        "C",
+        18104
+       ],
+       [
+        "C",
+        18305
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "other": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "the girl with a big market",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18729[2y](C25291{K17117[5y](C4064[2w]:the C30275[4w]:girl)} C25288{K11813[5y](C14765[3w]:with C11684{K18427[2y](C6648[3w]:a C11621{K17990[3y](C26345[4w]:big C13444[4w]:market)})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       25288
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.6666666666666666,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        11813
+       ],
+       [
+        "C",
+        14765
+       ],
+       [
+        "C",
+        11684
+       ]
+      ],
+      "rule_n": 2,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "other": 2
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "a baker with some houses",
+      "label": "non",
+      "detail": "verb",
+      "der": "K8790[2y](C13740{K19848[6y](C16311[2w]:a C24666[2w]:baker)} C22093{K14072[2y](C25452[3w]:with C19561{K19761[4y](C19555[2w]:some C18401[5w]:houses)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       22093
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.5,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        14072
+       ],
+       [
+        "C",
+        25452
+       ],
+       [
+        "C",
+        19561
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "other": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "the man with the pears at some quiet schools",
+      "label": "non",
+      "detail": "verb",
+      "der": "K19813[9y](C11820{K15619[3y](C12195{K20150[2y](C21849[2w]:the C24369[3w]:man)} C15965{K11559[2y](C8829[7w]:with C1296{K19065[3y](C12343[2w]:the C23607[5w]:pears)})})} C12548{K12290[7y](C7805[18w]:at C27217{K18783[3y](C12723[3w]:some C16878{K16649[2y](C22729[2w]:quiet C16872[3w]:schools)})})})",
+      "subj_len": 5,
+      "pred_concept": [
+       "C",
+       12548
+      ],
+      "pred_first": "at",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        12290
+       ],
+       [
+        "C",
+        7805
+       ],
+       [
+        "C",
+        27217
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "other": 1
+      },
+      "verb_pos": [
+       5,
+       "at"
+      ]
+     },
+     {
+      "s": "the man with a house",
+      "label": "non",
+      "detail": "verb",
+      "der": "K13552[3y](C19408{K16367[2y](C8110[3w]:the C22417[4w]:man)} C22093{K14072[2y](C25452[3w]:with C19561{K14068[7y](C23355[3w]:a C27214[2w]:house)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       22093
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.5,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        14072
+       ],
+       [
+        "C",
+        25452
+       ],
+       [
+        "C",
+        19561
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "other": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "a farmer with the birds at a school",
+      "label": "non",
+      "detail": "verb",
+      "der": "K15280[4y](C25932{K18610[4y](C26183{K15722[3y](C22054[2w]:a C30309[2w]:farmer)} C26185{K18140[3y](C23376[6w]:with C11791{K18134[2y](C25800[3w]:the C27909[3w]:birds)})})} C11691{K11137[2y](C19354[2w]:at C28581{K19552[2y](C24978[3w]:a C21406[2w]:school)})})",
+      "subj_len": 5,
+      "pred_concept": [
+       "C",
+       11691
+      ],
+      "pred_first": "at",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        11137
+       ],
+       [
+        "C",
+        19354
+       ],
+       [
+        "C",
+        28581
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "other": 1
+      },
+      "verb_pos": [
+       5,
+       "at"
+      ]
+     },
+     {
+      "s": "a boy that stays in a park",
+      "label": "non",
+      "detail": "verb",
+      "der": "K20353[7y](C13866{K14384[5y](C10274[2w]:a C27792[2w]:boy)} C27810{K16638[3y](C22621[2w]:that C23665{K11590[2y](C19395[2w]:stays C23663{K11418[2y](C19744[2w]:in C11720{K8705[3y](C21958[2w]:a C25675[6w]:park)})})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       27810
+      ],
+      "pred_first": "that",
+      "pred_first_tag": "WDT",
+      "l1_nonvp": 1.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        16638
+       ],
+       [
+        "C",
+        22621
+       ],
+       [
+        "C",
+        23665
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 1.0,
+      "rule_classes": {
+       "RC": 1
+      },
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     }
+    ],
+    "L3": [
+     {
+      "s": "the man with the apple",
+      "label": "non",
+      "detail": "verb",
+      "der": "K14615[3y](C16342{K4610[3y](C14457[2w]:the C27992[2w]:man)} C4655{K11508[2y](C16617[2w]:with C14470{K3546[2y](C26852[3w]:the C27998[3w]:apple)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       4655
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        11508
+       ],
+       [
+        "C",
+        16617
+       ],
+       [
+        "C",
+        14470
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "the woman with some coats",
+      "label": "non",
+      "detail": "verb",
+      "der": "K11115[16y](C24321{K17548[2y](C5846[2w]:the C24313[3w]:woman)} C3960{K20669[4y](C22099[10w]:with C20956{K14046[7y](C26450[2w]:some C18796[2w]:coats)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       3960
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        20669
+       ],
+       [
+        "C",
+        22099
+       ],
+       [
+        "C",
+        20956
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "the man with the red cookies",
+      "label": "non",
+      "detail": "verb",
+      "der": "K10637[11y](C27515{K4610[3y](C14457[2w]:the C27992[2w]:man)} C14473{K11508[2y](C16617[2w]:with C6258{K7624[2y](C26852[3w]:the C9333{K8616[3y](C21712[4w]:red C19837[4w]:cookies)})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       14473
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        11508
+       ],
+       [
+        "C",
+        16617
+       ],
+       [
+        "C",
+        6258
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "some boys with a pie",
+      "label": "non",
+      "detail": "verb",
+      "der": "K3382[15y](C1748{K4464[2y](C6126[2w]:some C1018[4w]:boys)} C8703{K19500[5y](C15009[2w]:with C12735{K14453[9y](C22794[3w]:a C22796[2w]:pie)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       8703
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        19500
+       ],
+       [
+        "C",
+        15009
+       ],
+       [
+        "C",
+        12735
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "some girls with the cake",
+      "label": "non",
+      "detail": "verb",
+      "der": "K16943[4y](C26416{K19539[2y](C28386[2w]:some C18444[6w]:girls)} C16795{K11699[6y](C30156[2w]:with C23110{K20761[2y](C26852[3w]:the C26856[4w]:cake)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       16795
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        11699
+       ],
+       [
+        "C",
+        30156
+       ],
+       [
+        "C",
+        23110
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "some boys with a chair with some cakes",
+      "label": "non",
+      "detail": "verb",
+      "der": "K19590[3y](C15445{K20143[4y](C19844{K15722[3y](C22736[2w]:some C27469[3w]:boys)} C16537{K19724[4y](C6360[6w]:with C28867{K19263[3y](C25032[4w]:a C25035[3w]:chair)})})} C10911{K20032[2y](C26949[4w]:with C13893{K20068[2y](C13888[2w]:some C10974[7w]:cakes)})})",
+      "subj_len": 5,
+      "pred_concept": [
+       "C",
+       10911
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        20032
+       ],
+       [
+        "C",
+        26949
+       ],
+       [
+        "C",
+        13893
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       5,
+       "with"
+      ]
+     },
+     {
+      "s": "the doctor with a apple",
+      "label": "non",
+      "detail": "verb",
+      "der": "K20177[2y](C16054{K17653[7y](C22660[3w]:the C27655[4w]:doctor)} C27012{K11928[3y](C17965[10w]:with C11538{K4577[3y](C16141[2w]:a C14046[6w]:apple)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       27012
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        11928
+       ],
+       [
+        "C",
+        17965
+       ],
+       [
+        "C",
+        11538
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "a apple with the small keys",
+      "label": "non",
+      "detail": "verb",
+      "der": "K11339[3y](C15281{K9922[3y](C28568[3w]:a C15230[2w]:apple)} C7305{K14407[2y](C29243[6w]:with C28552{K2590[3y](C28315[3w]:the C19247{K12944[6y](C30474[2w]:small C26531[3w]:keys)})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       7305
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        14407
+       ],
+       [
+        "C",
+        29243
+       ],
+       [
+        "C",
+        28552
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the boys with a apple",
+      "label": "non",
+      "detail": "verb",
+      "der": "K11339[3y](C14256{K17639[3y](C28569[2w]:the C28571[2w]:boys)} C5694{K12947[2y](C21827[4w]:with C7322{K10275[10y](C27661[2w]:a C27664[2w]:apple)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       5694
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.08333333333333333,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        12947
+       ],
+       [
+        "C",
+        21827
+       ],
+       [
+        "C",
+        7322
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       5,
+       "end"
+      ]
+     },
+     {
+      "s": "a teacher with a small apple",
+      "label": "non",
+      "detail": "verb",
+      "der": "K20633[5y](C25291{K20152[5y](C20389[3w]:a C20777[5w]:teacher)} C3960{K20669[4y](C22099[10w]:with C20956{K7887[15y](C29199[2w]:a C30287{K19930[15y](C16548[8w]:small C18832[2w]:apple)})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       3960
+      ],
+      "pred_first": "with",
+      "pred_first_tag": "IN",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        20669
+       ],
+       [
+        "C",
+        22099
+       ],
+       [
+        "C",
+        20956
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     }
+    ],
+    "L3w": [
+     {
+      "s": "the cats with the red pear",
+      "label": "non",
+      "detail": "verb",
+      "der": "K17340[6y](C1748{K20508[13y](C19119{K19276[2y](C28053[2w]:the C28206[2w]:cats)} C26959{K19200[2y](C26949[4w]:with C28168{K19185[3y](C28057[2w]:the C12326[9w]:red)})})} C29405[9w]:pear)",
+      "subj_len": 5,
+      "pred_concept": [
+       "C",
+       29405
+      ],
+      "pred_first": "pear",
+      "pred_first_tag": "NN",
+      "l1_nonvp": 0.25,
+      "pred_kind": "word",
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the big cat with the small horse",
+      "label": "non",
+      "detail": "verb",
+      "der": "K12486[3y](C3308{K18016[6y](C18123{K14641[3y](C18508[2w]:the C5794{K12892[12y](C14735[8w]:big C6608[4w]:cat)})} C11519{K19359[5y](C28313[3w]:with C28324{K13426[2y](C9273[4w]:the C18533[6w]:small)})})} C26954[3w]:horse)",
+      "subj_len": 6,
+      "pred_concept": [
+       "C",
+       26954
+      ],
+      "pred_first": "horse",
+      "pred_first_tag": "NN",
+      "l1_nonvp": 0.3333333333333333,
+      "pred_kind": "word",
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     },
+     {
+      "s": "a girl with the old dogs",
+      "label": "non",
+      "detail": "verb",
+      "der": "K5731[16y](C3293{K19979[3y](C11314{K8438[3y](C27517[3w]:a C29444[2w]:girl)} C3517{K19193[8y](C22099[10w]:with C12285{K18223[3y](C30512[2w]:the C9253[10w]:old)})})} C12095[15w]:dogs)",
+      "subj_len": 5,
+      "pred_concept": [
+       "C",
+       12095
+      ],
+      "pred_first": "dogs",
+      "pred_first_tag": "NN",
+      "l1_nonvp": 0.6666666666666666,
+      "pred_kind": "word",
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     }
+    ],
+    "other": [
+     {
+      "s": "the girl that eats the cake",
+      "label": "non",
+      "detail": "verb",
+      "der": "K12011[6y](C22090{K12543[13y](C25220{K17585[7y](C26694[3w]:the C25207[2w]:girl)} C22082[6w]:that)} C22094{K16178[5y](C28082[2w]:eats C4171{K8498[3y](C13426[2w]:the C22751[4w]:cake)})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       22094
+      ],
+      "pred_first": "eats",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        16178
+       ],
+       [
+        "C",
+        28082
+       ],
+       [
+        "C",
+        4171
+       ]
+      ],
+      "rule_n": 2,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 2
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the fox that goes to a garden",
+      "label": "non",
+      "detail": "verb",
+      "der": "K19294[2y](C20792{K14577[2y](C26598{K19941[5y](C24808[2w]:the C29930[5w]:fox)} C10387[6w]:that)} C23669{K17596[2y](C24033[3w]:goes C8389{K13840[4y](C18231[2w]:to C8422{K17230[2y](C1583[3w]:a C24536[2w]:garden)})})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       23669
+      ],
+      "pred_first": "goes",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        17596
+       ],
+       [
+        "C",
+        24033
+       ],
+       [
+        "C",
+        8389
+       ]
+      ],
+      "rule_n": 2,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 2
+      },
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     },
+     {
+      "s": "the dog that returns to a house",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18870[2y](C28849{K16808[2y](C5282{K19031[2y](C23279[2w]:the C11476[4w]:dog)} C25240[3w]:that)} C27847{K12507[4y](C13168[2w]:returns C14054{K17937[2y](C17095[5w]:to C29045{K9544[9y](C23688[2w]:a C23690[2w]:house)})})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       27847
+      ],
+      "pred_first": "returns",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        12507
+       ],
+       [
+        "C",
+        13168
+       ],
+       [
+        "C",
+        14054
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     },
+     {
+      "s": "the cat that feeds the rabbit",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18573[3y](C15703{K19042[8y](C15917{K16979[3y](C18473[2w]:the C24077[2w]:cat)} C17311[4w]:that)} C8733{K10887[11y](C16138[2w]:feeds C11538{K2241[3y](C14746[3w]:the C8840[10w]:rabbit)})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       8733
+      ],
+      "pred_first": "feeds",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        10887
+       ],
+       [
+        "C",
+        16138
+       ],
+       [
+        "C",
+        11538
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the dog that walks to a house",
+      "label": "non",
+      "detail": "verb",
+      "der": "K16943[4y](C26295{K13046[2y](C24824{K16347[5y](C24808[2w]:the C24811[2w]:dog)} C29550[8w]:that)} C5749{K13655[2y](C21989[2w]:walks C8389{K13840[4y](C18231[2w]:to C8422{K13651[2y](C1583[3w]:a C7192[2w]:house)})})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       5749
+      ],
+      "pred_first": "walks",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        13655
+       ],
+       [
+        "C",
+        21989
+       ],
+       [
+        "C",
+        8389
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     },
+     {
+      "s": "a woman that walks to a house",
+      "label": "non",
+      "detail": "verb",
+      "der": "K19294[2y](C20792{K14577[2y](C26598{K19941[5y](C24809[2w]:a C24824[3w]:woman)} C10387[6w]:that)} C23669{K15684[3y](C21989[2w]:walks C22002{K11300[9y](C23880[3w]:to C27905{K16860[2y](C11067[3w]:a C26044[2w]:house)})})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       23669
+      ],
+      "pred_first": "walks",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        15684
+       ],
+       [
+        "C",
+        21989
+       ],
+       [
+        "C",
+        22002
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     },
+     {
+      "s": "the dog that eats a apple",
+      "label": "non",
+      "detail": "verb",
+      "der": "K18573[3y](C15703{K19042[8y](C15917{K15055[7y](C23279[2w]:the C23281[2w]:dog)} C17311[4w]:that)} C8733{K10887[11y](C16138[2w]:eats C11538{K4577[3y](C16140[3w]:a C14046[6w]:apple)})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       8733
+      ],
+      "pred_first": "eats",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        10887
+       ],
+       [
+        "C",
+        16138
+       ],
+       [
+        "C",
+        11538
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "the fox that walks to a house",
+      "label": "non",
+      "detail": "verb",
+      "der": "K19294[2y](C20792{K14577[2y](C26598{K19941[5y](C24808[2w]:the C29930[5w]:fox)} C10387[6w]:that)} C23669{K15684[3y](C21989[2w]:walks C22002{K11300[9y](C23879[7w]:to C18897{K17230[2y](C1583[3w]:a C24536[2w]:house)})})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       23669
+      ],
+      "pred_first": "walks",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        15684
+       ],
+       [
+        "C",
+        21989
+       ],
+       [
+        "C",
+        22002
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       7,
+       "end"
+      ]
+     },
+     {
+      "s": "a teacher that eats the cakes",
+      "label": "non",
+      "detail": "verb",
+      "der": "K14914[6y](C17176{K12543[13y](C25220{K16265[5y](C26694[3w]:a C12075[6w]:teacher)} C22082[6w]:that)} C8703{K19554[7y](C26764[3w]:eats C1722{K14455[2y](C28886[6w]:the C17696[4w]:cakes)})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       8703
+      ],
+      "pred_first": "eats",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        19554
+       ],
+       [
+        "C",
+        26764
+       ],
+       [
+        "C",
+        1722
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     },
+     {
+      "s": "a baker that eats the apple",
+      "label": "non",
+      "detail": "verb",
+      "der": "K10738[2y](C17176{K12543[13y](C17162{K16265[5y](C25683[2w]:a C27678[3w]:baker)} C22082[6w]:that)} C14575{K6712[3y](C17356[2w]:eats C17641{K18658[2y](C26671[2w]:the C9478[2w]:apple)})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       14575
+      ],
+      "pred_first": "eats",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        6712
+       ],
+       [
+        "C",
+        17356
+       ],
+       [
+        "C",
+        17641
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      },
+      "verb_pos": [
+       6,
+       "end"
+      ]
+     }
+    ],
+    "reference_syn_consistent": [
+     {
+      "s": "the boy that cooks the pears sleeps",
+      "label": "sem",
+      "detail": null,
+      "der": "K16435[2y](C4104{K16641[2y](C23692{K16741[2y](C30387[3w]:the C23673[2w]:boy)} C23526{K16638[3y](C17164[12w]:that C22821{K11590[2y](C23410[3w]:cooks C19781{K8829[4y](C12500[3w]:the C21817[3w]:pears)})})})} C28921[3w]:sleeps)",
+      "subj_len": 6,
+      "pred_concept": [
+       "C",
+       28921
+      ],
+      "pred_first": "sleeps",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "word"
+     },
+     {
+      "s": "a quiet boy eats the cakes",
+      "label": "sem",
+      "detail": null,
+      "der": "K11665[3y](C29867{K19282[3y](C24526[2w]:a C30430{K16101[2y](C13060[2w]:quiet C20103[3w]:boy)})} C19813{K16882[2y](C27186[7w]:eats C26006{K19565[2y](C26389[2w]:the C28596[2w]:cakes)})})",
+      "subj_len": 3,
+      "pred_concept": [
+       "C",
+       19813
+      ],
+      "pred_first": "eats",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        16882
+       ],
+       [
+        "C",
+        27186
+       ],
+       [
+        "C",
+        26006
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "a horse sleeps",
+      "label": "sem",
+      "detail": null,
+      "der": "K16735[12y](C4104{K20523[3y](C26757[2w]:a C3648[8w]:horse)} C12707[2w]:sleeps)",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       12707
+      ],
+      "pred_first": "sleeps",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "word"
+     },
+     {
+      "s": "the man sleeps at some schools",
+      "label": "sem",
+      "detail": null,
+      "der": "K17078[7y](C15251{K9922[3y](C28569[2w]:the C15230[2w]:man)} C27221{K18671[2y](C27207[2w]:sleeps C27905{K18474[2y](C22311[2w]:at C23366{K19478[5y](C7292[2w]:some C22928[2w]:schools)})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       27221
+      ],
+      "pred_first": "sleeps",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        18671
+       ],
+       [
+        "C",
+        27207
+       ],
+       [
+        "C",
+        27905
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "the teacher with a apple returns to the house",
+      "label": "sem",
+      "detail": null,
+      "der": "K17735[2y](C14442{K16115[4y](C16485{K18617[2y](C12857[2w]:the C26507[2w]:teacher)} C25637{K20721[5y](C6360[6w]:with C26996{K20134[14y](C29532[2w]:a C30001[2w]:apple)})})} C19813{K9918[4y](C23436[3w]:returns C29861{K9087[3y](C17295[2w]:to C7121{K3089[7y](C7114[2w]:the C23690[2w]:house)})})})",
+      "subj_len": 5,
+      "pred_concept": [
+       "C",
+       19813
+      ],
+      "pred_first": "returns",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        9918
+       ],
+       [
+        "C",
+        23436
+       ],
+       [
+        "C",
+        29861
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "the teachers go to the big houses",
+      "label": "sem",
+      "detail": null,
+      "der": "K16335[4y](C20195{K17239[12y](C21075[2w]:the C9465[13w]:teachers)} C19970{K16838[2y](C16673[4w]:go C25155{K17708[4y](C23853[2w]:to C28954{K16835[2y](C5737[2w]:the C28781{K19309[3y](C28771[2w]:big C13509[3w]:houses)})})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       19970
+      ],
+      "pred_first": "go",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        16838
+       ],
+       [
+        "C",
+        16673
+       ],
+       [
+        "C",
+        25155
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "a dog goes to some markets",
+      "label": "sem",
+      "detail": null,
+      "der": "K20476[2y](C17348{K20466[2y](C19542[2w]:a C28451[3w]:dog)} C19345{K16312[4y](C15707[4w]:goes C5495{K20472[2y](C28252[4w]:to C15108{K20087[4y](C29853[2w]:some C21536[4w]:markets)})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       19345
+      ],
+      "pred_first": "goes",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        16312
+       ],
+       [
+        "C",
+        15707
+       ],
+       [
+        "C",
+        5495
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "a girl goes to a school",
+      "label": "sem",
+      "detail": null,
+      "der": "K16597[2y](C23444{K5265[2y](C5846[2w]:a C24313[3w]:girl)} C23452{K9918[4y](C24315[3w]:goes C19903{K13953[2y](C19354[2w]:to C18181{K9502[2y](C24978[3w]:a C6918[5w]:school)})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       23452
+      ],
+      "pred_first": "goes",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        9918
+       ],
+       [
+        "C",
+        24315
+       ],
+       [
+        "C",
+        19903
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     },
+     {
+      "s": "a man sleeps at the market",
+      "label": "sem",
+      "detail": null,
+      "der": "K15818[6y](C18734{K7021[2y](C11363[2w]:a C22978[4w]:man)} C5749{K17596[2y](C24033[3w]:sleeps C8389{K13840[4y](C18231[2w]:at C18238{K19990[6y](C21712[4w]:the C18235[2w]:market)})})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       5749
+      ],
+      "pred_first": "sleeps",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        17596
+       ],
+       [
+        "C",
+        24033
+       ],
+       [
+        "C",
+        8389
+       ]
+      ],
+      "rule_n": 2,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 2
+      }
+     },
+     {
+      "s": "the mans carry the books",
+      "label": "sem",
+      "detail": null,
+      "der": "K18014[3y](C13891{K13943[2y](C13236[2w]:the C29166[5w]:mans)} C25930{K10227[2y](C11350[5w]:carry C13893{K20068[2y](C13888[2w]:the C20937[2w]:books)})})",
+      "subj_len": 2,
+      "pred_concept": [
+       "C",
+       25930
+      ],
+      "pred_first": "carry",
+      "pred_first_tag": "VB",
+      "l1_nonvp": 0.0,
+      "pred_kind": "rule",
+      "rule": [
+       [
+        "K",
+        10227
+       ],
+       [
+        "C",
+        11350
+       ],
+       [
+        "C",
+        13893
+       ]
+      ],
+      "rule_n": 1,
+      "rule_nonvp": 0.0,
+      "rule_classes": {
+       "VP": 1
+      }
+     }
+    ]
+   }
+  }
+ },
+ "repro": {
+  "content": {
+   "same_sentence_set": true,
+   "n_rerun": 1100,
+   "n_dump": 1100,
+   "only_rerun": 0,
+   "only_dump": 0,
+   "same_labels": 1100,
+   "same_derivations": 1100,
+   "counts_rerun": {
+    "written": 1600,
+    "distinct_new": 1100,
+    "non": 166,
+    "syn": 220,
+    "sem": 714
+   },
+   "counts_dump": {
+    "written": 1600,
+    "distinct_new": 1100,
+    "non": 166,
+    "syn": 220,
+    "sem": 714
+   },
+   "non_detail_equal": true
+  },
+  "context": {
+   "same_sentence_set": true,
+   "n_rerun": 1214,
+   "n_dump": 1214,
+   "only_rerun": 0,
+   "only_dump": 0,
+   "same_labels": 1214,
+   "same_derivations": 1214,
+   "counts_rerun": {
+    "written": 1599,
+    "distinct_new": 1214,
+    "non": 275,
+    "syn": 223,
+    "sem": 716
+   },
+   "counts_dump": {
+    "written": 1599,
+    "distinct_new": 1214,
+    "non": 275,
+    "syn": 223,
+    "sem": 716
+   },
+   "non_detail_equal": true
+  }
+ }
+}

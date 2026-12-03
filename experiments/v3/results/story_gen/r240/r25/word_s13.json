@@ -1,0 +1,289 @@
+{
+ "seed": 13,
+ "namings": {
+  "content": {
+   "verb_errors_L3": {
+    "n": 56,
+    "first_word_concept_mixed": 0.8928571428571429,
+    "first_word_concept_has_func": 0.9285714285714286,
+    "mean_func_share_of_concept": 0.5163787105751391,
+    "mean_vb_share_of_concept": 0.43205975572047,
+    "first_word_is_func": 0.9285714285714286,
+    "first_word_counts": {
+     "with": 46,
+     "at": 3,
+     "that": 3,
+     "boy": 1,
+     "boxs": 1,
+     "dogs": 1
+    }
+   },
+   "verb_errors_all": {
+    "n": 56,
+    "first_word_concept_mixed": 0.8928571428571429,
+    "first_word_concept_has_func": 0.9285714285714286,
+    "mean_func_share_of_concept": 0.5163787105751391,
+    "mean_vb_share_of_concept": 0.43205975572047,
+    "first_word_is_func": 0.9285714285714286,
+    "first_word_counts": {
+     "with": 46,
+     "at": 3,
+     "that": 3,
+     "boy": 1,
+     "boxs": 1,
+     "dogs": 1
+    }
+   },
+   "consistent": {
+    "n": 934,
+    "first_word_concept_mixed": 0.059957173447537475,
+    "first_word_concept_has_func": 0.059957173447537475,
+    "mean_func_share_of_concept": 0.026270080740102154,
+    "mean_vb_share_of_concept": 0.9487025733010744,
+    "first_word_is_func": 0.0053533190578158455,
+    "first_word_counts": {
+     "eats": 86,
+     "goes": 67,
+     "returns": 57,
+     "eat": 47,
+     "laughs": 39,
+     "walks": 39
+    }
+   },
+   "top_concepts_in_L3": [
+    {
+     "concept": [
+      "C",
+      22099
+     ],
+     "n": 19,
+     "tokens": 8.0,
+     "types": 3,
+     "vb": 0.375,
+     "func": 0.625,
+     "mixed": true,
+     "words": {
+      "with": 5.0,
+      "carries": 2.0,
+      "carry": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      26949
+     ],
+     "n": 4,
+     "tokens": 6.0,
+     "types": 4,
+     "vb": 0.5,
+     "func": 0.5,
+     "mixed": true,
+     "words": {
+      "with": 3.0,
+      "feed": 1.0,
+      "chase": 1.0,
+      "buy": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      22102
+     ],
+     "n": 3,
+     "tokens": 3.0,
+     "types": 2,
+     "vb": 0.3333333333333333,
+     "func": 0.6666666666666666,
+     "mixed": true,
+     "words": {
+      "with": 2.0,
+      "chases": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      16617
+     ],
+     "n": 3,
+     "tokens": 4.0,
+     "types": 2,
+     "vb": 0.5,
+     "func": 0.5,
+     "mixed": true,
+     "words": {
+      "bakes": 2.0,
+      "with": 2.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      16834
+     ],
+     "n": 3,
+     "tokens": 4.0,
+     "types": 3,
+     "vb": 0.75,
+     "func": 0.25,
+     "mixed": true,
+     "words": {
+      "bake": 2.0,
+      "with": 1.0,
+      "hug": 1.0
+     }
+    }
+   ],
+   "grammar": {
+    "word_concepts": 2714,
+    "mixed_vb_func_concepts": 162,
+    "token_share_in_mixed_concepts": 0.07451737451737452
+   }
+  },
+  "context": {
+   "verb_errors_L3": {
+    "n": 144,
+    "first_word_concept_mixed": 0.8888888888888888,
+    "first_word_concept_has_func": 0.9652777777777778,
+    "mean_func_share_of_concept": 0.5461226851851851,
+    "mean_vb_share_of_concept": 0.42471064814814813,
+    "first_word_is_func": 0.9652777777777778,
+    "first_word_counts": {
+     "with": 119,
+     "at": 12,
+     "that": 8,
+     "dogs": 1,
+     "horse": 1,
+     "pear": 1
+    }
+   },
+   "verb_errors_all": {
+    "n": 158,
+    "first_word_concept_mixed": 0.8291139240506329,
+    "first_word_concept_has_func": 0.8987341772151899,
+    "mean_func_share_of_concept": 0.5048523206751054,
+    "mean_vb_share_of_concept": 0.464873417721519,
+    "first_word_is_func": 0.879746835443038,
+    "first_word_counts": {
+     "with": 119,
+     "at": 12,
+     "that": 8,
+     "eats": 4,
+     "walks": 3,
+     "carries": 2
+    }
+   },
+   "consistent": {
+    "n": 939,
+    "first_word_concept_mixed": 0.07135250266240682,
+    "first_word_concept_has_func": 0.07348242811501597,
+    "mean_func_share_of_concept": 0.03323317612454992,
+    "mean_vb_share_of_concept": 0.9345288807748872,
+    "first_word_is_func": 0.002129925452609159,
+    "first_word_counts": {
+     "eats": 87,
+     "goes": 59,
+     "eat": 57,
+     "returns": 47,
+     "sleep": 41,
+     "walks": 40
+    }
+   },
+   "top_concepts_in_L3": [
+    {
+     "concept": [
+      "C",
+      22099
+     ],
+     "n": 19,
+     "tokens": 8.0,
+     "types": 3,
+     "vb": 0.375,
+     "func": 0.625,
+     "mixed": true,
+     "words": {
+      "with": 5.0,
+      "carries": 2.0,
+      "carry": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      28655
+     ],
+     "n": 10,
+     "tokens": 3.0,
+     "types": 3,
+     "vb": 0.6666666666666666,
+     "func": 0.3333333333333333,
+     "mixed": true,
+     "words": {
+      "with": 1.0,
+      "eats": 1.0,
+      "hugs": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      21827
+     ],
+     "n": 9,
+     "tokens": 5.0,
+     "types": 4,
+     "vb": 0.6,
+     "func": 0.4,
+     "mixed": true,
+     "words": {
+      "with": 2.0,
+      "eats": 1.0,
+      "carries": 1.0,
+      "cleans": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      26949
+     ],
+     "n": 9,
+     "tokens": 6.0,
+     "types": 4,
+     "vb": 0.5,
+     "func": 0.5,
+     "mixed": true,
+     "words": {
+      "with": 3.0,
+      "feed": 1.0,
+      "chase": 1.0,
+      "buy": 1.0
+     }
+    },
+    {
+     "concept": [
+      "C",
+      16617
+     ],
+     "n": 7,
+     "tokens": 4.0,
+     "types": 2,
+     "vb": 0.5,
+     "func": 0.5,
+     "mixed": true,
+     "words": {
+      "bakes": 2.0,
+      "with": 2.0
+     }
+    }
+   ],
+   "grammar": {
+    "word_concepts": 2785,
+    "mixed_vb_func_concepts": 160,
+    "token_share_in_mixed_concepts": 0.07361647361647361
+   }
+  }
+ }
+}
