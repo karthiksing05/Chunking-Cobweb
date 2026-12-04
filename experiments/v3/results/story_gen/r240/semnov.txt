@@ -1,0 +1,25 @@
+POST HOC: semantic share vs novelty (R22b dumps, test seeds [641, 643, 647, 653, 659, 661], n=1000); unit = distinct new syntactically consistent sentence
+
+== g1 ==
+base     sem share by edit distance: d=1 0.746 (n=6048)  d=2 0.645 (n=1638)  d=3+ 0.589 (n=141)
+fc       sem share by edit distance: d=1 0.842 (n=5894)  d=2 0.695 (n=1749)  d=3+ 0.627 (n=177)
+permpos  sem share by edit distance: d=1 0.774 (n=5875)  d=2 0.654 (n=1664)  d=3+ 0.557 (n=183)
+d>=2 vs d=1              sem share (more novel - less novel): raw -0.129 +-0.022 | length-stratified -0.213 +-0.016  (per seed strat: -0.195 -0.193 -0.221 -0.224 -0.217 -0.229)
+d>=3 vs d<=2             sem share (more novel - less novel): raw -0.164 +-0.095 | length-stratified -0.310 +-0.080  (per seed strat: -0.209 -0.277 -0.400 -0.325 -0.393 -0.258)
+cell level (18 arm x seed cells): Spearman(sem share, share at d>=2) = +0.35 (p=0.160)
+   base     mean sem share 0.722, mean share d>=2 0.227
+   fc       mean sem share 0.805, mean share d>=2 0.246
+   permpos  mean sem share 0.743, mean share d>=2 0.239
+
+== g2 ==
+base     sem share by edit distance: d=1 0.805 (n=3762)  d=2 0.787 (n=1469)  d=3+ 0.694 (n=1129)
+fc       sem share by edit distance: d=1 0.838 (n=3284)  d=2 0.779 (n=1475)  d=3+ 0.674 (n=1363)
+permpos  sem share by edit distance: d=1 0.813 (n=3142)  d=2 0.770 (n=1405)  d=3+ 0.658 (n=1406)
+d>=2 vs d=1              sem share (more novel - less novel): raw -0.089 +-0.024 | length-stratified -0.145 +-0.026  (per seed strat: -0.159 -0.111 -0.140 -0.182 -0.130 -0.150)
+d>=3 vs d<=2             sem share (more novel - less novel): raw -0.132 +-0.025 | length-stratified -0.190 +-0.032  (per seed strat: -0.206 -0.153 -0.199 -0.234 -0.160 -0.190)
+new structure vs known   sem share (more novel - less novel): raw -0.006 +-0.060 | length-stratified -0.074 +-0.076  (per seed strat: -0.026 -0.027 -0.073 -0.086 -0.211 -0.023)
+cell level (18 arm x seed cells): Spearman(sem share, share at d>=2) = +0.05 (p=0.848)
+   base     mean sem share 0.781, mean share d>=2 0.409
+   fc       mean sem share 0.787, mean share d>=2 0.464
+   permpos  mean sem share 0.766, mean share d>=2 0.472
+

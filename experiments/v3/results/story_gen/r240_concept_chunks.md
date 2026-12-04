@@ -2888,3 +2888,15 @@ roles), but role still does not become the basic level, and no naming level give
 structures, coarse slots (new structures) admit wrong fillers (verb 760, trailing 526). Across R27-R29 the same trade-off holds with and without
 roles: R20's new structures come only from slots broad enough to also take wrong material. The blocker is how R20 builds new structure, not
 which concepts name its slots.
+
+## POST HOC (2026-12-03, user question "Is semantic consistency correlated with less novel sentences?"; not a registered test)
+experiments/v3/diag/r240_semnov.py -> r240/semnov.txt/.json. R22b dumps (BASE / FC / X-permPOS, test seeds 641..661, n=1000); unit = distinct new
+syntactically consistent sentence; novelty = word edit distance to the nearest training sentence (exact up to 3) and, on g2, new TAG structure.
+Sentence level (within arm): YES. sem share falls with distance in every arm and grammar (g1 FC .842 / .695 / .627 at d=1 / 2 / >=3; g2 FC .838 / .779
+/ .674). sem(d>=2) - sem(d=1), length-stratified within (arm, seed, length): g1 -.213 +-.016, g2 -.145 +-.026, every seed negative (raw -.129 / -.089;
+stratifying by length makes it larger, so length does not explain it). g2 new vs known structure: -.074 +-.076 (CI includes 0).
+Arm level: NO trade-off. FC has both higher sem share and as much or more novelty than BASE (g1 .805 vs .722 sem, d>=2 share .246 vs .227; g2 .787 vs
+.781, .464 vs .409); Spearman across 18 arm x seed cells +.35 (g1, p=.16), +.05 (g2). The R22b FC advantage over X-permPOS holds within distance
+bins (g1 pooled d=1 .842 vs .774, d=2 .695 vs .654, d>=3 .627 vs .557) but is larger at d=1. Caveat: part of the within-arm slope is combinatorial
+(a d=1 sentence keeps all but one word pairing of a consistent training sentence; each further edit adds pairings that must fit); no chance baseline
+for that slope was computed.
