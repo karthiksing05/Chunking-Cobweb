@@ -2900,3 +2900,39 @@ Arm level: NO trade-off. FC has both higher sem share and as much or more novelt
 bins (g1 pooled d=1 .842 vs .774, d=2 .695 vs .654, d>=3 .627 vs .557) but is larger at d=1. Caveat: part of the within-arm slope is combinatorial
 (a d=1 sentence keeps all but one word pairing of a consistent training sentence; each further edit adds pairings that must fit); no chance baseline
 for that slope was computed.
+
+## USER exchange + R30 registration (2026-12-04, before any code or run): same-level unit context, scored by intrinsic consistency
+USER: "Do we not have chunk context to describe place in the sentence's structure? Is there a representation defect that we can solve
+here?" then, on the proposed diagnostic: "Sure! Let's try this. Again, remember that it's ok if the grammar TRELLIS builds isn't the same
+as the gold grammar, so long as TRELLIS's grammar is intrinsically consistent."
+Hypothesis (representation defect): a unit's context is counted in WORDS (window l5..r5), not in UNITS at its own level, so on g2 a unit
+cannot see what kind of unit stands beside it (e.g. "a boy" before a relative clause vs before a verb phrase). R41 (TinyStories) named
+same-level neighbours by a FINE content concept and memorised; this test names them COARSELY. Respects the 2026-10-23 rule: neighbours
+come from memory's own analysis of the neighbouring material ALONE (same level), never from the analysis above the unit.
+Read-only diagnostic: the learner is unchanged; nothing here enters learning or generation.
+- Data: g2 (r234_grammar2.load_corpus_full), n=1000, dev seeds 13/17/19.
+- Memories: OWN = Trellis3R233(seed, parse_min_bits=0, **cfg_w5) learning its own parses; GOLD (upper bound, diagnostic only) = the same
+  with force="gold", force_gold=G2.gold (as R27). Gold never enters OWN.
+- Units: every node (words and chunks) of each training sentence's analysis: OWN = the learner's MBR tree from parsing the sentence with
+  learning off after training; GOLD = the forced gold tree. Unit type = its word string.
+- Context descriptions of a unit occurrence (i,j):
+  W (current): raw words l1..l5, r1..r5 (BOS/EOS padded).
+  N (same-level units): for each side, the remainder (words 0..i or j..end) is analysed ALONE (OWN: learner.parse of the remainder,
+  learning off, MBR tree; GOLD: gold constituents lying inside the remainder, disclosed as using the full-sentence gold tree). Its top
+  split gives two units, adjacent first: R1, R2 (L1, L2 mirrored); a one-word remainder gives (word, EOS); an empty one (EOS, EOS).
+  Each neighbour unit is named by the learner's own part name for it (_ctx_name, bands) TRUNCATED to the bands <= 4 bits (the 1, 2, 4
+  bit ids), i.e. a coarse role-like name. Report-only variant N_full: all bands (the specificity R41 had).
+- Taxonomies: one CUCobwebTree per arm over unit TYPES, each type's contexts aggregated as bag attributes (as r233_chunkctx.build).
+  A type's concept at breadth k = the first node on its leaf->root path holding >= k distinct unit types; k in {8, 32}.
+- Score (gold only scores, exact judge G2.judge): substitution test. Per seed, 2,000 draws shared by all arms (paired): a random training
+  sentence, a random unit occurrence in it (OWN units for OWN arms, GOLD units for GOLD arms; draw indices fixed by seed), replaced by a
+  uniformly drawn OTHER member type of its concept at breadth k. Count syntactically consistent results (label syn or sem), new results
+  (not a training sentence), and syntactically consistent NEW-STRUCTURE results (TAG pattern absent from training).
+- Criteria, OWN memory, both k, 3 dev seeds:
+  P1: syn share(N) - syn share(W) >= +.05 in the mean, and > 0 on every seed.
+  P2: syntactically consistent new-structure count(N) >= 0.8 x count(W) (the gain is not bought by copying).
+  Same criteria evaluated on GOLD memory, report-only, for the decision map.
+- Decision map: OWN PASS -> propose (not run) a registered learner change adding coarse same-level units to the context description;
+  OWN FAIL + GOLD PASS -> the defect is in TRELLIS's parses of g2, not in this representation; both FAIL -> this representation does not
+  fix g2; stop and report. No level, band or k tuning after results; spot-check numbers; Opus adversarial review before counting a pass.
+- Code: experiments/v3/diag/r240_r30.py (+ _agg) -> results/story_gen/r240/r30/.
