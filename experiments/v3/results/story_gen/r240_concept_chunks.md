@@ -2846,3 +2846,23 @@ Orchestrator verification (logs/r28_spot.py, compute node): re-judge of contentB
 Reading: the trees hold role-level groupings (R27) but their own most informative level is not one of them. Choosing a level from the existing
 tree statistic does not resolve g2. Per the user's principle (fix representation, not machinery) the remaining route is a context representation
 under which syntactic role is the basic level; that is a learner change, not a read-out, and is not registered here.
+
+## USER exchange + R29 registration (2026-12-03, before any code or run): Step 1 ceiling -- role-carrying context + R20 + basic level
+User asked to expand on "a context representation under which syntactic role becomes the basic level"; orchestrator answer: this is the R8-R11a
+line (user decision 2026-12-02 "role in the analysis"); R10's representation (ancestor outer windows, Trellis3R240B) passes on gold analyses
+(R-a .000) and fails on the learner's own (loop); R11a closed it with R4/R5 at k=2 naming only, and R27 showed k=2 is the wrong level. The
+untested combination is R10 representation + R20 + level choice. User: "yes, register and run Step 1".
+Question: with role in the context description, does the basic level become syntactic role, and does R20 with basic-level naming pass R28's gate?
+Memory (diagnostic ceiling, gold analyses): Trellis3R240B(force="gold", force_gold=G2.gold, role_rounds=0, role_levels 3, role_w 2), cfg_w5,
+parse_min_bits 0 = R10 Stage 1 = R11a arm S1, swapped in for Trellis3R233 inside r240_hgen. R20, fill, B, lc unchanged.
+Arms (dev seeds 13/17/19, g2 n=1000):
+  primary: basic-level naming exactly as R28 (argmax P(n)(EC(n)-EC(root)) on every name), content (h:content:16:0) and context
+  (h:context:4:0), oracle off; secondary: same with the R25c prefix oracle;
+  reference: count naming k=2 (the R11a / R20 default level), content and context, oracle off.
+GATE (= R28 Gate A): PASS iff a basic-level arm, oracle off, reaches mean >= 3.33 new-structure syntactically consistent sentences per seed AND
+syn share >= .71. PASS -> the representation route is open and the remaining problem is the analysis loop (Step 2, to be registered separately,
+user's call). FAIL -> even the right representation on gold analyses with per-slot levels does not give R20 g2 generation: representation route
+closed for R20; g2 syntax -> NeurIPS design. No tuning after results (no other k, role_levels or role_w).
+Reported: level distribution (as R28), syntactic-tag purity of word-slot names at the chosen level (share of slot fills whose TAG is the
+majority TAG of that name's fillers, scoring only), non detail, examples.
+Code: experiments/v3/diag/r240_r29.py, r240_r29_agg.py. Output: r240/r29/.
