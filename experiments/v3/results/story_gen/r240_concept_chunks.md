@@ -2936,3 +2936,16 @@ Read-only diagnostic: the learner is unchanged; nothing here enters learning or 
   OWN FAIL + GOLD PASS -> the defect is in TRELLIS's parses of g2, not in this representation; both FAIL -> this representation does not
   fix g2; stop and report. No level, band or k tuning after results; spot-check numbers; Opus adversarial review before counting a pass.
 - Code: experiments/v3/diag/r240_r30.py (+ _agg) -> results/story_gen/r240/r30/.
+
+## R30 ADDENDUM (2026-12-04, registered before any R30 result exists; jobs may be running, no output read)
+USER: "Ensure that we keep everything unsupervised! and also the values that go in each representation might be more valuable"
+1. Unsupervised: the GOLD memory arm is DROPPED (gold-forced memory is supervision, even as an upper bound). Gold appears only in the
+   exact judge that scores substitutions. Decision map becomes: OWN PASS -> propose a registered learner change; OWN FAIL -> stop and report.
+2. Values: the attribute set (word window vs same-level units) and the VALUES in the slots are separated. Arms, all on OWN memory:
+   W    window words, raw tokens (registered)            N      neighbour units, coarse names <= 4 bits (registered)
+   W_c  window words named by the learner's part name for each word truncated to <= 4 bits (coarse concept values)
+   W_f  window words named by the full part name (all bands)        N_full neighbour units, all bands (registered report-only)
+   Primary criteria P1/P2 unchanged (N vs W). Secondary, registered now, same thresholds (P1 +.05 all seeds, P2 0.8x):
+   S1 values: W_c vs W (do coarse concept values beat raw words in the same window?)
+   S2 units:  N vs W_c (do same-level units beat a coarse-valued word window? i.e. is the gain from units, not just from values)
+   W_f and N_full report-only (the specificity effect). Same 2,000 paired draws per seed for every arm; k in {8, 32}.
