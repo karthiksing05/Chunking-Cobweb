@@ -68,6 +68,13 @@ def log_prob(node: CobwebNode, x: dict, root: CobwebNode, alpha: float) -> float
     return total
 
 
+def log_prob_snml(node, x: dict, root=None) -> float:
+    """ln P(x | node) under open-alphabet escape SNML-1 (cobweb-private main's CobwebNode.log_prob(snml=True),
+    computed by the compiled tree, which must use the SNML objective); x may be partial, a bag's members are
+    weighted by their shares. ``root`` is unused (the tree keeps each attribute's vocabulary)."""
+    return node.t.log_prob_snml(node, x)
+
+
 def _bag(v) -> Dict[str, float]:
     if isinstance(v, dict):
         t = sum(v.values()) or 1.0
@@ -151,7 +158,24 @@ class Trellis3:
                  story_facet: bool = False, exact_alone: bool = False,
                  search: str = "chart", beam: int = 8, hierarchy: str = "two",
                  gain_alpha: Optional[float] = None, gain_alpha_on: str = "content", conj: bool = False,
-                 consist: Optional[str] = None, edge_once: bool = False):
+                 consist: Optional[str] = None, edge_once: bool = False,
+                 tree_objective: str = "cu", tree_insert_only: bool = False, prob: str = "alpha"):
+        # tree_objective ("cu" default | "snml") and tree_insert_only (False default; snml only): the compiled trees'
+        # objective (cobweb-private main's closed-vocabulary SNML-1, with its operators), forwarded to both trees.
+        # prob ("alpha" default | "snml"): the parser's node probabilities (log_prob in _gain and the readouts):
+        # Laplace-smoothed with alpha, or open-alphabet escape SNML-1 (needs tree_objective="snml").
+        if prob not in ("alpha", "snml"):
+            raise ValueError("prob must be 'alpha' or 'snml'")
+        if tree_objective not in ("cu", "snml"):
+            raise ValueError("tree_objective must be 'cu' or 'snml'")
+        if (tree_objective != "cu" or tree_insert_only or prob != "alpha") and tree != "cu":
+            raise ValueError("tree_objective / tree_insert_only / prob run on the compiled tree (tree='cu')")
+        if prob == "snml" and tree_objective != "snml":
+            raise ValueError("prob='snml' needs tree_objective='snml'")
+        if tree_objective == "snml" and exact_alone:
+            raise ValueError("exact_alone is a category-utility rule and cannot be combined with tree_objective='snml'")
+        self.tree_objective, self.tree_insert_only, self.prob = tree_objective, tree_insert_only, prob
+        self._log_prob = log_prob if prob == "alpha" else self._log_prob_snml
         # gain_alpha: None = _gain as before; else a fixed TOTAL pseudo-count |gain_alpha| spread over each
         # attribute's values in _gain, for the content tree ("content") or both trees ("both")
         self.gain_alpha, self.gain_alpha_on = gain_alpha, gain_alpha_on
@@ -392,8 +416,8 @@ class Trellis3:
             # Python tree with tree_fast=False), True its fast path (same scores
             # up to rounding)
             from .cu_cobweb import CUCobwebTree
-            self.ctx = CUCobwebTree(self.ctx_attrs, seed=seed, fast=tree_fast)
-            self.cnt = CUCobwebTree(self.cnt_attrs, seed=seed + 1, fast=tree_fast)
+            self.ctx = CUCobwebTree(self.ctx_attrs, seed=seed, fast=tree_fast, objective=tree_objective, insert_only=tree_insert_only)
+            self.cnt = CUCobwebTree(self.cnt_attrs, seed=seed + 1, fast=tree_fast, objective=tree_objective, insert_only=tree_insert_only)
         elif ref_names:
             from .ref_cobweb import NameTable, RefCobwebTree
             self.names = NameTable()
@@ -417,7 +441,8 @@ class Trellis3:
             if tree != "cu":
                 raise ValueError("hierarchy ablations run on the compiled tree")
             from .cu_cobweb import BlankFilledTree
-            self.ctx = self.cnt = BlankFilledTree(self.ctx_attrs + self.cnt_attrs, seed=seed, fast=tree_fast, blank=BLANK)
+            self.ctx = self.cnt = BlankFilledTree(self.ctx_attrs + self.cnt_attrs, seed=seed, fast=tree_fast, blank=BLANK,
+                                          objective=tree_objective, insert_only=tree_insert_only)
         self.ctx.partial = self.cnt.partial = (boundary in ("missing", "edge"))
         # restructure="sample": a span stored with posterior weight w merges or
         # splits concepts with probability w (see IncrementalCobwebTree)
@@ -989,7 +1014,7 @@ class Trellis3:
         for node in tree.categorize(x):
             if node.count <= 0:
                 continue
-            best = max(best, (math.log(node.count / root.count) + log_prob(node, x, root, self.alpha)) / LN2)
+            best = max(best, (math.log(node.count / root.count) + self._log_prob(node, x, root, self.alpha)) / LN2)
         return best
 
     def _contrast(self, tree: IncrementalCobwebTree, x: dict) -> float:
@@ -1006,6 +1031,10 @@ class Trellis3:
         eps = 0.5
         return math.log2(((cC + eps) / (cR + eps)) / ((dC + eps) / (dR + eps)))
 
+    @staticmethod
+    def _log_prob_snml(node, x, root, alpha) -> float:
+        return log_prob_snml(node, x, root)
+
     def _climb(self, tree: IncrementalCobwebTree, x: dict) -> float:
         """v1's recognition at the climbing ancestor: log2 P(x|A) / P(x|root),
         A the deepest concept on x's sorting path holding at least ``support``
@@ -1019,7 +1048,7 @@ class Trellis3:
                 node = n
         if node is root:
             return 0.0
-        return (log_prob(node, x, root, self.alpha) - log_prob(root, x, root, self.alpha)) / LN2
+        return (self._log_prob(node, x, root, self.alpha) - self._log_prob(root, x, root, self.alpha)) / LN2
 
     def _gain_fixed(self, tree: IncrementalCobwebTree, x: dict) -> float:
         """_gain with a fixed TOTAL pseudo-count |gain_alpha| spread over each attribute's values:
@@ -1051,12 +1080,12 @@ class Trellis3:
             return 0.0
         if self.gain_alpha is not None and (self.gain_alpha_on == "both" or tree is self.cnt):
             return self._gain_fixed(tree, x)
-        base = log_prob(root, x, root, self.alpha)
+        base = self._log_prob(root, x, root, self.alpha)
         best = 0.0
         for node in tree.categorize(x)[1:]:
             if node.count <= 0:
                 continue
-            g = (math.log(node.count / root.count) + log_prob(node, x, root, self.alpha) - base) / LN2
+            g = (math.log(node.count / root.count) + self._log_prob(node, x, root, self.alpha) - base) / LN2
             best = max(best, g)
         return best
 
@@ -1286,7 +1315,7 @@ class Trellis3:
                 for c in self.cnt.categorize(self._cq(e))[1:]:
                     if c.count >= self.support:
                         node = c
-                e.memo["regen"] = log_prob(node, e.cnt, root, self.alpha) / LN2
+                e.memo["regen"] = self._log_prob(node, e.cnt, root, self.alpha) / LN2
         return e.memo["regen"]
 
     def _deriv_bits(self, e: Elem) -> float:
@@ -1304,7 +1333,7 @@ class Trellis3:
                 for c in self.ctx.categorize(rest)[1:]:
                     if c.count >= self.support:
                         node = c
-                bits += log_prob(node, cc, root, self.alpha) / LN2
+                bits += self._log_prob(node, cc, root, self.alpha) / LN2
             e.memo["deriv"] = bits
         return e.memo["deriv"]
 
@@ -1317,7 +1346,7 @@ class Trellis3:
         for c in tree.categorize(x)[1:]:
             if c.count >= self.support:
                 node = c
-        return log_prob(node, x, root, self.alpha) / LN2
+        return self._log_prob(node, x, root, self.alpha) / LN2
 
     def _regen(self, n: int, comps, score=None) -> Tuple[Tree, List[Tuple[int, int, int]]]:
         """The analysis maximising the summed regeneration log probability of its chunks."""

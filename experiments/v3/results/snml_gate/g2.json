@@ -1,0 +1,18 @@
+{
+ "g2": {
+  "insert_only=True": {
+   "identical": 50,
+   "streams": 50,
+   "mismatches": [],
+   "streams_with_merge_or_split": 0,
+   "mean_nodes_created": 324.08
+  },
+  "insert_only=False": {
+   "identical": 50,
+   "streams": 50,
+   "mismatches": [],
+   "streams_with_merge_or_split": 50,
+   "mean_nodes_created": 316.4
+  }
+ }
+}

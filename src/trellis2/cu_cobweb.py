@@ -161,10 +161,17 @@ class _Restructured:
 
 
 class CUCobwebTree:
-    def __init__(self, attrs: Sequence[str], seed: int = 0, fast: bool = True):
+    def __init__(self, attrs: Sequence[str], seed: int = 0, fast: bool = True,
+                 objective: str = "cu", insert_only: bool = False):
+        """objective: "cu" (Fisher category utility, default) or "snml" (the closed-vocabulary
+        SNML-1 objective of cobweb-private main, with its operators and tie rules; exact_alone
+        is incompatible); insert_only (snml only): internal nodes always take the best child."""
         self.attrs = tuple(attrs)
         self.n_attrs = len(self.attrs)
-        self.tree = _cu.CobwebCUTree(list(self.attrs), seed)
+        if objective == "cu" and not insert_only:
+            self.tree = _cu.CobwebCUTree(list(self.attrs), seed)          # as before (older builds lack the options)
+        else:
+            self.tree = _cu.CobwebCUTree(list(self.attrs), seed, objective, bool(insert_only))
         self.tree.fast = bool(fast)
         self._w: List[CUNode] = []
         self.restructured = _Restructured(self)
@@ -206,7 +213,17 @@ class CUCobwebTree:
 
     @exact_alone.setter
     def exact_alone(self, on: bool) -> None:
+        if on and self.objective == "snml":
+            raise ValueError("exact_alone is a category-utility rule and cannot be combined with the SNML objective")
         self.tree.exact_alone = bool(on)
+
+    @property
+    def objective(self) -> str:
+        return getattr(self.tree, "objective", "cu")
+
+    def log_prob_snml(self, node: CUNode, x: dict) -> float:
+        """ln P(x | node), open-alphabet escape SNML-1 (cobweb-private main's CobwebNode.log_prob(snml=True))."""
+        return self.tree.log_prob_snml(node.id, x)
 
     @property
     def fast(self) -> bool:
@@ -313,8 +330,9 @@ class BlankFilledTree(CUCobwebTree):
     """One tree holding instances that define only some of its attributes (the
     hierarchy ablations): every attribute an instance lacks takes the value ``blank``."""
 
-    def __init__(self, attrs, seed: int = 0, fast: bool = True, blank: Hashable = "-"):
-        super().__init__(attrs, seed=seed, fast=fast)
+    def __init__(self, attrs, seed: int = 0, fast: bool = True, blank: Hashable = "-",
+                 objective: str = "cu", insert_only: bool = False):
+        super().__init__(attrs, seed=seed, fast=fast, objective=objective, insert_only=insert_only)
         self._blank = {a: blank for a in self.attrs}
 
     def ifit(self, x: dict, w: float = 1.0) -> CUNode:
