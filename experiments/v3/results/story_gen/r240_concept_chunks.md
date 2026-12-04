@@ -2993,3 +2993,14 @@ Read-only: the learner is unchanged (nothing feeds learning or generation); unsu
   consistency + G02 + g1 non-regression), pending user OK. If none is non-inferior: register option 2 (tree-chosen cuts) separately.
   No tuning after results; spot-check numbers; Opus adversarial review before a scheme is proposed.
 - Code: experiments/v3/diag/r240_r31.py (+ _agg) -> results/story_gen/r240/r31/.
+
+## R31 result (2026-12-04 ~15:55; jobs 4938302-04 status 0; asserts passed: memory and draws identical to R30, W reproduces R30)
+Registered outcome: no scheme NON-INFERIOR (decision: register option 2 separately). Orchestrator spot-check: summary lines match the agent.
+Syn share at realised size 256 (W / W_f / W_ip / W_ty / W_tf): s13 .328/.281/.297/.293/.275; s17 .342/.297/.282/.328/.335; s19 .273/.233/.250/.265/.264.
+X - W means: W_ip -.038, W_ty -.019, W_tf -.023 (W_f -.044). Size 64 NOT EVALUABLE for any arm: the type-weighted realised size never falls
+below ~200 even at k=2 (large concepts dominate the type-weighted mean) - a flaw in the registered size targets (mine), disclosed; the
+same-k grid (summary.txt) has W highest at nearly every k on every seed, so the outcome does not depend on it.
+KEY DIAGNOSTIC (option 3 hypothesis CONFIRMED): a word's occurrence name is almost never the same twice: frequency-weighted ~192-202
+distinct band names per word type (unweighted ~38), and only .055 of occurrences carry the type's modal name (all 3 seeds). Part names
+in chunk content descriptions are therefore occurrence-specific; pooling by type (W_ty) recovers most of the gap (-.019 vs -.044 for
+occurrence names) but a pooled bag of ~200 names is diffuse and still trails raw words.
