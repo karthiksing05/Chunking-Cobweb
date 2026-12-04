@@ -24,9 +24,12 @@ places its result on one step of the cycle. It continues paper 1's postulate tha
 | 4 Compose the abstracted composite with frequent partners | composites enter higher composites (phrases into clauses) through the same parse | g2 (R27-R29): at this second turn, phrase-level abstractions either copy training structures (fine levels) or over-generalize (coarse levels); seeded from role-free parses, the loop drifts away from phrase structure (R10) | named limit; syntax goes to NeurIPS |
 
 Where the cycle predicts the human failures (discussion):
-- Gomez 2002: people abstract a highly variable middle element and compose the a_X_d frame around the abstraction. TRELLIS composes
-  whole strings and never triggers the abstraction step (D = 100 at every set size, like exemplar memory). Missing: variability as a
-  trigger for step 1/3.
+- Gomez 2002: once the middle element varies enough, people judge strings by the a_X_d frame. TRELLIS sorts every middle word by
+  where it stands, so X is presumably abstracted at every set size (step 1; NOT measured in G02). Neither readout shows the human
+  pattern: span_w (stored spans) discriminates perfectly at every set size with or without concepts (D = 100, like exemplar memory),
+  and logZ (the score that runs through the concepts) is at chance at every set size, including 24. So whatever abstraction forms
+  does not carry the a_d dependency into the judgment, and nothing moves the judgment from whole strings to the frame as variability
+  rises. Missing: variability as the trigger that moves judgment onto the abstracted frame (steps 3-4), not the abstraction of X.
 - Reeder et al. 2013: people weight an abstraction by how much exposure supports it. TRELLIS's abstraction step ignores exposure.
 - Familiarity (C2): concepts off rarely hurts, so recognition needs only step 2. Production needs steps 1-3 together (R22b).
 
@@ -51,8 +54,9 @@ this cycle incrementally from raw sequences with two Cobweb hierarchies, one for
 made of, under one fixed configuration. Across chess recall, word segmentation, digit span and five grammar-learning studies, the
 composition step alone reproduces most familiarity signatures (as a transitional-probability baseline also does). Production needs
 the whole turn: word classes abstracted from the sentence frames they fill make TRELLIS's new sentences more semantically consistent,
-and scrambling those classes within part of speech removes the gain. The cycle also locates the failures. People abstract a variable
-middle element and weight abstractions by exposure (Gomez, 2002; Reeder et al., 2013); TRELLIS keeps composing whole strings, and on
+and scrambling those classes within part of speech removes the gain. The cycle also locates the failures. People move their judgments onto
+the abstracted frame once the middle element varies enough, and weight abstractions by exposure (Gomez, 2002; Reeder et al., 2013);
+TRELLIS's judgments stay on stored whole strings at every level of variability, and on
 a grammar with embedded phrases its second turn either copies or over-generalizes.
 
 ## Claims, and the evidence each needs
@@ -181,7 +185,9 @@ bars) must be labelled in the paper.
   right direction (C5). Concepts are not needed for familiarity (C2).
 - The second turn (abstracted phrases composed into new clause structures) is where TRELLIS stops: fine abstractions copy, coarse
   ones over-generalize, and the loop cannot bootstrap phrase roles from its own early parses (g2; one paragraph, details for NeurIPS).
-- The human failures are failures of the abstraction step's triggers: variability (Gomez, 2002) and exposure (Reeder et al., 2013).
+- The human failures concern when the cycle's output drives judgment: variability should move judgment onto the abstracted frame
+  (Gomez, 2002) and exposure should weight it (Reeder et al., 2013). TRELLIS forms the abstractions but its judgments do not use them
+  this way.
 - The failure: people weigh systematic gaps by exposure (a size-principle or suspicious-coincidence account); TRELLIS's readouts do
   not. Name this as the missing mechanism.
 - Limitations: artificial grammars only; familiarity proxies, not looking times or ratings; the readout switch was post hoc and is
