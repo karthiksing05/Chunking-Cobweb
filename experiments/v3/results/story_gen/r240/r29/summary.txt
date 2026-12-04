@@ -1,0 +1,31 @@
+R29: R20 on R10 role memory (Trellis3R240B gold-forced), basic-level naming (BL) and k=2 reference; g2 n=1000, dev seeds 13/17/19
+refs, gold-unit memory without roles (oracle off): R28 BL content 50.3 @ .429, context 31.0 @ .475; R27 content k8 0.33 @ .735
+
+contentBLRo0   seeds 3 | ns syn-consistent [29, 34, 46] mean 36.33 | ns any [432, 429, 486] | new patterns [75, 88, 114] mean 92.3 | syn share 0.506 | distinct new 1027
+               ctx names 39363: leaf 0.00 inner 1.00 root 0.00 | mean distinct fillers 88.4 | mean depth above leaf 7.29
+               cnt names 17423: leaf 0.12 inner 0.86 root 0.02 | mean distinct fillers 969.1 | mean depth above leaf 5.99
+               word-slot name TAG purity (type level, distinct committed words): 0.653
+               non detail {'verb': 760, 'trailing': 526, 'agreement': 91, 'object NP': 51} | examples ['a cow with some red books returns to a garden at a market', 'a dog that runs laughs', 'a girl that runs laughs']
+contentBLRo1   seeds 3 | ns syn-consistent [31, 37, 53] mean 40.33 | ns any [81, 114, 163] | new patterns [22, 26, 28] mean 25.3 | syn share 0.750 | distinct new 809
+               ctx names 39363: leaf 0.00 inner 1.00 root 0.00 | mean distinct fillers 88.4 | mean depth above leaf 7.29
+               cnt names 17423: leaf 0.12 inner 0.86 root 0.02 | mean distinct fillers 969.1 | mean depth above leaf 5.99
+               word-slot name TAG purity (type level, distinct committed words): 0.653
+               non detail {'trailing': 345, 'agreement': 116, 'object NP': 61, 'subject NP': 32} | examples ['a dog that sleeps eats the cake with the cookies at a tall house', 'a farmer that feeds the old bird buys some pies at the old house', 'a girl that runs laughs']
+content2Ro0    seeds 3 | ns syn-consistent [0, 2, 0] mean 0.67 | ns any [0, 2, 0] | new patterns [0, 1, 0] mean 0.3 | syn share 0.920 | distinct new 1081
+               non detail {'object NP': 113, 'agreement': 82, 'subject NP': 40, 'rc agreement': 13} | examples ['some small mans that bake the apple laugh', 'some tall girls that buy the apple laugh']
+contextBLRo0   seeds 3 | ns syn-consistent [19, 16, 19] mean 18.00 | ns any [493, 421, 471] | new patterns [68, 78, 100] mean 82.0 | syn share 0.552 | distinct new 1246
+               ctx names 39883: leaf 0.00 inner 1.00 root 0.00 | mean distinct fillers 1319.5 | mean depth above leaf 7.30
+               cnt names 17423: leaf 0.12 inner 0.86 root 0.02 | mean distinct fillers 969.1 | mean depth above leaf 5.99
+               word-slot name TAG purity (type level, distinct committed words): 0.869
+               non detail {'verb': 947, 'trailing': 448, 'agreement': 97, 'object NP': 68} | examples ['a dog that runs laughs', 'a girl that runs laughs', 'a small doctor that buys a boy eats some ripe apples at the school']
+contextBLRo1   seeds 3 | ns syn-consistent [26, 18, 24] mean 22.67 | ns any [47, 47, 67] | new patterns [11, 17, 28] mean 18.7 | syn share 0.840 | distinct new 1096
+               ctx names 39883: leaf 0.00 inner 1.00 root 0.00 | mean distinct fillers 1319.5 | mean depth above leaf 7.30
+               cnt names 17423: leaf 0.12 inner 0.86 root 0.02 | mean distinct fillers 969.1 | mean depth above leaf 5.99
+               word-slot name TAG purity (type level, distinct committed words): 0.869
+               non detail {'trailing': 234, 'agreement': 132, 'object NP': 89, 'at NP': 31} | examples ['a cow with some red books returns to a garden with the ball', 'a girl that runs laughs', 'a man that runs laughs']
+context2Ro0    seeds 3 | ns syn-consistent [4, 0, 0] mean 1.33 | ns any [5, 2, 1] | new patterns [2, 1, 1] mean 1.3 | syn share 0.893 | distinct new 1198
+               non detail {'agreement': 139, 'object NP': 128, 'subject NP': 56, 'rc agreement': 34} | examples ['a girl that runs laughs', 'the doctor that runs laughs', 'the girl that runs laughs']
+
+GATE (R28 Gate A, basic-level arms): oracle-off arms with >= 3.33 new-structure syn-consistent/seed and syn share >= .71: none
+      -> FAIL: representation route closed for R20; g2 syntax -> NeurIPS design
+      complete: 6 of 6 arm x oracle cells

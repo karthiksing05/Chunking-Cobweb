@@ -2866,3 +2866,25 @@ closed for R20; g2 syntax -> NeurIPS design. No tuning after results (no other k
 Reported: level distribution (as R28), syntactic-tag purity of word-slot names at the chosen level (share of slot fills whose TAG is the
 majority TAG of that name's fillers, scoring only), non detail, examples.
 Code: experiments/v3/diag/r240_r29.py, r240_r29_agg.py. Output: r240/r29/.
+
+## R29 result (2026-12-03 ~21:30; 18 jobs status 0; learner verified in every log: Trellis3R240B, force gold, role_rounds 0, role_levels 3, role_w 2, 26 ctx attrs)
+Summary: r240/r29/summary.txt / .json. Dev seeds 13/17/19, g2 n=1000, R10 role memory on gold analyses.
+| arm | ns syn-consistent/seed o0 | syn share o0 | o1: ns / share | new patterns o0 |
+| content basic level | 36.3 [29, 34, 46] | .506 | 40.3 / .750 | 92.3 |
+| context basic level | 18.0 [19, 16, 19] | .552 | 22.7 / .840 | 82.0 |
+| content k=2 (reference) | 0.67 | .920 | - | 0.3 |
+| context k=2 (reference) | 1.33 | .893 | - | 1.3 |
+(R28, same naming without roles: content 50.3 @ .429, context 31.0 @ .475.)
+GATE: FAIL (no basic-level arm, oracle off, reaches syn share >= .71). Per registration: representation route closed for R20; g2 syntax -> NeurIPS
+design; no tuning.
+Levels: content-arm word-slot names at the basic level hold on average 88.4 of 150 words (R28 without roles: 125.9); TAG purity of those names
+(type level over distinct committed words; deviation from the registered fill-weighted measure, stated at R29 submission) .653. The context-arm
+purity .869 is INVALID: Gram8's context filler sets hold word yields of composites as well as words (r240_cgen8.py l.42), so the TAG lookup scores
+composites as '?'; its "1319 fillers" is the same artefact. Not used.
+Orchestrator verification (logs/r29_spot.py, compute node): re-judge of contentBLRo0, contextBLRo0, content2Ro0 on seeds 13 and 17 reproduces ns_ok
+(29/34, 19/16, 0/2) and syn share exactly; all sentences distinct, none in training, labels agree 100%.
+Reading: role in the description moves the basic level down (88 vs 126 words) and raises syntactic share at fine levels (k=2 .92 vs ~.74 without
+roles), but role still does not become the basic level, and no naming level gives both novelty and consistency: fine slots (clean) write ~0 new
+structures, coarse slots (new structures) admit wrong fillers (verb 760, trailing 526). Across R27-R29 the same trade-off holds with and without
+roles: R20's new structures come only from slots broad enough to also take wrong material. The blocker is how R20 builds new structure, not
+which concepts name its slots.
