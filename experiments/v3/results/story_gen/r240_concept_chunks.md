@@ -2964,3 +2964,32 @@ intrinsically consistent category system at this breadth.
 Caveat (not a reason to revise): breadth is matched by distinct types >= k, but coarse-valued arms build ~1,250-node trees vs ~5,100 for W,
 so their k-concepts are larger (type-weighted mean 231-344 vs 214); part of S1/P1's loss is that breadth difference.
 Code: diag/r240_r30.py, r240_r30_agg.py, logs/r30_job.sh; results r240/r30/.
+
+## USER exchange + R31 registration (2026-12-04, before any code or run): stage 1, offline comparison of concept-NAME values
+USER: "I think that's a good next step - what are some thoughtful ways to move forward?" (after R30: TRELLIS's band-named concept values
+lose substitutability vs raw words) ... "yes, register and run stage 1".
+Question: which way of naming a word by TRELLIS's concepts carries what raw words carry for syntactically consistent substitution on g2?
+Read-only: the learner is unchanged (nothing feeds learning or generation); unsupervised (OWN memory only; gold only in the exact judge).
+- Memory, units, draws: exactly R30 (r240_r30.py code path): g2 n=1000, dev seeds 13/17/19, Trellis3R233(seed, parse_min_bits=0, **cfg_w5)
+  on its own parses; units = MBR nodes + words; the same 2,000 seed-fixed (sentence, unit) draws per seed. Retrained memory must
+  reproduce R30's record and root counts (asserted against logs/r30_own_s*.log).
+- Arms = values in the window slots l5..r5 (attribute set fixed = R30's W window):
+  W     raw tokens (R30 reference)
+  W_f   occurrence band names, all bands (R30 reference; current naming)
+  W_ip  occurrence path names weighted by information (_path_ids naming="ipath": every inner node, repeated round(bits) times; leaf
+        skipped as in the code) - option 1
+  W_ty  TYPE names: each word type's band names pooled over all its training occurrences (frequency-weighted bag), the same value at
+        every occurrence - option 3
+  W_tf  token AND full occurrence band name as two attributes per slot (lN_tok, lN_name, ...) - option 4
+- Breadth matched by REALISED size (fixes R30's confound): for each arm and k in {2,4,8,16,32,64,128} (concept = first node on the leaf->root
+  path with >= k distinct unit types) record syn share and the type-weighted mean concept size; the arm's syn share at realised sizes 64
+  and 256 is log-linear interpolation over that grid (an arm whose grid does not span a target is "not evaluable" there).
+- Diagnostic for option 3 (registered, descriptive): per word type, distinct occurrence band-names across training; frequency-weighted
+  mean, and share of occurrences whose name equals the type's modal name.
+- Criteria (per scheme X in {W_ip, W_ty, W_tf}, vs W, both sizes, 3 seeds):
+  NON-INFERIOR: mean(X - W) >= -.01 at both sizes.  BETTER: mean(X - W) >= +.03 at both sizes and > 0 on every seed.
+  Report-only: syn-consistent new-structure counts, new share, the full curves.
+- Decision: the highest-mean scheme that is at least NON-INFERIOR is proposed (not run) for a registered stage-2 learner change (g2
+  consistency + G02 + g1 non-regression), pending user OK. If none is non-inferior: register option 2 (tree-chosen cuts) separately.
+  No tuning after results; spot-check numbers; Opus adversarial review before a scheme is proposed.
+- Code: experiments/v3/diag/r240_r31.py (+ _agg) -> results/story_gen/r240/r31/.
