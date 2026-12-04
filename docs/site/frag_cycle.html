@@ -1,0 +1,29 @@
+<section class="page" data-page="cycle" hidden>
+  <p class="eyebrow">Theory</p>
+  <h1>How TRELLIS works: abstraction and composition, interleaved</h1>
+  <p class="lede">Entities are abstracted, familiar patterns of abstractions are composed into chunks, each new chunk is abstracted in turn, and the abstracted chunk is composed with the entities it occurs with often. TRELLIS runs this cycle on every experience with two Cobweb hierarchies and one parse. This page follows one held-out sentence through it, with values read from a learner's memory.</p>
+  <h2>The cycle</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Step</th><th>What TRELLIS does</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><th>1. Abstract entities</th><td>Every word and every candidate chunk is described by where it stands: the words up to five positions on each side, and, for a chunk, its own content concept. Cobweb sorts that description into the <b>context hierarchy</b>; the nodes on its path are its concepts. Words that stand in similar places share nodes.</td><td>Context concepts are pure by part of speech and split by meaning (<a href="#frames">frame classes</a>).</td></tr>
+      <tr><th>2. Compose familiar patterns</th><td>A chunk is described by what it is made of: its left and right parts, each named by its <em>context concepts</em>, not by its raw word. Cobweb sorts that into the <b>content hierarchy</b>. Composition therefore runs over abstractions.</td><td>Familiarity signatures across the psychology studies (<a href="#psych">Psychology</a>); a word-pair baseline also produces many of them.</td></tr>
+      <tr><th>3. Abstract the composite</th><td>Every stored chunk also enters the context hierarchy, described by where it stands, so chunks that fill the same frames share concepts, and the words inside them are classed by the frames they fill.</td><td>Frame classes raise the semantic consistency of new sentences on grammar 1; scrambled classes do not (<a href="#frames">One turn of the cycle</a>).</td></tr>
+      <tr><th>4. Compose the abstracted composite</th><td>A chunk can be a part of a larger chunk, named by its own context concept, so phrases enter clauses through the same parse.</td><td>On grammar 2 this second turn copies or over-generalizes (<a href="#frames">One turn of the cycle</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <h2>What happens on each experience</h2>
+  <div class="col">
+    <p><b>Parse.</b> Every span of the sentence, over every binary split, is a candidate chunk. Inside and outside passes over both hierarchies give each span a posterior: the share of analyses that contain it.</p>
+    <p><b>Learn.</b> Every candidate span is sorted into both hierarchies with a count equal to its posterior. Nothing is committed during learning and no tree is given; sentence n is parsed with the memory built from sentences 1 to n−1.</p>
+    <p><b>Read out.</b> What a result shows depends on which readout is used and at which level of abstraction:</p>
+    <ul>
+      <li><b>Familiarity (span_w)</b> is the stored weight of the chunks that span a string. It never consults a concept, so removing the concepts leaves it unchanged.</li>
+      <li><b>Parse probability (logZ)</b> is the inside score of the whole string, and it does run through the concepts.</li>
+      <li><b>Generation</b> writes one word at a time, drawing from the counts stored at the position's context concept, weighted by the chunks that could surround the position.</li>
+      <li><b>The slot generator</b> fills each part of a stored chunk from the concept that names it, at a chosen level of the hierarchy; fine levels copy and coarse levels over-generalize.</li>
+    </ul>
+  </div>
+  <h2 id="walkthrough">One sentence through the cycle</h2>
+  @@WALKTHROUGH@@
+</section>

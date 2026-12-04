@@ -299,27 +299,29 @@ details.cs > summary { cursor: pointer; font-weight: 600; color: var(--accent); 
   <p class="brand">Concepts, Chunks, Compression<span>TRELLIS v2: two Cobweb hierarchies that learn categories and chunks from raw experience</span></p>
   <ol>
     <li><a href="#intro"><span class="n">1</span><span>Introduction</span></a></li>
-    <li><a href="#hierarchies"><span class="n">2</span><span>Hierarchies</span></a></li>
-    <li><a href="#representations"><span class="n">3</span><span>Representations</span></a></li>
-    <li><a href="#parse"><span class="n">4</span><span>Parsing</span></a></li>
-    <li><a href="#io-generation"><span class="n">5</span><span>Generation</span></a></li>
-    <li><a href="#learning"><span class="n">6</span><span>Learning</span></a></li>
-    <li><a href="#addenda"><span class="n">7</span><span>Addenda to the theory</span></a></li>
-    <li><a href="#d-domains"><span class="n">8</span><span>Experimental design</span></a>
+    <li><a href="#cycle"><span class="n">2</span><span>How TRELLIS works</span></a></li>
+    <li><a href="#hierarchies"><span class="n">3</span><span>Hierarchies</span></a></li>
+    <li><a href="#representations"><span class="n">4</span><span>Representations</span></a></li>
+    <li><a href="#parse"><span class="n">5</span><span>Parsing</span></a></li>
+    <li><a href="#io-generation"><span class="n">6</span><span>Generation</span></a></li>
+    <li><a href="#learning"><span class="n">7</span><span>Learning</span></a></li>
+    <li><a href="#addenda"><span class="n">8</span><span>Addenda to the theory</span></a></li>
+    <li><a href="#d-domains"><span class="n">9</span><span>Experimental design</span></a>
       <ol class="sub" data-group="design">
         <li><a href="#d-domains"><span class="n"></span><span>Domains</span></a></li>
         <li><a href="#d-evals"><span class="n"></span><span>Evaluations</span></a></li>
         <li><a href="#d-competitors"><span class="n"></span><span>Competitors</span></a></li>
       </ol></li>
-    <li><a href="#results"><span class="n">9</span><span>Results</span></a>
+    <li><a href="#results"><span class="n">10</span><span>Results</span></a>
       <ol class="sub" data-group="results">
         <li><a href="#curves"><span class="n"></span><span>Toy grammars</span></a></li>
         <li><a href="#r-stories"><span class="n"></span><span>TinyStories</span></a></li>
         <li><a href="#controlled"><span class="n"></span><span>Controlled grammar</span></a></li>
+        <li><a href="#frames"><span class="n"></span><span>One turn of the cycle</span></a></li>
         <li><a href="#s-chess"><span class="n"></span><span>Chess</span></a></li>
         <li><a href="#psych"><span class="n"></span><span>Psychology</span></a></li>
       </ol></li>
-    <li><a href="#conclusion"><span class="n">10</span><span>Conclusion and next steps</span></a></li>
+    <li><a href="#conclusion"><span class="n">11</span><span>Conclusion and next steps</span></a></li>
     <li><a href="#appendices"><span class="n">A</span><span>Appendices</span></a>
       <ol class="sub" data-group="appendices">
         <li><a href="#a-unified"><span class="n">A1</span><span>Ablation: one hierarchy</span></a></li>
@@ -361,6 +363,7 @@ details.cs > summary { cursor: pointer; font-weight: 600; color: var(--accent); 
   <p class="eyebrow">Introduction</p>
   <h1>TRELLIS: Unsupervised Learning of Concepts and Chunks from Raw Experience</h1>
   <p class="lede">TRELLIS learns from a stream of tokens, one experience at a time, with no supervision and no offline phase. It holds what it learns in two Cobweb hierarchies, and it parses and generates by inside-outside over them.</p>
+  <div class="note"><div class="note-head">4 December</div><p>New: <a href="#cycle">How TRELLIS works</a> follows one held-out sentence through the cycle of abstraction and composition with values read from memory; <a href="#frames">One turn of the cycle</a> reports frame classes (a controlled gain in semantic consistency on grammar 1) and the second turn on grammar 2; and <a href="#psych">Psychology</a> adds five grammar-learning studies, with the two clear failures located on the cycle.</p></div>
   <div class="note"><div class="note-head">1 December</div><p>Work since the paper is on the controlled-grammar page (<a href="#controlled-dec1">Since the paper</a>): an own-tree storage control, trigram and LSTM generation baselines, and parse consistency on both grammars. The LSTM beats TRELLIS's tree generator on every generation count. TRELLIS's word generator writes the most meaningful sentences, but it does not use the chunks. A data-size sweep tested whether composition helps with little data, with its pass criterion fixed before the runs, and the test failed for the existing tree generator. A new slot generator then passed a second registered test on six fresh seeds. It fills one side of a stored chunk from the chunk's content concept. An independent review found that the pass does not hold up. With distinct counts and a better-tuned LSTM, the slot generator ties or loses. A random swap within the word's gold syntactic category matches its meaningful share. A simple swap by neighbouring words, with no TRELLIS in it, comes close. The value of interweaving composition and generation remains unshown. The paper, deck and the rest of this site still describe the 28 November state.</p></div>
   <div class="note"><div class="note-head">25 November</div><p>Synced to the paper, 25 November: <em>TRELLIS: Unsupervised Learning of Concepts and Chunks from Raw Experience</em>. The paper now presents version 2 as a short list of addenda to the first paper's theory (<a href="#addenda">Addenda to the theory</a>) and adds five replications of psychological experiments (<a href="#psych">Psychology</a>). The conclusion page follows its new conclusion. The language and chess results are unchanged since 21 November.</p></div>
   <div class="note"><div class="note-head">21 November</div><p>Synced to the paper, 21 November: <em>Learning Concepts and Chunks from Raw Experience: Chunks Compress Chess Positions, and Concepts Carry Children's Stories</em>. The headline claims on the introduction, TinyStories, chess and conclusion pages follow the paper. Older rounds stay below as history, and where an earlier claim is superseded the page says so.</p></div>
@@ -442,6 +445,95 @@ details.cs > summary { cursor: pointer; font-weight: 600; color: var(--accent); 
   <p class="small">The references read only the stream. TRELLIS's story errors come from word pairs it never saw side by side, and its memory ranks such pairs no better than word frequency (A19, Table 5).</p>
   <p class="small">The artifact's layout: how the system works (<a href="#hierarchies">Hierarchies</a>, <a href="#representations">Representations</a>, <a href="#parse">Parsing</a>, <a href="#io-generation">Generation</a>, <a href="#learning">Learning</a>), how it is tested (<a href="#d-domains">Experimental design</a>), what happened (<a href="#results">Results</a>), what is left (<a href="#conclusion">Conclusion and next steps</a>), and older methods and ablations (<a href="#appendices">Appendices</a>).</p>
 </section>
+
+<section class="page" data-page="cycle" hidden>
+  <p class="eyebrow">Theory</p>
+  <h1>How TRELLIS works: abstraction and composition, interleaved</h1>
+  <p class="lede">Entities are abstracted, familiar patterns of abstractions are composed into chunks, each new chunk is abstracted in turn, and the abstracted chunk is composed with the entities it occurs with often. TRELLIS runs this cycle on every experience with two Cobweb hierarchies and one parse. This page follows one held-out sentence through it, with values read from a learner's memory.</p>
+  <h2>The cycle</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Step</th><th>What TRELLIS does</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><th>1. Abstract entities</th><td>Every word and every candidate chunk is described by where it stands: the words up to five positions on each side, and, for a chunk, its own content concept. Cobweb sorts that description into the <b>context hierarchy</b>; the nodes on its path are its concepts. Words that stand in similar places share nodes.</td><td>Context concepts are pure by part of speech and split by meaning (<a href="#frames">frame classes</a>).</td></tr>
+      <tr><th>2. Compose familiar patterns</th><td>A chunk is described by what it is made of: its left and right parts, each named by its <em>context concepts</em>, not by its raw word. Cobweb sorts that into the <b>content hierarchy</b>. Composition therefore runs over abstractions.</td><td>Familiarity signatures across the psychology studies (<a href="#psych">Psychology</a>); a word-pair baseline also produces many of them.</td></tr>
+      <tr><th>3. Abstract the composite</th><td>Every stored chunk also enters the context hierarchy, described by where it stands, so chunks that fill the same frames share concepts, and the words inside them are classed by the frames they fill.</td><td>Frame classes raise the semantic consistency of new sentences on grammar 1; scrambled classes do not (<a href="#frames">One turn of the cycle</a>).</td></tr>
+      <tr><th>4. Compose the abstracted composite</th><td>A chunk can be a part of a larger chunk, named by its own context concept, so phrases enter clauses through the same parse.</td><td>On grammar 2 this second turn copies or over-generalizes (<a href="#frames">One turn of the cycle</a>).</td></tr>
+    </tbody>
+  </table></div>
+  <h2>What happens on each experience</h2>
+  <div class="col">
+    <p><b>Parse.</b> Every span of the sentence, over every binary split, is a candidate chunk. Inside and outside passes over both hierarchies give each span a posterior: the share of analyses that contain it.</p>
+    <p><b>Learn.</b> Every candidate span is sorted into both hierarchies with a count equal to its posterior. Nothing is committed during learning and no tree is given; sentence n is parsed with the memory built from sentences 1 to n−1.</p>
+    <p><b>Read out.</b> What a result shows depends on which readout is used and at which level of abstraction:</p>
+    <ul>
+      <li><b>Familiarity (span_w)</b> is the stored weight of the chunks that span a string. It never consults a concept, so removing the concepts leaves it unchanged.</li>
+      <li><b>Parse probability (logZ)</b> is the inside score of the whole string, and it does run through the concepts.</li>
+      <li><b>Generation</b> writes one word at a time, drawing from the counts stored at the position's context concept, weighted by the chunks that could surround the position.</li>
+      <li><b>The slot generator</b> fills each part of a stored chunk from the concept that names it, at a chosen level of the hierarchy; fine levels copy and coarse levels over-generalize.</li>
+    </ul>
+  </div>
+  <h2 id="walkthrough">One sentence through the cycle</h2>
+    <div class="col">
+    <p>The learner below read 1,000 sentences of grammar 1 (seed 13), one at a time, with the configuration used throughout this site. Its memory holds 23,880 records: the context hierarchy's root counts 9,364.5 and the content hierarchy's root 4,181.5 (counts are fractional because chunks are stored at their posterior weight). It then reads a held-out sentence it has never seen, <b>the teacher eats a red pear</b>, with learning switched off, so nothing below changes memory. Every value is read from the learner (experiments/v3/diag/walkthrough_dump.py; results/walkthrough/g1_s13_n1000.txt).</p>
+  </div>
+  <h3>Step 1: each word is sorted to concepts of where it stands</h3>
+  <div class="col">
+    <p>A word's context description is the words up to five positions on each side; for <em>teacher</em> it is <code>l1 = the</code>, <code>r1 = eats</code>, <code>r2 = a</code>, <code>r3 = red</code>, <code>r4 = pear</code>, then sentence ends. Cobweb sorts that description from the root down. The table shows one concept on each word's path, with the words stored most under it.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Word</th><th>A concept on its path (share of memory)</th><th>Words stored most under that concept</th></tr></thead>
+    <tbody>
+      <tr><th>the</th><td class="num">4.3%</td><td>the, a, some</td></tr>
+      <tr><th>teacher</th><td class="num">1.8%</td><td>boy, boys, girl, man, teacher, girls, doctor, woman</td></tr>
+      <tr><th>eats</th><td class="num">0.6%</td><td>bakes, help, eat, carries, cleans, eats, cooks, feeds</td></tr>
+      <tr><th>a</th><td class="num">0.6%</td><td>the, some, a</td></tr>
+      <tr><th>red</th><td class="num">0.1%</td><td>big, small, red, hungry, sleepy, broken</td></tr>
+      <tr><th>pear</th><td class="num">0.4%</td><td>carrot, egg, ball, pear, cake, garden, girl, chair</td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <p>The concepts are close to parts of speech but not pure. Higher on its path, <em>eats</em> shares a concept with nouns (goes, boy, go, walks), and <em>red</em> sits under concepts dominated by determiners for most of its path before it reaches the adjectives. <em>Pear</em>'s concept mixes food with objects and people. A part's name in a chunk is a set of concepts taken at fixed information levels along this path, not the leaf.</p>
+  </div>
+  <h3>Step 2: familiar patterns of concepts are composed into chunks</h3>
+  <div class="col">
+    <p>The parse scores every span over every split. The chosen analysis is <b>[[the teacher] [eats [a [red pear]]]]</b>. Each chunk's posterior is the share of analyses that contain it: <em>the teacher</em> .997, <em>red pear</em> .852, <em>a red pear</em> .833, <em>eats a red pear</em> .598, and the whole split as [the teacher | eats a red pear] .601. The strongest rival is [the teacher | eats] at .377.</p>
+    <p>Each chunk is then described by its parts' concepts, not their words. <em>The teacher</em> is "a concept of <em>the</em>" + "a concept of <em>teacher</em>", and in the content hierarchy it sorts beside chunks built the same way.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Chunk (posterior)</th><th>Stored chunks made the same way (content hierarchy)</th></tr></thead>
+    <tbody>
+      <tr><th>the teacher (.997)</th><td>the boy, the man, the girl, the woman, the doctors, the farmers, the doctor, the teacher</td></tr>
+      <tr><th>red pear (.852)</th><td>sleepy girl, big dog, small woman, red cake, big fox, red egg, broken chair, big cup</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Step 3: each chunk is sorted to concepts of where it stands</h3>
+  <div class="col">
+    <p>Every chunk also gets a context description, the words around it plus its own content concept, and enters the context hierarchy. Chunks then share concepts with whatever fills the same place, words included.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Chunk</th><th>Stored members of its context concept (where it stands)</th></tr></thead>
+    <tbody>
+      <tr><th>red pear</th><td>the words book, ball, school, pig, cow; the chunks big dog, big fox</td></tr>
+      <tr><th>a red pear</th><td>some cats, the egg, a ball, a cow, some pears, a pig</td></tr>
+      <tr><th>eats a red pear</th><td>helps the mans, visits the quiet market, goes to a school, cleans the tall market, eats the egg, bakes the small cookie</td></tr>
+      <tr><th>the teacher eats a red pear</th><td>some cows chase a big fox; the red apple spoils, some small horses run, a quiet teacher laughs</td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <p><em>Red pear</em> stands where single nouns stand, <em>a red pear</em> where object phrases stand, and <em>eats a red pear</em> where verb phrases stand, intransitive ones included. These concepts are phrase classes learned from position alone.</p>
+  </div>
+  <h3>Step 4: abstracted chunks are composed into larger chunks</h3>
+  <div class="col">
+    <p><em>A red pear</em> names its right part by the context concept of the chunk <em>red pear</em>, so it is "determiner concept + noun-place concept". It sorts to the same content concept as <em>a big fox</em> (beside <em>a big dog</em> and <em>a red cake</em>). One level up, <em>eats a red pear</em> sorts beside <em>feeds a big fox</em> and <em>feeds some hungry cats</em>, and the whole sentence beside <em>the woman cooks a red cake</em> and <em>the girl feeds a big dog</em>. The sentence is new, but every level of it has a familiar shape.</p>
+  </div>
+  <h3>Learning and readouts</h3>
+  <div class="col">
+    <p>Had learning been on, each word would enter the context hierarchy with weight 1, and each of the 22 candidate splits with posterior at least .001 would enter both hierarchies with its posterior as its count (the weights sum to 5, one per binary node of a six-word analysis).</p>
+    <p>The two readouts compare the sentence with its scrambled twin, <em>red eats teacher the pear a</em>. <b>Familiarity</b> (span_w): 1.433 against .200, because 6 of the sentence's 15 sub-spans are stored chunks (<em>the teacher</em> at 18.3) and only one of the twin's is (<em>the pear</em>). <b>Parse score</b> (logZ per token, in nats, comparable only at equal length): 3.53 against 2.82.</p>
+  </div>
+
+</section>
+
 
 <!-- ============================================================ HIERARCHIES -->
 <section class="page" data-page="hierarchies" hidden>
@@ -2490,6 +2582,73 @@ every day (8) | nearest c106188 7 members: each other; help him; and scared; box
   </div>
 </section>
 
+<section class="page" data-page="frames" hidden>
+  <p class="eyebrow">Results</p>
+  <h1>One turn of the cycle: frame classes and semantic consistency</h1>
+  <p class="lede">When words are classed by the sentence frames they fill, so that an abstracted composite feeds back into how its parts are abstracted, TRELLIS's new sentences on the simpler controlled grammar become more semantically consistent. Scrambling the classes, even only within part of speech, removes the gain. On the longer grammar, the second turn of the cycle, composing abstracted phrases into new clause structures, either copies or over-generalizes.</p>
+  <h2>The change</h2>
+  <div class="col">
+    <p>The surface-window learner abstracts each word by the words around it (step 1 of the cycle). Frame classes add step 3 feeding step 1: every word that has filled the same whole-sentence frame joins one class, merged online as sentences arrive, and the class becomes part of the word's context description. Nothing else changes, and the learner never sees tags or trees.</p>
+    <p>The learned classes are pure by part of speech and split by meaning: animate nouns (boy, dog, man, cat), objects, food, intransitive verbs. We call them frame classes rather than semantic categories, because they merge animals with people and food with objects.</p>
+  </div>
+  <h2>The registered test</h2>
+  <div class="col">
+    <p>Grammar 1 (simple clauses) and grammar 2 (with relative clauses and prepositional phrases) have exact judges for syntactic consistency and for semantic consistency (every selectional restriction met, for example "cooks" needs a person). Six held-out seeds, 1,000 training sentences, 1,600 generation attempts per arm. The unit is a distinct new syntactically consistent sentence; the score is the share of those that are also semantically consistent.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Grammar 1, 1,000 sentences</th><th>Semantically consistent share</th><th>Difference from frame classes (95% CI, 6 seeds)</th></tr></thead>
+    <tbody>
+      <tr><th>Frame classes</th><td class="num best">.805</td><td></td></tr>
+      <tr><th>Surface-window learner (no frame classes)</th><td class="num">.722</td><td class="num">+.083 ± .022, positive on all 6 seeds</td></tr>
+      <tr><th>Same classes, membership scrambled</th><td class="num">.736</td><td class="num">+.069 ± .026</td></tr>
+      <tr><th>Same classes, scrambled only within part of speech</th><td class="num">.743</td><td class="num">+.062 ± .021, positive on all 6 seeds</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="fig"><img class="plot" src="frames_sem.png" alt="Two panels. Left: bars of semantically consistent share for the surface-window learner .722, scrambled classes .736, classes scrambled within part of speech .743, and frame classes .805. Right: share against word edits to the nearest training sentence for three learners; frame classes highest at every distance."></div>
+  </figure>
+  <figcaption><b>Frame classes on grammar 1</b> (1,000 sentences, 6 held-out seeds). (a) Semantically consistent share of distinct new syntactically consistent sentences. (b) The same share by edit distance to the nearest training sentence (post hoc).</figcaption>
+  <div class="col">
+    <p>Syntactic consistency does not fall (+.007 ± .010), nor does the number of distinct new sentences. On grammar 1 every semantic error is a verb–object selection error, and the gain is fewer of them (.268 to .190 per distinct new sentence). Part-of-speech separation by itself adds only +.021 ± .009 over the surface-window learner, so frame-specific membership carries the gain.</p>
+    <p>There is no effect with 125 training sentences, or on grammar 2 (+.006 ± .013). Whole-sentence frames rarely recur in grammar 2's longer sentences, so 80% of its verbs never get a class. The registered test required both grammars and therefore failed; grammar 1 is the one controlled positive for a turn of the cycle.</p>
+  </div>
+  <h2>Semantic consistency and novelty</h2>
+  <div class="col">
+    <p>Within any one learner, the further a new sentence is from its nearest training sentence, the less often it is semantically consistent. Comparing sentences two or more word edits away with one-edit sentences of the same length, the share falls by .213 ± .016 on grammar 1 and .145 ± .026 on grammar 2, on every seed. Across learners there is no trade-off: frame classes give a higher share and as many distant sentences (24.6% of its new syntactically consistent sentences are two or more edits away, against 22.7% for the surface-window learner), and beat the within-part-of-speech control at every distance. This comparison was not registered, and there is no chance baseline for the within-learner slope.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Grammar 1: share semantically consistent, by edit distance to the nearest training sentence</th><th>1 edit</th><th>2 edits</th><th>3 or more</th></tr></thead>
+    <tbody>
+      <tr><th>Frame classes</th><td class="num best">.842</td><td class="num best">.695</td><td class="num best">.627</td></tr>
+      <tr><th>Scrambled within part of speech</th><td class="num">.774</td><td class="num">.654</td><td class="num">.557</td></tr>
+      <tr><th>Surface-window learner</th><td class="num">.746</td><td class="num">.645</td><td class="num">.589</td></tr>
+    </tbody>
+  </table></div>
+  <h2>The second turn: new clause structures on grammar 2</h2>
+  <div class="col">
+    <p>Step 4 asks for more: phrases that were abstracted must be composed into clause structures never seen in training. To test whether any level of abstraction allows this, a slot generator fills each part of a stored chunk with a word or phrase drawn from the concept that names that part, read at a chosen level of the context tree. As a diagnostic upper bound, memory stores the grammar's own phrase analyses (gold is used only to build this diagnostic memory and to score). The count is new-structure sentences (part-of-speech pattern absent from training) that are syntactically consistent, per seed, on three development seeds.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>How each slot is named</th><th>New-structure, syntactically consistent, per seed</th><th>Syntactically consistent share</th></tr></thead>
+    <tbody>
+      <tr><th>Fine (first node with 8 distinct fillers)</th><td class="num">0.3</td><td class="num">.735</td></tr>
+      <tr><th>Middle (32 fillers)</th><td class="num">6.3</td><td class="num">.608</td></tr>
+      <tr><th>Coarse (128 fillers)</th><td class="num">74.3</td><td class="num">.456</td></tr>
+      <tr><th>Basic level (Corter &amp; Gluck), content slots</th><td class="num">50.3</td><td class="num">.429</td></tr>
+      <tr><th>Basic level, with learned phrase roles in the context description</th><td class="num">36.3</td><td class="num">.506</td></tr>
+      <tr><th>Coarse, with an oracle syntactic filter (what the slots could give)</th><td class="num">112</td><td class="num">.739</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="fig"><img class="plot" src="g2_turn.png" alt="Scatter of new-structure syntactically consistent sentences per seed against syntactically consistent share for six slot-naming choices: fine, middle, coarse, basic level, basic level with roles, and coarse with an oracle filter."></div>
+  </figure>
+  <figcaption><b>The second turn on grammar 2</b> (1,000 sentences, 3 development seeds; log scale). Moving right buys new structures only by admitting wrong fillers; the oracle point shows what the slots hold.</figcaption>
+  <div class="col">
+    <p>New clause structures come only from slots broad enough to admit wrong fillers. Fine slots copy training structures; coarse slots and the basic level over-generalize, and the oracle row shows that the right fillers are present but not separated from the wrong ones. Learned phrase roles hold only 88 of 150 words in their names, with part-of-speech purity .65. On this grammar the second turn of the cycle does not yet work, and syntax is left for later work.</p>
+  </div>
+</section>
+
+
 <!-- ============================================================ RESULTS: PSYCHOLOGY (paper section 8) -->
 <section class="page" data-page="psych" hidden>
   <p class="eyebrow">Results</p>
@@ -2544,6 +2703,32 @@ every day (8) | nearest c106188 7 members: each other; help him; and scared; box
     <p>TRELLIS reproduces the interaction (23.6 against 24.7; r = .64 with the human cells) but shows almost no grammaticality effect (1.4 against 22.0). Removing the concepts changes nothing, and transitional probabilities fit better (r = .80). With more training its grammaticality effect shrinks where people's grows (−8.8 against 9.2). Two other scores, chunks counted at their positions and the fit of each chunk's concept to its context, find no grammaticality beyond chunk strength. Chunk strength counted only at the string edges gives 21.5 on its own, close to the human 22.0, so TRELLIS's familiarity behaves like chunk strength.</p>
   </div>
   <p class="small">Paper section 8 (25 November). Per-study protocols and every simulation round are in the repository (docs/PLAN_PSYCH.md and the protocol documents).</p>
+  <h2 id="psych2">Five grammar-learning studies (CogSci 2027 set)</h2>
+  <div class="col">
+    <p>The second set asks whether the same configuration learns the structure of artificial languages the way people do. Each study is simulated with as many participants as the original reports, with its materials, counterbalancing and exposure, and nothing is tuned between studies. Each signature effect has a criterion written before the run. Two comparisons run beside the full model: <b>concepts off</b>, which removes the context and content concepts from the readout, and a <b>word transitional-probability baseline</b> (TP), which counts word pairs over the same exposure.</p>
+    <p>The readout is <b>span_w</b>, the stored weight of the chunks that span a test string (the familiarity addendum). Four of these studies were first registered with the parse probability (logZ). We re-registered them on span_w after seeing the logZ results, to match the first set; both are reported.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Study</th><th>Human effect</th><th>TRELLIS</th><th>Concepts off</th><th>Word TP</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><th>Gómez &amp; Gerken 1999, Exps 1–3</th><td>12-month-olds listen longer to grammatical strings: 10, 12 and 13 of 16 infants</td><td>16 of 16 in each experiment</td><td>16 of 16 in each</td><td>16 of 16 in each</td><td>Direction replicated; word pairs alone suffice</td></tr>
+      <tr><th>Saffran 2001, Exps 1–2</th><td>Adults beat controls on class-level rule tests and phrase fragments (16.1, 17.0, 14.4 of 24; chance 12)</td><td>1 of 4 adult criteria (15.0, 12.8, 16.0); the child criterion passes</td><td>2 of 4</td><td>2 of 4</td><td>Mostly fails: class-level rules and the phrase-fragment advantage are missing</td></tr>
+      <tr><th>Thompson &amp; Newport 2007, Exps 1–4</th><td>Phrase tests favour languages with TP dips between phrases; varying class size gives no phrase advantage (−0.5 and −3.0, read from figures)</td><td>11 of 15 criteria; class-size effect 0.0 on both days</td><td>10 of 15; class-size effect −1.3</td><td>8 of 15; predicts a +61 class-size effect</td><td>Replicates most; the class-size null holds where word TP fails</td></tr>
+      <tr><th>Reeder, Newport &amp; Aslin 2013, Exps 1–4</th><td>Novel strings rated like familiar ones when contexts fully overlap; a gap opens with systematic gaps and grows with exposure. R = .07, .09, .33, .28</td><td>R = .34, .53, .81, .80; passes Exp 3 only (logZ: R near 0 everywhere)</td><td>R = .39, .56, .81, .81; passes none</td><td>R = 0, 0, .71, .71; passes Exps 1–3</td><td>Fails: the gap is too large with full overlap and does not track exposure</td></tr>
+      <tr><th>Gómez 2002, Exps 1–2 and follow-up</th><td>Nonadjacent a_X_d dependencies are learned only when the middle element is highly variable: D = 20, 33, 30, then 80 at set size 24</td><td>D = 100 at every set size (span_w); logZ at chance at every set size, including 24</td><td>D = 100 at every set size</td><td>D = 0 by design (identical word pairs)</td><td>Fails: no set-size effect; behaves like exact-string memory</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Human values are group means from the papers; Saffran 2001 child means, Thompson &amp; Newport bars and the Frank et al. means on the first table are read from figures. Protocols: docs/GG99_PROTOCOL.md, S01_PROTOCOL.md, TN07_PROTOCOL.md, RNA13_PROTOCOL.md, G02_PROTOCOL.md; numbers checked in confs/trellis-v2/cogsci27/TABLE1_VERIFIED.md.</p>
+  <figure>
+    <div class="fig"><img class="plot" src="psych2_fig2.png" alt="Four panels of human (blue circles) and TRELLIS (orange squares) effects: Thompson and Newport phrase effects, Gomez and Gerken looking-time effects, the Reeder gap ratio R by experiment, and Gomez 2002 discrimination by set size."></div>
+  </figure>
+  <figcaption><b>Model against human effects</b>, span_w readout. (a) Thompson &amp; Newport 2007 and (b) Gómez &amp; Gerken 1999 are each divided by their own largest effect; (c) Reeder et al. 2013 gap ratio R and (d) Gómez 2002 discrimination are raw.</figcaption>
+  <h3>Where the cycle locates the two failures</h3>
+  <div class="col">
+    <p>Both clear failures concern <em>when the output of the cycle drives a judgment</em>, not whether TRELLIS forms the abstraction.</p>
+    <p><b>Gómez 2002.</b> TRELLIS sorts each middle word by where it stands, between pel, vot or dak and rud, jic or tood, so the variable middle element is abstracted at every set size (step 1). The five-word context window also holds the first word's partner two positions to its right, so the a_d dependency is present in raw form. What TRELLIS lacks is a reason to move its judgment onto the abstracted frame as variability rises: span_w compares stored whole strings, which discriminate perfectly at every set size with or without concepts, and the parse probability, which does run through the concepts, sits at chance even at set size 24.</p>
+    <p><b>Reeder et al. 2013.</b> People weigh a systematic gap by how much exposure supports it. TRELLIS's familiarity treats an unseen combination as unfamiliar from the start, so its novel–familiar gap is too large when contexts fully overlap and does not grow with exposure.</p>
+  </div>
 </section>
 
 <section class="page" data-page="conclusion" hidden>
@@ -5697,17 +5882,17 @@ renderAll();
 
 <script>
 (function () {
-const ORDER = ["intro", "hierarchies", "representations", "parse", "io-generation", "learning", "addenda", "d-domains", "d-evals", "d-competitors",
-  "results", "curves", "r-stories", "controlled", "s-chess", "psych", "conclusion", "appendices", "a-unified", "s-sem", "generate", "types", "rules",
+const ORDER = ["intro", "cycle", "hierarchies", "representations", "parse", "io-generation", "learning", "addenda", "d-domains", "d-evals", "d-competitors",
+  "results", "curves", "r-stories", "controlled", "frames", "s-chess", "psych", "conclusion", "appendices", "a-unified", "s-sem", "generate", "types", "rules",
   "s-prompt", "s-consist", "s-probe", "sustain", "status", "a-fixes", "representation", "failures", "f-known", "iterations", "a-window", "a-copying", "a-rationale", "a-refs", "a-other", "s-babi", "s-chars"];
-const TITLES = { intro: "Introduction", hierarchies: "Hierarchies", representations: "Representations", parse: "Parsing", "io-generation": "Generation", learning: "Learning", addenda: "Addenda to the theory",
+const TITLES = { intro: "Introduction", cycle: "How TRELLIS works", frames: "Results: one turn of the cycle", hierarchies: "Hierarchies", representations: "Representations", parse: "Parsing", "io-generation": "Generation", learning: "Learning", addenda: "Addenda to the theory",
   "d-domains": "Design: domains", "d-evals": "Design: evaluations", "d-competitors": "Design: competitors", results: "Results", curves: "Results: toy grammars",
   "r-stories": "Results: TinyStories", controlled: "Results: controlled grammar", "s-babi": "A20a bAbI", "s-chars": "A20b Chinese characters", "a-other": "A20 Other domains (bAbI, Chinese characters)", "s-chess": "Results: chess", psych: "Results: psychology", conclusion: "Conclusion and next steps",
   appendices: "Appendices", "a-unified": "A1 Ablation: one hierarchy", "s-sem": "A2 Story rounds", generate: "A3 Expansion generation", types: "A4 Type names", rules: "A5 Concept-choice rules",
   "s-prompt": "A6 Prompted generation", "s-consist": "A7 Parse consistency", "s-probe": "A8 Chunk representations", sustain: "A9 Sustaining memory", status: "A10 Memory scoreboard",
   "a-fixes": "A11 Representation fixes", representation: "A12 Earlier representation", failures: "A13 Failure checks", "f-known": "A14 Known failures", iterations: "A15 Kept and set aside", "a-window": "A16 Ablation: window size", "a-rationale": "A18 Why the architecture is this way", "a-refs": "A19 Against simple references", "a-copying": "A17 Ablation: toy-grammar copying" };
 const ALIAS = { overview: "intro", instances: "representations", principles: "intro", next: "conclusion", "s-prompts": "s-prompt" };
-const GROUPS = { design: ["d-domains", "d-evals", "d-competitors"], results: ["results", "curves", "r-stories", "controlled", "s-chess", "psych"],
+const GROUPS = { design: ["d-domains", "d-evals", "d-competitors"], results: ["results", "curves", "r-stories", "controlled", "frames", "s-chess", "psych"],
   appendices: ["appendices", "a-unified", "s-sem", "generate", "types", "rules", "s-prompt", "s-consist", "s-probe", "sustain", "status", "a-fixes", "representation", "failures", "f-known", "iterations", "a-window", "a-copying", "a-rationale", "a-refs", "a-other", "s-babi", "s-chars"] };
 const PICKER = ["parse", "generate", "types"];
 const LIVE = ["parse", "generate", "types", "rules", "curves", "failures", "s-chars"];

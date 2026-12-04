@@ -1,0 +1,58 @@
+  <div class="col">
+    <p>The learner below read 1,000 sentences of grammar 1 (seed 13), one at a time, with the configuration used throughout this site. Its memory holds 23,880 records: the context hierarchy's root counts 9,364.5 and the content hierarchy's root 4,181.5 (counts are fractional because chunks are stored at their posterior weight). It then reads a held-out sentence it has never seen, <b>the teacher eats a red pear</b>, with learning switched off, so nothing below changes memory. Every value is read from the learner (experiments/v3/diag/walkthrough_dump.py; results/walkthrough/g1_s13_n1000.txt).</p>
+  </div>
+  <h3>Step 1: each word is sorted to concepts of where it stands</h3>
+  <div class="col">
+    <p>A word's context description is the words up to five positions on each side; for <em>teacher</em> it is <code>l1 = the</code>, <code>r1 = eats</code>, <code>r2 = a</code>, <code>r3 = red</code>, <code>r4 = pear</code>, then sentence ends. Cobweb sorts that description from the root down. The table shows one concept on each word's path, with the words stored most under it.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Word</th><th>A concept on its path (share of memory)</th><th>Words stored most under that concept</th></tr></thead>
+    <tbody>
+      <tr><th>the</th><td class="num">4.3%</td><td>the, a, some</td></tr>
+      <tr><th>teacher</th><td class="num">1.8%</td><td>boy, boys, girl, man, teacher, girls, doctor, woman</td></tr>
+      <tr><th>eats</th><td class="num">0.6%</td><td>bakes, help, eat, carries, cleans, eats, cooks, feeds</td></tr>
+      <tr><th>a</th><td class="num">0.6%</td><td>the, some, a</td></tr>
+      <tr><th>red</th><td class="num">0.1%</td><td>big, small, red, hungry, sleepy, broken</td></tr>
+      <tr><th>pear</th><td class="num">0.4%</td><td>carrot, egg, ball, pear, cake, garden, girl, chair</td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <p>The concepts are close to parts of speech but not pure. Higher on its path, <em>eats</em> shares a concept with nouns (goes, boy, go, walks), and <em>red</em> sits under concepts dominated by determiners for most of its path before it reaches the adjectives. <em>Pear</em>'s concept mixes food with objects and people. A part's name in a chunk is a set of concepts taken at fixed information levels along this path, not the leaf.</p>
+  </div>
+  <h3>Step 2: familiar patterns of concepts are composed into chunks</h3>
+  <div class="col">
+    <p>The parse scores every span over every split. The chosen analysis is <b>[[the teacher] [eats [a [red pear]]]]</b>. Each chunk's posterior is the share of analyses that contain it: <em>the teacher</em> .997, <em>red pear</em> .852, <em>a red pear</em> .833, <em>eats a red pear</em> .598, and the whole split as [the teacher | eats a red pear] .601. The strongest rival is [the teacher | eats] at .377.</p>
+    <p>Each chunk is then described by its parts' concepts, not their words. <em>The teacher</em> is "a concept of <em>the</em>" + "a concept of <em>teacher</em>", and in the content hierarchy it sorts beside chunks built the same way.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Chunk (posterior)</th><th>Stored chunks made the same way (content hierarchy)</th></tr></thead>
+    <tbody>
+      <tr><th>the teacher (.997)</th><td>the boy, the man, the girl, the woman, the doctors, the farmers, the doctor, the teacher</td></tr>
+      <tr><th>red pear (.852)</th><td>sleepy girl, big dog, small woman, red cake, big fox, red egg, broken chair, big cup</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Step 3: each chunk is sorted to concepts of where it stands</h3>
+  <div class="col">
+    <p>Every chunk also gets a context description, the words around it plus its own content concept, and enters the context hierarchy. Chunks then share concepts with whatever fills the same place, words included.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Chunk</th><th>Stored members of its context concept (where it stands)</th></tr></thead>
+    <tbody>
+      <tr><th>red pear</th><td>the words book, ball, school, pig, cow; the chunks big dog, big fox</td></tr>
+      <tr><th>a red pear</th><td>some cats, the egg, a ball, a cow, some pears, a pig</td></tr>
+      <tr><th>eats a red pear</th><td>helps the mans, visits the quiet market, goes to a school, cleans the tall market, eats the egg, bakes the small cookie</td></tr>
+      <tr><th>the teacher eats a red pear</th><td>some cows chase a big fox; the red apple spoils, some small horses run, a quiet teacher laughs</td></tr>
+    </tbody>
+  </table></div>
+  <div class="col">
+    <p><em>Red pear</em> stands where single nouns stand, <em>a red pear</em> where object phrases stand, and <em>eats a red pear</em> where verb phrases stand, intransitive ones included. These concepts are phrase classes learned from position alone.</p>
+  </div>
+  <h3>Step 4: abstracted chunks are composed into larger chunks</h3>
+  <div class="col">
+    <p><em>A red pear</em> names its right part by the context concept of the chunk <em>red pear</em>, so it is "determiner concept + noun-place concept". It sorts to the same content concept as <em>a big fox</em> (beside <em>a big dog</em> and <em>a red cake</em>). One level up, <em>eats a red pear</em> sorts beside <em>feeds a big fox</em> and <em>feeds some hungry cats</em>, and the whole sentence beside <em>the woman cooks a red cake</em> and <em>the girl feeds a big dog</em>. The sentence is new, but every level of it has a familiar shape.</p>
+  </div>
+  <h3>Learning and readouts</h3>
+  <div class="col">
+    <p>Had learning been on, each word would enter the context hierarchy with weight 1, and each of the 22 candidate splits with posterior at least .001 would enter both hierarchies with its posterior as its count (the weights sum to 5, one per binary node of a six-word analysis).</p>
+    <p>The two readouts compare the sentence with its scrambled twin, <em>red eats teacher the pear a</em>. <b>Familiarity</b> (span_w): 1.433 against .200, because 6 of the sentence's 15 sub-spans are stored chunks (<em>the teacher</em> at 18.3) and only one of the twin's is (<em>the pear</em>). <b>Parse score</b> (logZ per token, in nats, comparable only at equal length): 3.53 against 2.82.</p>
+  </div>

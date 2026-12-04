@@ -1,0 +1,26 @@
+  <h2 id="psych2">Five grammar-learning studies (CogSci 2027 set)</h2>
+  <div class="col">
+    <p>The second set asks whether the same configuration learns the structure of artificial languages the way people do. Each study is simulated with as many participants as the original reports, with its materials, counterbalancing and exposure, and nothing is tuned between studies. Each signature effect has a criterion written before the run. Two comparisons run beside the full model: <b>concepts off</b>, which removes the context and content concepts from the readout, and a <b>word transitional-probability baseline</b> (TP), which counts word pairs over the same exposure.</p>
+    <p>The readout is <b>span_w</b>, the stored weight of the chunks that span a test string (the familiarity addendum). Four of these studies were first registered with the parse probability (logZ). We re-registered them on span_w after seeing the logZ results, to match the first set; both are reported.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Study</th><th>Human effect</th><th>TRELLIS</th><th>Concepts off</th><th>Word TP</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><th>Gómez &amp; Gerken 1999, Exps 1–3</th><td>12-month-olds listen longer to grammatical strings: 10, 12 and 13 of 16 infants</td><td>16 of 16 in each experiment</td><td>16 of 16 in each</td><td>16 of 16 in each</td><td>Direction replicated; word pairs alone suffice</td></tr>
+      <tr><th>Saffran 2001, Exps 1–2</th><td>Adults beat controls on class-level rule tests and phrase fragments (16.1, 17.0, 14.4 of 24; chance 12)</td><td>1 of 4 adult criteria (15.0, 12.8, 16.0); the child criterion passes</td><td>2 of 4</td><td>2 of 4</td><td>Mostly fails: class-level rules and the phrase-fragment advantage are missing</td></tr>
+      <tr><th>Thompson &amp; Newport 2007, Exps 1–4</th><td>Phrase tests favour languages with TP dips between phrases; varying class size gives no phrase advantage (−0.5 and −3.0, read from figures)</td><td>11 of 15 criteria; class-size effect 0.0 on both days</td><td>10 of 15; class-size effect −1.3</td><td>8 of 15; predicts a +61 class-size effect</td><td>Replicates most; the class-size null holds where word TP fails</td></tr>
+      <tr><th>Reeder, Newport &amp; Aslin 2013, Exps 1–4</th><td>Novel strings rated like familiar ones when contexts fully overlap; a gap opens with systematic gaps and grows with exposure. R = .07, .09, .33, .28</td><td>R = .34, .53, .81, .80; passes Exp 3 only (logZ: R near 0 everywhere)</td><td>R = .39, .56, .81, .81; passes none</td><td>R = 0, 0, .71, .71; passes Exps 1–3</td><td>Fails: the gap is too large with full overlap and does not track exposure</td></tr>
+      <tr><th>Gómez 2002, Exps 1–2 and follow-up</th><td>Nonadjacent a_X_d dependencies are learned only when the middle element is highly variable: D = 20, 33, 30, then 80 at set size 24</td><td>D = 100 at every set size (span_w); logZ at chance at every set size, including 24</td><td>D = 100 at every set size</td><td>D = 0 by design (identical word pairs)</td><td>Fails: no set-size effect; behaves like exact-string memory</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Human values are group means from the papers; Saffran 2001 child means, Thompson &amp; Newport bars and the Frank et al. means on the first table are read from figures. Protocols: docs/GG99_PROTOCOL.md, S01_PROTOCOL.md, TN07_PROTOCOL.md, RNA13_PROTOCOL.md, G02_PROTOCOL.md; numbers checked in confs/trellis-v2/cogsci27/TABLE1_VERIFIED.md.</p>
+  <figure>
+    <div class="fig"><img class="plot" src="psych2_fig2.png" alt="Four panels of human (blue circles) and TRELLIS (orange squares) effects: Thompson and Newport phrase effects, Gomez and Gerken looking-time effects, the Reeder gap ratio R by experiment, and Gomez 2002 discrimination by set size."></div>
+  </figure>
+  <figcaption><b>Model against human effects</b>, span_w readout. (a) Thompson &amp; Newport 2007 and (b) Gómez &amp; Gerken 1999 are each divided by their own largest effect; (c) Reeder et al. 2013 gap ratio R and (d) Gómez 2002 discrimination are raw.</figcaption>
+  <h3>Where the cycle locates the two failures</h3>
+  <div class="col">
+    <p>Both clear failures concern <em>when the output of the cycle drives a judgment</em>, not whether TRELLIS forms the abstraction.</p>
+    <p><b>Gómez 2002.</b> TRELLIS sorts each middle word by where it stands, between pel, vot or dak and rud, jic or tood, so the variable middle element is abstracted at every set size (step 1). The five-word context window also holds the first word's partner two positions to its right, so the a_d dependency is present in raw form. What TRELLIS lacks is a reason to move its judgment onto the abstracted frame as variability rises: span_w compares stored whole strings, which discriminate perfectly at every set size with or without concepts, and the parse probability, which does run through the concepts, sits at chance even at set size 24.</p>
+    <p><b>Reeder et al. 2013.</b> People weigh a systematic gap by how much exposure supports it. TRELLIS's familiarity treats an unseen combination as unfamiliar from the start, so its novel–familiar gap is too large when contexts fully overlap and does not grow with exposure.</p>
+  </div>

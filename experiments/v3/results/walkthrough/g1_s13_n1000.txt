@@ -1,0 +1,566 @@
+TRELLIS walkthrough dump, grammar 1, seed 13, n_train 1000
+sentence: the teacher eats a red pear   (in train: False; selection: held[1 tried]; non-root chunk of length>=3 in MBR tree: [(2, 3, 6), (3, 4, 6)])
+twin    : red eats teacher the pear a
+gold tags (annotation only, learner never sees them): the/DT teacher/NN eats/VB a/DT red/JJ pear/NN
+learner: {"cfg": {"children": false, "spine": false, "heights": false, "naming": "bands", "tree": "cu", "refresh": "verify", "refresh_budget": 0, "store": "posterior", "restructure": "sample", "type_names": false, "word_cc": false, "repair_path": true, "repair_use": 700, "exact_alone": "content", "story_facet": true, "window": 5}, "seed": 13, "n_train": 1000, "records": 23880, "ctx_root_count": 9364.509, "cnt_root_count": 4181.509, "ctx_nodes": 29946, "cnt_nodes": 26447}
+memory unchanged by the dump: True  {'before': [23880, 9364.509313504866, 4181.509313504875], 'after': [23880, 9364.509313504866, 4181.509313504875]}
+
+=== 1. ABSTRACTION OF WORDS (context tree) ===
+-- word 0 'the'  [gold tag, annotation only: DT]
+  context description: {"l5": "<s>", "l4": "<s>", "l3": "<s>", "l2": "<s>", "l1": "<s>", "r1": "teacher", "r2": "eats", "r3": "a", "r4": "red", "r5": "pear", "cc": "-", "pv": "-"}
+  band names this word gets as a chunk part: ["c147", "c42215", "c9529", "c12608", "c50459"]
+  sort path root->leaf:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 53661 {the, a, some} count 5317.488 (56.78% of root), 2 children
+        top words : the 503.0, a 288.0, some 209.0, boy 119.0, boys 80.0, girl 75.0, man 51.0, girls 47.0
+        top chunks: the boy 40.968, a boy 37.421, some boys 31.068, the girl 29.65, the boys 26.435
+    d2 node 147 {the, a, some} count 3116.239 (33.28% of root), 3 children
+        top words : the 409.0, a 223.0, some 162.0, boy 100.0, boys 67.0, girl 58.0, man 43.0, girls 41.0
+        top chunks: the boy 33.705, a boy 27.494, some boys 23.724, the boys 22.153, the girl 21.143
+    d3 node 42215 {the, a, some} count 1313.832 (14.03% of root), 3 children
+        top words : the 369.0, a 193.0, some 143.0, sleepy 28.0, big 28.0, quiet 27.0, hungry 25.0, old 24.0
+        top chunks: the old 9.61, the sleepy 8.359, the happy 7.599, the small 6.653, the quiet 6.558
+    d4 node 9529 {the, a, some} count 401.539 (4.29% of root), 2 children
+        top words : the 146.0, a 78.0, some 54.0
+        top chunks: the old 4.858, some big 3.919, a dog 3.916, the tall 3.912, the rabbit 3.897
+    d5 node 13469 {the, a, some} count 278.0 (2.97% of root), 3 children
+        top words : the 146.0, a 78.0, some 54.0
+        top chunks: 
+    d6 node 12608 {the, a, some} count 86.0 (0.92% of root), 4 children
+        top words : the 45.0, a 22.0, some 19.0
+        top chunks: 
+    d7 node 72797 {the, a, some} count 44.0 (0.47% of root), 6 children
+        top words : the 24.0, a 13.0, some 7.0
+        top chunks: 
+    d8 node 50459 {the, a} count 7.0 (0.07% of root), 4 children
+        top words : the 6.0, a 1.0
+        top chunks: 
+    d9 node 44135 {the} count 1.0 (0.01% of root), 0 children
+        top words : the 1.0
+        top chunks: 
+-- word 1 'teacher'  [gold tag, annotation only: NN]
+  context description: {"l5": "<s>", "l4": "<s>", "l3": "<s>", "l2": "<s>", "l1": "the", "r1": "eats", "r2": "a", "r3": "red", "r4": "pear", "r5": "</s>", "cc": "-", "pv": "-"}
+  band names this word gets as a chunk part: ["c147", "c6974", "c7186", "c41482", "c46163", "c87923"]
+  sort path root->leaf:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 53661 {the, a, some} count 5317.488 (56.78% of root), 2 children
+        top words : the 503.0, a 288.0, some 209.0, boy 119.0, boys 80.0, girl 75.0, man 51.0, girls 47.0
+        top chunks: the boy 40.968, a boy 37.421, some boys 31.068, the girl 29.65, the boys 26.435
+    d2 node 147 {the, a, some} count 3116.239 (33.28% of root), 3 children
+        top words : the 409.0, a 223.0, some 162.0, boy 100.0, boys 67.0, girl 58.0, man 43.0, girls 41.0
+        top chunks: the boy 33.705, a boy 27.494, some boys 23.724, the boys 22.153, the girl 21.143
+    d3 node 6974 {boy, boys, girl} count 792.651 (8.46% of root), 2 children
+        top words : boy 80.0, boys 51.0, girl 42.0, man 33.0, goes 32.0, girls 31.0, teacher 28.0, woman 25.0
+        top chunks: old dogs 0.494, works in 0.333, boy goes 0.208, cow returns 0.199, stays in 0.148
+    d4 node 7186 {boy, boys, girl} count 312.646 (3.34% of root), 3 children
+        top words : boy 51.0, boys 36.0, girl 30.0, girls 22.0, man 21.0, woman 15.0, farmer 15.0, teacher 15.0
+        top chunks: old dogs 0.494, big bakers 0.112, boys work 0.109, sleepy boy 0.084, kind woman 0.076
+    d5 node 38974 {boy, boys, girl} count 163.646 (1.75% of root), 3 children
+        top words : boy 24.0, boys 17.0, girl 16.0, man 14.0, teacher 12.0, girls 11.0, doctor 8.0, woman 6.0
+        top chunks: old dogs 0.494, big bakers 0.112, boys work 0.109, sleepy boy 0.084, kind woman 0.076
+    d6 node 41482 {boy, boys, farmer} count 48.0 (0.51% of root), 2 children
+        top words : boy 10.0, boys 6.0, farmer 4.0, teacher 4.0, girls 3.0, doctor 3.0, man 3.0, woman 2.0
+        top chunks: 
+    d7 node 46163 {boy, woman, girls} count 11.0 (0.12% of root), 5 children
+        top words : boy 3.0, woman 2.0, girls 1.0, farmers 1.0, man 1.0, womans 1.0, girl 1.0, doctors 1.0
+        top chunks: 
+    d8 node 87923 {boy, woman} count 2.0 (0.02% of root), 2 children
+        top words : boy 1.0, woman 1.0
+        top chunks: 
+    d9 node 72200 {boy} count 1.0 (0.01% of root), 0 children
+        top words : boy 1.0
+        top chunks: 
+-- word 2 'eats'  [gold tag, annotation only: VB]
+  context description: {"l5": "<s>", "l4": "<s>", "l3": "<s>", "l2": "the", "l1": "teacher", "r1": "a", "r2": "red", "r3": "pear", "r4": "</s>", "r5": "</s>", "cc": "-", "pv": "-"}
+  band names this word gets as a chunk part: ["c147", "c6974", "c37228", "c37909", "c17054", "c87925"]
+  sort path root->leaf:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 53661 {the, a, some} count 5317.488 (56.78% of root), 2 children
+        top words : the 503.0, a 288.0, some 209.0, boy 119.0, boys 80.0, girl 75.0, man 51.0, girls 47.0
+        top chunks: the boy 40.968, a boy 37.421, some boys 31.068, the girl 29.65, the boys 26.435
+    d2 node 147 {the, a, some} count 3116.239 (33.28% of root), 3 children
+        top words : the 409.0, a 223.0, some 162.0, boy 100.0, boys 67.0, girl 58.0, man 43.0, girls 41.0
+        top chunks: the boy 33.705, a boy 27.494, some boys 23.724, the boys 22.153, the girl 21.143
+    d3 node 6974 {boy, boys, girl} count 792.651 (8.46% of root), 2 children
+        top words : boy 80.0, boys 51.0, girl 42.0, man 33.0, goes 32.0, girls 31.0, teacher 28.0, woman 25.0
+        top chunks: old dogs 0.494, works in 0.333, boy goes 0.208, cow returns 0.199, stays in 0.148
+    d4 node 37228 {goes, boy, go} count 480.005 (5.13% of root), 4 children
+        top words : goes 32.0, boy 29.0, go 25.0, walks 20.0, stays 17.0, lives 17.0, boys 15.0, returns 15.0
+        top chunks: works in 0.333, boy goes 0.208, cow returns 0.199, stays in 0.148, horse lives 0.105
+    d5 node 37909 {boy, man, boys} count 120.519 (1.29% of root), 3 children
+        top words : boy 9.0, man 7.0, boys 5.0, bakes 5.0, help 5.0, eat 4.0, returns 4.0, lives 3.0
+        top chunks: stays in 0.113, girls stay 0.053, boy fixes 0.052, teacher stays 0.043, goes to 0.038
+    d6 node 69063 {bakes, help, eat} count 52.394 (0.56% of root), 3 children
+        top words : bakes 5.0, help 5.0, eat 4.0, carries 3.0, cleans 3.0, eats 3.0, cooks 3.0, feeds 3.0
+        top chunks: stays in 0.113, boy fixes 0.052, goes to 0.038, boys fix 0.029, lives in 0.028
+    d7 node 17054 {eat, help, feeds} count 12.224 (0.13% of root), 5 children
+        top words : eat 2.0, help 2.0, feeds 2.0, cooks 2.0, chases 1.0, buys 1.0, fixes 1.0, buy 1.0
+        top chunks: stays in 0.108, boy fixes 0.052, lives in 0.025, goes to 0.024, teacher cleans 0.004
+    d8 node 87925 {chases, cooks} count 2.001 (0.02% of root), 2 children
+        top words : chases 1.0, cooks 1.0
+        top chunks: mans clean 0.001
+    d9 node 89339 {cooks} count 1.001 (0.01% of root), 2 children
+        top words : cooks 1.0
+        top chunks: mans clean 0.001
+    d10 node 89340 {mans clean} count 0.001 (0.00% of root), 0 children
+        top words : 
+        top chunks: mans clean 0.001
+-- word 3 'a'  [gold tag, annotation only: DT]
+  context description: {"l5": "<s>", "l4": "<s>", "l3": "the", "l2": "teacher", "l1": "eats", "r1": "red", "r2": "pear", "r3": "</s>", "r4": "</s>", "r5": "</s>", "cc": "-", "pv": "-"}
+  band names this word gets as a chunk part: ["c152", "c262", "c5555", "c6977", "c39832", "c86523"]
+  sort path root->leaf:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 152 {the, a, to} count 4047.021 (43.22% of root), 2 children
+        top words : the 354.0, a 207.0, to 151.0, some 144.0, in 102.0, house 50.0, small 46.0, sleeps 46.0
+        top chunks: the house 17.213, the houses 12.112, some houses 12.043, a garden 11.043, a house 9.755
+    d2 node 262 {the, to, a} count 2067.892 (22.08% of root), 3 children
+        top words : the 155.0, to 110.0, a 93.0, in 75.0, some 63.0, sleeps 46.0, runs 38.0, eats 31.0
+        top chunks: to the gardens 6.209, in the house 6.164, the apple 5.302, some apples 5.105, to the houses 4.64
+    d3 node 5716 {the, to, a} count 1027.578 (10.97% of root), 3 children
+        top words : the 107.0, to 78.0, a 70.0, in 55.0, some 47.0, eat 12.0, run 12.0, sleep 11.0
+        top chunks: in the house 6.164, to some houses 4.155, to a garden 4.014, the egg 3.88, in a garden 3.78
+    d4 node 5555 {to, in, the} count 277.238 (2.96% of root), 4 children
+        top words : to 52.0, in 42.0, the 26.0, some 14.0, a 12.0, eats 9.0, goes 7.0, cooks 7.0
+        top chunks: goes to 2.073, stays in 1.24, go to 1.116, eat the 1.041, lives in 0.802
+    d5 node 6977 {in, the, to} count 138.9 (1.48% of root), 3 children
+        top words : in 22.0, the 22.0, to 20.0, some 12.0, a 9.0, cooks 5.0, eat 5.0, visits 4.0
+        top chunks: goes to 1.602, eat the 1.041, go to 0.819, lives in 0.802, fixes a 0.799
+    d6 node 17601 {the, some, a} count 52.094 (0.56% of root), 5 children
+        top words : the 22.0, some 12.0, a 9.0
+        top chunks: eat the 1.041, fixes a 0.799, bake the 0.66, to the 0.646, buys some 0.642
+    d7 node 39832 {the, some, a} count 11.0 (0.12% of root), 6 children
+        top words : the 7.0, some 3.0, a 1.0
+        top chunks: 
+    d8 node 86523 {some} count 2.0 (0.02% of root), 2 children
+        top words : some 2.0
+        top chunks: 
+    d9 node 54145 {some} count 1.0 (0.01% of root), 0 children
+        top words : some 1.0
+        top chunks: 
+-- word 4 'red'  [gold tag, annotation only: JJ]
+  context description: {"l5": "<s>", "l4": "the", "l3": "teacher", "l2": "eats", "l1": "a", "r1": "pear", "r2": "</s>", "r3": "</s>", "r4": "</s>", "r5": "</s>", "cc": "-", "pv": "-"}
+  band names this word gets as a chunk part: ["c152", "c42393", "c51409", "c51409", "c59441", "c96557"]
+  sort path root->leaf:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 152 {the, a, to} count 4047.021 (43.22% of root), 2 children
+        top words : the 354.0, a 207.0, to 151.0, some 144.0, in 102.0, house 50.0, small 46.0, sleeps 46.0
+        top chunks: the house 17.213, the houses 12.112, some houses 12.043, a garden 11.043, a house 9.755
+    d2 node 42393 {the, a, some} count 1979.129 (21.13% of root), 2 children
+        top words : the 199.0, a 114.0, some 81.0, house 50.0, small 46.0, to 41.0, big 38.0, gardens 30.0
+        top chunks: the house 17.213, the houses 11.284, some houses 10.189, the gardens 9.404, a garden 9.293
+    d3 node 6788 {the, a, some} count 1124.052 (12.00% of root), 3 children
+        top words : the 154.0, a 104.0, some 68.0, to 41.0, in 27.0, big 18.0, small 16.0, apple 14.0
+        top chunks: the house 11.04, some houses 8.368, a garden 8.309, the gardens 7.582, a house 6.855
+    d4 node 7727 {the, a, some} count 588.938 (6.29% of root), 5 children
+        top words : the 81.0, a 52.0, some 40.0, to 21.0, in 13.0, big 9.0, small 9.0, apples 7.0
+        top chunks: a garden 5.844, the house 5.293, a market 4.691, some houses 3.619, some forests 3.553
+    d5 node 51409 {the, a, to} count 140.343 (1.50% of root), 2 children
+        top words : the 38.0, a 21.0, to 21.0, some 20.0, in 13.0, big 5.0, small 4.0, hungry 3.0
+        top chunks: to the 0.321, the small 0.208, a small 0.2, to a 0.178, in the 0.178
+    d6 node 14499 {the, a, some} count 108.132 (1.16% of root), 4 children
+        top words : the 38.0, a 21.0, some 20.0, big 5.0, small 4.0, hungry 3.0, red 3.0, in 2.0
+        top chunks: to the 0.275, the small 0.208, a small 0.2, in the 0.178, a sweet 0.107
+    d7 node 27830 {the, some, a} count 43.281 (0.46% of root), 4 children
+        top words : the 12.0, some 10.0, a 9.0, big 4.0, small 3.0, red 2.0, hungry 1.0, sleepy 1.0
+        top chunks: the small 0.208, in the 0.073
+    d8 node 59441 {big, small, red} count 12.0 (0.13% of root), 5 children
+        top words : big 4.0, small 3.0, red 2.0, hungry 1.0, sleepy 1.0, broken 1.0
+        top chunks: 
+    d9 node 96557 {small, broken} count 2.0 (0.02% of root), 2 children
+        top words : small 1.0, broken 1.0
+        top chunks: 
+    d10 node 76803 {small} count 1.0 (0.01% of root), 0 children
+        top words : small 1.0
+        top chunks: 
+-- word 5 'pear'  [gold tag, annotation only: NN]
+  context description: {"l5": "the", "l4": "teacher", "l3": "eats", "l2": "a", "l1": "red", "r1": "</s>", "r2": "</s>", "r3": "</s>", "r4": "</s>", "r5": "</s>", "cc": "-", "pv": "-"}
+  band names this word gets as a chunk part: ["c152", "c42393", "c1135", "c33256", "c93511"]
+  sort path root->leaf:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 152 {the, a, to} count 4047.021 (43.22% of root), 2 children
+        top words : the 354.0, a 207.0, to 151.0, some 144.0, in 102.0, house 50.0, small 46.0, sleeps 46.0
+        top chunks: the house 17.213, the houses 12.112, some houses 12.043, a garden 11.043, a house 9.755
+    d2 node 42393 {the, a, some} count 1979.129 (21.13% of root), 2 children
+        top words : the 199.0, a 114.0, some 81.0, house 50.0, small 46.0, to 41.0, big 38.0, gardens 30.0
+        top chunks: the house 17.213, the houses 11.284, some houses 10.189, the gardens 9.404, a garden 9.293
+    d3 node 3080 {house, the, small} count 855.077 (9.13% of root), 4 children
+        top words : house 49.0, the 45.0, small 30.0, gardens 28.0, market 27.0, houses 27.0, garden 24.0, school 23.0
+        top chunks: the house 6.174, old house 5.396, the houses 4.592, small house 4.118, the school 3.486
+    d4 node 1135 {house, gardens, market} count 222.0 (2.37% of root), 5 children
+        top words : house 20.0, gardens 11.0, market 11.0, schools 9.0, garden 8.0, cake 8.0, apple 7.0, cakes 7.0
+        top chunks: 
+    d5 node 33256 {carrot, egg, ball} count 39.0 (0.42% of root), 3 children
+        top words : carrot 3.0, egg 3.0, ball 2.0, pear 2.0, cake 2.0, garden 2.0, girl 2.0, chair 2.0
+        top chunks: 
+    d6 node 93511 {girl, chair, horse} count 21.0 (0.22% of root), 6 children
+        top words : girl 2.0, chair 2.0, horse 1.0, cow 1.0, man 1.0, shop 1.0, bird 1.0, key 1.0
+        top chunks: 
+    d7 node 36732 {key} count 1.0 (0.01% of root), 0 children
+        top words : key 1.0
+        top chunks: 
+
+=== 2. COMPOSITION (parse + content tree) ===
+MBR tree: [[the teacher] [eats [a [red pear]]]]   chosen (i,k,j): [[0, 2, 6], [0, 1, 2], [2, 3, 6], [3, 4, 6], [4, 5, 6]]
+logZ 21.185  logZ/token 3.531
+top 15 (i,k,j) by posterior:
+  (0, 1, 2)  0.99708  [the | teacher]  span-post(all splits) 0.99708 CHOSEN
+  (4, 5, 6)  0.85236  [red | pear]  span-post(all splits) 0.85236 CHOSEN
+  (3, 4, 6)  0.83262  [a | red pear]  span-post(all splits) 0.94522 CHOSEN
+  (0, 2, 6)  0.60121  [the teacher | eats a red pear]  span-post(all splits) 1.00000 CHOSEN
+  (2, 3, 6)  0.59800  [eats | a red pear]  span-post(all splits) 0.60212 CHOSEN
+  (0, 2, 3)  0.37682  [the teacher | eats]  span-post(all splits) 0.37793 
+  (0, 3, 6)  0.34649  [the teacher eats | a red pear]  span-post(all splits) 1.00000 
+  (3, 4, 5)  0.14659  [a | red]  span-post(all splits) 0.14659 
+  (3, 5, 6)  0.11259  [a red | pear]  span-post(all splits) 0.94522 
+  (0, 5, 6)  0.03207  [the teacher eats a red | pear]  span-post(all splits) 1.00000 
+  (2, 3, 5)  0.01862  [eats | a red]  span-post(all splits) 0.01867 
+  (0, 4, 6)  0.01854  [the teacher eats a | red pear]  span-post(all splits) 1.00000 
+  (0, 3, 4)  0.01610  [the teacher eats | a]  span-post(all splits) 0.01954 
+  (0, 2, 5)  0.01566  [the teacher | eats a red]  span-post(all splits) 0.03207 
+  (0, 3, 5)  0.01534  [the teacher eats | a red]  span-post(all splits) 0.03207 
+-- chosen chunk (0, 1, 2) 'the teacher'
+  content description: {"L": {"c147": 0.2, "c42215": 0.2, "c9529": 0.2, "c12608": 0.2, "c50459": 0.2}, "LC": "-", "R": {"c147": 0.167, "c6974": 0.167, "c7186": 0.167, "c41482": 0.167, "c46163": 0.167, "c87923": 0.167}, "RC": "-"}
+  parts: L={"part_words": "the", "is_word": true, "context_concept_ids": ["c147", "c42215", "c9529", "c12608", "c50459"]} R={"part_words": "teacher", "is_word": true, "context_concept_ids": ["c147", "c6974", "c7186", "c41482", "c46163", "c87923"]}
+  content path:
+    d0 node 1 {the boy, a boy, some boys} count 4181.509 (100.00% of root), 2 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d1 node 4087 {the boy, a boy, some boys} count 2397.996 (57.35% of root), 2 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d2 node 1110 {the boy, a boy, some boys} count 1702.565 (40.72% of root), 3 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d3 node 2493 {the boy, a boy, some boys} count 675.976 (16.17% of root), 2 children
+        top chunks: the boy 33.705, a boy 27.494, some boys 23.724, the boys 22.153, the girl 21.143, a girl 17.764, the sleepy 15.968, the girls 15.134
+    d4 node 11533 {a boy, the boy, some boys} count 294.375 (7.04% of root), 3 children
+        top chunks: a boy 23.578, the boy 21.165, some boys 15.943, the boys 15.495, the girl 14.369, the man 12.958, a girl 11.841, the teacher 11.46
+    d5 node 55099 {the boy, a boy, some boys} count 77.229 (1.85% of root), 3 children
+        top chunks: the boy 8.363, a boy 7.913, some boys 6.143, the boys 5.407, some girls 4.787, the teacher 3.812, the farmer 3.5, the man 2.907
+    d6 node 52175 {the boy, the boys, the teacher} count 41.121 (0.98% of root), 5 children
+        top chunks: the boy 8.363, the boys 5.407, the teacher 3.812, the farmer 3.5, the man 2.907, the doctor 2.857, the girls 2.848, the girl 1.952
+    d7 node 107400 {the boy, the man, the girl} count 14.301 (0.34% of root), 3 children
+        top chunks: the boy 6.492, the man 1.956, the girl 0.997, the woman 0.995, the doctors 0.993, the farmers 0.964, the doctor 0.959, the teacher 0.944
+    d8 node 96985 {the woman} count 0.995 (0.02% of root), 0 children
+        top chunks: the woman 0.995
+  stored chunks under content leaf  : the woman 0.995
+  stored chunks under content parent: the boy 6.492; the man 1.956; the girl 0.997; the woman 0.995; the doctors 0.993; the farmers 0.964; the doctor 0.959; the teacher 0.944
+-- chosen chunk (4, 5, 6) 'red pear'
+  content description: {"L": {"c152": 0.167, "c42393": 0.167, "c51409": 0.333, "c59441": 0.167, "c96557": 0.167}, "LC": "-", "R": {"c152": 0.2, "c42393": 0.2, "c1135": 0.2, "c33256": 0.2, "c93511": 0.2}, "RC": "-"}
+  parts: L={"part_words": "red", "is_word": true, "context_concept_ids": ["c152", "c42393", "c51409", "c51409", "c59441", "c96557"]} R={"part_words": "pear", "is_word": true, "context_concept_ids": ["c152", "c42393", "c1135", "c33256", "c93511"]}
+  content path:
+    d0 node 1 {the boy, a boy, some boys} count 4181.509 (100.00% of root), 2 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d1 node 4087 {the boy, a boy, some boys} count 2397.996 (57.35% of root), 2 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d2 node 1110 {the boy, a boy, some boys} count 1702.565 (40.72% of root), 3 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d3 node 5375 {the house, the houses, some houses} count 842.03 (20.14% of root), 3 children
+        top chunks: the house 17.213, the houses 12.112, some houses 12.043, a garden 11.043, a house 9.755, the gardens 9.404, the school 9.198, the small 8.033
+    d4 node 42050 {the house, the houses, some houses} count 439.694 (10.51% of root), 2 children
+        top chunks: the house 17.213, the houses 11.284, some houses 10.189, the gardens 9.404, a garden 9.293, the school 9.198, a house 8.793, the market 7.63
+    d5 node 3781 {old house, old market, small house} count 180.58 (4.32% of root), 4 children
+        top chunks: old house 5.396, old market 4.384, small house 4.118, small apple 3.383, big house 3.339, tall gardens 3.208, quiet schools 3.093, tall house 2.778
+    d6 node 104742 {quiet cats, sleepy girl, big dog} count 20.721 (0.50% of root), 2 children
+        top chunks: quiet cats 1.821, sleepy girl 0.989, big dog 0.956, small woman 0.951, red cake 0.929, big rabbits 0.926, ripe cakes 0.918, hungry cats 0.899
+    d7 node 86280 {sleepy girl, big dog, small woman} count 9.198 (0.22% of root), 3 children
+        top chunks: sleepy girl 0.989, big dog 0.956, small woman 0.951, red cake 0.929, big fox 0.887, red egg 0.832, broken chair 0.711, big cup 0.707
+    d8 node 86281 {sleepy girl, red egg} count 1.821 (0.04% of root), 0 children
+        top chunks: sleepy girl 0.989, red egg 0.832
+  stored chunks under content leaf  : sleepy girl 0.989; red egg 0.832
+  stored chunks under content parent: sleepy girl 0.989; big dog 0.956; small woman 0.951; red cake 0.929; big fox 0.887; red egg 0.832; broken chair 0.711; big cup 0.707
+-- chosen chunk (3, 4, 6) 'a red pear'
+  content description: {"L": {"c152": 0.167, "c262": 0.167, "c5555": 0.167, "c6977": 0.167, "c39832": 0.167, "c86523": 0.167}, "LC": "-", "R": {"c152": 0.2, "c42393": 0.2, "c51553": 0.2, "c9345": 0.2, "c46637": 0.2}, "RC": {"c1110": 0.2, "c5375": 0.2, "c3781": 0.2, "c104742": 0.2, "c86280": 0.2}}
+  parts: L={"part_words": "a", "is_word": true, "context_concept_ids": ["c152", "c262", "c5555", "c6977", "c39832", "c86523"]} R={"part_words": "red pear", "is_word": false, "context_concept_ids": ["c152", "c42393", "c51553", "c9345", "c46637"]}
+  content path:
+    d0 node 1 {the boy, a boy, some boys} count 4181.509 (100.00% of root), 2 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d1 node 4087 {the boy, a boy, some boys} count 2397.996 (57.35% of root), 2 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d2 node 24 {to the gardens, to the house, in the house} count 695.431 (16.63% of root), 3 children
+        top chunks: to the gardens 7.429, to the house 7.238, in the house 7.105, to the houses 5.01, to a forest 4.5, in some houses 4.43, to a garden 4.394, in the houses 4.366
+    d3 node 25975 {to the gardens, to the house, in the house} count 412.949 (9.88% of root), 5 children
+        top chunks: to the gardens 7.429, to the house 7.238, in the house 7.105, to the houses 5.01, to a forest 4.5, in some houses 4.43, to a garden 4.394, in the houses 4.366
+    d4 node 68282 {in the house, to a market, in a garden} count 122.007 (2.92% of root), 3 children
+        top chunks: in the house 3.868, to a market 3.592, in a garden 2.754, to a garden 2.706, to the gardens 2.463, to some forests 2.438, to a school 2.259, chase a dog 1.892
+    d5 node 73965 {some quiet cats, the sweet pear, a big dog} count 34.709 (0.83% of root), 2 children
+        top chunks: some quiet cats 1.753, the sweet pear 1.23, a big dog 0.942, a sleepy girl 0.939, the quiet boys 0.938, the sleepy boy 0.925, the quiet forest 0.912, the old market 0.906
+    d6 node 104607 {some quiet cats, a big dog, a sleepy girl} count 17.785 (0.43% of root), 2 children
+        top chunks: some quiet cats 1.753, a big dog 0.942, a sleepy girl 0.939, a red cake 0.854, a big fox 0.851, some small lemons 0.84, some big rabbits 0.835, some hungry cats 0.833
+    d7 node 74680 {a big dog, a sleepy girl, a red cake} count 8.055 (0.19% of root), 3 children
+        top chunks: a big dog 0.942, a sleepy girl 0.939, a red cake 0.854, a big fox 0.851, a small woman 0.789, a red egg 0.741, a big cup 0.694, a broken chair 0.652
+    d8 node 97000 {a big dog, a red cake, a big fox} count 2.793 (0.07% of root), 3 children
+        top chunks: a big dog 0.942, a red cake 0.854, a big fox 0.851, a hungry cow 0.145
+    d9 node 78317 {a big fox} count 0.851 (0.02% of root), 0 children
+        top chunks: a big fox 0.851
+  stored chunks under content leaf  : a big fox 0.851
+  stored chunks under content parent: a big dog 0.942; a red cake 0.854; a big fox 0.851; a hungry cow 0.145
+-- chosen chunk (2, 3, 6) 'eats a red pear'
+  content description: {"L": {"c147": 0.167, "c6974": 0.167, "c37228": 0.167, "c37909": 0.167, "c17054": 0.167, "c87925": 0.167}, "LC": "-", "R": {"c152": 0.2, "c262": 0.2, "c3582": 0.2, "c24838": 0.4}, "RC": {"c24": 0.4, "c68282": 0.2, "c73965": 0.2, "c74680": 0.2}}
+  parts: L={"part_words": "eats", "is_word": true, "context_concept_ids": ["c147", "c6974", "c37228", "c37909", "c17054", "c87925"]} R={"part_words": "a red pear", "is_word": false, "context_concept_ids": ["c152", "c262", "c3582", "c24838", "c24838"]}
+  content path:
+    d0 node 1 {the boy, a boy, some boys} count 4181.509 (100.00% of root), 2 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d1 node 4087 {the boy, a boy, some boys} count 2397.996 (57.35% of root), 2 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d2 node 24 {to the gardens, to the house, in the house} count 695.431 (16.63% of root), 3 children
+        top chunks: to the gardens 7.429, to the house 7.238, in the house 7.105, to the houses 5.01, to a forest 4.5, in some houses 4.43, to a garden 4.394, in the houses 4.366
+    d3 node 10685 {some dogs sleep, a old cow, a big boy} count 162.415 (3.88% of root), 2 children
+        top chunks: some dogs sleep 0.916, a old cow 0.864, a big boy 0.854, visits the tall house 0.77, chase some quiet cats 0.764, a quiet teacher 0.674, feeds a big dog 0.662, buys a old cup 0.661
+    d4 node 2375 {visits the tall house, chase some quiet cats, feeds a big dog} count 65.172 (1.56% of root), 4 children
+        top chunks: visits the tall house 0.77, chase some quiet cats 0.764, feeds a big dog 0.662, buys a old cup 0.661, carry the old hats 0.602, fixes a big cup 0.572, visit a small garden 0.539, goes to a school 0.531
+    d5 node 34054 {chase some quiet cats, feeds a big dog, carry the old hats} count 30.789 (0.74% of root), 3 children
+        top chunks: chase some quiet cats 0.764, feeds a big dog 0.662, carry the old hats 0.602, fixes a big cup 0.572, buys some old cups 0.467, eats some small lemons 0.459, visits the quiet market 0.45, clean the old market 0.448
+    d6 node 88615 {chase some quiet cats, feeds a big dog, carry the old hats} count 17.4 (0.42% of root), 3 children
+        top chunks: chase some quiet cats 0.764, feeds a big dog 0.662, carry the old hats 0.602, fixes a big cup 0.572, buys some old cups 0.467, eats some small lemons 0.459, visits the quiet market 0.45, clean the old market 0.448
+    d7 node 91589 {chase some quiet cats, feeds a big dog, buys some old cups} count 8.269 (0.20% of root), 4 children
+        top chunks: chase some quiet cats 0.764, feeds a big dog 0.662, buys some old cups 0.467, eats some small lemons 0.459, cooks a red cake 0.438, clean some old balls 0.436, feeds a big fox 0.428, buy a broken chair 0.427
+    d8 node 78408 {feeds a big fox, feeds some hungry cats} count 0.607 (0.01% of root), 2 children
+        top chunks: feeds a big fox 0.428, feeds some hungry cats 0.179
+    d9 node 78409 {feeds some hungry cats} count 0.179 (0.00% of root), 0 children
+        top chunks: feeds some hungry cats 0.179
+  stored chunks under content leaf  : feeds some hungry cats 0.179
+  stored chunks under content parent: feeds a big fox 0.428; feeds some hungry cats 0.179
+-- chosen chunk (0, 2, 6) 'the teacher eats a red pear'
+  content description: {"L": {"c147": 0.167, "c3586": 0.167, "c5540": 0.167, "c39906": 0.167, "c93525": 0.167, "c84040": 0.167}, "LC": {"c1110": 0.2, "c2493": 0.2, "c55099": 0.2, "c52175": 0.2, "c107400": 0.2}, "R": {"c152": 0.2, "c262": 0.2, "c1097": 0.2, "c58412": 0.2, "c71205": 0.2}, "RC": {"c24": 0.333, "c10685": 0.167, "c2375": 0.167, "c91589": 0.167, "c78408": 0.167}}
+  parts: L={"part_words": "the teacher", "is_word": false, "context_concept_ids": ["c147", "c3586", "c5540", "c39906", "c93525", "c84040"]} R={"part_words": "eats a red pear", "is_word": false, "context_concept_ids": ["c152", "c262", "c1097", "c58412", "c71205"]}
+  content path:
+    d0 node 1 {the boy, a boy, some boys} count 4181.509 (100.00% of root), 2 children
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421, a girl 23.951, the man 22.924, a dog 22.051
+    d1 node 275 {the apple spoils, a boy runs, a dog sleeps} count 1783.514 (42.65% of root), 2 children
+        top chunks: the apple spoils 5.52, a boy runs 4.478, a dog sleeps 4.412, some dogs sleep 4.084, the dog sleeps 3.704, the old boy 3.67, a baker laughs 3.551, the girl laughs 3.504
+    d2 node 492 {a dog walks to the gardens, a sleepy boy helps the happy boy, a kind baker helps a tall baker} count 701.918 (16.79% of root), 2 children
+        top chunks: a dog walks to the gardens 1.98, a sleepy boy helps the happy boy 1.0, a kind baker helps a tall baker 1.0, the small boys go to the house 0.999, the dogs live in the old house 0.999, the doctor works in the big house 0.999, the dog stays in a small market 0.999, the sleepy cats go to a quiet house 0.999
+    d3 node 68192 {a dog walks to the gardens, the bird walks to the old garden, a boy works in a old house} count 531.214 (12.70% of root), 2 children
+        top chunks: a dog walks to the gardens 1.883, the bird walks to the old garden 0.999, a boy works in a old house 0.999, a small doctor walks to the small gardens 0.998, the rabbit goes to a tall school 0.998, the kind girl returns to the old house 0.998, a dog goes to a tall house 0.998, the dog stays in a small market 0.998
+    d4 node 2741 {the boys help a boy, a man visits the tall house, the boy helps a boy} count 144.691 (3.46% of root), 3 children
+        top chunks: the boys help a boy 0.848, a man visits the tall house 0.772, the boy helps a boy 0.758, the farmer visits a garden 0.729, the man helps some doctors 0.728, the bird chases the horse 0.725, some boys help the boy 0.692, a man buys a old cup 0.677
+    d5 node 1032 {a man visits the tall house, a man buys a old cup, the girl feeds a big dog} count 63.353 (1.52% of root), 3 children
+        top chunks: a man visits the tall house 0.772, a man buys a old cup 0.677, the girl feeds a big dog 0.663, the boys carry the old hats 0.611, the boy fixes a big cup 0.583, some farmers visit a small garden 0.54, the woman buys some old cups 0.475, the teacher visits the quiet market 0.467
+    d6 node 86110 {a man visits the tall house, a man buys a old cup, the girl feeds a big dog} count 33.815 (0.81% of root), 3 children
+        top chunks: a man visits the tall house 0.772, a man buys a old cup 0.677, the girl feeds a big dog 0.663, the boys carry the old hats 0.611, the boy fixes a big cup 0.583, some farmers visit a small garden 0.54, the woman buys some old cups 0.475, the teacher visits the quiet market 0.467
+    d7 node 73638 {a man buys a old cup, the girl feeds a big dog, the boy fixes a big cup} count 10.284 (0.25% of root), 3 children
+        top chunks: a man buys a old cup 0.677, the girl feeds a big dog 0.663, the boy fixes a big cup 0.583, some farmers visit a small garden 0.54, a boy helps a kind boy 0.445, the farmers help a small woman 0.445, the woman cooks a red cake 0.443, the doctors buy a broken chair 0.435
+    d8 node 100136 {the girl feeds a big dog, the boy fixes a big cup, the farmers help a small woman} count 5.916 (0.14% of root), 3 children
+        top chunks: the girl feeds a big dog 0.663, the boy fixes a big cup 0.583, the farmers help a small woman 0.445, the woman cooks a red cake 0.443, the doctors buy a broken chair 0.435, the man feeds a big fox 0.434, the boy cooks a red egg 0.39, the boy buys a small egg 0.342
+    d9 node 106476 {the girl feeds a big dog, the boy fixes a big cup, the farmers help a small woman} count 3.716 (0.09% of root), 7 children
+        top chunks: the girl feeds a big dog 0.663, the boy fixes a big cup 0.583, the farmers help a small woman 0.445, the woman cooks a red cake 0.443, the doctors buy a broken chair 0.435, the man feeds a big fox 0.434, the girls eat a small carrot 0.279, the girls eat a small 0.168
+    d10 node 97022 {the woman cooks a red cake} count 0.443 (0.01% of root), 0 children
+        top chunks: the woman cooks a red cake 0.443
+  stored chunks under content leaf  : the woman cooks a red cake 0.443
+  stored chunks under content parent: the girl feeds a big dog 0.663; the boy fixes a big cup 0.583; the farmers help a small woman 0.445; the woman cooks a red cake 0.443; the doctors buy a broken chair 0.435; the man feeds a big fox 0.434; the girls eat a small carrot 0.279; the girls eat a small 0.168
+
+=== 3. ABSTRACTION OF THE COMPOSITE (context tree) ===
+-- chosen chunk (0, 1, 2) 'the teacher'
+  context description: {"l5": "<s>", "l4": "<s>", "l3": "<s>", "l2": "<s>", "l1": "<s>", "r1": "eats", "r2": "a", "r3": "red", "r4": "pear", "r5": "</s>", "cc": {"c1110": 0.2, "c2493": 0.2, "c55099": 0.2, "c52175": 0.2, "c107400": 0.2}, "pv": "-"}
+  context path:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 53661 {the, a, some} count 5317.488 (56.78% of root), 2 children
+        top words : the 503.0, a 288.0, some 209.0, boy 119.0, boys 80.0, girl 75.0, man 51.0, girls 47.0
+        top chunks: the boy 40.968, a boy 37.421, some boys 31.068, the girl 29.65, the boys 26.435
+    d2 node 147 {the, a, some} count 3116.239 (33.28% of root), 3 children
+        top words : the 409.0, a 223.0, some 162.0, boy 100.0, boys 67.0, girl 58.0, man 43.0, girls 41.0
+        top chunks: the boy 33.705, a boy 27.494, some boys 23.724, the boys 22.153, the girl 21.143
+    d3 node 3586 {the, a, some} count 1009.756 (10.78% of root), 3 children
+        top words : the 40.0, a 30.0, some 19.0
+        top chunks: the boy 30.79, a boy 25.524, some boys 22.73, the boys 21.164, the girl 19.174
+    d4 node 5540 {the boy, a boy, some boys} count 184.515 (1.97% of root), 3 children
+        top words : 
+        top chunks: the boy 9.356, a boy 7.913, some boys 6.143, some girls 5.762, the boys 5.407
+    d5 node 39906 {the boy, a boy, a old boy} count 46.668 (0.50% of root), 4 children
+        top words : 
+        top chunks: the boy 2.956, a boy 2.27, a old boy 1.972, some girls 1.958, the woman 1.844
+    d6 node 93525 {a boy, the womans, a kind baker} count 14.289 (0.15% of root), 9 children
+        top words : 
+        top chunks: a boy 2.27, the womans 0.997, a kind baker 0.997, a man 0.996, the woman 0.995
+    d7 node 84040 {the old boy, old boy} count 0.999 (0.01% of root), 2 children
+        top words : 
+        top chunks: the old boy 0.991, old boy 0.008
+    d8 node 84041 {old boy} count 0.008 (0.00% of root), 0 children
+        top words : 
+        top chunks: old boy 0.008
+  members under context leaf  : old boy  (chunk) 0.008
+  members under context parent: the old boy  (chunk) 0.991; old boy  (chunk) 0.008
+-- chosen chunk (4, 5, 6) 'red pear'
+  context description: {"l5": "<s>", "l4": "the", "l3": "teacher", "l2": "eats", "l1": "a", "r1": "</s>", "r2": "</s>", "r3": "</s>", "r4": "</s>", "r5": "</s>", "cc": {"c1110": 0.2, "c5375": 0.2, "c3781": 0.2, "c104742": 0.2, "c86280": 0.2}, "pv": "-"}
+  context path:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 152 {the, a, to} count 4047.021 (43.22% of root), 2 children
+        top words : the 354.0, a 207.0, to 151.0, some 144.0, in 102.0, house 50.0, small 46.0, sleeps 46.0
+        top chunks: the house 17.213, the houses 12.112, some houses 12.043, a garden 11.043, a house 9.755
+    d2 node 42393 {the, a, some} count 1979.129 (21.13% of root), 2 children
+        top words : the 199.0, a 114.0, some 81.0, house 50.0, small 46.0, to 41.0, big 38.0, gardens 30.0
+        top chunks: the house 17.213, the houses 11.284, some houses 10.189, the gardens 9.404, a garden 9.293
+    d3 node 6788 {the, a, some} count 1124.052 (12.00% of root), 3 children
+        top words : the 154.0, a 104.0, some 68.0, to 41.0, in 27.0, big 18.0, small 16.0, apple 14.0
+        top chunks: the house 11.04, some houses 8.368, a garden 8.309, the gardens 7.582, a house 6.855
+    d4 node 7727 {the, a, some} count 588.938 (6.29% of root), 5 children
+        top words : the 81.0, a 52.0, some 40.0, to 21.0, in 13.0, big 9.0, small 9.0, apples 7.0
+        top chunks: a garden 5.844, the house 5.293, a market 4.691, some houses 3.619, some forests 3.553
+    d5 node 51553 {apples, apple, pears} count 165.817 (1.77% of root), 3 children
+        top words : apples 5.0, apple 3.0, pears 3.0, cow 3.0, gardens 2.0, cake 2.0, cat 2.0, garden 2.0
+        top chunks: the cake 3.387, to the house 2.91, in the houses 2.805, a dog 2.798, the man 2.754
+    d6 node 9345 {apple, cow, cake} count 45.198 (0.48% of root), 5 children
+        top words : apple 3.0, cow 3.0, cake 2.0, cat 2.0, garden 2.0, ball 2.0, rabbit 2.0, cookie 2.0
+        top chunks: sleepy girl 0.989, big dog 0.956, small woman 0.951, red cake 0.929, big fox 0.887
+    d7 node 46637 {book, ball, school} count 6.843 (0.07% of root), 5 children
+        top words : book 1.0, ball 1.0, school 1.0, pig 1.0, cow 1.0
+        top chunks: big dog 0.956, big fox 0.887
+    d8 node 44142 {book} count 1.0 (0.01% of root), 0 children
+        top words : book 1.0
+        top chunks: 
+  members under context leaf  : book  (word) 1.0
+  members under context parent: book  (word) 1.0; ball  (word) 1.0; school  (word) 1.0; pig  (word) 1.0; cow  (word) 1.0; big dog  (chunk) 0.956; big fox  (chunk) 0.887
+-- chosen chunk (3, 4, 6) 'a red pear'
+  context description: {"l5": "<s>", "l4": "<s>", "l3": "the", "l2": "teacher", "l1": "eats", "r1": "</s>", "r2": "</s>", "r3": "</s>", "r4": "</s>", "r5": "</s>", "cc": {"c24": 0.4, "c68282": 0.2, "c73965": 0.2, "c74680": 0.2}, "pv": "-"}
+  context path:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 152 {the, a, to} count 4047.021 (43.22% of root), 2 children
+        top words : the 354.0, a 207.0, to 151.0, some 144.0, in 102.0, house 50.0, small 46.0, sleeps 46.0
+        top chunks: the house 17.213, the houses 12.112, some houses 12.043, a garden 11.043, a house 9.755
+    d2 node 262 {the, to, a} count 2067.892 (22.08% of root), 3 children
+        top words : the 155.0, to 110.0, a 93.0, in 75.0, some 63.0, sleeps 46.0, runs 38.0, eats 31.0
+        top chunks: to the gardens 6.209, in the house 6.164, the apple 5.302, some apples 5.105, to the houses 4.64
+    d3 node 5716 {the, to, a} count 1027.578 (10.97% of root), 3 children
+        top words : the 107.0, to 78.0, a 70.0, in 55.0, some 47.0, eat 12.0, run 12.0, sleep 11.0
+        top chunks: in the house 6.164, to some houses 4.155, to a garden 4.014, the egg 3.88, in a garden 3.78
+    d4 node 3582 {the, a, some} count 464.463 (4.96% of root), 2 children
+        top words : the 54.0, a 36.0, some 20.0, sleep 6.0, runs 6.0, sleeps 5.0, run 5.0, smiles 4.0
+        top chunks: in the house 4.191, to a market 3.663, some apples 3.592, the egg 2.981, the eggs 2.874
+    d5 node 8308 {in the house, to a market, some apples} count 314.463 (3.36% of root), 4 children
+        top words : 
+        top chunks: in the house 4.191, to a market 3.663, some apples 3.592, the egg 2.981, the eggs 2.874
+    d6 node 70155 {the eggs, to the gardens, stays in the houses} count 247.181 (2.64% of root), 6 children
+        top words : 
+        top chunks: the eggs 2.874, to the gardens 2.589, stays in the houses 2.42, the egg 2.237, some apples 2.081
+    d7 node 24838 {the quiet market, some tall forests, to the gardens} count 11.411 (0.12% of root), 5 children
+        top words : 
+        top chunks: the quiet market 0.907, some tall forests 0.886, to the gardens 0.885, some cats 0.852, the mans 0.821
+    d8 node 75702 {some cats, the egg, a ball} count 4.358 (0.05% of root), 3 children
+        top words : 
+        top chunks: some cats 0.852, the egg 0.761, a ball 0.744, a cow 0.744, some pears 0.742
+    d9 node 75703 {the egg} count 0.761 (0.01% of root), 0 children
+        top words : 
+        top chunks: the egg 0.761
+  members under context leaf  : the egg  (chunk) 0.761
+  members under context parent: some cats  (chunk) 0.852; the egg  (chunk) 0.761; a ball  (chunk) 0.744; a cow  (chunk) 0.744; some pears  (chunk) 0.742; a pig  (chunk) 0.515
+-- chosen chunk (2, 3, 6) 'eats a red pear'
+  context description: {"l5": "<s>", "l4": "<s>", "l3": "<s>", "l2": "the", "l1": "teacher", "r1": "</s>", "r2": "</s>", "r3": "</s>", "r4": "</s>", "r5": "</s>", "cc": {"c24": 0.333, "c10685": 0.167, "c2375": 0.167, "c91589": 0.167, "c78408": 0.167}, "pv": "-"}
+  context path:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 152 {the, a, to} count 4047.021 (43.22% of root), 2 children
+        top words : the 354.0, a 207.0, to 151.0, some 144.0, in 102.0, house 50.0, small 46.0, sleeps 46.0
+        top chunks: the house 17.213, the houses 12.112, some houses 12.043, a garden 11.043, a house 9.755
+    d2 node 262 {the, to, a} count 2067.892 (22.08% of root), 3 children
+        top words : the 155.0, to 110.0, a 93.0, in 75.0, some 63.0, sleeps 46.0, runs 38.0, eats 31.0
+        top chunks: to the gardens 6.209, in the house 6.164, the apple 5.302, some apples 5.105, to the houses 4.64
+    d3 node 1816 {sleeps, runs, smiles} count 657.103 (7.02% of root), 2 children
+        top words : sleeps 34.0, runs 24.0, smiles 23.0, laughs 21.0, spoils 19.0, sleep 17.0, eats 17.0, chases 15.0
+        top chunks: cook a pie 1.257, chases the horse 1.005, carries the 0.992, visits a garden 0.989, bake the 0.932
+    d4 node 1097 {sleeps, runs, smiles} count 442.607 (4.73% of root), 3 children
+        top words : sleeps 34.0, runs 24.0, smiles 23.0, laughs 21.0, spoils 19.0, sleep 17.0, smile 12.0, laugh 12.0
+        top chunks: cook a pie 1.257, chases the horse 1.005, carries the 0.992, visits a garden 0.989, bake the 0.932
+    d5 node 14185 {sleeps, smiles, spoils} count 212.818 (2.27% of root), 3 children
+        top words : sleeps 17.0, smiles 12.0, spoils 12.0, runs 10.0, laughs 10.0, sleep 6.0, breaks 6.0, run 5.0
+        top chunks: chases the horse 1.005, visits a garden 0.989, help a boy 0.856, chase some quiet cats 0.768, helps a boy 0.766
+    d6 node 58412 {chases the horse, visits a garden, help a boy} count 64.252 (0.69% of root), 4 children
+        top words : 
+        top chunks: chases the horse 1.005, visits a garden 0.989, help a boy 0.856, chase some quiet cats 0.768, helps a boy 0.766
+    d7 node 97531 {chase some quiet cats, visits a garden, chases the horse} count 46.262 (0.49% of root), 6 children
+        top words : 
+        top chunks: chase some quiet cats 0.768, visits a garden 0.739, chases the horse 0.732, feed the dogs 0.669, visits some houses 0.666
+    d8 node 71205 {helps the mans, visits the quiet market, goes to a school} count 3.79 (0.04% of root), 18 children
+        top words : 
+        top chunks: helps the mans 0.522, visits the quiet market 0.471, goes to a school 0.466, cleans the tall market 0.352, eats the egg 0.343
+    d9 node 81968 {goes to the gardens} count 0.071 (0.00% of root), 0 children
+        top words : 
+        top chunks: goes to the gardens 0.071
+  members under context leaf  : goes to the gardens  (chunk) 0.071
+  members under context parent: helps the mans  (chunk) 0.522; visits the quiet market  (chunk) 0.471; goes to a school  (chunk) 0.466; cleans the tall market  (chunk) 0.352; eats the egg  (chunk) 0.343; bakes the small cookie  (chunk) 0.289; chases some cats  (chunk) 0.288; carries some pears  (chunk) 0.287
+-- chosen chunk (0, 2, 6) 'the teacher eats a red pear'
+  context description: {"l5": "<s>", "l4": "<s>", "l3": "<s>", "l2": "<s>", "l1": "<s>", "r1": "</s>", "r2": "</s>", "r3": "</s>", "r4": "</s>", "r5": "</s>", "cc": {"c275": 0.2, "c492": 0.2, "c2741": 0.2, "c1032": 0.2, "c73638": 0.2}, "pv": "-"}
+  context path:
+    d0 node 1 {the, a, some} count 9364.509 (100.00% of root), 2 children
+        top words : the 857.0, a 495.0, some 353.0, to 151.0, boy 137.0, in 102.0, boys 91.0, girl 83.0
+        top chunks: the boy 42.822, a boy 41.242, some boys 34.872, the girl 29.65, the boys 27.421
+    d1 node 53661 {the, a, some} count 5317.488 (56.78% of root), 2 children
+        top words : the 503.0, a 288.0, some 209.0, boy 119.0, boys 80.0, girl 75.0, man 51.0, girls 47.0
+        top chunks: the boy 40.968, a boy 37.421, some boys 31.068, the girl 29.65, the boys 26.435
+    d2 node 115 {the, a, some} count 2201.249 (23.51% of root), 2 children
+        top words : the 94.0, a 65.0, some 47.0, boy 19.0, girl 17.0, boys 13.0, small 13.0, dog 13.0
+        top chunks: a boy 9.927, the girl 8.507, some boys 7.345, the boy 7.263, a dog 6.209
+    d3 node 28 {a boy, the girl, some boys} count 1385.109 (14.79% of root), 2 children
+        top words : 
+        top chunks: a boy 9.927, the girl 8.507, some boys 7.345, the boy 7.263, a dog 6.209
+    d4 node 1110 {the apple spoils, some dogs sleep, a dog sleeps} count 1038.845 (11.09% of root), 2 children
+        top words : 
+        top chunks: the apple spoils 6.0, some dogs sleep 5.0, a dog sleeps 5.0, a boy runs 5.0, some boxs break 4.0
+    d5 node 82507 {the apple spoils, some dogs sleep, a dog sleeps} count 998.689 (10.66% of root), 2 children
+        top words : 
+        top chunks: the apple spoils 5.858, some dogs sleep 5.0, a dog sleeps 5.0, a boy runs 5.0, some boxs break 4.0
+    d6 node 1415 {the red apple spoils, some small horses run, a quiet teacher laughs} count 814.186 (8.69% of root), 2425 children
+        top words : 
+        top chunks: the red apple spoils 2.0, some small horses run 2.0, a quiet teacher laughs 2.0, a big boy laughs 2.0, a dog walks to the gardens 1.988
+    d7 node 71504 {some cows chase a big fox} count 0.43 (0.01% of root), 0 children
+        top words : 
+        top chunks: some cows chase a big fox 0.43
+  members under context leaf  : some cows chase a big fox  (chunk) 0.43
+  members under context parent: the red apple spoils  (chunk) 2.0; some small horses run  (chunk) 2.0; a quiet teacher laughs  (chunk) 2.0; a big boy laughs  (chunk) 2.0; a dog walks to the gardens  (chunk) 1.988; some quiet dogs run  (chunk) 1.974; some tall farmers clean some coats  (chunk) 1.0; some farmers visit a small garden  (chunk) 1.0
+
+=== 4. COMPOSITION OF A COMPOSITE ===
+-- chunk (3, 4, 6) 'a red pear' with chunk part(s) [{"side": "R", "part_words": "red pear", "is_word": false, "context_concept_ids": ["c152", "c42393", "c51553", "c9345", "c46637"]}]
+  content description: {"L": {"c152": 0.167, "c262": 0.167, "c5555": 0.167, "c6977": 0.167, "c39832": 0.167, "c86523": 0.167}, "LC": "-", "R": {"c152": 0.2, "c42393": 0.2, "c51553": 0.2, "c9345": 0.2, "c46637": 0.2}, "RC": {"c1110": 0.2, "c5375": 0.2, "c3781": 0.2, "c104742": 0.2, "c86280": 0.2}}
+  content leaf node 78317 holds 1 stored chunk record(s); first ones:
+    a big fox  w=0.851  part facets {"L": {"c152": 0.2, "c262": 0.2, "c5555": 0.2, "c6977": 0.2, "c34823": 0.2}, "R": {"c152": 0.167, "c42393": 0.167, "c51553": 0.167, "c9345": 0.167, "c46637": 0.167, "c90852": 0.167}}
+-- chunk (2, 3, 6) 'eats a red pear' with chunk part(s) [{"side": "R", "part_words": "a red pear", "is_word": false, "context_concept_ids": ["c152", "c262", "c3582", "c24838", "c24838"]}]
+  content description: {"L": {"c147": 0.167, "c6974": 0.167, "c37228": 0.167, "c37909": 0.167, "c17054": 0.167, "c87925": 0.167}, "LC": "-", "R": {"c152": 0.2, "c262": 0.2, "c3582": 0.2, "c24838": 0.4}, "RC": {"c24": 0.4, "c68282": 0.2, "c73965": 0.2, "c74680": 0.2}}
+  content leaf node 78409 holds 1 stored chunk record(s); first ones:
+    feeds some hungry cats  w=0.179  part facets {"L": {"c147": 0.167, "c6974": 0.167, "c37228": 0.167, "c37909": 0.167, "c54288": 0.167, "c79088": 0.167}, "R": {"c152": 0.167, "c262": 0.167, "c3582": 0.167, "c11500": 0.333, "c24689": 0.167}}
+-- chunk (0, 2, 6) 'the teacher eats a red pear' with chunk part(s) [{"side": "L", "part_words": "the teacher", "is_word": false, "context_concept_ids": ["c147", "c3586", "c5540", "c39906", "c93525", "c84040"]}, {"side": "R", "part_words": "eats a red pear", "is_word": false, "context_concept_ids": ["c152", "c262", "c1097", "c58412", "c71205"]}]
+  content description: {"L": {"c147": 0.167, "c3586": 0.167, "c5540": 0.167, "c39906": 0.167, "c93525": 0.167, "c84040": 0.167}, "LC": {"c1110": 0.2, "c2493": 0.2, "c55099": 0.2, "c52175": 0.2, "c107400": 0.2}, "R": {"c152": 0.2, "c262": 0.2, "c1097": 0.2, "c58412": 0.2, "c71205": 0.2}, "RC": {"c24": 0.333, "c10685": 0.167, "c2375": 0.167, "c91589": 0.167, "c78408": 0.167}}
+  content leaf node 97022 holds 1 stored chunk record(s); first ones:
+    the woman cooks a red cake  w=0.443  part facets {"L": {"c147": 0.2, "c3586": 0.2, "c5540": 0.2, "c39906": 0.2, "c93525": 0.2}, "R": {"c152": 0.167, "c262": 0.167, "c1097": 0.167, "c58412": 0.167, "c96581": 0.167, "c72582": 0.167}}
+
+=== 5. LEARNING (NOT performed) ===
+code (src/trellis2/trellis3.py): learn() runs parse (1396); store='posterior' -> weight of each (i,k,j) candidate = its posterior (1427-1428); each word is inserted into the CONTEXT tree at weight 1.0 (1437-1439); each composite with weight >= min_weight (1458-1460) is inserted into the CONTENT tree (cnt.ifit(e.cnt, w), 1471) and into the CONTEXT tree (ctx.ifit(e.ctx, w), 1477) at weight w; words and the chosen composites then also get FILL / LPART / RPART / SENT counts at weight 1 (1490-1503). Context of every composite is described with analysed=(key in chosen) (1474).
+store=posterior min_weight=0.001; candidates with weight >= min_weight: 22 of 35, sum of weights 4.997
+  (0, 1, 2)  the teacher                              weight 0.99708
+  (4, 5, 6)  red pear                                 weight 0.85236
+  (3, 4, 6)  a red pear                               weight 0.83262
+  (0, 2, 6)  the teacher eats a red pear              weight 0.60121
+  (2, 3, 6)  eats a red pear                          weight 0.598
+  (0, 2, 3)  the teacher eats                         weight 0.37682
+  (0, 3, 6)  the teacher eats a red pear              weight 0.34649
+  (3, 4, 5)  a red                                    weight 0.14659
+  (3, 5, 6)  a red pear                               weight 0.11259
+  (0, 5, 6)  the teacher eats a red pear              weight 0.03207
+  (2, 3, 5)  eats a red                               weight 0.01862
+  (0, 4, 6)  the teacher eats a red pear              weight 0.01854
+  (0, 3, 4)  the teacher eats a                       weight 0.0161
+  (0, 2, 5)  the teacher eats a red                   weight 0.01566
+  (0, 3, 5)  the teacher eats a red                   weight 0.01534
+
+=== 6. READOUTS ===
+sentence: the teacher eats a red pear
+  span_w 1.433 over 15 sub-spans (6 stored); logZ 21.185; logZ/token 3.531; MBR [[the teacher] [eats [a [red pear]]]]
+  stored sub-spans: the teacher=18.318; the teacher eats=0.553; teacher eats=0.353; teacher eats a=0.15; eats a=1.443; a red=0.672
+scrambled_twin: red eats teacher the pear a
+  span_w 0.2 over 15 sub-spans (1 stored); logZ 16.909; logZ/token 2.818; MBR [[red eats] [teacher [the [pear a]]]]
+  stored sub-spans: the pear=2.995

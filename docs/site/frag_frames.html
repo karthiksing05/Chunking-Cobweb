@@ -1,0 +1,65 @@
+<section class="page" data-page="frames" hidden>
+  <p class="eyebrow">Results</p>
+  <h1>One turn of the cycle: frame classes and semantic consistency</h1>
+  <p class="lede">When words are classed by the sentence frames they fill, so that an abstracted composite feeds back into how its parts are abstracted, TRELLIS's new sentences on the simpler controlled grammar become more semantically consistent. Scrambling the classes, even only within part of speech, removes the gain. On the longer grammar, the second turn of the cycle, composing abstracted phrases into new clause structures, either copies or over-generalizes.</p>
+  <h2>The change</h2>
+  <div class="col">
+    <p>The surface-window learner abstracts each word by the words around it (step 1 of the cycle). Frame classes add step 3 feeding step 1: every word that has filled the same whole-sentence frame joins one class, merged online as sentences arrive, and the class becomes part of the word's context description. Nothing else changes, and the learner never sees tags or trees.</p>
+    <p>The learned classes are pure by part of speech and split by meaning: animate nouns (boy, dog, man, cat), objects, food, intransitive verbs. We call them frame classes rather than semantic categories, because they merge animals with people and food with objects.</p>
+  </div>
+  <h2>The registered test</h2>
+  <div class="col">
+    <p>Grammar 1 (simple clauses) and grammar 2 (with relative clauses and prepositional phrases) have exact judges for syntactic consistency and for semantic consistency (every selectional restriction met, for example "cooks" needs a person). Six held-out seeds, 1,000 training sentences, 1,600 generation attempts per arm. The unit is a distinct new syntactically consistent sentence; the score is the share of those that are also semantically consistent.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Grammar 1, 1,000 sentences</th><th>Semantically consistent share</th><th>Difference from frame classes (95% CI, 6 seeds)</th></tr></thead>
+    <tbody>
+      <tr><th>Frame classes</th><td class="num best">.805</td><td></td></tr>
+      <tr><th>Surface-window learner (no frame classes)</th><td class="num">.722</td><td class="num">+.083 ± .022, positive on all 6 seeds</td></tr>
+      <tr><th>Same classes, membership scrambled</th><td class="num">.736</td><td class="num">+.069 ± .026</td></tr>
+      <tr><th>Same classes, scrambled only within part of speech</th><td class="num">.743</td><td class="num">+.062 ± .021, positive on all 6 seeds</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="fig"><img class="plot" src="frames_sem.png" alt="Two panels. Left: bars of semantically consistent share for the surface-window learner .722, scrambled classes .736, classes scrambled within part of speech .743, and frame classes .805. Right: share against word edits to the nearest training sentence for three learners; frame classes highest at every distance."></div>
+  </figure>
+  <figcaption><b>Frame classes on grammar 1</b> (1,000 sentences, 6 held-out seeds). (a) Semantically consistent share of distinct new syntactically consistent sentences. (b) The same share by edit distance to the nearest training sentence (post hoc).</figcaption>
+  <div class="col">
+    <p>Syntactic consistency does not fall (+.007 ± .010), nor does the number of distinct new sentences. On grammar 1 every semantic error is a verb–object selection error, and the gain is fewer of them (.268 to .190 per distinct new sentence). Part-of-speech separation by itself adds only +.021 ± .009 over the surface-window learner, so frame-specific membership carries the gain.</p>
+    <p>There is no effect with 125 training sentences, or on grammar 2 (+.006 ± .013). Whole-sentence frames rarely recur in grammar 2's longer sentences, so 80% of its verbs never get a class. The registered test required both grammars and therefore failed; grammar 1 is the one controlled positive for a turn of the cycle.</p>
+  </div>
+  <h2>Semantic consistency and novelty</h2>
+  <div class="col">
+    <p>Within any one learner, the further a new sentence is from its nearest training sentence, the less often it is semantically consistent. Comparing sentences two or more word edits away with one-edit sentences of the same length, the share falls by .213 ± .016 on grammar 1 and .145 ± .026 on grammar 2, on every seed. Across learners there is no trade-off: frame classes give a higher share and as many distant sentences (24.6% of its new syntactically consistent sentences are two or more edits away, against 22.7% for the surface-window learner), and beat the within-part-of-speech control at every distance. This comparison was not registered, and there is no chance baseline for the within-learner slope.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Grammar 1: share semantically consistent, by edit distance to the nearest training sentence</th><th>1 edit</th><th>2 edits</th><th>3 or more</th></tr></thead>
+    <tbody>
+      <tr><th>Frame classes</th><td class="num best">.842</td><td class="num best">.695</td><td class="num best">.627</td></tr>
+      <tr><th>Scrambled within part of speech</th><td class="num">.774</td><td class="num">.654</td><td class="num">.557</td></tr>
+      <tr><th>Surface-window learner</th><td class="num">.746</td><td class="num">.645</td><td class="num">.589</td></tr>
+    </tbody>
+  </table></div>
+  <h2>The second turn: new clause structures on grammar 2</h2>
+  <div class="col">
+    <p>Step 4 asks for more: phrases that were abstracted must be composed into clause structures never seen in training. To test whether any level of abstraction allows this, a slot generator fills each part of a stored chunk with a word or phrase drawn from the concept that names that part, read at a chosen level of the context tree. As a diagnostic upper bound, memory stores the grammar's own phrase analyses (gold is used only to build this diagnostic memory and to score). The count is new-structure sentences (part-of-speech pattern absent from training) that are syntactically consistent, per seed, on three development seeds.</p>
+  </div>
+  <div class="tablewrap"><table>
+    <thead><tr><th>How each slot is named</th><th>New-structure, syntactically consistent, per seed</th><th>Syntactically consistent share</th></tr></thead>
+    <tbody>
+      <tr><th>Fine (first node with 8 distinct fillers)</th><td class="num">0.3</td><td class="num">.735</td></tr>
+      <tr><th>Middle (32 fillers)</th><td class="num">6.3</td><td class="num">.608</td></tr>
+      <tr><th>Coarse (128 fillers)</th><td class="num">74.3</td><td class="num">.456</td></tr>
+      <tr><th>Basic level (Corter &amp; Gluck), content slots</th><td class="num">50.3</td><td class="num">.429</td></tr>
+      <tr><th>Basic level, with learned phrase roles in the context description</th><td class="num">36.3</td><td class="num">.506</td></tr>
+      <tr><th>Coarse, with an oracle syntactic filter (what the slots could give)</th><td class="num">112</td><td class="num">.739</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="fig"><img class="plot" src="g2_turn.png" alt="Scatter of new-structure syntactically consistent sentences per seed against syntactically consistent share for six slot-naming choices: fine, middle, coarse, basic level, basic level with roles, and coarse with an oracle filter."></div>
+  </figure>
+  <figcaption><b>The second turn on grammar 2</b> (1,000 sentences, 3 development seeds; log scale). Moving right buys new structures only by admitting wrong fillers; the oracle point shows what the slots hold.</figcaption>
+  <div class="col">
+    <p>New clause structures come only from slots broad enough to admit wrong fillers. Fine slots copy training structures; coarse slots and the basic level over-generalize, and the oracle row shows that the right fillers are present but not separated from the wrong ones. Learned phrase roles hold only 88 of 150 words in their names, with part-of-speech purity .65. On this grammar the second turn of the cycle does not yet work, and syntax is left for later work.</p>
+  </div>
+</section>
