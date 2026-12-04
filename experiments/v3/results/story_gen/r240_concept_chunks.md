@@ -2949,3 +2949,18 @@ USER: "Ensure that we keep everything unsupervised! and also the values that go 
    S1 values: W_c vs W (do coarse concept values beat raw words in the same window?)
    S2 units:  N vs W_c (do same-level units beat a coarse-valued word window? i.e. is the gain from units, not just from values)
    W_f and N_full report-only (the specificity effect). Same 2,000 paired draws per seed for every arm; k in {8, 32}.
+
+## R30 result (2026-12-04 ~15:20; jobs 4938076-78 status 0, OWN only; memory unchanged by all parsing, asserted)
+Registered outcome: FAIL (P1 and P2 fail at both k; S1 FAIL; S2 FAIL) -> stop and report. No gold job ran (first batch incl. gold
+cancelled and deleted unread after the addendum). Orchestrator spot-check: syn share recomputed from per-draw records = stored, all seeds.
+Syn share (k=8, seeds 13/17/19): W .568/.505/.517 | W_c .387/.403/.330 | W_f .419/.402/.388 | N .409/.339/.333 | N_full .404/.350/.357.
+k=32: W .317/.345/.284 | N .268/.261/.251. N - W: k8 -.170 (all seeds), k32 -.056 (all seeds). S1 W_c - W: -.157 / -.053.
+S2 N - W_c: -.013 / -.002 (seeds mixed). Syn-consistent new-structure substitutions are single digits per 2,000 draws in every arm.
+Reading (descriptive): (1) with equal coarse values, same-level units add nothing over a word window (S2 ~ 0); (2) replacing raw
+neighbour words by TRELLIS's own concept names LOSES substitutability, coarse (-.157) and even full band names (W_f -.127): the band-named
+concept values carry less of what makes a substitution syntactically consistent than the raw words do (same family as the G02 finding);
+(3) even the best arm (W) keeps only ~.5 of its k=8 swaps syntactically consistent: on g2 none of these representations yields an
+intrinsically consistent category system at this breadth.
+Caveat (not a reason to revise): breadth is matched by distinct types >= k, but coarse-valued arms build ~1,250-node trees vs ~5,100 for W,
+so their k-concepts are larger (type-weighted mean 231-344 vs 214); part of S1/P1's loss is that breadth difference.
+Code: diag/r240_r30.py, r240_r30_agg.py, logs/r30_job.sh; results r240/r30/.

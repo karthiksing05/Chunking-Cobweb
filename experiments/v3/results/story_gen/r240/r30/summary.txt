@@ -1,0 +1,67 @@
+== OWN memory, seeds (13, 17, 19) ==
+k=8
+  seed 13  [arm: syn share | new share | new-struct | syn new-struct | concepts]
+     W      0.568 | 0.895 | 532 | 9 | 360
+     W_c    0.387 | 0.912 | 836 | 2 | 208
+     W_f    0.419 | 0.909 | 727 | 4 | 393
+     N      0.409 | 0.906 | 738 | 7 | 194
+     N_full 0.404 | 0.907 | 886 | 7 | 346
+  seed 17  [arm: syn share | new share | new-struct | syn new-struct | concepts]
+     W      0.505 | 0.876 | 662 | 3 | 340
+     W_c    0.403 | 0.893 | 780 | 4 | 238
+     W_f    0.402 | 0.890 | 834 | 3 | 405
+     N      0.339 | 0.893 | 942 | 8 | 177
+     N_full 0.350 | 0.897 | 934 | 5 | 332
+  seed 19  [arm: syn share | new share | new-struct | syn new-struct | concepts]
+     W      0.517 | 0.880 | 684 | 11 | 358
+     W_c    0.330 | 0.900 | 971 | 6 | 266
+     W_f    0.388 | 0.897 | 830 | 6 | 405
+     N      0.333 | 0.900 | 972 | 3 | 184
+     N_full 0.357 | 0.899 | 954 | 2 | 347
+k=32
+  seed 13  [arm: syn share | new share | new-struct | syn new-struct | concepts]
+     W      0.317 | 0.911 | 1041 | 9 | 96
+     W_c    0.255 | 0.915 | 1219 | 1 | 95
+     W_f    0.281 | 0.916 | 1142 | 4 | 98
+     N      0.268 | 0.910 | 1150 | 5 | 82
+     N_full 0.277 | 0.913 | 1183 | 8 | 119
+  seed 17  [arm: syn share | new share | new-struct | syn new-struct | concepts]
+     W      0.345 | 0.885 | 1042 | 9 | 107
+     W_c    0.295 | 0.897 | 1116 | 6 | 101
+     W_f    0.305 | 0.897 | 1090 | 7 | 104
+     N      0.261 | 0.898 | 1207 | 2 | 77
+     N_full 0.291 | 0.899 | 1148 | 5 | 103
+  seed 19  [arm: syn share | new share | new-struct | syn new-struct | concepts]
+     W      0.284 | 0.892 | 1185 | 6 | 107
+     W_c    0.237 | 0.902 | 1240 | 5 | 122
+     W_f    0.242 | 0.900 | 1255 | 4 | 101
+     N      0.251 | 0.901 | 1185 | 4 | 80
+     N_full 0.271 | 0.902 | 1247 | 4 | 115
+
+P (N vs W)
+  k=8: per-seed syn-share diff -0.159 -0.166 -0.185, mean -0.1698 -> P1 FAIL; syn new-struct [7, 8, 3] vs [9, 3, 11] (0.8x sum 18.4) -> P2 FAIL
+  k=32: per-seed syn-share diff -0.049 -0.084 -0.033, mean -0.0557 -> P1 FAIL; syn new-struct [5, 2, 4] vs [9, 9, 6] (0.8x sum 19.2) -> P2 FAIL
+  => FAIL
+S1 (W_c vs W)
+  k=8: per-seed syn-share diff -0.180 -0.102 -0.187, mean -0.1568 -> P1 FAIL; syn new-struct [2, 4, 6] vs [9, 3, 11] (0.8x sum 18.4) -> P2 FAIL
+  k=32: per-seed syn-share diff -0.062 -0.050 -0.047, mean -0.0533 -> P1 FAIL; syn new-struct [1, 6, 5] vs [9, 9, 6] (0.8x sum 19.2) -> P2 FAIL
+  => FAIL
+S2 (N vs W_c)
+  k=8: per-seed syn-share diff +0.022 -0.064 +0.003, mean -0.0130 -> P1 FAIL; syn new-struct [7, 8, 3] vs [2, 4, 6] (0.8x sum 9.6) -> P2 FAIL
+  k=32: per-seed syn-share diff +0.013 -0.034 +0.014, mean -0.0023 -> P1 FAIL; syn new-struct [5, 2, 4] vs [1, 6, 5] (0.8x sum 9.6) -> P2 FAIL
+  => FAIL
+report: W_f vs W
+  k=8: per-seed syn-share diff -0.149 -0.103 -0.130, mean -0.1272 -> P1 FAIL; syn new-struct [4, 3, 6] vs [9, 3, 11] (0.8x sum 18.4) -> P2 FAIL
+  k=32: per-seed syn-share diff -0.036 -0.040 -0.041, mean -0.0392 -> P1 FAIL; syn new-struct [4, 7, 4] vs [9, 9, 6] (0.8x sum 19.2) -> P2 FAIL
+  => FAIL
+report: N_full vs W
+  k=8: per-seed syn-share diff -0.163 -0.155 -0.160, mean -0.1595 -> P1 FAIL; syn new-struct [7, 5, 2] vs [9, 3, 11] (0.8x sum 18.4) -> P2 FAIL
+  k=32: per-seed syn-share diff -0.040 -0.054 -0.013, mean -0.0362 -> P1 FAIL; syn new-struct [8, 5, 4] vs [9, 9, 6] (0.8x sum 19.2) -> P2 FAIL
+  => FAIL
+report: N_full vs N
+  k=8: per-seed syn-share diff -0.005 +0.011 +0.024, mean +0.0103 -> P1 FAIL; syn new-struct [7, 5, 2] vs [7, 8, 3] (0.8x sum 14.4) -> P2 FAIL
+  k=32: per-seed syn-share diff +0.009 +0.030 +0.020, mean +0.0195 -> P1 FAIL; syn new-struct [8, 5, 4] vs [5, 2, 4] (0.8x sum 8.8) -> P2 PASS
+  => FAIL
+
+DECISION: OWN primary (N vs W) FAIL -> stop and report
+S1 FAIL, S2 FAIL
