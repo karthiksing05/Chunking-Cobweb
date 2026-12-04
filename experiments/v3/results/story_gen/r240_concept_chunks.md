@@ -3004,3 +3004,40 @@ KEY DIAGNOSTIC (option 3 hypothesis CONFIRMED): a word's occurrence name is almo
 distinct band names per word type (unweighted ~38), and only .055 of occurrences carry the type's modal name (all 3 seeds). Part names
 in chunk content descriptions are therefore occurrence-specific; pooling by type (W_ty) recovers most of the gap (-.019 vs -.044 for
 occurrence names) but a pooled bag of ~200 names is diffuse and still trails raw words.
+
+## USER exchange + R32 registration (2026-12-04, before any code or run): TRELLIS v2 on the lab's SNML objective
+USER: "my goal is to see whether the SNML tree works with TRELLIS and makes it better" ... "Let's go for A, ensuring that we have strong
+consistency throughout and ensuring mathematical consistency with the lab's version" ... (gate G0-G4 passed, docs/SNML_PORT.md,
+cobweb-private trellis-snml 28bbeb2, Chunking-Cobweb ef366368) ... "Go for it".
+Build: TRELLIS_CWP_BUILD = cobweb-private-trellis-main/build-trellis-snml for EVERY arm (G0: identical to today's build with options off).
+Unsupervised throughout; gold only inside judges/scorers.
+- Tree arms (both hierarchies):
+  CU     = today's recipe (cfg_w5 / psych CFG as is: objective cu, exact_alone as configured, prob alpha)
+  CUx    = CU with exact_alone=False (control: SNML cannot use exact_alone)
+  SN     = tree_objective="snml", tree_insert_only=True (the lab's default), exact_alone=False, prob="alpha"
+  SNp    = SN with prob="snml" (the parser also scores by escape SNML-1)
+- Naming factor (crossed): N0 = current per-occurrence band names; NT = per-type names (the learner's existing type_names option as last
+  used before the 2026-11-06 recipe change; its settings are written into the code before any run and not changed after).
+  8 cells. Everything else = today's recipe.
+- Evaluations (dev seeds 13/17/19; then confirmation seeds):
+  E1 g2 intrinsic consistency (PRIMARY, the user's criterion): n=1000 learner; units = stored committed units of the learner's own MBR
+     analyses of its training sentences (learning off after training); a unit's concept at breadth k = first node on its OWN context-tree
+     leaf->root path holding >= k distinct unit types, k in {8, 32}; 2,000 seed-fixed (sentence, unit) draws shared by all cells;
+     substitute = uniform other member type; score = syntactically consistent share (exact judge), plus new-structure syn-consistent
+     count (report).
+  E2 g2 generation: today's word generator (the R22b pipeline, BASE learner arm), 1,600 attempts: syntactically consistent share of
+     distinct new sentences and distinct new count.
+  E3 g1 non-regression: n=1000: parse recall / F1 on the 500 held-out sentences (r233_goldparse-style scorer) and E2's generation
+     measures on g1 (sem share among syn-consistent new).
+  E4 G02: psych_g02.py Exp 1 (48 simulated adults) per cell: D by set size for span_w and for logZ.
+  E5 parse consistency on g2 (r235 measures: same tree for same POS pattern; same string bracketed alike where it recurs) - report only.
+- Criteria (cell X vs CU-N0, dev seeds):
+  PRIMARY P1: E1 syn share X - CU-N0 >= +.03 in the mean at both k, > 0 on every seed.
+  Guards: G1 E2 g2 syn share >= CU-N0 - .03 and distinct new >= 0.8x; G2 E3 g1 parse recall >= CU-N0 - .03 and g1 sem share
+  >= CU-N0 - .03; both on the 3-seed mean.
+  Secondary S1 (G02): logZ D at set size 24 > 0 (one-sided Welch vs untrained, p < .05) - reported for every cell.
+- Selection: among cells passing P1 and both guards on dev, the one with the largest mean E1 gain. Confirmation on the 6 R22b test
+  seeds (641/643/647/653/659/661): P1 with a paired t(5) 95% CI excluding 0 at both k, and the guards. Only a confirmed cell is
+  reported as "SNML makes TRELLIS better". If no dev cell passes: report the full table; stop.
+- No tuning of any arm after results; spot-check numbers; Opus adversarial review before any claim.
+- Code: experiments/v3/diag/r240_r32*.py -> results/story_gen/r240/r32/.
