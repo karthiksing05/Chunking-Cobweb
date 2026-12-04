@@ -8,23 +8,52 @@ consistency, grammar recovery and the neural diffusion+splitter model go to Neur
 Terms: say "syntactically consistent" and "semantically consistent", never "grammatical" or "meaningful", for model output. The
 papers' own item labels ("grammatical strings") may be quoted.
 
-## Working title (pick one)
-1. Chunks Carry Familiarity, Categories Carry Meaning: One Learner Tested on Eight Studies of Sequence Learning
-2. Learning Chunks and Categories from Raw Sequences: Replications and Limits of an Incremental Account
-3. What Chunks Explain and What They Leave to Categories in Artificial Language Learning
+## Narrative spine (USER, 2026-12-03): composition and abstraction interleave
+User: "Generally, composition and abstraction operate in an interleaved process (entities are abstracted, familiar patterns are
+composed, the new composite is abstracted and then composed with other entities which it's in a frequent pattern with) - want to be
+sure we carry that narrative in our final paper." This cycle is the paper's thesis and replaces the earlier division-of-labour framing
+("chunks carry familiarity, categories carry meaning"), which the 2026-11-28 whole-paper Opus review flagged as drift. Every section
+places its result on one step of the cycle. It continues paper 1's postulate that learning is interleaved with performance
+(confs/acs-26/paper/main.tex l.378) and docs/PLAN_INTERWEAVE.md.
 
-Title 1 assumes R22 passes; titles 2 and 3 work either way.
+| Step of the cycle | TRELLIS mechanism | Evidence in this paper | Strength |
+|---|---|---|---|
+| 1 Abstract entities | each unit occurrence is sorted into the context hierarchy (Cobweb over where it stands) | frame classes pure by part of speech, split by meaning (R21 D1, R22 stats) | descriptive |
+| 2 Compose familiar patterns | frequent adjacent units are stored as chunks; a composite's content description names its parts by their CONCEPTS, so composition runs over abstractions, not raw tokens | familiarity signatures across studies (C1); chunks off costs parse recall on g1 (paper 1 / r233) | holds; a TP baseline also passes many familiarity criteria |
+| 3 Abstract the new composite | every stored composite gets its own context description and concept; words are classed by the composites (whole-sentence frames) they fill | R22b: frame classes (abstraction fed by composition) raise semantic consistency of new sentences on g1 by +.083 over the surface-window learner and +.062 over within-part-of-speech scrambled classes, all 6 seeds | the one direct test of the loop; g1 only |
+| 4 Compose the abstracted composite with frequent partners | composites enter higher composites (phrases into clauses) through the same parse | g2 (R27-R29): at this second turn, phrase-level abstractions either copy training structures (fine levels) or over-generalize (coarse levels); seeded from role-free parses, the loop drifts away from phrase structure (R10) | named limit; syntax goes to NeurIPS |
+
+Where the cycle predicts the human failures (discussion):
+- Gomez 2002: people abstract a highly variable middle element and compose the a_X_d frame around the abstraction. TRELLIS composes
+  whole strings and never triggers the abstraction step (D = 100 at every set size, like exemplar memory). Missing: variability as a
+  trigger for step 1/3.
+- Reeder et al. 2013: people weight an abstraction by how much exposure supports it. TRELLIS's abstraction step ignores exposure.
+- Familiarity (C2): concepts off rarely hurts, so recognition needs only step 2. Production needs steps 1-3 together (R22b).
+
+Claim discipline (from the 2026-11-28 review and the r237 review): the paper shows that TRELLIS implements the cycle, that one turn
+of it (composite -> abstraction -> better production) has a controlled positive result, and where later turns fail. It does NOT show
+that interleaving beats a non-interleaved learner in general. Optional loop-break control for g1 (register before running, user's
+call): parts of composites named by their exact fillers instead of their concepts (leaf naming); prediction = copies, not new
+consistent sentences.
+
+## Working title (pick one)
+1. Abstraction and Composition, Interleaved: An Incremental Account Tested on Eight Studies of Sequence Learning
+2. Abstract, Compose, Repeat: Replications and Limits of an Interleaved Account of Sequence Learning
+3. Chunks Over Categories, Categories Over Chunks: One Learner Tested on Eight Studies of Sequence Learning
+
+All three carry the cycle; the earlier division-of-labour titles are retired.
 
 ## One-paragraph story
-People who hear an artificial language come to find its familiar fragments familiar. They also generalize to strings they never
-heard and keep word combinations sensible. TRELLIS learns chunks (stored multiword units) and concepts (Cobweb categories over the
-contexts where units occur) incrementally from raw sequences, with one fixed configuration. Across chess recall, word segmentation,
-digit span and five grammar-learning studies, the stored-chunk familiarity of TRELLIS reproduces most human signatures. A
-transitional-probability (TP) baseline reproduces many of them too, and removing concepts rarely hurts, so chunks, not categories,
-carry familiarity. Categories matter when the learner must produce. Word classes learned online from shared sentence frames make
-generated sentences more semantically consistent [R22, pending]. The account fails in one informative place: people become
-conservative when gaps in the input are systematic (Reeder et al., 2013), and TRELLIS does not. No readout we tried changes with
-exposure the way people do.
+People who hear an artificial language find its familiar fragments familiar, generalize to strings they never heard, and keep word
+combinations sensible. We model this with one cycle: the learner abstracts the entities it meets, composes familiar patterns of those
+abstractions into chunks, abstracts each new chunk in turn, and composes it with the entities it frequently occurs with. TRELLIS runs
+this cycle incrementally from raw sequences with two Cobweb hierarchies, one for where a unit stands and one for what a composite is
+made of, under one fixed configuration. Across chess recall, word segmentation, digit span and five grammar-learning studies, the
+composition step alone reproduces most familiarity signatures (as a transitional-probability baseline also does). Production needs
+the whole turn: word classes abstracted from the sentence frames they fill make TRELLIS's new sentences more semantically consistent,
+and scrambling those classes within part of speech removes the gain. The cycle also locates the failures. People abstract a variable
+middle element and weight abstractions by exposure (Gomez, 2002; Reeder et al., 2013); TRELLIS keeps composing whole strings, and on
+a grammar with embedded phrases its second turn either copies or over-generalizes.
 
 ## Claims, and the evidence each needs
 | # | Claim | Evidence (file) | Status |
@@ -50,19 +79,26 @@ exposure the way people do.
 - Puzzle: learners of artificial languages show (a) familiarity for fragments, (b) generalization to unheard strings, (c)
   conservatism when gaps are systematic. Chunking models (PARSER, TRACX, CHREST/EPAM) explain (a). Distributional category accounts
   (Redington et al. 1998; Mintz 2003; Reeder et al. 2013; Qian et al. 2012) target (b) and (c).
-- Gap: few models learn both units and categories incrementally from raw input and are tested across many studies with ONE configuration.
+- Gap: chunking models compose without abstracting, and category models abstract over units they are handed. Few models run both as
+  one interleaved cycle (abstract entities, compose familiar patterns, abstract the composite, compose again) incrementally from raw
+  input, and fewer are tested across many studies with ONE configuration. State the cycle in the introduction's second paragraph;
+  every later section names the step it tests.
 - Contribution list (maps to C1-C5): one learner and one configuration over eight studies, each with simulated N = human N; removal
   controls that say which mechanism carries each effect; a semantic-consistency result for generation; a sharp failure.
 
 ## 2 TRELLIS in brief (0.7 pp)
-- Two Cobweb hierarchies: context (where a unit stands) and content (what a composite is made of). Incremental inside-outside parse.
-  Chunks are stored composites with posterior weight. No batch or offline pass.
+- Organise this section by the cycle. Two Cobweb hierarchies: context (where a unit stands: step 1, abstraction) and content (what
+  a composite is made of, its parts named by their context concepts: step 2, composition over abstractions). Each stored composite is
+  itself sorted into both hierarchies (step 3), and the same incremental inside-outside parse composes it with neighbouring units
+  (step 4). Chunks are stored composites with posterior weight. No batch or offline pass: every parse commit updates memory at once.
 - Familiarity readout (registered for paper 1): span_w, the mean stored posterior weight over all sub-spans of length >= 2. Say plainly
   that unstored spans score 0.
 - Generation: the left-to-right word generator reads the context hierarchy.
 - The R22 change in one sentence: each word's context description carries its frame class. Words that have filled the same
   whole-sentence frame share a class, learned online by union-find.
-- Figure 1: schematic of the hierarchies, a parse, a stored chunk, and a frame class (new figure).
+- Figure 1: the cycle drawn on one example (new figure): words sorted to concepts -> a familiar pattern of concepts stored as a
+  chunk -> the chunk sorted to its own concept -> that concept composed into a larger chunk; frame classes shown as step 3 feeding
+  back to step 1.
 
 ## 3 Simulation approach (0.35 pp)
 - Per study: mirror the procedure 1:1. Simulated N = human N, the paper's materials (read from tables and page images),
@@ -103,7 +139,8 @@ bars) must be labelled in the paper.
 
 ## 5 Semantic consistency from frame categories (0.8 pp)
 - Motivation: in TRELLIS (paper 1, "meaning before grammar"), abstraction loses semantic consistency before syntactic consistency.
-  Question: does constraining word categories by shared sentence frames restore it?
+  Question, in the cycle's terms: when words are abstracted by the composites they fill (step 3 feeding step 1), does production
+  improve? Frame classes are that turn of the loop; the surface-window learner (BASE) abstracts without it.
 - Grammars g1 and g2 have exact judges for syntactic and semantic consistency (selectional restrictions, e.g. "cook" needs a person).
 - Learned frame classes are pure by part of speech and split by meaning: animate {boy, dog, man, cat}, objects, food, intransitive
   verbs (R21 D1; V-measure from R22 stats).
@@ -138,9 +175,13 @@ bars) must be labelled in the paper.
     g2 (report-only): FC .787 vs BASE .781; both scrambled controls are slightly below BASE (.766, .769), so g2 stays "no effect".
 
 ## 6 General discussion (0.7 pp)
-- What chunks explain: familiarity in segmentation, infant grammar learning and phrase structure. Many of these effects are also TP
-  effects, and TRELLIS adds the class-size null and storage limits (chess, digits).
-- What categories add: production constraints (C3) and a push toward generalization (C5). They are not needed for familiarity (C2).
+- Read the results around the cycle. Recognition needs only composition (step 2): familiarity in segmentation, infant grammar learning
+  and phrase structure; many of these are also TP effects, and TRELLIS adds the class-size null and storage limits (chess, digits).
+- Production needs the turn: abstraction fed by composition constrains what gets composed next (C3), and pushes generalization in the
+  right direction (C5). Concepts are not needed for familiarity (C2).
+- The second turn (abstracted phrases composed into new clause structures) is where TRELLIS stops: fine abstractions copy, coarse
+  ones over-generalize, and the loop cannot bootstrap phrase roles from its own early parses (g2; one paragraph, details for NeurIPS).
+- The human failures are failures of the abstraction step's triggers: variability (Gomez, 2002) and exposure (Reeder et al., 2013).
 - The failure: people weigh systematic gaps by exposure (a size-principle or suspicious-coincidence account); TRELLIS's readouts do
   not. Name this as the missing mechanism.
 - Limitations: artificial grammars only; familiarity proxies, not looking times or ratings; the readout switch was post hoc and is
