@@ -1,0 +1,23 @@
+R28 Stage A: R20 on gold-unit memory, every name at its basic level argmax P(n)(EC(n)-EC(root)); g2 n=1000, dev seeds 13/17/19
+R27 refs (oracle off): content k8 0.33 @ .735, k32 6.33 @ .608, k128 74.3 @ .456; context k128 10.7 @ .556
+
+contentBLgo0   seeds 3 | ns syn-consistent [66, 28, 57] mean 50.33 | ns any [635, 494, 621] | new patterns [201, 118, 198] mean 172.3 | syn share 0.429 | distinct new 1094
+               ctx names 40000: leaf 0.00 inner 1.00 root 0.00 | mean distinct fillers 125.9 | mean depth above leaf 7.60
+               cnt names 17363: leaf 0.12 inner 0.84 root 0.03 | mean distinct fillers 1026.2 | mean depth above leaf 6.34
+               non detail {'trailing': 854, 'verb': 670, 'agreement': 95, 'object NP': 77} | examples ['a big dog with the old bird goes to the garden at the cookies', 'a bird walks to a market with the big apple at the tall house', 'a cow with some red books returns to a garden with the quiet dogs']
+contentBLgo1   seeds 3 | ns syn-consistent [67, 37, 64] mean 56.00 | ns any [146, 80, 148] | new patterns [30, 24, 29] mean 27.7 | syn share 0.732 | distinct new 781
+               ctx names 40000: leaf 0.00 inner 1.00 root 0.00 | mean distinct fillers 125.9 | mean depth above leaf 7.60
+               cnt names 17363: leaf 0.12 inner 0.84 root 0.03 | mean distinct fillers 1026.2 | mean depth above leaf 6.34
+               non detail {'trailing': 330, 'agreement': 115, 'object NP': 79, 'subject NP': 45} | examples ['a big dog with the old bird goes to the garden at the cookies', 'a girl helps the boys with the apple at a small market', 'a happy girl with a dog cleans the big key at the small farm']
+contextBLgo0   seeds 3 | ns syn-consistent [29, 23, 41] mean 31.00 | ns any [602, 567, 662] | new patterns [192, 111, 201] mean 168.0 | syn share 0.475 | distinct new 1307
+               ctx names 40577: leaf 0.00 inner 1.00 root 0.00 | mean distinct fillers 2032.5 | mean depth above leaf 7.61
+               cnt names 17363: leaf 0.12 inner 0.84 root 0.03 | mean distinct fillers 1026.2 | mean depth above leaf 6.34
+               non detail {'verb': 843, 'trailing': 811, 'agreement': 105, 'object NP': 93} | examples ['a dog that laughs goes to the forests at the tall schools', 'a happy boy feeds the boy with a small cow at some small houses', 'a happy girl with a dog cleans the big key at the tall houses']
+contextBLgo1   seeds 3 | ns syn-consistent [72, 30, 65] mean 55.67 | ns any [148, 62, 135] | new patterns [32, 22, 29] mean 27.7 | syn share 0.790 | distinct new 1213
+               ctx names 40577: leaf 0.00 inner 1.00 root 0.00 | mean distinct fillers 2032.5 | mean depth above leaf 7.61
+               cnt names 17363: leaf 0.12 inner 0.84 root 0.03 | mean distinct fillers 1026.2 | mean depth above leaf 6.34
+               non detail {'trailing': 319, 'agreement': 165, 'object NP': 136, 'subject NP': 58} | examples ['a cat that chases the birds goes to the quiet market at the parks', 'a cat that chases the birds goes to the quiet market with the cat', 'a girl lives in a old house with some horses at some old gardens']
+
+GATE A: oracle-off arms with >= 3.33 new-structure syn-consistent/seed and syn share >= .71: none
+      -> FAIL: stop and report (no level tuning)
+      complete: 4 of 4 arm x oracle cells

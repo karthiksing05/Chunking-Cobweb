@@ -2807,3 +2807,42 @@ new-structure count rises from 0 to ~70 per seed while syn share falls from .74 
 content k128 o0 is 74/693 = .107; word generator (test seeds, learner units, NOT paired) 13.3/205 = .065. R25c's "rule level only recombines
 training structures" holds at k=2 only; it does not hold for the representation as a whole. The open problem is which level each slot is read at,
 not whether the trees contain the slots. Not a pass of anything: dev seeds, gold units, one global k.
+
+## USER exchange + R28 registration (2026-12-03 11:37, before any code or run)
+
+User (after R27 MIXED): "Sure, go for it" = approve the proposed per-slot level read from the representation.
+Question: R27 showed the trees hold role-level slots, but one global level trades new structures for syntactic consistency. Does each slot read at
+its own BASIC LEVEL (the tree's own statistic, no new mechanism) get both?
+Change (read-out only; learning, memory, R20 generator, fill, B, lc untouched): replace count naming (first node on the leaf->root path with >= k
+distinct fillers) by the Corter & Gluck (1992) basic level on the same path: name = argmax over path nodes n of
+  P(n) * (EC(n) - EC(root)),  P(n) = n.count / root.count,  EC = the tree's own expected-correct-guesses (CUCobwebTree.ec, the term inside its
+  category utility). Ties -> the more general node. Applied to every name (word-slot names in the context tree, rule-owner names in the content tree),
+  in both R20 arms: content (Gram7 slots, B=16 lc=0, cond h:content:16:0) and context (Gram8, B=4 lc=0, cond h:context:4:0). Gold is not used.
+Stage A (dev, diagnostic; same setup as R27): gold-unit memory, dev seeds 13/17/19, g2 n=1000, oracle off (primary) and R25c prefix oracle (secondary).
+  Gate A PASS iff some arm, oracle off, reaches mean >= 3.33 new-structure syntactically consistent sentences per seed AND syn share >= .71
+  (unchanged from R27). Else stop and report; no level tuning (no mixing of CU with k, no exponent on P(n)).
+Stage B (only if A passes; learner memory, no gold anywhere): the passing arm (if both pass, the one with more Stage-A new structures) on test seeds
+  433/439/443/449/457/461, g2 n=1000, oracle off. B-H1: new-structure syn-consistent count > word generator (paired t(5) 95% CI excludes 0);
+  B-H2: syn share >= word generator - .03. Word generator = the same-seed dumps r240/r20/r20_test_g2_s*_n1000.json. g1 n=1000 syn share
+  report-only. Both must hold, then an Opus adversarial review before it counts.
+Reported: per arm the distribution of chosen levels (distinct fillers under the named node, share of names at a leaf / at the root), per-slot
+level vs the R27 levels, non detail, examples.
+Code: experiments/v3/diag/r240_r28.py, r240_r28_agg.py. Output: r240/r28/.
+
+## R28 Stage A result (2026-12-03 ~19:30; jobs ended 12:22-13:14, all status 0)
+
+Summary: r240/r28/summary.txt / .json. Dev seeds 13/17/19, g2 n=1000, gold-unit memory, every name at its basic level.
+| arm | ns syn-consistent o0 (per seed) | syn share o0 | o1: ns syn-consistent / syn share | new patterns o0 / o1 |
+| content | 50.3 [66, 28, 57] | .429 | 56.0 / .732 | 172.3 / 27.7 |
+| context | 31.0 [29, 23, 41] | .475 | 55.7 / .790 | 168.0 / 27.7 |
+GATE A: FAIL (no oracle-off arm reaches syn share >= .71). Per registration: stop and report; no level tuning; Stage B not run.
+Levels chosen: word-slot names (context tree, content arm) are never leaves or the root but hold on average 125.9 distinct words of the 150-word
+vocabulary (7.6 levels above the leaf); rule-owner names (content tree) 12% leaf, 84% inner, 3% root, mean 1,026 distinct yields. The basic level of
+the learner's context tree is close to the root: it does not separate the syntactic roles that word slots need, so slots admit verbs and phrase ends
+where they do not fit ('trailing' 854, 'verb' 670 non over 3 seeds, content arm). The basic level lands between R27's k32 and k128 on both
+counts and share; it gives no better trade-off than a global k.
+Orchestrator verification (logs/r28_spot.py, compute node): re-judge of contentBLgo0 and contextBLgo0 on seeds 13 and 17 reproduces ns_ok
+(66, 29, 28, 23) and syn share exactly; all sentences distinct, none in training, labels agree 100%.
+Reading: the trees hold role-level groupings (R27) but their own most informative level is not one of them. Choosing a level from the existing
+tree statistic does not resolve g2. Per the user's principle (fix representation, not machinery) the remaining route is a context representation
+under which syntactic role is the basic level; that is a learner change, not a read-out, and is not registered here.

@@ -1,0 +1,435 @@
+{
+ "contentBLgo0": [
+  {
+   "ns_ok": 66,
+   "ns_all": 635,
+   "ns_pat": 201,
+   "syn_share": 0.4189189189189189,
+   "distinct_new": 1184,
+   "non_detail": {
+    "trailing": 362,
+    "verb": 214,
+    "agreement": 33,
+    "object NP": 28,
+    "rc agreement": 18,
+    "subject NP": 20,
+    "at NP": 3,
+    "rc object NP": 7,
+    "rc verb": 3
+   },
+   "levels": {
+    "ctx:names": 13353,
+    "ctx:inner": 13353,
+    "ctx:fillers": 1785376,
+    "ctx:depth_from_leaf": 104818,
+    "cnt:names": 5855,
+    "cnt:inner": 5003,
+    "cnt:fillers": 6052595,
+    "cnt:depth_from_leaf": 37956,
+    "cnt:root": 181,
+    "cnt:leaf": 671
+   },
+   "ex": [
+    "a big dog with the old bird goes to the garden at the cookies",
+    "a bird walks to a market with the big apple at the tall house",
+    "a cow with some red books returns to a garden with the quiet dogs",
+    "a happy girl with a dog cleans the big key at the small house"
+   ]
+  },
+  {
+   "ns_ok": 28,
+   "ns_all": 494,
+   "ns_pat": 118,
+   "syn_share": 0.4417879417879418,
+   "distinct_new": 962,
+   "non_detail": {
+    "verb": 266,
+    "trailing": 160,
+    "subject NP": 27,
+    "object NP": 21,
+    "agreement": 20,
+    "rc verb": 1,
+    "rc object NP": 3,
+    "rc agreement": 33,
+    "at NP": 6
+   },
+   "levels": {
+    "ctx:names": 13354,
+    "ctx:inner": 13326,
+    "ctx:fillers": 1399819,
+    "ctx:depth_from_leaf": 92868,
+    "cnt:names": 5842,
+    "cnt:inner": 4813,
+    "cnt:fillers": 5914840,
+    "cnt:depth_from_leaf": 35974,
+    "cnt:leaf": 835,
+    "cnt:root": 194,
+    "ctx:leaf": 28
+   },
+   "ex": [
+    "a bird with some books cooks a apple with a lemon at the cat",
+    "a boy that cooks the sweet apples stays in a shop at the forest",
+    "a boy with some cows cleans the shops with the dogs at some houses",
+    "a cat that eats some red cookies returns to some gardens with the apples"
+   ]
+  },
+  {
+   "ns_ok": 57,
+   "ns_all": 621,
+   "ns_pat": 198,
+   "syn_share": 0.4251760563380282,
+   "distinct_new": 1136,
+   "non_detail": {
+    "trailing": 332,
+    "agreement": 42,
+    "object NP": 28,
+    "rc agreement": 26,
+    "verb": 190,
+    "subject NP": 21,
+    "rc object NP": 5,
+    "rc verb": 4,
+    "at NP": 5
+   },
+   "levels": {
+    "ctx:names": 13293,
+    "ctx:inner": 13293,
+    "ctx:fillers": 1850976,
+    "ctx:depth_from_leaf": 106399,
+    "cnt:names": 5666,
+    "cnt:inner": 4818,
+    "cnt:fillers": 5850411,
+    "cnt:depth_from_leaf": 36122,
+    "cnt:leaf": 652,
+    "cnt:root": 196
+   },
+   "ex": [
+    "a baker with a big cake cleans the small farms with a old hat",
+    "a doctor with a big cake cleans the small farms with the big dog",
+    "a happy girl with some books walks to a school with the red ball",
+    "a happy woman with the rabbit returns to the garden with the small balls"
+   ]
+  }
+ ],
+ "contentBLgo1": [
+  {
+   "ns_ok": 67,
+   "ns_all": 146,
+   "ns_pat": 30,
+   "syn_share": 0.6885617214043035,
+   "distinct_new": 883,
+   "non_detail": {
+    "rc agreement": 13,
+    "agreement": 38,
+    "trailing": 168,
+    "object NP": 34,
+    "at NP": 2,
+    "subject NP": 18,
+    "rc object NP": 2
+   },
+   "levels": {
+    "ctx:names": 13353,
+    "ctx:inner": 13353,
+    "ctx:fillers": 1785376,
+    "ctx:depth_from_leaf": 104818,
+    "cnt:names": 5855,
+    "cnt:inner": 5003,
+    "cnt:fillers": 6052595,
+    "cnt:depth_from_leaf": 37956,
+    "cnt:root": 181,
+    "cnt:leaf": 671
+   },
+   "ex": [
+    "a big dog with the old bird goes to the garden at the cookies",
+    "a girl helps the boys with the apple at a small market",
+    "a happy girl with a dog cleans the big key at the small farm",
+    "a happy girl with a dog cleans the big key at the tall houses"
+   ]
+  },
+  {
+   "ns_ok": 37,
+   "ns_all": 80,
+   "ns_pat": 24,
+   "syn_share": 0.7739520958083832,
+   "distinct_new": 668,
+   "non_detail": {
+    "agreement": 35,
+    "rc agreement": 5,
+    "trailing": 65,
+    "at NP": 9,
+    "object NP": 19,
+    "subject NP": 15,
+    "rc object NP": 3
+   },
+   "levels": {
+    "ctx:names": 13354,
+    "ctx:inner": 13326,
+    "ctx:fillers": 1399819,
+    "ctx:depth_from_leaf": 92868,
+    "cnt:names": 5842,
+    "cnt:inner": 4813,
+    "cnt:fillers": 5914840,
+    "cnt:depth_from_leaf": 35974,
+    "cnt:leaf": 835,
+    "cnt:root": 194,
+    "ctx:leaf": 28
+   },
+   "ex": [
+    "a boy that cooks the sweet apples stays in a shop at a school",
+    "a boy that eats the cup walks to some tall gardens at the farms",
+    "a boy with some cows cleans the shops with a bird at some markets",
+    "a boy with some cows cleans the shops with the dogs at some gardens"
+   ]
+  },
+  {
+   "ns_ok": 64,
+   "ns_all": 148,
+   "ns_pat": 29,
+   "syn_share": 0.7345132743362832,
+   "distinct_new": 791,
+   "non_detail": {
+    "trailing": 97,
+    "subject NP": 12,
+    "agreement": 42,
+    "object NP": 26,
+    "rc agreement": 15,
+    "rc object NP": 7,
+    "at NP": 11
+   },
+   "levels": {
+    "ctx:names": 13293,
+    "ctx:inner": 13293,
+    "ctx:fillers": 1850976,
+    "ctx:depth_from_leaf": 106399,
+    "cnt:names": 5666,
+    "cnt:inner": 4818,
+    "cnt:fillers": 5850411,
+    "cnt:depth_from_leaf": 36122,
+    "cnt:leaf": 652,
+    "cnt:root": 196
+   },
+   "ex": [
+    "a baker with a big cake cleans the small farms with a ripe apple",
+    "a baker with a big cake cleans the small farms with the big dog",
+    "a baker with a big cake cleans the small farms with the egg",
+    "a baker with a big cake cleans the small farms with the old hat"
+   ]
+  }
+ ],
+ "contextBLgo0": [
+  {
+   "ns_ok": 29,
+   "ns_all": 602,
+   "ns_pat": 192,
+   "syn_share": 0.4725519287833828,
+   "distinct_new": 1348,
+   "non_detail": {
+    "verb": 250,
+    "trailing": 328,
+    "at NP": 7,
+    "agreement": 34,
+    "rc agreement": 24,
+    "subject NP": 16,
+    "object NP": 40,
+    "rc object NP": 8,
+    "rc verb": 4
+   },
+   "levels": {
+    "ctx:names": 13540,
+    "ctx:inner": 13540,
+    "ctx:fillers": 29512808,
+    "ctx:depth_from_leaf": 106417,
+    "cnt:names": 5855,
+    "cnt:inner": 5003,
+    "cnt:fillers": 6052595,
+    "cnt:depth_from_leaf": 37956,
+    "cnt:root": 181,
+    "cnt:leaf": 671
+   },
+   "ex": [
+    "a dog that laughs goes to the forests at the tall schools",
+    "a happy boy feeds the boy with a small cow at some small houses",
+    "a happy girl with a dog cleans the big key at the tall houses",
+    "a kind man that helps the gardens buys the ripe apples with a apple"
+   ]
+  },
+  {
+   "ns_ok": 23,
+   "ns_all": 567,
+   "ns_pat": 111,
+   "syn_share": 0.48944805194805197,
+   "distinct_new": 1232,
+   "non_detail": {
+    "verb": 337,
+    "trailing": 157,
+    "agreement": 35,
+    "object NP": 25,
+    "rc agreement": 36,
+    "rc verb": 2,
+    "at NP": 12,
+    "rc object NP": 7,
+    "subject NP": 18
+   },
+   "levels": {
+    "ctx:names": 13561,
+    "ctx:inner": 13533,
+    "ctx:fillers": 23209675,
+    "ctx:depth_from_leaf": 94566,
+    "cnt:names": 5842,
+    "cnt:inner": 4813,
+    "cnt:fillers": 5914840,
+    "cnt:depth_from_leaf": 35974,
+    "cnt:leaf": 835,
+    "cnt:root": 194,
+    "ctx:leaf": 28
+   },
+   "ex": [
+    "a boy that cooks the sweet apples stays in a shop at a school",
+    "a boy with some cows cleans the shops with a bird at some markets",
+    "a girl with the small pear goes to some parks with the small carrots",
+    "a old boy that eats a carrot fixes the broken book with a chair"
+   ]
+  },
+  {
+   "ns_ok": 41,
+   "ns_all": 662,
+   "ns_pat": 201,
+   "syn_share": 0.46308724832214765,
+   "distinct_new": 1341,
+   "non_detail": {
+    "trailing": 326,
+    "verb": 256,
+    "rc agreement": 31,
+    "object NP": 28,
+    "agreement": 36,
+    "subject NP": 20,
+    "rc verb": 6,
+    "at NP": 11,
+    "rc object NP": 6
+   },
+   "levels": {
+    "ctx:names": 13476,
+    "ctx:inner": 13476,
+    "ctx:fillers": 29750980,
+    "ctx:depth_from_leaf": 107925,
+    "cnt:names": 5666,
+    "cnt:inner": 4818,
+    "cnt:fillers": 5850411,
+    "cnt:depth_from_leaf": 36122,
+    "cnt:leaf": 652,
+    "cnt:root": 196
+   },
+   "ex": [
+    "a boy carries a apple with the hungry rabbit at the forest",
+    "a happy girl with some books walks to a school with a red box",
+    "a quiet boy stays in a house with a small dog at the market",
+    "a quiet horse with some books walks to a market with the fresh pears"
+   ]
+  }
+ ],
+ "contextBLgo1": [
+  {
+   "ns_ok": 72,
+   "ns_all": 148,
+   "ns_pat": 32,
+   "syn_share": 0.743531202435312,
+   "distinct_new": 1314,
+   "non_detail": {
+    "trailing": 180,
+    "agreement": 53,
+    "subject NP": 13,
+    "object NP": 59,
+    "rc agreement": 14,
+    "at NP": 10,
+    "rc object NP": 8
+   },
+   "levels": {
+    "ctx:names": 13540,
+    "ctx:inner": 13540,
+    "ctx:fillers": 29512808,
+    "ctx:depth_from_leaf": 106417,
+    "cnt:names": 5855,
+    "cnt:inner": 5003,
+    "cnt:fillers": 6052595,
+    "cnt:depth_from_leaf": 37956,
+    "cnt:root": 181,
+    "cnt:leaf": 671
+   },
+   "ex": [
+    "a cat that chases the birds goes to the quiet market at the parks",
+    "a cat that chases the birds goes to the quiet market with the cat",
+    "a girl lives in a old house with some horses at some old gardens",
+    "a happy girl feeds the dog with the ripe pear at the small schools"
+   ]
+  },
+  {
+   "ns_ok": 30,
+   "ns_all": 62,
+   "ns_pat": 22,
+   "syn_share": 0.8309859154929577,
+   "distinct_new": 1065,
+   "non_detail": {
+    "rc object NP": 3,
+    "trailing": 44,
+    "subject NP": 21,
+    "agreement": 50,
+    "rc agreement": 14,
+    "object NP": 40,
+    "at NP": 7,
+    "verb": 1
+   },
+   "levels": {
+    "ctx:names": 13561,
+    "ctx:inner": 13533,
+    "ctx:fillers": 23209675,
+    "ctx:depth_from_leaf": 94566,
+    "cnt:names": 5842,
+    "cnt:inner": 4813,
+    "cnt:fillers": 5914840,
+    "cnt:depth_from_leaf": 35974,
+    "cnt:leaf": 835,
+    "cnt:root": 194,
+    "ctx:leaf": 28
+   },
+   "ex": [
+    "a boy goes to the apple with the big schools at the big forest",
+    "a boy that eats a carrot fixes the old book at a quiet house",
+    "a boy with some cows cleans the shops with a bird at some markets",
+    "a cat walks to a shop with the small book at the old market"
+   ]
+  },
+  {
+   "ns_ok": 65,
+   "ns_all": 135,
+   "ns_pat": 29,
+   "syn_share": 0.7942811755361397,
+   "distinct_new": 1259,
+   "non_detail": {
+    "trailing": 95,
+    "rc agreement": 18,
+    "agreement": 62,
+    "subject NP": 24,
+    "rc object NP": 6,
+    "object NP": 37,
+    "at NP": 17
+   },
+   "levels": {
+    "ctx:names": 13476,
+    "ctx:inner": 13476,
+    "ctx:fillers": 29750980,
+    "ctx:depth_from_leaf": 107925,
+    "cnt:names": 5666,
+    "cnt:inner": 4818,
+    "cnt:fillers": 5850411,
+    "cnt:depth_from_leaf": 36122,
+    "cnt:leaf": 652,
+    "cnt:root": 196
+   },
+   "ex": [
+    "a baker with a small cake cleans the small farms with the old hat",
+    "a cow with the red balls eats the small apple at the apple",
+    "a cow with the red balls eats the small apple with the sleepy dog",
+    "a dog returns to the garden with the small balls at some small cows"
+   ]
+  }
+ ]
+}
