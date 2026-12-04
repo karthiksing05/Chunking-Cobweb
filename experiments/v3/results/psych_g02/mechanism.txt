@@ -1,0 +1,367 @@
+==== participant 0: set size 2, language 1, n_train 432, records 3024, tree {'ctx_root_count': 2159.9999999999995, 'cnt_root_count': 864.0, 'ctx_nodes': 1844, 'ctx_max_depth': 28, 'word_records': 1296, 'comp_records': 1728}
+effective cfg: {"depth": 3, "alpha": 1.0, "window": 7, "tau": 1.0, "bags": true, "naming": "bands", "band_bits": [1, 2, 4, 6, 8, 12], "factor": "gain", "hierarchy": "two", "donate_ctx": true, "donate_cnt": true, "donate_own": false, "part_names": null, "name_level": null, "name_mix_k": null, "heights": false, "children": false, "spine": false, "support": 3.0, "store": "posterior", "min_weight": 0.001, "word_cc": false, "type_names": false, "word_content": null, "cc_naming": "bands", "ctx_attrs": ["l7", "l6", "l5", "l4", "l3", "l2", "l1", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "cc"]}
+-- (A) X words
+  group X: words=2, root count=2160.0
+    wadim: leaves=3 weight=216 mean leaf depth=2.00; top leaf path (id:count) 1:2160.0 > 76:432.0 > 2:144.0
+    kicey: leaves=3 weight=216 mean leaf depth=2.00; top leaf path (id:count) 1:2160.0 > 76:432.0 > 12:144.0
+    deepest_node_all_words_have_mass: node 2 depth 2 count 144.0 share of root 0.067; children 0; word mass 144 by role {X:144}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: wadim:72, kicey:72
+    deepest_node_each_word_ge_50pct: node 76 depth 1 count 432.0 share of root 0.200; children 3; word mass 432 by role {X:432}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: wadim:216, kicey:216
+      child 12 count 144.0: group word mass wadim:72.0, kicey:72.0
+      child 2 count 144.0: group word mass wadim:72.0, kicey:72.0
+      child 51 count 144.0: group word mass wadim:72.0, kicey:72.0
+    mean pairwise LCA depth = 1.3333333333333333; within-word LCA depth (=mean leaf depth, same word) = 1.333
+    pairs: wadim|kicey=1.33
+-- (B) first words and last words
+  group first {pel,vot,dak}: words=3, root count=2160.0
+    pel: leaves=2 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 10:432.0 > 31:216.0 > 0:72.0
+    vot: leaves=2 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 10:432.0 > 31:216.0 > 49:72.0
+    dak: leaves=2 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 10:432.0 > 31:216.0 > 11:72.0
+    deepest_node_all_words_have_mass: node 38 depth 2 count 216.0 share of root 0.100; children 3; word mass 216 by role {A:216}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: dak:72, pel:72, vot:72
+      child 23 count 72.0: group word mass pel:0.0, vot:0.0, dak:72.0
+      child 39 count 72.0: group word mass pel:72.0, vot:0.0, dak:0.0
+      child 75 count 72.0: group word mass pel:0.0, vot:72.0, dak:0.0
+    deepest_node_each_word_ge_50pct: node 38 depth 2 count 216.0 share of root 0.100; children 3; word mass 216 by role {A:216}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: dak:72, pel:72, vot:72
+      child 23 count 72.0: group word mass pel:0.0, vot:0.0, dak:72.0
+      child 39 count 72.0: group word mass pel:72.0, vot:0.0, dak:0.0
+      child 75 count 72.0: group word mass pel:0.0, vot:72.0, dak:0.0
+    mean pairwise LCA depth = 1.5; within-word LCA depth (=mean leaf depth, same word) = 2.000
+    pairs: pel|vot=1.50, pel|dak=1.50, vot|dak=1.50
+  group last {rud,jic,tood}: words=3, root count=2160.0
+    rud: leaves=2 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 13:432.0 > 32:216.0 > 3:72.0
+    jic: leaves=2 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 13:432.0 > 32:216.0 > 52:72.0
+    tood: leaves=2 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 13:432.0 > 32:216.0 > 14:72.0
+    deepest_node_all_words_have_mass: node 32 depth 2 count 216.0 share of root 0.100; children 3; word mass 216 by role {D:216}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: rud:72, tood:72, jic:72
+      child 14 count 72.0: group word mass rud:0.0, jic:0.0, tood:72.0
+      child 3 count 72.0: group word mass rud:72.0, jic:0.0, tood:0.0
+      child 52 count 72.0: group word mass rud:0.0, jic:72.0, tood:0.0
+    deepest_node_each_word_ge_50pct: node 32 depth 2 count 216.0 share of root 0.100; children 3; word mass 216 by role {D:216}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: rud:72, tood:72, jic:72
+      child 14 count 72.0: group word mass rud:0.0, jic:0.0, tood:72.0
+      child 3 count 72.0: group word mass rud:72.0, jic:0.0, tood:0.0
+      child 52 count 72.0: group word mass rud:0.0, jic:72.0, tood:0.0
+    mean pairwise LCA depth = 1.5; within-word LCA depth (=mean leaf depth, same word) = 2.000
+    pairs: rud|jic=1.50, rud|tood=1.50, jic|tood=1.50
+  mean LCA depth between roles (A=first, X, D=last; excluding identical word): {'AA': 1.5, 'AX': 0.0, 'AD': 0.0, 'XA': 0.0, 'XX': 1.3333333333333333, 'XD': 0.0, 'DA': 0.0, 'DX': 0.0, 'DD': 1.5}
+  ctx description of one stored 'pel' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': '<s>', 'l1': '<s>', 'r1': 'wadim', 'r2': 'rud', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_r2_is_language_partner: 1.0
+      r2_values: {'rud': 144}
+  ctx description of one stored 'vot' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': '<s>', 'l1': '<s>', 'r1': 'wadim', 'r2': 'jic', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_r2_is_language_partner: 1.0
+      r2_values: {'jic': 144}
+  ctx description of one stored 'dak' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': '<s>', 'l1': '<s>', 'r1': 'kicey', 'r2': 'tood', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_r2_is_language_partner: 1.0
+      r2_values: {'tood': 144}
+  ctx description of one stored 'rud' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': 'pel', 'l1': 'wadim', 'r1': '</s>', 'r2': '</s>', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_l2_is_language_partner: 1.0
+      l2_values: {'pel': 144}
+  ctx description of one stored 'jic' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': 'vot', 'l1': 'wadim', 'r1': '</s>', 'r2': '</s>', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_l2_is_language_partner: 1.0
+      l2_values: {'vot': 144}
+  ctx description of one stored 'tood' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': 'dak', 'l1': 'kicey', 'r1': '</s>', 'r2': '</s>', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_l2_is_language_partner: 1.0
+      l2_values: {'dak': 144}
+-- (C) stored composites
+  composite records 1728, total weight 864.00
+  weight by analysis type: {'2w: A X': 219.177, '2w: X D': 212.823, 'A [X D]': 212.823, '[A X] D': 219.177}
+  top (yield, split) by weight:
+    vot kicey (split k=1, len 2) weight=36.779 records=72
+    vot kicey jic (split k=2, len 3) weight=36.779 records=72
+    vot wadim (split k=1, len 2) weight=36.748 records=72
+    vot wadim jic (split k=2, len 3) weight=36.748 records=72
+    dak wadim (split k=1, len 2) weight=36.543 records=72
+    dak wadim tood (split k=2, len 3) weight=36.543 records=72
+    dak kicey (split k=1, len 2) weight=36.381 records=72
+    dak kicey tood (split k=2, len 3) weight=36.381 records=72
+    pel kicey (split k=1, len 2) weight=36.372 records=72
+    pel kicey rud (split k=2, len 3) weight=36.372 records=72
+    pel wadim (split k=1, len 2) weight=36.355 records=72
+    pel wadim rud (split k=2, len 3) weight=36.355 records=72
+  top 3-word chunks, representative record's content description:
+    vot kicey jic k=2 total weight 36.779: cnt desc {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.2)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.2)', 'c78': 'c78[vot_kicey:37/vot_wadim:37](0.2)', 'c3812': 'c3812(0.4)'}, 'LC': {'c17': 'c17(0.33)', 'c7221': 'c7221(0.33)', 'c4510': 'c4510[dak_wadim_tood:1](0.33)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 14:432.0 > 11:219.2 > 6014:112.3 > 6023:25.1 > 6353:10.3 > 7355:9.2 > 7166:2.1 > 7157:1.1 > 7158:0.5; leaf label vot_kicey_jic@2:1
+    vot wadim jic k=2 total weight 36.748: cnt desc {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.33)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.33)', 'c78': 'c78[vot_kicey:37/vot_wadim:37](0.33)'}, 'LC': {'c9': 'c9(0.5)', 'c1412': 'c1412(0.5)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 14:432.0 > 11:219.2 > 3498:22.9 > 1521:2.7 > 1686:1.1; leaf label vot_wadim_jic@2:1/vot_kicey_jic@2:1
+    dak wadim tood k=2 total weight 36.543: cnt desc {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.2)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.2)', 'c28': 'c28[dak_wadim:37/dak_kicey:36](0.2)', 'c4271': 'c4271[dak_wadim:3/dak_kicey:3](0.2)', 'c4255': 'c4255(0.2)'}, 'LC': {'c17': 'c17(0.33)', 'c7221': 'c7221(0.33)', 'c4510': 'c4510[dak_wadim_tood:1](0.33)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 14:432.0 > 11:219.2 > 6014:112.3 > 7406:41.2 > 6323:9.8 > 7402:8.2 > 7585:5.7 > 7404:1.6 > 7519:0.6; leaf label dak_wadim_tood@2:1
+    dak kicey tood k=2 total weight 36.381: cnt desc {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.2)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.2)', 'c28': 'c28[dak_wadim:37/dak_kicey:36](0.2)', 'c3920': 'c3920[dak_kicey:2/dak_wadim:1](0.4)'}, 'LC': {'c17': 'c17(0.33)', 'c7712': 'c7712(0.33)', 'c6848': 'c6848(0.33)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 14:432.0 > 11:219.2 > 6014:112.3 > 7406:41.2 > 7583:30.4 > 7600:12.7 > 7275:1.0; leaf label dak_kicey_tood@2:1/dak_wadim_tood@2:1
+    pel kicey rud k=2 total weight 36.372: cnt desc {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.33)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.33)', 'c67': 'c67[pel_kicey:36/pel_wadim:36](0.33)'}, 'LC': {'c17': 'c17(0.2)', 'c4494': 'c4494[pel_kicey:0](0.8)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 14:432.0 > 11:219.2 > 3498:22.9 > 1690:1.6 > 4499:0.5; leaf label pel_kicey_rud@2:1
+    pel wadim rud k=2 total weight 36.355: cnt desc {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.33)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.33)', 'c67': 'c67[pel_kicey:36/pel_wadim:36](0.33)'}, 'LC': {'c9': 'c9(0.25)', 'c813': 'c813(0.75)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 14:432.0 > 11:219.2 > 3498:22.9 > 1195:0.5; leaf label pel_wadim_rud@2:1
+  distinct content descriptions per (first,last,split) among 3-word records: {'dak..tood@1': 27, 'dak..tood@2': 100, 'pel..rud@1': 36, 'pel..rud@2': 98, 'vot..jic@1': 44, 'vot..jic@2': 87}
+-- (D) parse
+  pair TRAINED 'pel wadim rud' vs UNTRAINED 'pel wadim jic': dlogZ(tr-un)=-0.00362, d span_w mean=24.1308
+   'pel wadim rud': logZ=4.6523 (per token 1.5508), tau=1.0, MBR chosen=[[0, 2, 3], [0, 1, 2]]  span_w mean=48.000 parts={'pel wadim': 36.355, 'pel wadim rud': 72.0, 'wadim rud': 35.645}
+     (0, 1, 2) [pel | wadim] factor=2.0860 (cnt 0.4293 + ctx 1.6567) post=0.5077
+        cnt best node (depth,id,count)=(2, 17, 219.2); ctx best node=(2, 66, 219.2)
+        cnt desc: {'L': {'c10': 'c10[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c76': 'c76[wadim:216/kicey:216](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': 'rud', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c17': 0.3333333333333333, 'c7806': 0.3333333333333333, 'c6848': 0.3333333333333333}}
+     (1, 2, 3) [wadim | rud] factor=2.0330 (cnt 0.3814 + ctx 1.6515) post=0.4923
+        cnt best node (depth,id,count)=(2, 7, 212.8); ctx best node=(2, 44, 212.8)
+        cnt desc: {'L': {'c76': 'c76[wadim:216/kicey:216](1.0)'}, 'LC': '-', 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': 'pel', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7': 1.0}}
+     (0, 1, 3) [pel | wadim rud] factor=3.6564 (cnt 1.9903 + ctx 1.6661) post=0.4923
+        cnt best node (depth,id,count)=(2, 20, 212.8); ctx best node=(2, 30, 432.0)
+        cnt desc: {'L': {'c10': 'c10[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.2)', 'c44': 'c44[wadim_rud:36/kicey_rud:36/kicey_tood:36](0.2)', 'c71': 'c71[wadim_rud:36/kicey_rud:36](0.2)', 'c4495': 'c4495[wadim_rud:2/kicey_rud:1](0.4)'}, 'RC': {'c7': 'c7(1.0)'}}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c20': 0.6666666666666666, 'c7399': 0.3333333333333333}}
+     (0, 2, 3) [pel wadim | rud] factor=3.6479 (cnt 1.9817 + ctx 1.6661) post=0.5077
+        cnt best node (depth,id,count)=(2, 11, 219.2); ctx best node=(2, 30, 432.0)
+        cnt desc: {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.33)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.33)', 'c67': 'c67[pel_kicey:36/pel_wadim:36](0.33)'}, 'LC': {'c17': 'c17(0.33)', 'c7806': 'c7806(0.33)', 'c6848': 'c6848(0.33)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c11': 0.2, 'c6014': 0.2, 'c6283': 0.2, 'c6660': 0.2, 'c6930': 0.2}}
+   word part names (as the chunk facets see them): {"(0, 1)": {"tok": "pel", "name": ["c10", "c10"], "ctx_r1_r2": ["wadim", "rud", "<s>", "<s>"]}, "(1, 2)": {"tok": "wadim", "name": ["c76", "c76"], "ctx_r1_r2": ["rud", "</s>", "pel", "<s>"]}, "(2, 3)": {"tok": "rud", "name": ["c13", "c13"], "ctx_r1_r2": ["</s>", "</s>", "wadim", "pel"]}}
+   'pel wadim jic': logZ=4.6559 (per token 1.5520), tau=1.0, MBR chosen=[[0, 2, 3], [0, 1, 2]]  span_w mean=23.869 parts={'pel wadim': 36.355, 'pel wadim jic': 0.0, 'wadim jic': 35.252}
+     (0, 1, 2) [pel | wadim] factor=2.0963 (cnt 0.4293 + ctx 1.6670) post=0.5095
+        cnt best node (depth,id,count)=(2, 17, 219.2); ctx best node=(2, 66, 219.2)
+        cnt desc: {'L': {'c10': 'c10[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c76': 'c76[wadim:216/kicey:216](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': 'jic', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c17': 0.3333333333333333, 'c7806': 0.3333333333333333, 'c6848': 0.3333333333333333}}
+     (1, 2, 3) [wadim | jic] factor=2.0330 (cnt 0.3814 + ctx 1.6515) post=0.4905
+        cnt best node (depth,id,count)=(2, 7, 212.8); ctx best node=(2, 44, 212.8)
+        cnt desc: {'L': {'c76': 'c76[wadim:216/kicey:216](1.0)'}, 'LC': '-', 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': 'pel', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7': 1.0}}
+     (0, 1, 3) [pel | wadim jic] factor=3.6564 (cnt 1.9903 + ctx 1.6661) post=0.4905
+        cnt best node (depth,id,count)=(2, 20, 212.8); ctx best node=(2, 30, 432.0)
+        cnt desc: {'L': {'c10': 'c10[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.2)', 'c44': 'c44[wadim_rud:36/kicey_rud:36/kicey_tood:36](0.2)', 'c71': 'c71[wadim_rud:36/kicey_rud:36](0.2)', 'c4495': 'c4495[wadim_rud:2/kicey_rud:1](0.4)'}, 'RC': {'c7': 'c7(1.0)'}}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c20': 0.6666666666666666, 'c7399': 0.3333333333333333}}
+     (0, 2, 3) [pel wadim | jic] factor=3.6479 (cnt 1.9817 + ctx 1.6661) post=0.5095
+        cnt best node (depth,id,count)=(2, 11, 219.2); ctx best node=(2, 30, 432.0)
+        cnt desc: {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.33)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.33)', 'c78': 'c78[vot_kicey:37/vot_wadim:37](0.33)'}, 'LC': {'c17': 'c17(0.33)', 'c7806': 'c7806(0.33)', 'c6848': 'c6848(0.33)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c11': 0.25, 'c6014': 0.25, 'c6023': 0.25, 'c7482': 0.25}}
+   word part names (as the chunk facets see them): {"(0, 1)": {"tok": "pel", "name": ["c10", "c10"], "ctx_r1_r2": ["wadim", "jic", "<s>", "<s>"]}, "(1, 2)": {"tok": "wadim", "name": ["c76", "c76"], "ctx_r1_r2": ["jic", "</s>", "pel", "<s>"]}, "(2, 3)": {"tok": "jic", "name": ["c13", "c13"], "ctx_r1_r2": ["</s>", "</s>", "wadim", "pel"]}}
+   candidate factor differences (trained - untrained):
+     (0, 1, 2) [pel | wadim] d_factor=-0.0103 (cnt +0.0000, ctx -0.0103) post 0.5077 vs 0.5095 cnt desc identical=True ctx desc identical=False (ctx attrs differing: ['r1'])
+     (1, 2, 3) [wadim | rud] d_factor=+0.0000 (cnt +0.0000, ctx +0.0000) post 0.4923 vs 0.4905 cnt desc identical=True ctx desc identical=True (ctx attrs differing: [])
+     (0, 1, 3) [pel | wadim rud] d_factor=+0.0000 (cnt +0.0000, ctx +0.0000) post 0.4923 vs 0.4905 cnt desc identical=True ctx desc identical=True (ctx attrs differing: [])
+     (0, 2, 3) [pel wadim | rud] d_factor=+0.0000 (cnt +0.0000, ctx +0.0000) post 0.5077 vs 0.5095 cnt desc identical=False ctx desc identical=False (ctx attrs differing: ['cc'])
+  pair TRAINED 'dak kicey tood' vs UNTRAINED 'dak kicey rud': dlogZ(tr-un)=0.00090, d span_w mean=23.9969
+   'dak kicey tood': logZ=4.6523 (per token 1.5508), tau=1.0, MBR chosen=[[0, 2, 3], [0, 1, 2]]  span_w mean=48.000 parts={'dak kicey': 36.381, 'dak kicey tood': 72.0, 'kicey tood': 35.619}
+     (0, 1, 2) [dak | kicey] factor=2.0885 (cnt 0.4293 + ctx 1.6593) post=0.5086
+        cnt best node (depth,id,count)=(2, 17, 219.2); ctx best node=(2, 66, 219.2)
+        cnt desc: {'L': {'c10': 'c10[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c76': 'c76[wadim:216/kicey:216](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': 'tood', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c17': 0.3333333333333333, 'c7806': 0.3333333333333333, 'c6848': 0.3333333333333333}}
+     (1, 2, 3) [kicey | tood] factor=2.0303 (cnt 0.3814 + ctx 1.6489) post=0.4914
+        cnt best node (depth,id,count)=(2, 7, 212.8); ctx best node=(2, 44, 212.8)
+        cnt desc: {'L': {'c76': 'c76[wadim:216/kicey:216](1.0)'}, 'LC': '-', 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': 'dak', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7': 1.0}}
+     (0, 1, 3) [dak | kicey tood] factor=3.6564 (cnt 1.9903 + ctx 1.6661) post=0.4914
+        cnt best node (depth,id,count)=(2, 20, 212.8); ctx best node=(2, 30, 432.0)
+        cnt desc: {'L': {'c10': 'c10[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.33)', 'c44': 'c44[wadim_rud:36/kicey_rud:36/kicey_tood:36](0.33)', 'c58': 'c58[kicey_tood:36/wadim_tood:35](0.33)'}, 'RC': {'c7': 'c7(1.0)'}}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c20': 0.6666666666666666, 'c6164': 0.3333333333333333}}
+     (0, 2, 3) [dak kicey | tood] factor=3.6479 (cnt 1.9817 + ctx 1.6661) post=0.5086
+        cnt best node (depth,id,count)=(2, 11, 219.2); ctx best node=(2, 30, 432.0)
+        cnt desc: {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.33)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.33)', 'c28': 'c28[dak_wadim:37/dak_kicey:36](0.33)'}, 'LC': {'c17': 'c17(0.33)', 'c7806': 'c7806(0.33)', 'c6848': 'c6848(0.33)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c11': 0.2, 'c6014': 0.2, 'c7406': 0.2, 'c7600': 0.2, 'c7732': 0.2}}
+   word part names (as the chunk facets see them): {"(0, 1)": {"tok": "dak", "name": ["c10", "c10"], "ctx_r1_r2": ["kicey", "tood", "<s>", "<s>"]}, "(1, 2)": {"tok": "kicey", "name": ["c76", "c76"], "ctx_r1_r2": ["tood", "</s>", "dak", "<s>"]}, "(2, 3)": {"tok": "tood", "name": ["c13", "c13"], "ctx_r1_r2": ["</s>", "</s>", "kicey", "dak"]}}
+   'dak kicey rud': logZ=4.6514 (per token 1.5505), tau=1.0, MBR chosen=[[0, 2, 3], [0, 1, 2]]  span_w mean=24.003 parts={'dak kicey': 36.381, 'dak kicey rud': 0.0, 'kicey rud': 35.628}
+     (0, 1, 2) [dak | kicey] factor=2.0860 (cnt 0.4293 + ctx 1.6567) post=0.5082
+        cnt best node (depth,id,count)=(2, 17, 219.2); ctx best node=(2, 66, 219.2)
+        cnt desc: {'L': {'c10': 'c10[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c76': 'c76[wadim:216/kicey:216](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': 'rud', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c17': 0.3333333333333333, 'c7806': 0.3333333333333333, 'c6848': 0.3333333333333333}}
+     (1, 2, 3) [kicey | rud] factor=2.0303 (cnt 0.3814 + ctx 1.6489) post=0.4918
+        cnt best node (depth,id,count)=(2, 7, 212.8); ctx best node=(2, 44, 212.8)
+        cnt desc: {'L': {'c76': 'c76[wadim:216/kicey:216](1.0)'}, 'LC': '-', 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': 'dak', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7': 1.0}}
+     (0, 1, 3) [dak | kicey rud] factor=3.6564 (cnt 1.9903 + ctx 1.6661) post=0.4918
+        cnt best node (depth,id,count)=(2, 20, 212.8); ctx best node=(2, 30, 432.0)
+        cnt desc: {'L': {'c10': 'c10[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.33)', 'c44': 'c44[wadim_rud:36/kicey_rud:36/kicey_tood:36](0.33)', 'c58': 'c58[kicey_tood:36/wadim_tood:35](0.33)'}, 'RC': {'c7': 'c7(1.0)'}}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c20': 0.6666666666666666, 'c6164': 0.3333333333333333}}
+     (0, 2, 3) [dak kicey | rud] factor=3.6479 (cnt 1.9817 + ctx 1.6661) post=0.5082
+        cnt best node (depth,id,count)=(2, 11, 219.2); ctx best node=(2, 30, 432.0)
+        cnt desc: {'L': {'c70': 'c70[dak_wadim_tood:72/pel_wadim_rud:72/dak_kicey_tood:72](0.33)', 'c66': 'c66[vot_kicey:37/vot_wadim:37/dak_wadim:37](0.33)', 'c67': 'c67[pel_kicey:36/pel_wadim:36](0.33)'}, 'LC': {'c17': 'c17(0.33)', 'c7806': 'c7806(0.33)', 'c6848': 'c6848(0.33)'}, 'R': {'c13': 'c13[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c11': 0.2, 'c6014': 0.2, 'c6283': 0.2, 'c6660': 0.2, 'c6930': 0.2}}
+   word part names (as the chunk facets see them): {"(0, 1)": {"tok": "dak", "name": ["c10", "c10"], "ctx_r1_r2": ["kicey", "rud", "<s>", "<s>"]}, "(1, 2)": {"tok": "kicey", "name": ["c76", "c76"], "ctx_r1_r2": ["rud", "</s>", "dak", "<s>"]}, "(2, 3)": {"tok": "rud", "name": ["c13", "c13"], "ctx_r1_r2": ["</s>", "</s>", "kicey", "dak"]}}
+   candidate factor differences (trained - untrained):
+     (0, 1, 2) [dak | kicey] d_factor=+0.0025 (cnt +0.0000, ctx +0.0025) post 0.5086 vs 0.5082 cnt desc identical=True ctx desc identical=False (ctx attrs differing: ['r1'])
+     (1, 2, 3) [kicey | tood] d_factor=+0.0000 (cnt +0.0000, ctx +0.0000) post 0.4914 vs 0.4918 cnt desc identical=True ctx desc identical=True (ctx attrs differing: [])
+     (0, 1, 3) [dak | kicey tood] d_factor=+0.0000 (cnt +0.0000, ctx +0.0000) post 0.4914 vs 0.4918 cnt desc identical=True ctx desc identical=True (ctx attrs differing: [])
+     (0, 2, 3) [dak kicey | tood] d_factor=-0.0000 (cnt -0.0000, ctx -0.0000) post 0.5086 vs 0.5082 cnt desc identical=False ctx desc identical=False (ctx attrs differing: ['cc'])
+==== participant 46: set size 24, language 1, n_train 432, records 3024, tree {'ctx_root_count': 2160.0, 'cnt_root_count': 864.0, 'ctx_nodes': 1890, 'ctx_max_depth': 5, 'word_records': 1296, 'comp_records': 1728}
+effective cfg: {"depth": 3, "alpha": 1.0, "window": 7, "tau": 1.0, "bags": true, "naming": "bands", "band_bits": [1, 2, 4, 6, 8, 12], "factor": "gain", "hierarchy": "two", "donate_ctx": true, "donate_cnt": true, "donate_own": false, "part_names": null, "name_level": null, "name_mix_k": null, "heights": false, "children": false, "spine": false, "support": 3.0, "store": "posterior", "min_weight": 0.001, "word_cc": false, "type_names": false, "word_content": null, "cc_naming": "bands", "ctx_attrs": ["l7", "l6", "l5", "l4", "l3", "l2", "l1", "r1", "r2", "r3", "r4", "r5", "r6", "r7", "cc"]}
+-- (A) X words
+  group X: words=24, root count=2160.0
+    wadim: leaves=3 weight=18 mean leaf depth=2.00; top leaf path (id:count) 1:2160.0 > 40:432.0 > 2:144.0
+    kicey: leaves=3 weight=18 mean leaf depth=2.00; top leaf path (id:count) 1:2160.0 > 40:432.0 > 2:144.0
+    puser: leaves=3 weight=18 mean leaf depth=2.00; top leaf path (id:count) 1:2160.0 > 40:432.0 > 11:144.0
+    fengle: leaves=3 weight=18 mean leaf depth=2.00; top leaf path (id:count) 1:2160.0 > 40:432.0 > 2:144.0
+    coomo: leaves=3 weight=18 mean leaf depth=2.00; top leaf path (id:count) 1:2160.0 > 40:432.0 > 2:144.0
+    loga: leaves=3 weight=18 mean leaf depth=2.00; top leaf path (id:count) 1:2160.0 > 40:432.0 > 11:144.0
+    deepest_node_all_words_have_mass: node 2 depth 2 count 144.0 share of root 0.067; children 0; word mass 144 by role {X:144}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: taspu:6, wadim:6, laeljeen:6, gople:6, coomo:6, gensim:6, skiger:6, malsig:6, hiftam:6, deecha:6
+    deepest_node_each_word_ge_50pct: node 40 depth 1 count 432.0 share of root 0.200; children 3; word mass 432 by role {X:432}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: taspu:18, puser:18, laeljeen:18, benez:18, wadim:18, suleb:18, wiffle:18, hiftam:18, gople:18, skiger:18
+      child 2 count 144.0: group word mass wadim:6.0, kicey:6.0, puser:6.0, fengle:6.0, coomo:6.0, loga:6.0
+      child 44 count 144.0: group word mass wadim:6.0, kicey:6.0, puser:6.0, fengle:6.0, coomo:6.0, loga:6.0
+      child 11 count 144.0: group word mass wadim:6.0, kicey:6.0, puser:6.0, fengle:6.0, coomo:6.0, loga:6.0
+    mean pairwise LCA depth = 1.3333333333333333; within-word LCA depth (=mean leaf depth, same word) = 1.333
+-- (B) first words and last words
+  group first {pel,vot,dak}: words=3, root count=2160.0
+    pel: leaves=24 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 9:432.0 > 52:144.0 > 0:6.0
+    vot: leaves=24 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 9:432.0 > 71:144.0 > 43:6.0
+    dak: leaves=24 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 9:432.0 > 59:144.0 > 10:6.0
+    deepest_node_all_words_have_mass: node 9 depth 1 count 432.0 share of root 0.200; children 3; word mass 432 by role {A:432}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: pel:144, dak:144, vot:144
+      child 52 count 144.0: group word mass pel:144.0, vot:0.0, dak:0.0
+      child 71 count 144.0: group word mass pel:0.0, vot:144.0, dak:0.0
+      child 59 count 144.0: group word mass pel:0.0, vot:0.0, dak:144.0
+    deepest_node_each_word_ge_50pct: node 9 depth 1 count 432.0 share of root 0.200; children 3; word mass 432 by role {A:432}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: pel:144, dak:144, vot:144
+      child 52 count 144.0: group word mass pel:144.0, vot:0.0, dak:0.0
+      child 71 count 144.0: group word mass pel:0.0, vot:144.0, dak:0.0
+      child 59 count 144.0: group word mass pel:0.0, vot:0.0, dak:144.0
+    mean pairwise LCA depth = 1.0; within-word LCA depth (=mean leaf depth, same word) = 2.042
+    pairs: pel|vot=1.00, pel|dak=1.00, vot|dak=1.00
+  group last {rud,jic,tood}: words=3, root count=2160.0
+    rud: leaves=24 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 12:432.0 > 54:144.0 > 3:6.0
+    jic: leaves=24 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 12:432.0 > 73:144.0 > 45:6.0
+    tood: leaves=24 weight=144 mean leaf depth=3.00; top leaf path (id:count) 1:2160.0 > 12:432.0 > 61:144.0 > 13:6.0
+    deepest_node_all_words_have_mass: node 12 depth 1 count 432.0 share of root 0.200; children 3; word mass 432 by role {D:432}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: rud:144, tood:144, jic:144
+      child 54 count 144.0: group word mass rud:144.0, jic:0.0, tood:0.0
+      child 73 count 144.0: group word mass rud:0.0, jic:144.0, tood:0.0
+      child 61 count 144.0: group word mass rud:0.0, jic:0.0, tood:144.0
+    deepest_node_each_word_ge_50pct: node 12 depth 1 count 432.0 share of root 0.200; children 3; word mass 432 by role {D:432}; group words = 1.000 of its word mass; composite mass 0.0
+      top word mass: rud:144, tood:144, jic:144
+      child 54 count 144.0: group word mass rud:144.0, jic:0.0, tood:0.0
+      child 73 count 144.0: group word mass rud:0.0, jic:144.0, tood:0.0
+      child 61 count 144.0: group word mass rud:0.0, jic:0.0, tood:144.0
+    mean pairwise LCA depth = 1.0; within-word LCA depth (=mean leaf depth, same word) = 2.042
+    pairs: rud|jic=1.00, rud|tood=1.00, jic|tood=1.00
+  mean LCA depth between roles (A=first, X, D=last; excluding identical word): {'AA': 1.0, 'AX': 0.0, 'AD': 0.0, 'XA': 0.0, 'XX': 1.3333333333333333, 'XD': 0.0, 'DA': 0.0, 'DX': 0.0, 'DD': 1.0}
+  ctx description of one stored 'pel' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': '<s>', 'l1': '<s>', 'r1': 'puser', 'r2': 'rud', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_r2_is_language_partner: 1.0
+      r2_values: {'rud': 144}
+  ctx description of one stored 'vot' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': '<s>', 'l1': '<s>', 'r1': 'gople', 'r2': 'jic', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_r2_is_language_partner: 1.0
+      r2_values: {'jic': 144}
+  ctx description of one stored 'dak' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': '<s>', 'l1': '<s>', 'r1': 'wiffle', 'r2': 'tood', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_r2_is_language_partner: 1.0
+      r2_values: {'tood': 144}
+  ctx description of one stored 'rud' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': 'pel', 'l1': 'puser', 'r1': '</s>', 'r2': '</s>', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_l2_is_language_partner: 1.0
+      l2_values: {'pel': 144}
+  ctx description of one stored 'jic' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': 'vot', 'l1': 'gople', 'r1': '</s>', 'r2': '</s>', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_l2_is_language_partner: 1.0
+      l2_values: {'vot': 144}
+  ctx description of one stored 'tood' record (144 records): {'l7': '<s>', 'l6': '<s>', 'l5': '<s>', 'l4': '<s>', 'l3': '<s>', 'l2': 'dak', 'l1': 'wiffle', 'r1': '</s>', 'r2': '</s>', 'r3': '</s>', 'r4': '</s>', 'r5': '</s>', 'r6': '</s>', 'r7': '</s>', 'cc': '-'}
+      share_l2_is_language_partner: 1.0
+      l2_values: {'dak': 144}
+-- (C) stored composites
+  composite records 1728, total weight 864.00
+  weight by analysis type: {'2w: A X': 233.932, '2w: X D': 198.068, 'A [X D]': 198.068, '[A X] D': 233.932}
+  top (yield, split) by weight:
+    vot gensim (split k=1, len 2) weight=3.486 records=6
+    vot gensim jic (split k=2, len 3) weight=3.486 records=6
+    dak kicey (split k=1, len 2) weight=3.476 records=6
+    dak kicey tood (split k=2, len 3) weight=3.476 records=6
+    vot gople (split k=1, len 2) weight=3.448 records=6
+    vot gople jic (split k=2, len 3) weight=3.448 records=6
+    vot wadim (split k=1, len 2) weight=3.447 records=6
+    vot wadim jic (split k=2, len 3) weight=3.447 records=6
+    dak wiffle (split k=1, len 2) weight=3.444 records=6
+    dak wiffle tood (split k=2, len 3) weight=3.444 records=6
+    dak malsig (split k=1, len 2) weight=3.436 records=6
+    dak malsig tood (split k=2, len 3) weight=3.436 records=6
+  top 3-word chunks, representative record's content description:
+    vot gensim jic k=2 total weight 3.486: cnt desc {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c75': 'c75[vot_gensim:3/vot_gople:3/vot_wadim:3](0.33)'}, 'LC': {'c7410': 'c7410(0.5)', 'c507': 'c507(0.5)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](0.67)', 'c3113': 'c3113(0.33)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 6204:432.0 > 32:233.9 > 610:169.3 > 8595:52.9 > 8275:18.2 > 8938:11.2 > 8540:1.1; leaf label vot_gensim_jic@2:1/vot_wadim_jic@2:1
+    dak kicey tood k=2 total weight 3.476: cnt desc {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c164': 'c164[dak_kicey:3/dak_wiffle:3/dak_malsig:3](0.33)'}, 'LC': {'c7410': 'c7410(0.5)', 'c507': 'c507(0.5)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 6204:432.0 > 32:233.9 > 610:169.3 > 7638:52.6 > 9710:37.6 > 7630:35.0 > 10359:5.3 > 8153:3.6; leaf label dak_kicey_tood@2:1/dak_malsig_tood@2:1/dak_chila_tood@2:1
+    vot gople jic k=2 total weight 3.448: cnt desc {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c75': 'c75[vot_gensim:3/vot_gople:3/vot_wadim:3](0.33)'}, 'LC': {'c7410': 'c7410(0.2)', 'c507': 'c507(0.2)', 'c9352': 'c9352(0.2)', 'c9133': 'c9133(0.2)', 'c8996': 'c8996(0.2)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 6204:432.0 > 32:233.9 > 610:169.3 > 8595:52.9 > 9359:34.7 > 9685:7.7 > 9973:5.0 > 10380:1.2 > 10381:0.6; leaf label vot_gople_jic@2:1
+    vot wadim jic k=2 total weight 3.447: cnt desc {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c75': 'c75[vot_gensim:3/vot_gople:3/vot_wadim:3](0.33)'}, 'LC': {'c7410': 'c7410(0.33)', 'c6720': 'c6720(0.33)', 'c8304': 'c8304(0.33)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](0.67)', 'c3058': 'c3058(0.33)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 6204:432.0 > 32:233.9 > 7242:64.6 > 200:15.7 > 10100:9.1 > 9175:5.8 > 8397:1.2 > 8004:0.6; leaf label vot_wadim_jic@2:1
+    dak wiffle tood k=2 total weight 3.444: cnt desc {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c164': 'c164[dak_kicey:3/dak_wiffle:3/dak_malsig:3](0.33)'}, 'LC': {'c7410': 'c7410(0.5)', 'c507': 'c507(0.5)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 6204:432.0 > 32:233.9 > 610:169.3 > 7638:52.6 > 9710:37.6 > 7630:35.0 > 10359:5.3 > 8870:1.8; leaf label dak_wiffle_tood@2:1/dak_nilbo_tood@2:1
+    dak malsig tood k=2 total weight 3.436: cnt desc {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c164': 'c164[dak_kicey:3/dak_wiffle:3/dak_malsig:3](0.33)'}, 'LC': {'c7410': 'c7410(0.5)', 'c507': 'c507(0.5)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        content leaf path (id:count) 1:864.0 > 6204:432.0 > 32:233.9 > 610:169.3 > 7638:52.6 > 9710:37.6 > 7630:35.0 > 10359:5.3 > 8153:3.6; leaf label dak_kicey_tood@2:1/dak_malsig_tood@2:1/dak_chila_tood@2:1
+  distinct content descriptions per (first,last,split) among 3-word records: {'dak..tood@1': 53, 'dak..tood@2': 44, 'pel..rud@1': 69, 'pel..rud@2': 68, 'vot..jic@1': 81, 'vot..jic@2': 54}
+-- (D) parse
+  pair TRAINED 'pel wadim rud' vs UNTRAINED 'pel wadim jic': dlogZ(tr-un)=-0.00258, d span_w mean=2.1241
+   'pel wadim rud': logZ=3.9477 (per token 1.3159), tau=1.0, MBR chosen=[[0, 2, 3], [0, 1, 2]]  span_w mean=4.000 parts={'pel wadim': 3.075, 'pel wadim rud': 6.0, 'wadim rud': 2.925}
+     (0, 1, 2) [pel | wadim] factor=1.8290 (cnt 0.5391 + ctx 1.2899) post=0.6131
+        cnt best node (depth,id,count)=(2, 19, 233.9); ctx best node=(2, 50, 233.9)
+        cnt desc: {'L': {'c9': 'c9[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c40': 'c40[taspu:18/puser:18/laeljeen:18](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': 'rud', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7410': 0.2, 'c3243': 0.2, 'c10404': 0.6000000000000001}}
+     (1, 2, 3) [wadim | rud] factor=1.1027 (cnt 0.2293 + ctx 0.8735) post=0.3869
+        cnt best node (depth,id,count)=(2, 21, 198.1); ctx best node=(2, 16, 198.1)
+        cnt desc: {'L': {'c40': 'c40[taspu:18/puser:18/laeljeen:18](1.0)'}, 'LC': '-', 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': 'pel', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c6204': 0.5, 'c21': 0.5}}
+     (0, 1, 3) [pel | wadim rud] factor=3.2229 (cnt 1.9012 + ctx 1.3216) post=0.3869
+        cnt best node (depth,id,count)=(1, 7410, 432.0); ctx best node=(1, 36, 864.0)
+        cnt desc: {'L': {'c9': 'c9[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c16': 'c16[skiger_jic:3/hiftam_rud:3/vamey_jic:3](0.33)', 'c93': 'c93[hiftam_rud:3/wadim_rud:3/kicey_rud:3](0.33)'}, 'RC': {'c6204': 'c6204(0.5)', 'c21': 'c21(0.5)'}}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7410': 0.25, 'c11': 0.25, 'c836': 0.25, 'c10248': 0.25}}
+     (0, 2, 3) [pel wadim | rud] factor=3.1605 (cnt 1.8388 + ctx 1.3216) post=0.6131
+        cnt best node (depth,id,count)=(2, 32, 233.9); ctx best node=(1, 36, 864.0)
+        cnt desc: {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c155': 'c155[pel_nilbo:3/pel_chila:3/pel_vamey:3](0.33)'}, 'LC': {'c7410': 'c7410(0.2)', 'c3243': 'c3243(0.2)', 'c10404': 'c10404(0.6)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c6204': 0.25, 'c7242': 0.25, 'c649': 0.25, 'c10393': 0.25}}
+   word part names (as the chunk facets see them): {"(0, 1)": {"tok": "pel", "name": ["c9", "c9"], "ctx_r1_r2": ["wadim", "rud", "<s>", "<s>"]}, "(1, 2)": {"tok": "wadim", "name": ["c40", "c40"], "ctx_r1_r2": ["rud", "</s>", "pel", "<s>"]}, "(2, 3)": {"tok": "rud", "name": ["c12", "c12"], "ctx_r1_r2": ["</s>", "</s>", "wadim", "pel"]}}
+   'pel wadim jic': logZ=3.9503 (per token 1.3168), tau=1.0, MBR chosen=[[0, 2, 3], [0, 1, 2]]  span_w mean=1.876 parts={'pel wadim': 3.075, 'pel wadim jic': 0.0, 'wadim jic': 2.553}
+     (0, 1, 2) [pel | wadim] factor=1.8351 (cnt 0.5391 + ctx 1.2959) post=0.6141
+        cnt best node (depth,id,count)=(2, 19, 233.9); ctx best node=(2, 50, 233.9)
+        cnt desc: {'L': {'c9': 'c9[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c40': 'c40[taspu:18/puser:18/laeljeen:18](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': 'jic', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7410': 0.2, 'c3243': 0.2, 'c10404': 0.6000000000000001}}
+     (1, 2, 3) [wadim | jic] factor=1.1027 (cnt 0.2293 + ctx 0.8735) post=0.3859
+        cnt best node (depth,id,count)=(2, 21, 198.1); ctx best node=(2, 16, 198.1)
+        cnt desc: {'L': {'c40': 'c40[taspu:18/puser:18/laeljeen:18](1.0)'}, 'LC': '-', 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': 'pel', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c6204': 0.5, 'c21': 0.5}}
+     (0, 1, 3) [pel | wadim jic] factor=3.2229 (cnt 1.9012 + ctx 1.3216) post=0.3859
+        cnt best node (depth,id,count)=(1, 7410, 432.0); ctx best node=(1, 36, 864.0)
+        cnt desc: {'L': {'c9': 'c9[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c16': 'c16[skiger_jic:3/hiftam_rud:3/vamey_jic:3](0.33)', 'c93': 'c93[hiftam_rud:3/wadim_rud:3/kicey_rud:3](0.33)'}, 'RC': {'c6204': 'c6204(0.5)', 'c21': 'c21(0.5)'}}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7410': 0.25, 'c11': 0.25, 'c836': 0.25, 'c10248': 0.25}}
+     (0, 2, 3) [pel wadim | jic] factor=3.1605 (cnt 1.8388 + ctx 1.3216) post=0.6141
+        cnt best node (depth,id,count)=(2, 32, 233.9); ctx best node=(1, 36, 864.0)
+        cnt desc: {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c75': 'c75[vot_gensim:3/vot_gople:3/vot_wadim:3](0.33)'}, 'LC': {'c7410': 'c7410(0.2)', 'c3243': 'c3243(0.2)', 'c10404': 'c10404(0.6)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c6204': 0.2, 'c7242': 0.2, 'c200': 0.2, 'c10100': 0.2, 'c8397': 0.2}}
+   word part names (as the chunk facets see them): {"(0, 1)": {"tok": "pel", "name": ["c9", "c9"], "ctx_r1_r2": ["wadim", "jic", "<s>", "<s>"]}, "(1, 2)": {"tok": "wadim", "name": ["c40", "c40"], "ctx_r1_r2": ["jic", "</s>", "pel", "<s>"]}, "(2, 3)": {"tok": "jic", "name": ["c12", "c12"], "ctx_r1_r2": ["</s>", "</s>", "wadim", "pel"]}}
+   candidate factor differences (trained - untrained):
+     (0, 1, 2) [pel | wadim] d_factor=-0.0061 (cnt +0.0000, ctx -0.0061) post 0.6131 vs 0.6141 cnt desc identical=True ctx desc identical=False (ctx attrs differing: ['r1'])
+     (1, 2, 3) [wadim | rud] d_factor=+0.0000 (cnt +0.0000, ctx +0.0000) post 0.3869 vs 0.3859 cnt desc identical=True ctx desc identical=True (ctx attrs differing: [])
+     (0, 1, 3) [pel | wadim rud] d_factor=+0.0000 (cnt +0.0000, ctx +0.0000) post 0.3869 vs 0.3859 cnt desc identical=True ctx desc identical=True (ctx attrs differing: [])
+     (0, 2, 3) [pel wadim | rud] d_factor=-0.0000 (cnt +0.0000, ctx -0.0000) post 0.6131 vs 0.6141 cnt desc identical=False ctx desc identical=False (ctx attrs differing: ['cc'])
+  pair TRAINED 'dak kicey tood' vs UNTRAINED 'dak kicey rud': dlogZ(tr-un)=0.00963, d span_w mean=1.8778
+   'dak kicey tood': logZ=3.9499 (per token 1.3166), tau=1.0, MBR chosen=[[0, 2, 3], [0, 1, 2]]  span_w mean=4.000 parts={'dak kicey': 3.476, 'dak kicey tood': 6.0, 'kicey tood': 2.524}
+     (0, 1, 2) [dak | kicey] factor=1.8514 (cnt 0.5391 + ctx 1.3123) post=0.6213
+        cnt best node (depth,id,count)=(2, 19, 233.9); ctx best node=(2, 50, 233.9)
+        cnt desc: {'L': {'c9': 'c9[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c40': 'c40[taspu:18/puser:18/laeljeen:18](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': 'tood', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7410': 0.2, 'c3243': 0.2, 'c10404': 0.6000000000000001}}
+     (1, 2, 3) [kicey | tood] factor=1.0746 (cnt 0.2293 + ctx 0.8454) post=0.3787
+        cnt best node (depth,id,count)=(2, 21, 198.1); ctx best node=(2, 16, 198.1)
+        cnt desc: {'L': {'c40': 'c40[taspu:18/puser:18/laeljeen:18](1.0)'}, 'LC': '-', 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': 'dak', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c6204': 0.5, 'c21': 0.5}}
+     (0, 1, 3) [dak | kicey tood] factor=3.2229 (cnt 1.9012 + ctx 1.3216) post=0.3787
+        cnt best node (depth,id,count)=(1, 7410, 432.0); ctx best node=(1, 36, 864.0)
+        cnt desc: {'L': {'c9': 'c9[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c16': 'c16[skiger_jic:3/hiftam_rud:3/vamey_jic:3](0.33)', 'c23': 'c23[roosa_tood:3/benez_tood:3/nilbo_tood:3](0.33)'}, 'RC': {'c6204': 'c6204(0.5)', 'c21': 'c21(0.5)'}}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7410': 0.2, 'c11': 0.2, 'c9116': 0.2, 'c10347': 0.4}}
+     (0, 2, 3) [dak kicey | tood] factor=3.1605 (cnt 1.8388 + ctx 1.3216) post=0.6213
+        cnt best node (depth,id,count)=(2, 32, 233.9); ctx best node=(1, 36, 864.0)
+        cnt desc: {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c164': 'c164[dak_kicey:3/dak_wiffle:3/dak_malsig:3](0.33)'}, 'LC': {'c7410': 'c7410(0.2)', 'c3243': 'c3243(0.2)', 'c10404': 'c10404(0.6)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c6204': 0.2, 'c7242': 0.2, 'c5106': 0.2, 'c7003': 0.4}}
+   word part names (as the chunk facets see them): {"(0, 1)": {"tok": "dak", "name": ["c9", "c9"], "ctx_r1_r2": ["kicey", "tood", "<s>", "<s>"]}, "(1, 2)": {"tok": "kicey", "name": ["c40", "c40"], "ctx_r1_r2": ["tood", "</s>", "dak", "<s>"]}, "(2, 3)": {"tok": "tood", "name": ["c12", "c12"], "ctx_r1_r2": ["</s>", "</s>", "kicey", "dak"]}}
+   'dak kicey rud': logZ=3.9403 (per token 1.3134), tau=1.0, MBR chosen=[[0, 2, 3], [0, 1, 2]]  span_w mean=2.122 parts={'dak kicey': 3.476, 'dak kicey rud': 0.0, 'kicey rud': 2.891}
+     (0, 1, 2) [dak | kicey] factor=1.8290 (cnt 0.5391 + ctx 1.2899) post=0.6177
+        cnt best node (depth,id,count)=(2, 19, 233.9); ctx best node=(2, 50, 233.9)
+        cnt desc: {'L': {'c9': 'c9[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c40': 'c40[taspu:18/puser:18/laeljeen:18](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': 'rud', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7410': 0.2, 'c3243': 0.2, 'c10404': 0.6000000000000001}}
+     (1, 2, 3) [kicey | rud] factor=1.0746 (cnt 0.2293 + ctx 0.8454) post=0.3823
+        cnt best node (depth,id,count)=(2, 21, 198.1); ctx best node=(2, 16, 198.1)
+        cnt desc: {'L': {'c40': 'c40[taspu:18/puser:18/laeljeen:18](1.0)'}, 'LC': '-', 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': 'dak', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c6204': 0.5, 'c21': 0.5}}
+     (0, 1, 3) [dak | kicey rud] factor=3.2229 (cnt 1.9012 + ctx 1.3216) post=0.3823
+        cnt best node (depth,id,count)=(1, 7410, 432.0); ctx best node=(1, 36, 864.0)
+        cnt desc: {'L': {'c9': 'c9[pel:144/dak:144/vot:144](1.0)'}, 'LC': '-', 'R': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c16': 'c16[skiger_jic:3/hiftam_rud:3/vamey_jic:3](0.33)', 'c23': 'c23[roosa_tood:3/benez_tood:3/nilbo_tood:3](0.33)'}, 'RC': {'c6204': 'c6204(0.5)', 'c21': 'c21(0.5)'}}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c7410': 0.2, 'c11': 0.2, 'c9116': 0.2, 'c10347': 0.4}}
+     (0, 2, 3) [dak kicey | rud] factor=3.1605 (cnt 1.8388 + ctx 1.3216) post=0.6177
+        cnt best node (depth,id,count)=(2, 32, 233.9); ctx best node=(1, 36, 864.0)
+        cnt desc: {'L': {'c36': 'c36[vot_wadim_jic:6/vot_skiger_jic:6/pel_deecha_rud:6](0.33)', 'c50': 'c50[vot_gensim:3/dak_kicey:3/vot_gople:3](0.33)', 'c155': 'c155[pel_nilbo:3/pel_chila:3/pel_vamey:3](0.33)'}, 'LC': {'c7410': 'c7410(0.2)', 'c3243': 'c3243(0.2)', 'c10404': 'c10404(0.6)'}, 'R': {'c12': 'c12[rud:144/tood:144/jic:144](1.0)'}, 'RC': '-'}
+        ctx desc: {'l1': '<s>', 'r1': '</s>', 'l2': '<s>', 'r2': '</s>', 'l3': '<s>', 'r3': '</s>', 'l4': '<s>', 'r4': '</s>', 'l5': '<s>', 'r5': '</s>', 'l6': '<s>', 'r6': '</s>', 'l7': '<s>', 'r7': '</s>', 'cc': {'c6204': 0.25, 'c7242': 0.25, 'c649': 0.25, 'c10393': 0.25}}
+   word part names (as the chunk facets see them): {"(0, 1)": {"tok": "dak", "name": ["c9", "c9"], "ctx_r1_r2": ["kicey", "rud", "<s>", "<s>"]}, "(1, 2)": {"tok": "kicey", "name": ["c40", "c40"], "ctx_r1_r2": ["rud", "</s>", "dak", "<s>"]}, "(2, 3)": {"tok": "rud", "name": ["c12", "c12"], "ctx_r1_r2": ["</s>", "</s>", "kicey", "dak"]}}
+   candidate factor differences (trained - untrained):
+     (0, 1, 2) [dak | kicey] d_factor=+0.0224 (cnt +0.0000, ctx +0.0224) post 0.6213 vs 0.6177 cnt desc identical=True ctx desc identical=False (ctx attrs differing: ['r1'])
+     (1, 2, 3) [kicey | tood] d_factor=+0.0000 (cnt +0.0000, ctx +0.0000) post 0.3787 vs 0.3823 cnt desc identical=True ctx desc identical=True (ctx attrs differing: [])
+     (0, 1, 3) [dak | kicey tood] d_factor=+0.0000 (cnt +0.0000, ctx +0.0000) post 0.3787 vs 0.3823 cnt desc identical=True ctx desc identical=True (ctx attrs differing: [])
+     (0, 2, 3) [dak kicey | tood] d_factor=-0.0000 (cnt +0.0000, ctx -0.0000) post 0.6213 vs 0.6177 cnt desc identical=False ctx desc identical=False (ctx attrs differing: ['cc'])

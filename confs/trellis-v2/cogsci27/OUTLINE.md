@@ -24,12 +24,14 @@ places its result on one step of the cycle. It continues paper 1's postulate tha
 | 4 Compose the abstracted composite with frequent partners | composites enter higher composites (phrases into clauses) through the same parse | g2 (R27-R29): at this second turn, phrase-level abstractions either copy training structures (fine levels) or over-generalize (coarse levels); seeded from role-free parses, the loop drifts away from phrase structure (R10) | named limit; syntax goes to NeurIPS |
 
 Where the cycle predicts the human failures (discussion):
-- Gomez 2002: once the middle element varies enough, people judge strings by the a_X_d frame. TRELLIS sorts every middle word by
-  where it stands, so X is presumably abstracted at every set size (step 1; NOT measured in G02). Neither readout shows the human
-  pattern: span_w (stored spans) discriminates perfectly at every set size with or without concepts (D = 100, like exemplar memory),
-  and logZ (the score that runs through the concepts) is at chance at every set size, including 24. So whatever abstraction forms
-  does not carry the a_d dependency into the judgment, and nothing moves the judgment from whole strings to the frame as variability
-  rises. Missing: variability as the trigger that moves judgment onto the abstracted frame (steps 3-4), not the abstraction of X.
+- Gomez 2002: once the middle element varies enough, people judge strings by the a_X_d frame. Diagnostic 2026-12-04
+  (experiments/v3/diag/g02_mechanism.py; results/psych_g02/mechanism.txt; set sizes 2 and 24): step 1 WORKS - every X word sorts
+  into one pure-X context concept (20% of memory) at both set sizes; first and last words form role concepts and pel/vot/dak separate
+  below them (the window holds the partner). Step 2 LOSES the dependency: band part-naming (_path_ids, bits 1/2/4/...) skips the nodes
+  that separate pel from vot (3.3-3.9 bits, short of the 4-bit band; the per-word nodes below are leaves, which naming skips), so every a-word is named c10 and every d-word c13; both languages store the same
+  role+X+role frame. logZ differs by <.01 nats (gain = max over the sort path peaks at a coarse node); span_w separates only via the
+  stored whole string, identically at every set size. Missing: edge naming fine enough to keep the dependency, and variability as the
+  trigger that moves judgment onto that frame. (Over-abstraction of the frame's edges, a representation defect.)
 - Reeder et al. 2013: people weight an abstraction by how much exposure supports it. TRELLIS's abstraction step ignores exposure.
 - Familiarity (C2): concepts off rarely hurts, so recognition needs only step 2. Production needs steps 1-3 together (R22b).
 
