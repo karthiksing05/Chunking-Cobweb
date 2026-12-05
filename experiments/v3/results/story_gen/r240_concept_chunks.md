@@ -3371,3 +3371,35 @@ Naming: Exp 1 a-position names partner-keyed in every CU arm at set 24 (X* names
 Exp 2 names NOT partner-keyed (all a-words share names) yet separation > 0 -> partner-keyed naming is not the only route.
 Reading: SNML trees + alpha -1 (SNa) are the strongest and most set-size-sensitive configuration on G02, but none reproduces the
 human step at 24; no recipe claim.
+
+### R37 RESULT (2026-12-05; outputs 0a9d50cd; r37/summary.txt; Opus-reviewed; orchestrator recomputed G02 Exp 1 logZ D from raw JSON)
+Gates (A4) all pass: CU per-participant scores identical to published in all five studies (max|diff| 0; reviewer reran the gate);
+SNp G02 Exp 1 p0-47 identical to r32; CU psych2_summary.txt byte-identical to psych2_readout/summary.txt. cfg blocks match the
+registration in every JSON. Counted criteria (31 per readout, full arm):
+  span_w: CU 18, CUa 16, SNa 13, SNp 16, CUxa 16.   logZ: CU 12, CUa 12, SNa 19, SNp 17, CUxa 15.
+A2 verdicts vs CU:
+  span_w: CUa, SNa, SNp gain nothing and lose only (all losses in TN07) -> WORSE. Losses are not knife-edge (CUa E1-P p .988,
+          exp-group accuracy .965 -> .715 with control unchanged = learned behaviour, not a scoring bug; SNa E3-X -19 pts;
+          SNp E2-P-size p 4e-17).
+  logZ:   SNa +8/-1 (loss TN07:E2-D, null-pattern), SNp +7/-2, CUa +3/-3 -> all TRADE-OFF.
+HEADLINE: NO for every config. None of CUa / SNa / SNp is better than today's recipe on psych set 2.
+G02 Exp 1 (D = trained% - untrained%; human 20/33/30/80): span_w saturated at D 100 for every config at every set size.
+  logZ D: CU -6/6/6/-3; CUa 11/17/0/-11; SNa 33/61/72/94; SNp 44/75/75/94; CUxa -6/17/0/11. SNa and SNp pass G1 and G4 on logZ
+  (post hoc per A1, G02 seen in R32), but both discriminate from set 2, so neither reproduces the human step.
+Review notes (Opus): (1) SNa's logZ TRADE-OFF rests on a single loss, E2-D at p .028, and several of its gains are near
+  threshold (E2-S .031, E3-P .041/.045, G4 .039); SNp's E1-S loss is 3.7 pts against the 4-pt floor. The logZ verdicts are
+  correct by the letter of A2 but fragile. (2) CUa set-24 D -11.1 comes from the registered 0.5 credit for median ties (strict
+  split gives -12.5); no verdict changes. (3) The M1/M2/C1 lines in the NON-CU psych2_summary.txt files compare that config's full
+  arm against CU's concepts-off files; they are INVALID and must not be cited. (4) Added labels ("WORSE (loses only)", "SAME pass
+  set") are cosmetic; the per-config S01 control arm is required for S1/S5. TN07 timing smoke unverified by the reviewer (immaterial).
+
+### R39 REVIEW ADDENDUM (Opus, 2026-12-05) - corrects two R39 RESULT sub-claims; headline (no arm reproduces the human step) stands
+(a) "Every arm fails Exp 1 24 vs 12" holds only for participants 48-95 on the registered separation test. R37 SNa is the same
+    configuration (identical per-participant logZ in Exps 2 and 3). On R37's participants 0-47 the trained-X separation is
+    .19/.37/.37/.52 and 24 vs 12 has Welch t 3.07 (df 16.8, one-sided p ~.0035; orchestrator recomputed). On 48-95 the
+    median-split D gives p .0005 (trained-X) / .019 (X*). So for SNa the 24-vs-12 rise depends on sample and measure. SNa is a
+    graded rise from set 2, not a step at 24.
+(b) "All arms discriminate at small set sizes" is WRONG for Exp 3: at set 2, CUg/CUga/CUpa/CUla are at sep .003-.008
+    (p .06-.14); only SNa separates (.131, p .0003). Restrict that sentence to Exps 1-2. Humans are at chance there.
+All 15 arm x experiment separation series match summary.txt; "SNa is the only arm rising in all three experiments" and
+"CU-grid arms fall with set size in Exp 2" are confirmed.
