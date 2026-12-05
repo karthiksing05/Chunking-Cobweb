@@ -3309,3 +3309,46 @@ names; objective vs insert_only vs naming rule not separated. Representation-fir
   to the band-naming rule (a representation fix exists on CU trees); if neither does and SNF does, to the SNML objective independent of
   insert_only; if none does, insert_only (or its interaction) remains. Report-only otherwise; no learner change follows without user OK.
 - No tuning; spot-check; Opus review before any claim. Results -> results/story_gen/r240/r38/.
+
+### R38 RESULT (2026-12-05; outputs b407997c; orchestrator recomputed separations and adjacent-set tests; Opus review: WEAKENED)
+Registered rule fires: under Am1 at set 24, X* separation CUpath +.200 (t(11) 37.6, every participant >= .169), CUleaf +.293 (t 43.2),
+SNF +.439 (t 19.0) -> registered reading "the CU null is attributed to the band-naming rule". Under A1 the CU variants are ~0 (<= .003;
+their nominal t's of 3.6-4.6 are on effects of .0002-.0004 nats, AUC ~.5: noise, not separation).
+Review corrections (binding on wording):
+- It is a CONJUNCTION: finer naming AND light smoothing (bands x A1/Am1 null; path/leaf x A1 null; path/leaf x Am1 separates).
+- It is a LEARNED representation, not a parse-time relabel: naming feeds L/R, LC/RC and cc facets during learning (trellis3.py
+  576-582, 747, 825); renaming CU-N0's own trees at test only gives .0000 / .0012. CUpath is a different learner.
+- CU-N0's null is a band-GRID near-miss: its context tree does split the a-position by d (counts 2160 -> 432 -> 144), but the 144 node
+  sits at -log2(144/2160) = 3.907 bits, 0.09 short of the 4-bit band (band_bits 1,2,4,6,8,12); the leaf is excluded. Fragile and
+  design-dependent (2160 records, 3 frames).
+- What carries it: partner-keyed names (a-position name = one value per d; d-position name = one per a), content-tree top composites
+  only (p54 Am1 content gain 4.32 trained vs 3.43 untrained; context gains equal). Same object as SNML's (stored frame with a
+  wildcard middle); unlike SNML, X* names stay frame-invariant on CU variants.
+- Set-size pattern is a STEP, not a grade, for CU variants (adjacent-set Welch t, Am1: CUpath 6v2 10.3, 24v6 2.8, 24v12 1.3; CUleaf
+  10.1 / 3.8 / 0.8), from split order (at set 2 the a-position splits by X first; the d-split node is a leaf and is excluded). SNF is
+  graded (4.3 / 8.9 / 4.4). Gómez's humans: chance at 2, 6, 12, discrimination at 24 -> the CU step at ~6 does not match.
+- Am1 is a test-time swap on A1-learned trees; a recipe must use one alpha for learning and test.
+Process note: the reviewer retrained two participants on the login node (~8 s each) for probes - against the compute-node rule; my
+brief did not forbid it explicitly this time; future review briefs must.
+
+### R39 REGISTRATION (2026-12-05, before any run; overnight; report-only, no recipe claim)
+Follow-ups (a)-(d) of the R38 review. G02 Exps 1, 2 and 3 (psych_g02.py; Exp 1 participants 48-95 as R33-R38; Exps 2 and 3 their
+protocol participants, not used in any R32-R38 run = held-out for this line), build-trellis-snml.
+- Arms (learning config = test config unless stated):
+  CUg     CU with a uniform 1-bit band grid band_bits = (1,2,...,12) (principled finer grid; NOT a hand-placed 3-bit band); read-outs A1
+          and Am1 (test-time swap, as R35).
+  CUga    CUg learned and tested with alpha = -1.
+  CUpa    CU naming="path", learned and tested with alpha = -1.
+  CUla    CU naming="leaf", learned and tested with alpha = -1.
+  SNa     SN trees (tree_objective snml, insert_only True, exact_alone False), learned and tested with alpha = -1 (the R37 SNa config).
+  references: CU-N0 (A1/Am1, R35), CUpath/CUleaf/SNF (R38) for Exp 1.
+- Measures: per exp x set size, X* separation (Exp 1 only, R34 items) and trained-X separation (all exps, protocol test items) and
+  AUC; logZ D (median split; one-sample t on per-participant D, the corrected test); adjacent-set Welch tests on separation; effect-size
+  floor: a separation counts only if its mean >= .02 nats AND one-sample p < .025. Partner-keyed naming statistic (a-position names
+  per d, d-position names per a) on 4 participants per set size (R34 ids for Exp 1).
+- Registered readings: (i) CUg separates (floor + p) at Exp 1 set 24 under Am1 -> the CU null is the band grid; under A1 too -> grid
+  alone suffices. (ii) CUpa/CUla/CUga keep separation with alpha -1 in learning -> the fix survives a coherent alpha. (iii) "graded
+  like Gómez" for an arm = separation at the largest set size exceeds the next-largest (adjacent Welch p < .025) in Exp 1 AND the
+  largest set exceeds the smallest in Exps 2 and 3 where defined; otherwise "step" or "flat". (iv) Exps 2/3 are held-out: each arm's
+  trained-X separation > 0 at its largest set size (floor + p) reported per arm.
+- No tuning; spot-check; Opus review before any claim; reviewers must not train on the login node. Results -> r240/r39/.
