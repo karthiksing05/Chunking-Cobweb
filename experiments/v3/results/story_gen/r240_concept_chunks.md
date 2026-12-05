@@ -3114,3 +3114,31 @@ Identity check: CU-N0 g1 seed 13 byte-identical to R32. Numbers reproduced indep
   stored (learn parses with prob), not only the read-out.
 - Open follow-ups (not registered): unseen-middle test (a X* d vs a X* d'); per-factor logZ decomposition; SNML insert_only=False arm;
   SN-trained learner scored with SNML probs at test only.
+
+### R34 REGISTRATION (2026-12-04, before any run; user: "Go for all of the[m]"): the three R33 follow-ups
+
+All on G02 Exp 1 (psych_g02.py), the same participant indices 48-95 as R33 (learners retrained deterministically; same streams),
+build-trellis-snml, learning off at test. Statistic rule (fixed after R33): every per-participant measure is tested by a one-sample
+t across participants (never a two-sample Welch on trained% vs untrained%); "separation" = mean logZ(trained-type items) - mean
+logZ(untrained-type items) within a participant; AUC = within-participant P(trained item > untrained item).
+- (a) UNSEEN-MIDDLE TEST. Novel middle words never in any stream: X* = mosk, tarlen, dovit, brenel (not in XPOOL or the a/d words).
+  Items per participant: a X* d for the participant's language's 3 pairs x 4 X* (12 "trained-dependency") vs a X* d' for the other
+  language's 3 pairs x 4 X* (12 "untrained-dependency"). Readouts logZ (primary) and span_w (report).
+  H3: for SNp-N0 and SN-N0, logZ separation at set size 24 > 0, one-sample t(11) one-sided p < .025 (Bonferroni over 2).
+  Report for every cell: separation and AUC by set size, and the set-size trend (one-sided Welch of set-24 vs set-2 separations,
+  different participants). CU-N0 reported.
+- (b) DECOMPOSITION (report only; 4 participants per set size per cell, indices fixed now: set 2 -> 48,49,56,57; set 24 -> 54,55,62,63).
+  For every test item (R33's trained-X items and (a)'s X* items): logZ, and for each of the two bracketings [[a X] d] / [a [X d]]
+  its posterior and its per-node factors as the parser computes them (content-tree gain, context-tree gain, and any other additive
+  term), so the trained-untrained gap is attributed to factors. Plus the CORRECT naming readout: the part names the content tree
+  actually uses (_ctx_name(part, part=True) / stored records' L and R facets) for the a- and d-words, distinct names per word.
+- (c) ATTRIBUTION ARMS (new cells; options otherwise = SNp-N0 / SN-N0):
+  SNpF = SNp-N0 with tree_insert_only=False (objective without the insert-only operator set);
+  SNt  = SN-N0 learner (prob alpha during learning) scored with prob="snml" at test only;
+  SNpA = SNp-N0 learner (prob snml during learning) scored with prob="alpha" at test only.
+  (SN, SNt, SNpA, SNp = learning prob x test prob 2x2.) Each run on G02 (R33 trained-X items and (a)'s items) and SNpF also on g1
+  generation (6 held-out seeds 641-661, R33 H1 measures). Report only: separation at set 24 and set-size trend per arm, paired by
+  participant index against SNp-N0 (paired t(47) over all participants and t(11) at set 24); SNpF g1 sem share paired vs CU-N0 and
+  CUx-N0 (R33 numbers reused, same seeds) with the near-copy / farther split (one-substitution of a training sentence).
+- Identity check first: SNp-N0 participant 48 and SN-N0 participant 54 retrained must reproduce R33's logZ scores exactly.
+- No tuning; spot-check; Opus adversarial review before any claim. Results -> results/story_gen/r240/r34/.
