@@ -3668,3 +3668,7 @@ passes (AUC(G>DP) .85-.87) and m=3 passes S0-1/S0-3, but S0-5 still fails (0 g1 
 word kinds cannot rescue a two-sided recurrence rule: its edge asymmetry is structural.
 Answer: admitting units by two-sided recurrence keeps prefix chains out but lets distituent pairs in and starves sentence-final
 phrases; the admission-by-recurrence route is closed. Next direction needs the user.
+
+## USER decision (2026-12-05): TRELLIS v2 development PAUSED
+User: "Let's create a handoff document and pause TRELLIS v2 development for now." Handoff: docs/HANDOFF_TRELLIS_V2.md (state, harnesses,
+what works, what is ruled out R1-R41, the open g2 problem, papers, repo/infra state, process rules). No rounds are registered or running.
