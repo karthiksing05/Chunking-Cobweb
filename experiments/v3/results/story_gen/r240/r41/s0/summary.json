@@ -1,0 +1,3455 @@
+{
+ "identity": {
+  "g1_s13": {
+   "units": 9366,
+   "records": 23880,
+   "records_match_posterior": true
+  },
+  "g1_s17": {
+   "units": 9490,
+   "records": 25843,
+   "records_match_posterior": true
+  },
+  "g1_s19": {
+   "units": 9534,
+   "records": 24271,
+   "records_match_posterior": true
+  },
+  "g2_s13": {
+   "units": 14540,
+   "records": 48030,
+   "records_match_posterior": true,
+   "expected_units": 14540,
+   "expected_records": 48030,
+   "g2_s13_identity_ok": true
+  },
+  "g2_s17": {
+   "units": 14584,
+   "records": 47587,
+   "records_match_posterior": true
+  },
+  "g2_s19": {
+   "units": 14482,
+   "records": 48909,
+   "records_match_posterior": true
+  }
+ },
+ "token_key": {
+  "1": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 1431.204357459302,
+      "base_PC": 1431.204357459302,
+      "ratio": 1.0
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 1465.1676600649819,
+      "base_PC": 1465.1676600649819,
+      "ratio": 1.0
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 1264.7682784421763,
+      "base_PC": 1264.7682784421763,
+      "ratio": 1.0
+     },
+     "pass": false
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.1933419334193342,
+      "filtered_DP_share": 0.11599830382567035,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.2104415070622353,
+      "filtered_DP_share": 0.09845393099598142,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.175525503987909,
+      "filtered_DP_share": 0.12122910312876282,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 373,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 364,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 375,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-4": {
+    "13": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.515,
+       "32": 0.313
+      },
+      "E1C_base": {
+       "8": 0.515,
+       "32": 0.313
+      },
+      "delta": {
+       "8": 0.0,
+       "32": 0.0
+      },
+      "coverage_filtered": 1.0,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.5035,
+       "32": 0.3315
+      },
+      "E1C_base": {
+       "8": 0.5035,
+       "32": 0.3315
+      },
+      "delta": {
+       "8": 0.0,
+       "32": 0.0
+      },
+      "coverage_filtered": 1.0,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.479,
+       "32": 0.298
+      },
+      "E1C_base": {
+       "8": 0.479,
+       "32": 0.298
+      },
+      "delta": {
+       "8": 0.0,
+       "32": 0.0
+      },
+      "coverage_filtered": 1.0,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 1950.2279702738883,
+      "base_gold": 1950.2279702738883,
+      "ratio": 1.0,
+      "role_ratio": {
+       "NPsubj": 1.0,
+       "NPobj": 1.0,
+       "PP": 1.0,
+       "VP": 1.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 1968.0705212638788,
+      "base_gold": 1968.0705212638788,
+      "ratio": 1.0,
+      "role_ratio": {
+       "NPobj": 1.0,
+       "NPsubj": 1.0,
+       "VP": 1.0,
+       "PP": 1.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 2232.763718886238,
+      "base_gold": 2232.763718886238,
+      "ratio": 1.0,
+      "role_ratio": {
+       "NPsubj": 1.0,
+       "NPobj": 1.0,
+       "PP": 1.0,
+       "VP": 1.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": true
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": false,
+    "S0-2": false,
+    "S0-3": true,
+    "S0-4": false,
+    "S0-5": true
+   },
+   "STAGE0_PASS": false
+  },
+  "2": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 221.6342835580037,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.15485858633874802
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 218.3913774909879,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.1490555541481867
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 233.23031534057,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.18440557002887625
+     },
+     "pass": true
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.1933419334193342,
+      "filtered_DP_share": 0.2976391983026083,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.2104415070622353,
+      "filtered_DP_share": 0.26074216597079364,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.175525503987909,
+      "filtered_DP_share": 0.314302457489197,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.3672922252010724,
+      "GI_admitted": 137,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.3956043956043956,
+      "GI_admitted": 144,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.3333333333333333,
+      "GI_admitted": 125,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-4": {
+    "13": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.4888888888888889,
+       "32": 0.34444444444444444
+      },
+      "E1C_base": {
+       "8": 0.515,
+       "32": 0.313
+      },
+      "delta": {
+       "8": -0.02611111111111114,
+       "32": 0.03144444444444444
+      },
+      "coverage_filtered": 0.85,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.5172205438066465,
+       "32": 0.37643504531722055
+      },
+      "E1C_base": {
+       "8": 0.5035,
+       "32": 0.3315
+      },
+      "delta": {
+       "8": 0.013720543806646557,
+       "32": 0.044935045317220534
+      },
+      "coverage_filtered": 0.836,
+      "coverage_base": 1.0
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.4241379310344828,
+       "32": 0.28793103448275864
+      },
+      "E1C_base": {
+       "8": 0.479,
+       "32": 0.298
+      },
+      "delta": {
+       "8": -0.05486206896551721,
+       "32": -0.010068965517241346
+      },
+      "coverage_filtered": 0.858,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 439.2635538614695,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.22523702898168346,
+      "role_ratio": {
+       "NPsubj": 0.3368455256107913,
+       "NPobj": 0.23095658277525313,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.7040638935717838,
+       "NPobj": 0.29593610642821644,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 476.228158297884,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.2419771817892248,
+      "role_ratio": {
+       "NPobj": 0.248288571255779,
+       "NPsubj": 0.3843676672603014,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.302968164707416,
+       "NPsubj": 0.697031835292584,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 547.4170301778042,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.24517463516062074,
+      "role_ratio": {
+       "NPsubj": 0.4179424907843197,
+       "NPobj": 0.26707922776349724,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.6990525524740132,
+       "NPobj": 0.30094744752598585,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": true,
+    "S0-2": false,
+    "S0-3": true,
+    "S0-4": false,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "3": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 170.4629194829096,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.11910452801130249
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 159.4829609239641,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.10884963220993484
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 177.93571998583639,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.14068641902135703
+     },
+     "pass": true
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.1933419334193342,
+      "filtered_DP_share": 0.38527023280870976,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.2104415070622353,
+      "filtered_DP_share": 0.3541877743015396,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.175525503987909,
+      "filtered_DP_share": 0.4024313479992075,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.18230563002680966,
+      "GI_admitted": 68,
+      "GI_occ": 373
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.1565934065934066,
+      "GI_admitted": 57,
+      "GI_occ": 364
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.14666666666666667,
+      "GI_admitted": 55,
+      "GI_occ": 375
+     },
+     "pass": false
+    }
+   },
+   "S0-4": {
+    "13": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.5061728395061729,
+       "32": 0.3395061728395062
+      },
+      "E1C_base": {
+       "8": 0.515,
+       "32": 0.313
+      },
+      "delta": {
+       "8": -0.008827160493827146,
+       "32": 0.02650617283950618
+      },
+      "coverage_filtered": 0.641,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.471195184866724,
+       "32": 0.30782459157351677
+      },
+      "E1C_base": {
+       "8": 0.5035,
+       "32": 0.3315
+      },
+      "delta": {
+       "8": -0.03230481513327593,
+       "32": -0.023675408426483247
+      },
+      "coverage_filtered": 0.602,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.42952029520295204,
+       "32": 0.25092250922509224
+      },
+      "E1C_base": {
+       "8": 0.479,
+       "32": 0.298
+      },
+      "delta": {
+       "8": -0.04947970479704794,
+       "32": -0.04707749077490775
+      },
+      "coverage_filtered": 0.664,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 159.38874972175302,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.08172826569571176,
+      "role_ratio": {
+       "NPsubj": 0.13683192610863373,
+       "NPobj": 0.05997794160454539,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.7881996495008998,
+       "NPobj": 0.21180035049909995,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 151.77349012411105,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.07711791243468417,
+      "role_ratio": {
+       "NPobj": 0.06209152217684433,
+       "NPsubj": 0.13396196238639932,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.23773423283177325,
+       "NPsubj": 0.7622657671682269,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 200.08249658129066,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.08961203323435277,
+      "role_ratio": {
+       "NPsubj": 0.16917394080937936,
+       "NPobj": 0.07325261469337932,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.774169347206275,
+       "NPobj": 0.22583065279372455,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": true,
+    "S0-2": false,
+    "S0-3": false,
+    "S0-4": false,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "4": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 139.8646429180815,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.09772513770596085
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 130.59130987636323,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.089130625412911
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 131.01895313202274,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.10359127072146344
+     },
+     "pass": true
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.1933419334193342,
+      "filtered_DP_share": 0.46060410612872116,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.2104415070622353,
+      "filtered_DP_share": 0.41173015995840045,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.175525503987909,
+      "filtered_DP_share": 0.49965540150966575,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.08579088471849866,
+      "GI_admitted": 32,
+      "GI_occ": 373
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.07967032967032966,
+      "GI_admitted": 29,
+      "GI_occ": 364
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.058666666666666666,
+      "GI_admitted": 22,
+      "GI_occ": 375
+     },
+     "pass": false
+    }
+   },
+   "S0-4": {
+    "13": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.49887892376681614,
+       "32": 0.29596412556053814
+      },
+      "E1C_base": {
+       "8": 0.515,
+       "32": 0.313
+      },
+      "delta": {
+       "8": -0.016121076233183873,
+       "32": -0.017035874439461862
+      },
+      "coverage_filtered": 0.458,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.42717258261933905,
+       "32": 0.2631578947368421
+      },
+      "E1C_base": {
+       "8": 0.5035,
+       "32": 0.3315
+      },
+      "delta": {
+       "8": -0.0763274173806609,
+       "32": -0.06834210526315793
+      },
+      "coverage_filtered": 0.431,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.3239573229873909,
+       "32": 0.20271580989330748
+      },
+      "E1C_base": {
+       "8": 0.479,
+       "32": 0.298
+      },
+      "delta": {
+       "8": -0.1550426770126091,
+       "32": -0.0952841901066925
+      },
+      "coverage_filtered": 0.496,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 51.78299137124519,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.026552276021337563,
+      "role_ratio": {
+       "NPsubj": 0.040024286519565584,
+       "NPobj": 0.026712794157938598,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.7096479049426605,
+       "NPobj": 0.29035209505733944,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 48.04002622178003,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.024409707732896236,
+      "role_ratio": {
+       "NPobj": 0.023243568624673434,
+       "NPsubj": 0.03998656492467417,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.2811608893665172,
+       "NPsubj": 0.7188391106334828,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 71.15980620270852,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.03187072846122962,
+      "role_ratio": {
+       "NPsubj": 0.057783625946583206,
+       "NPobj": 0.02959043458995395,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.7435011374473364,
+       "NPobj": 0.2564988625526632,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": true,
+    "S0-2": false,
+    "S0-3": false,
+    "S0-4": false,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "5": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 118.64104970019214,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.08289595338488609
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 108.2127494880882,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.07385690555256239
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 87.80515665816391,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.06942390804291369
+     },
+     "pass": true
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.1933419334193342,
+      "filtered_DP_share": 0.5775801957431703,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.2104415070622353,
+      "filtered_DP_share": 0.5399235853454161,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.175525503987909,
+      "filtered_DP_share": 0.6001059837835757,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.04289544235924933,
+      "GI_admitted": 16,
+      "GI_occ": 373
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.019230769230769232,
+      "GI_admitted": 7,
+      "GI_occ": 364
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.024,
+      "GI_admitted": 9,
+      "GI_occ": 375
+     },
+     "pass": false
+    }
+   },
+   "S0-4": {
+    "13": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.4325925925925926,
+       "32": 0.14222222222222222
+      },
+      "E1C_base": {
+       "8": 0.515,
+       "32": 0.313
+      },
+      "delta": {
+       "8": -0.08240740740740743,
+       "32": -0.17077777777777778
+      },
+      "coverage_filtered": 0.35,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.33513513513513515,
+       "32": 0.11531531531531532
+      },
+      "E1C_base": {
+       "8": 0.5035,
+       "32": 0.3315
+      },
+      "delta": {
+       "8": -0.1683648648648648,
+       "32": -0.2161846846846847
+      },
+      "coverage_filtered": 0.296,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.2966101694915254,
+       "32": 0.11138014527845036
+      },
+      "E1C_base": {
+       "8": 0.479,
+       "32": 0.298
+      },
+      "delta": {
+       "8": -0.18238983050847457,
+       "32": -0.18661985472154963
+      },
+      "coverage_filtered": 0.389,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 6.587087647814022,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.003377598797790259,
+      "role_ratio": {
+       "NPsubj": 0.005250362167507674,
+       "NPobj": 0.0031385748273070153,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.731816640780672,
+       "NPobj": 0.268183359219328,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 13.309743838985357,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.006762838879593577,
+      "role_ratio": {
+       "NPobj": 0.0061892627261516805,
+       "NPsubj": 0.01124703897323341,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.2702243983896908,
+       "NPsubj": 0.7297756016103091,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 31.291693259681725,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.01401478042436611,
+      "role_ratio": {
+       "NPsubj": 0.027880805155391153,
+       "NPobj": 0.009343970440915795,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.8158077944952862,
+       "NPobj": 0.1841922055047138,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": true,
+    "S0-2": false,
+    "S0-3": false,
+    "S0-4": false,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "6": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 92.48191923770112,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.06461824878864719
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 96.58915154172648,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.0659236169172903
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 66.87445045041827,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.052874863791482804
+     },
+     "pass": true
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.1933419334193342,
+      "filtered_DP_share": 0.6443745287674711,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.2104415070622353,
+      "filtered_DP_share": 0.5999062405134457,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.175525503987909,
+      "filtered_DP_share": 0.6971155997938264,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.013404825737265416,
+      "GI_admitted": 5,
+      "GI_occ": 373
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.008241758241758242,
+      "GI_admitted": 3,
+      "GI_occ": 364
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.008,
+      "GI_admitted": 3,
+      "GI_occ": 375
+     },
+     "pass": false
+    }
+   },
+   "S0-4": {
+    "13": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.3763250883392226,
+       "32": 0.08833922261484099
+      },
+      "E1C_base": {
+       "8": 0.515,
+       "32": 0.313
+      },
+      "delta": {
+       "8": -0.1386749116607774,
+       "32": -0.224660777385159
+      },
+      "coverage_filtered": 0.287,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.3274336283185841,
+       "32": 0.06858407079646017
+      },
+      "E1C_base": {
+       "8": 0.5035,
+       "32": 0.3315
+      },
+      "delta": {
+       "8": -0.17606637168141587,
+       "32": -0.26291592920353984
+      },
+      "coverage_filtered": 0.241,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "E1C_filtered": {
+       "8": 0.3067669172932331,
+       "32": 0.11578947368421053
+      },
+      "E1C_base": {
+       "8": 0.479,
+       "32": 0.298
+      },
+      "delta": {
+       "8": -0.1722330827067669,
+       "32": -0.18221052631578946
+      },
+      "coverage_filtered": 0.312,
+      "coverage_base": 1.0
+     },
+     "pass": false
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 4.911853264043062,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.002495770965000131,
+      "role_ratio": {
+       "NPobj": 0.0016322419915742181,
+       "NPsubj": 0.004589245992036958,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.19310543601526708,
+       "NPsubj": 0.806894563984733,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": true,
+    "S0-2": false,
+    "S0-3": false,
+    "S0-4": false,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  }
+ },
+ "tag_key": {
+  "1": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 1431.204357459302,
+      "base_PC": 1431.204357459302,
+      "ratio": 1.0
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 1465.1676600649819,
+      "base_PC": 1465.1676600649819,
+      "ratio": 1.0
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 1264.7682784421763,
+      "base_PC": 1264.7682784421763,
+      "ratio": 1.0
+     },
+     "pass": false
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.8660132055866013,
+      "filtered_DP_share": 0.11599830382567035,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.8584351724353758,
+      "filtered_DP_share": 0.09845393099598142,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.8471562478407391,
+      "filtered_DP_share": 0.12122910312876282,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": true
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 373,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 364,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 375,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 1950.2279702738883,
+      "base_gold": 1950.2279702738883,
+      "ratio": 1.0,
+      "role_ratio": {
+       "NPsubj": 1.0,
+       "NPobj": 1.0,
+       "PP": 1.0,
+       "VP": 1.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 1968.0705212638788,
+      "base_gold": 1968.0705212638788,
+      "ratio": 1.0,
+      "role_ratio": {
+       "NPobj": 1.0,
+       "NPsubj": 1.0,
+       "VP": 1.0,
+       "PP": 1.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 2232.763718886238,
+      "base_gold": 2232.763718886238,
+      "ratio": 1.0,
+      "role_ratio": {
+       "NPsubj": 1.0,
+       "NPobj": 1.0,
+       "PP": 1.0,
+       "VP": 1.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": true
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": false,
+    "S0-2": true,
+    "S0-3": true,
+    "S0-5": true
+   },
+   "STAGE0_PASS": false
+  },
+  "2": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 471.3573273757016,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.32934313322834136
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 487.23344621154286,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.33254449950794945
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 412.8518455785423,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.32642488953553983
+     },
+     "pass": false
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.8660132055866013,
+      "filtered_DP_share": 0.08699637588353995,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.8584351724353758,
+      "filtered_DP_share": 0.07948383658735378,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.8471562478407391,
+      "filtered_DP_share": 0.10062841537110573,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": true
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.8605898123324397,
+      "GI_admitted": 321,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.8571428571428571,
+      "GI_admitted": 312,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.7973333333333333,
+      "GI_admitted": 299,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 1479.4873649989984,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.7586227802851276,
+      "role_ratio": {
+       "NPsubj": 0.9987867700872703,
+       "NPobj": 0.9993182978856071,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.619823419267365,
+       "NPobj": 0.3801765807326363,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 1444.1508535351795,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.7337901959975284,
+      "role_ratio": {
+       "NPobj": 0.9994263811586893,
+       "NPsubj": 0.9997243043758828,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.4021551041531998,
+       "NPsubj": 0.597844895846798,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 1531.2100383966447,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.685791347039826,
+      "role_ratio": {
+       "NPsubj": 0.9989273791939935,
+       "NPobj": 0.9995867445060583,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.5973250834905641,
+       "NPobj": 0.4026749165094351,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": false,
+    "S0-2": true,
+    "S0-3": true,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "3": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 167.80651020081413,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.1172484623360895
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 196.063545510624,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.13381645722505803
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 150.18541220319818,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.11874539768516536
+     },
+     "pass": true
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.8660132055866013,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.8584351724353758,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.8471562478407391,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": true
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.4343163538873995,
+      "GI_admitted": 162,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.4065934065934066,
+      "GI_admitted": 148,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.44533333333333336,
+      "GI_admitted": 167,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPobj": 0.0,
+       "NPsubj": 0.0,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.0,
+       "NPsubj": 0.0,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": true,
+    "S0-2": true,
+    "S0-3": true,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "4": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 0.0,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.0
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 0.0,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.0
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 0.0,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.0
+     },
+     "pass": true
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.8660132055866013,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.8584351724353758,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.8471562478407391,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": true
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.0,
+      "GI_admitted": 0,
+      "GI_occ": 373
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.0,
+      "GI_admitted": 0,
+      "GI_occ": 364
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.0,
+      "GI_admitted": 0,
+      "GI_occ": 375
+     },
+     "pass": false
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPobj": 0.0,
+       "NPsubj": 0.0,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.0,
+       "NPsubj": 0.0,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": true,
+    "S0-2": true,
+    "S0-3": false,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "5": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 0.0,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.0
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 0.0,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.0
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 0.0,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.0
+     },
+     "pass": true
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.8660132055866013,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.8584351724353758,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.8471562478407391,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": true
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.0,
+      "GI_admitted": 0,
+      "GI_occ": 373
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.0,
+      "GI_admitted": 0,
+      "GI_occ": 364
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.0,
+      "GI_admitted": 0,
+      "GI_occ": 375
+     },
+     "pass": false
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPobj": 0.0,
+       "NPsubj": 0.0,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.0,
+       "NPsubj": 0.0,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": true,
+    "S0-2": true,
+    "S0-3": false,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "6": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 0.0,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.0
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 0.0,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.0
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 0.0,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.0
+     },
+     "pass": true
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.8660132055866013,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.8584351724353758,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.8471562478407391,
+      "filtered_DP_share": 0.0,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": true
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.0,
+      "GI_admitted": 0,
+      "GI_occ": 373
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.0,
+      "GI_admitted": 0,
+      "GI_occ": 364
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.0,
+      "GI_admitted": 0,
+      "GI_occ": 375
+     },
+     "pass": false
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPobj": 0.0,
+       "NPsubj": 0.0,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.0,
+       "NPsubj": 0.0,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 0.0,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.0,
+      "role_ratio": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.0,
+       "NPobj": 0.0,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": true,
+    "S0-2": true,
+    "S0-3": false,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  }
+ },
+ "tag_key_wordnb": {
+  "1": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 1431.204357459302,
+      "base_PC": 1431.204357459302,
+      "ratio": 1.0
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 1465.1676600649819,
+      "base_PC": 1465.1676600649819,
+      "ratio": 1.0
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 1264.7682784421763,
+      "base_PC": 1264.7682784421763,
+      "ratio": 1.0
+     },
+     "pass": false
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.5969634696346964,
+      "filtered_DP_share": 0.11599830382567035,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.5889028629696856,
+      "filtered_DP_share": 0.09845393099598142,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.5215606854008157,
+      "filtered_DP_share": 0.12122910312876282,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 373,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 364,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 375,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 1950.2279702738883,
+      "base_gold": 1950.2279702738883,
+      "ratio": 1.0,
+      "role_ratio": {
+       "NPsubj": 1.0,
+       "NPobj": 1.0,
+       "PP": 1.0,
+       "VP": 1.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 1968.0705212638788,
+      "base_gold": 1968.0705212638788,
+      "ratio": 1.0,
+      "role_ratio": {
+       "NPobj": 1.0,
+       "NPsubj": 1.0,
+       "VP": 1.0,
+       "PP": 1.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 2232.763718886238,
+      "base_gold": 2232.763718886238,
+      "ratio": 1.0,
+      "role_ratio": {
+       "NPsubj": 1.0,
+       "NPobj": 1.0,
+       "PP": 1.0,
+       "VP": 1.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": true
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": false,
+    "S0-2": false,
+    "S0-3": true,
+    "S0-5": true
+   },
+   "STAGE0_PASS": false
+  },
+  "2": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 995.1493118454201,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.6953230030769512
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 1016.5345048625012,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.6938008069447947
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 875.2475210088149,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.6920220374967526
+     },
+     "pass": false
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.5969634696346964,
+      "filtered_DP_share": 0.12800417111583323,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.5889028629696856,
+      "filtered_DP_share": 0.10892788394160628,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.5215606854008157,
+      "filtered_DP_share": 0.13242276968468805,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 373,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 364,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 1.0,
+      "GI_admitted": 375,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 1479.4873649989984,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.7586227802851276,
+      "role_ratio": {
+       "NPsubj": 0.9987867700872703,
+       "NPobj": 0.9993182978856071,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.619823419267365,
+       "NPobj": 0.3801765807326363,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 1444.1508535351795,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.7337901959975284,
+      "role_ratio": {
+       "NPobj": 0.9994263811586893,
+       "NPsubj": 0.9997243043758828,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.4021551041531998,
+       "NPsubj": 0.597844895846798,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 1531.2100383966447,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.685791347039826,
+      "role_ratio": {
+       "NPsubj": 0.9989273791939935,
+       "NPobj": 0.9995867445060583,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.5973250834905641,
+       "NPobj": 0.4026749165094351,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": false,
+    "S0-2": false,
+    "S0-3": true,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "3": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 973.5420464670177,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.6802257423218484
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 1006.4711170317494,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.6869323862820663
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 848.1439983341071,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.6705924024112716
+     },
+     "pass": false
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.5969634696346964,
+      "filtered_DP_share": 0.1295945902961054,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.5889028629696856,
+      "filtered_DP_share": 0.11063016887144815,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.5215606854008157,
+      "filtered_DP_share": 0.13644392789000628,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.9865951742627346,
+      "GI_admitted": 368,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.978021978021978,
+      "GI_admitted": 356,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.992,
+      "GI_admitted": 372,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 1477.8526075448756,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.7577845411258907,
+      "role_ratio": {
+       "NPsubj": 0.9972063187438992,
+       "NPobj": 0.9989919409733001,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.6195271742548516,
+       "NPobj": 0.3804728257451496,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 1441.591529347728,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.7324897729894098,
+      "role_ratio": {
+       "NPobj": 0.9968380337156972,
+       "NPsubj": 0.9985024422818476,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.4018257051123691,
+       "NPsubj": 0.5981742948876286,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 1529.3971706523641,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.6849794081279984,
+      "role_ratio": {
+       "NPsubj": 0.9975328330887115,
+       "NPobj": 0.998717785371217,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.5971982412612129,
+       "NPobj": 0.4028017587387862,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": false,
+    "S0-2": false,
+    "S0-3": true,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "4": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 739.8036339027786,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.5169098529130323
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 764.4972668381438,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.5217814231609763
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 664.8001095601222,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.5256299678696568
+     },
+     "pass": false
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.5969634696346964,
+      "filtered_DP_share": 0.1111929876385831,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.5889028629696856,
+      "filtered_DP_share": 0.09699288475007761,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.5215606854008157,
+      "filtered_DP_share": 0.12995198997699464,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.9865951742627346,
+      "GI_admitted": 368,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.9752747252747253,
+      "GI_admitted": 355,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.9866666666666667,
+      "GI_admitted": 370,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 1473.3055244234395,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.75545297620592,
+      "role_ratio": {
+       "NPsubj": 0.9936708773817011,
+       "NPobj": 0.9966803642668455,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.6192360124588919,
+       "NPobj": 0.38076398754110924,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 1440.8633910059061,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.7321197972522832,
+      "role_ratio": {
+       "NPobj": 0.9964454403618141,
+       "NPsubj": 0.9979234814712011,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.4018704327119475,
+       "NPsubj": 0.5981295672880502,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 1526.4818044705119,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.683673687259645,
+      "role_ratio": {
+       "NPsubj": 0.9949984866087186,
+       "NPobj": 0.9977533659413921,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.5968186578476854,
+       "NPobj": 0.40318134215231394,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": false,
+    "S0-2": false,
+    "S0-3": true,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "5": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 722.333712938813,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.5047034053341705
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 742.3405142714696,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.5066590906316796
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 658.389285589219,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.520561194340011
+     },
+     "pass": false
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.5969634696346964,
+      "filtered_DP_share": 0.11188592866150285,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.5889028629696856,
+      "filtered_DP_share": 0.09773784365389183,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.5215606854008157,
+      "filtered_DP_share": 0.13036313199725622,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.9865951742627346,
+      "GI_admitted": 368,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.9725274725274725,
+      "GI_admitted": 354,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.9866666666666667,
+      "GI_admitted": 370,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 1472.3501038979591,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.7549630742354616,
+      "role_ratio": {
+       "NPsubj": 0.9936708773817011,
+       "NPobj": 0.9949828955249216,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.6196378399826946,
+       "NPobj": 0.38036216001730666,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 1439.2502104766545,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.7313001210710578,
+      "role_ratio": {
+       "NPobj": 0.9950295411016356,
+       "NPsubj": 0.9970082683087841,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.40174919044652424,
+       "NPsubj": 0.5982508095534735,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 1524.895639759463,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.6829632830652235,
+      "role_ratio": {
+       "NPsubj": 0.9942939616549532,
+       "NPobj": 0.9962276850897285,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.5970164294162894,
+       "NPobj": 0.40298357058371004,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": false,
+    "S0-2": false,
+    "S0-3": true,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  },
+  "6": {
+   "S0-1": {
+    "13": {
+     "value": {
+      "filtered_PC": 704.2884243185517,
+      "base_PC": 1431.204357459302,
+      "ratio": 0.492094941332359
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "filtered_PC": 729.5973237317494,
+      "base_PC": 1465.1676600649819,
+      "ratio": 0.49796166242120776
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "filtered_PC": 640.1375867916076,
+      "base_PC": 1264.7682784421763,
+      "ratio": 0.5061303305140366
+     },
+     "pass": false
+    }
+   },
+   "S0-2": {
+    "13": {
+     "value": {
+      "AUC_G_DP": 0.5969634696346964,
+      "filtered_DP_share": 0.11275804827763594,
+      "base_DP_share": 0.11599830382567035
+     },
+     "pass": false
+    },
+    "17": {
+     "value": {
+      "AUC_G_DP": 0.5889028629696856,
+      "filtered_DP_share": 0.09836194680353536,
+      "base_DP_share": 0.09845393099598142
+     },
+     "pass": false
+    },
+    "19": {
+     "value": {
+      "AUC_G_DP": 0.5215606854008157,
+      "filtered_DP_share": 0.13138367706564286,
+      "base_DP_share": 0.12122910312876282
+     },
+     "pass": false
+    }
+   },
+   "S0-3": {
+    "13": {
+     "value": {
+      "GI_admitted_share": 0.9865951742627346,
+      "GI_admitted": 368,
+      "GI_occ": 373
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "GI_admitted_share": 0.9697802197802198,
+      "GI_admitted": 353,
+      "GI_occ": 364
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "GI_admitted_share": 0.9866666666666667,
+      "GI_admitted": 370,
+      "GI_occ": 375
+     },
+     "pass": true
+    }
+   },
+   "S0-5": {
+    "13": {
+     "value": {
+      "filtered_gold": 1470.458642051141,
+      "base_gold": 1950.2279702738883,
+      "ratio": 0.7539932071862506,
+      "role_ratio": {
+       "NPsubj": 0.9919503188146455,
+       "NPobj": 0.9944290054536163,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.6193605908335473,
+       "NPobj": 0.38063940916645395,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.47078333403370703,
+       "NPobj": 0.288607358921492,
+       "PP": 0.10683136833774355,
+       "VP": 0.1337779387070596
+      }
+     },
+     "pass": true
+    },
+    "17": {
+     "value": {
+      "filtered_gold": 1433.9776324986678,
+      "base_gold": 1968.0705212638788,
+      "ratio": 0.7286210615957903,
+      "role_ratio": {
+       "NPobj": 0.9921058373778912,
+       "NPsubj": 0.9928703239001224,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_filtered": {
+       "NPobj": 0.40204157453649264,
+       "NPsubj": 0.5979584254635053,
+       "VP": 0.0,
+       "PP": 0.0
+      },
+      "role_share_base": {
+       "NPobj": 0.29526684332252706,
+       "NPsubj": 0.43881370231707534,
+       "VP": 0.17628694813453638,
+       "PP": 0.08963250622585897
+      }
+     },
+     "pass": true
+    },
+    "19": {
+     "value": {
+      "filtered_gold": 1518.114548105673,
+      "base_gold": 2232.763718886238,
+      "ratio": 0.6799261987573629,
+      "role_ratio": {
+       "NPsubj": 0.9889807823963511,
+       "NPobj": 0.993121051699839,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_filtered": {
+       "NPsubj": 0.5964786643380084,
+       "NPobj": 0.403521335661991,
+       "PP": 0.0,
+       "VP": 0.0
+      },
+      "role_share_base": {
+       "NPsubj": 0.41008023421902584,
+       "NPobj": 0.2762651414996643,
+       "PP": 0.08829819198571343,
+       "VP": 0.2253564322955984
+      }
+     },
+     "pass": false
+    }
+   },
+   "clause_pass_all_seeds": {
+    "S0-1": false,
+    "S0-2": false,
+    "S0-3": true,
+    "S0-5": false
+   },
+   "STAGE0_PASS": false
+  }
+ },
+ "other": {
+  "g2_s13": {
+   "AUC_G_PC": 0.5888395856254077,
+   "AUC_G_DP": 0.1933419334193342,
+   "AUC_Gc_PC": 0.5917033216206616,
+   "AUC_Gc_DP": 0.1916920731707317
+  },
+  "g1_s13": {
+   "AUC_G_PC": 0.44715608326931766,
+   "AUC_G_DP": 0.4115846789335336,
+   "AUC_Gc_PC": 0.46631070944505454,
+   "AUC_Gc_DP": 0.4324260910370718
+  },
+  "g2_s17": {
+   "AUC_G_PC": 0.5902339101464871,
+   "AUC_G_DP": 0.2104415070622353,
+   "AUC_Gc_PC": 0.590516207936258,
+   "AUC_Gc_DP": 0.20808014012010295
+  },
+  "g1_s17": {
+   "AUC_G_PC": 0.4338293338443918,
+   "AUC_G_DP": 0.3305864675775931,
+   "AUC_Gc_PC": 0.4497373549097687,
+   "AUC_Gc_DP": 0.34706715039701513
+  },
+  "g2_s19": {
+   "AUC_G_PC": 0.5711438139043901,
+   "AUC_G_DP": 0.175525503987909,
+   "AUC_Gc_PC": 0.5660541762378829,
+   "AUC_Gc_DP": 0.1691899631081746
+  },
+  "g1_s19": {
+   "AUC_G_PC": 0.37775397191640847,
+   "AUC_G_DP": 0.267186708990655,
+   "AUC_Gc_PC": 0.3854732662880295,
+   "AUC_Gc_DP": 0.2749457537784652
+  }
+ },
+ "stage0_verdict_by_m": {
+  "1": false,
+  "2": false,
+  "3": false,
+  "4": false,
+  "5": false,
+  "6": false
+ }
+}

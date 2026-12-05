@@ -1,0 +1,383 @@
+R41 STAGE 0 summary (dev seeds 13/17/19, n = 1000).  Clauses exactly as registered; token key = registered rule.
+Identity asserts:
+  g1 s13: units 9366 records 23880 records_match_posterior True | m=1 filtered masses == base masses (asserted in job)
+  g1 s17: units 9490 records 25843 records_match_posterior True | m=1 filtered masses == base masses (asserted in job)
+  g1 s19: units 9534 records 24271 records_match_posterior True | m=1 filtered masses == base masses (asserted in job)
+  g2 s13: units 14540 records 48030 records_match_posterior True | g2 s13 expected 14540/48030 OK=True | E1 full vs r32 json {8 [0.4515, 0.4515], 32 [0.329, 0.329]} OK=True | m=1 filtered masses == base masses (asserted in job)
+  g2 s17: units 14584 records 47587 records_match_posterior True | E1 full vs r32 json {8 [0.441, 0.441], 32 [0.3245, 0.3245]} OK=True | m=1 filtered masses == base masses (asserted in job)
+  g2 s19: units 14482 records 48909 records_match_posterior True | E1 full vs r32 json {8 [0.452, 0.452], 32 [0.3055, 0.3055]} OK=True | m=1 filtered masses == base masses (asserted in job)
+
+====================================================================================================
+REGISTERED RULE (token-string key)
+-- m = 1  (identity control)
+   s13 S0-1 FAIL {filtered_PC 1431.2044, base_PC 1431.2044, ratio 1.0000}
+   s13 S0-2 FAIL {AUC_G_DP 0.1933, filtered_DP_share 0.1160, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 373, GI_occ 373}
+   s13 S0-4 FAIL {E1C_filtered {8 0.5150, 32 0.3130}, E1C_base {8 0.5150, 32 0.3130}, delta {8 0.0000, 32 0.0000}, coverage_filtered 1.0000, coverage_base 1.0000}
+   s13 S0-5 PASS {filtered_gold 1950.2280, base_gold 1950.2280, ratio 1.0000, role_ratio {NPsubj 1.0000, NPobj 1.0000, PP 1.0000, VP 1.0000}, role_share_filtered {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 FAIL {filtered_PC 1465.1677, base_PC 1465.1677, ratio 1.0000}
+   s17 S0-2 FAIL {AUC_G_DP 0.2104, filtered_DP_share 0.0985, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 364, GI_occ 364}
+   s17 S0-4 FAIL {E1C_filtered {8 0.5035, 32 0.3315}, E1C_base {8 0.5035, 32 0.3315}, delta {8 0.0000, 32 0.0000}, coverage_filtered 1.0000, coverage_base 1.0000}
+   s17 S0-5 PASS {filtered_gold 1968.0705, base_gold 1968.0705, ratio 1.0000, role_ratio {NPobj 1.0000, NPsubj 1.0000, VP 1.0000, PP 1.0000}, role_share_filtered {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 FAIL {filtered_PC 1264.7683, base_PC 1264.7683, ratio 1.0000}
+   s19 S0-2 FAIL {AUC_G_DP 0.1755, filtered_DP_share 0.1212, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 375, GI_occ 375}
+   s19 S0-4 FAIL {E1C_filtered {8 0.4790, 32 0.2980}, E1C_base {8 0.4790, 32 0.2980}, delta {8 0.0000, 32 0.0000}, coverage_filtered 1.0000, coverage_base 1.0000}
+   s19 S0-5 PASS {filtered_gold 2232.7637, base_gold 2232.7637, ratio 1.0000, role_ratio {NPsubj 1.0000, NPobj 1.0000, PP 1.0000, VP 1.0000}, role_share_filtered {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 FAIL, S0-2 FAIL, S0-3 PASS, S0-4 FAIL, S0-5 PASS ; Stage 0 verdict m=1: FAIL
+-- m = 2  (registered arm)
+   s13 S0-1 PASS {filtered_PC 221.6343, base_PC 1431.2044, ratio 0.1549}
+   s13 S0-2 FAIL {AUC_G_DP 0.1933, filtered_DP_share 0.2976, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 0.3673, GI_admitted 137, GI_occ 373}
+   s13 S0-4 FAIL {E1C_filtered {8 0.4889, 32 0.3444}, E1C_base {8 0.5150, 32 0.3130}, delta {8 -0.0261, 32 0.0314}, coverage_filtered 0.8500, coverage_base 1.0000}
+   s13 S0-5 FAIL {filtered_gold 439.2636, base_gold 1950.2280, ratio 0.2252, role_ratio {NPsubj 0.3368, NPobj 0.2310, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.7041, NPobj 0.2959, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 PASS {filtered_PC 218.3914, base_PC 1465.1677, ratio 0.1491}
+   s17 S0-2 FAIL {AUC_G_DP 0.2104, filtered_DP_share 0.2607, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 0.3956, GI_admitted 144, GI_occ 364}
+   s17 S0-4 PASS {E1C_filtered {8 0.5172, 32 0.3764}, E1C_base {8 0.5035, 32 0.3315}, delta {8 0.0137, 32 0.0449}, coverage_filtered 0.8360, coverage_base 1.0000}
+   s17 S0-5 FAIL {filtered_gold 476.2282, base_gold 1968.0705, ratio 0.2420, role_ratio {NPobj 0.2483, NPsubj 0.3844, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.3030, NPsubj 0.6970, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 PASS {filtered_PC 233.2303, base_PC 1264.7683, ratio 0.1844}
+   s19 S0-2 FAIL {AUC_G_DP 0.1755, filtered_DP_share 0.3143, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 0.3333, GI_admitted 125, GI_occ 375}
+   s19 S0-4 FAIL {E1C_filtered {8 0.4241, 32 0.2879}, E1C_base {8 0.4790, 32 0.2980}, delta {8 -0.0549, 32 -0.0101}, coverage_filtered 0.8580, coverage_base 1.0000}
+   s19 S0-5 FAIL {filtered_gold 547.4170, base_gold 2232.7637, ratio 0.2452, role_ratio {NPsubj 0.4179, NPobj 0.2671, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.6991, NPobj 0.3009, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 PASS, S0-2 FAIL, S0-3 PASS, S0-4 FAIL, S0-5 FAIL ; Stage 0 verdict m=2: FAIL
+-- m = 3  (registered arm)
+   s13 S0-1 PASS {filtered_PC 170.4629, base_PC 1431.2044, ratio 0.1191}
+   s13 S0-2 FAIL {AUC_G_DP 0.1933, filtered_DP_share 0.3853, base_DP_share 0.1160}
+   s13 S0-3 FAIL {GI_admitted_share 0.1823, GI_admitted 68, GI_occ 373}
+   s13 S0-4 FAIL {E1C_filtered {8 0.5062, 32 0.3395}, E1C_base {8 0.5150, 32 0.3130}, delta {8 -0.0088, 32 0.0265}, coverage_filtered 0.6410, coverage_base 1.0000}
+   s13 S0-5 FAIL {filtered_gold 159.3887, base_gold 1950.2280, ratio 0.0817, role_ratio {NPsubj 0.1368, NPobj 0.0600, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.7882, NPobj 0.2118, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 PASS {filtered_PC 159.4830, base_PC 1465.1677, ratio 0.1088}
+   s17 S0-2 FAIL {AUC_G_DP 0.2104, filtered_DP_share 0.3542, base_DP_share 0.0985}
+   s17 S0-3 FAIL {GI_admitted_share 0.1566, GI_admitted 57, GI_occ 364}
+   s17 S0-4 FAIL {E1C_filtered {8 0.4712, 32 0.3078}, E1C_base {8 0.5035, 32 0.3315}, delta {8 -0.0323, 32 -0.0237}, coverage_filtered 0.6020, coverage_base 1.0000}
+   s17 S0-5 FAIL {filtered_gold 151.7735, base_gold 1968.0705, ratio 0.0771, role_ratio {NPobj 0.0621, NPsubj 0.1340, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.2377, NPsubj 0.7623, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 PASS {filtered_PC 177.9357, base_PC 1264.7683, ratio 0.1407}
+   s19 S0-2 FAIL {AUC_G_DP 0.1755, filtered_DP_share 0.4024, base_DP_share 0.1212}
+   s19 S0-3 FAIL {GI_admitted_share 0.1467, GI_admitted 55, GI_occ 375}
+   s19 S0-4 FAIL {E1C_filtered {8 0.4295, 32 0.2509}, E1C_base {8 0.4790, 32 0.2980}, delta {8 -0.0495, 32 -0.0471}, coverage_filtered 0.6640, coverage_base 1.0000}
+   s19 S0-5 FAIL {filtered_gold 200.0825, base_gold 2232.7637, ratio 0.0896, role_ratio {NPsubj 0.1692, NPobj 0.0733, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.7742, NPobj 0.2258, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 PASS, S0-2 FAIL, S0-3 FAIL, S0-4 FAIL, S0-5 FAIL ; Stage 0 verdict m=3: FAIL
+-- m = 4  (extra, not registered)
+   s13 S0-1 PASS {filtered_PC 139.8646, base_PC 1431.2044, ratio 0.0977}
+   s13 S0-2 FAIL {AUC_G_DP 0.1933, filtered_DP_share 0.4606, base_DP_share 0.1160}
+   s13 S0-3 FAIL {GI_admitted_share 0.0858, GI_admitted 32, GI_occ 373}
+   s13 S0-4 FAIL {E1C_filtered {8 0.4989, 32 0.2960}, E1C_base {8 0.5150, 32 0.3130}, delta {8 -0.0161, 32 -0.0170}, coverage_filtered 0.4580, coverage_base 1.0000}
+   s13 S0-5 FAIL {filtered_gold 51.7830, base_gold 1950.2280, ratio 0.0266, role_ratio {NPsubj 0.0400, NPobj 0.0267, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.7096, NPobj 0.2904, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 PASS {filtered_PC 130.5913, base_PC 1465.1677, ratio 0.0891}
+   s17 S0-2 FAIL {AUC_G_DP 0.2104, filtered_DP_share 0.4117, base_DP_share 0.0985}
+   s17 S0-3 FAIL {GI_admitted_share 0.0797, GI_admitted 29, GI_occ 364}
+   s17 S0-4 FAIL {E1C_filtered {8 0.4272, 32 0.2632}, E1C_base {8 0.5035, 32 0.3315}, delta {8 -0.0763, 32 -0.0683}, coverage_filtered 0.4310, coverage_base 1.0000}
+   s17 S0-5 FAIL {filtered_gold 48.0400, base_gold 1968.0705, ratio 0.0244, role_ratio {NPobj 0.0232, NPsubj 0.0400, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.2812, NPsubj 0.7188, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 PASS {filtered_PC 131.0190, base_PC 1264.7683, ratio 0.1036}
+   s19 S0-2 FAIL {AUC_G_DP 0.1755, filtered_DP_share 0.4997, base_DP_share 0.1212}
+   s19 S0-3 FAIL {GI_admitted_share 0.0587, GI_admitted 22, GI_occ 375}
+   s19 S0-4 FAIL {E1C_filtered {8 0.3240, 32 0.2027}, E1C_base {8 0.4790, 32 0.2980}, delta {8 -0.1550, 32 -0.0953}, coverage_filtered 0.4960, coverage_base 1.0000}
+   s19 S0-5 FAIL {filtered_gold 71.1598, base_gold 2232.7637, ratio 0.0319, role_ratio {NPsubj 0.0578, NPobj 0.0296, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.7435, NPobj 0.2565, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 PASS, S0-2 FAIL, S0-3 FAIL, S0-4 FAIL, S0-5 FAIL ; Stage 0 verdict m=4: FAIL
+-- m = 5  (extra, not registered)
+   s13 S0-1 PASS {filtered_PC 118.6410, base_PC 1431.2044, ratio 0.0829}
+   s13 S0-2 FAIL {AUC_G_DP 0.1933, filtered_DP_share 0.5776, base_DP_share 0.1160}
+   s13 S0-3 FAIL {GI_admitted_share 0.0429, GI_admitted 16, GI_occ 373}
+   s13 S0-4 FAIL {E1C_filtered {8 0.4326, 32 0.1422}, E1C_base {8 0.5150, 32 0.3130}, delta {8 -0.0824, 32 -0.1708}, coverage_filtered 0.3500, coverage_base 1.0000}
+   s13 S0-5 FAIL {filtered_gold 6.5871, base_gold 1950.2280, ratio 0.0034, role_ratio {NPsubj 0.0053, NPobj 0.0031, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.7318, NPobj 0.2682, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 PASS {filtered_PC 108.2127, base_PC 1465.1677, ratio 0.0739}
+   s17 S0-2 FAIL {AUC_G_DP 0.2104, filtered_DP_share 0.5399, base_DP_share 0.0985}
+   s17 S0-3 FAIL {GI_admitted_share 0.0192, GI_admitted 7, GI_occ 364}
+   s17 S0-4 FAIL {E1C_filtered {8 0.3351, 32 0.1153}, E1C_base {8 0.5035, 32 0.3315}, delta {8 -0.1684, 32 -0.2162}, coverage_filtered 0.2960, coverage_base 1.0000}
+   s17 S0-5 FAIL {filtered_gold 13.3097, base_gold 1968.0705, ratio 0.0068, role_ratio {NPobj 0.0062, NPsubj 0.0112, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.2702, NPsubj 0.7298, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 PASS {filtered_PC 87.8052, base_PC 1264.7683, ratio 0.0694}
+   s19 S0-2 FAIL {AUC_G_DP 0.1755, filtered_DP_share 0.6001, base_DP_share 0.1212}
+   s19 S0-3 FAIL {GI_admitted_share 0.0240, GI_admitted 9, GI_occ 375}
+   s19 S0-4 FAIL {E1C_filtered {8 0.2966, 32 0.1114}, E1C_base {8 0.4790, 32 0.2980}, delta {8 -0.1824, 32 -0.1866}, coverage_filtered 0.3890, coverage_base 1.0000}
+   s19 S0-5 FAIL {filtered_gold 31.2917, base_gold 2232.7637, ratio 0.0140, role_ratio {NPsubj 0.0279, NPobj 0.0093, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.8158, NPobj 0.1842, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 PASS, S0-2 FAIL, S0-3 FAIL, S0-4 FAIL, S0-5 FAIL ; Stage 0 verdict m=5: FAIL
+-- m = 6  (extra, not registered)
+   s13 S0-1 PASS {filtered_PC 92.4819, base_PC 1431.2044, ratio 0.0646}
+   s13 S0-2 FAIL {AUC_G_DP 0.1933, filtered_DP_share 0.6444, base_DP_share 0.1160}
+   s13 S0-3 FAIL {GI_admitted_share 0.0134, GI_admitted 5, GI_occ 373}
+   s13 S0-4 FAIL {E1C_filtered {8 0.3763, 32 0.0883}, E1C_base {8 0.5150, 32 0.3130}, delta {8 -0.1387, 32 -0.2247}, coverage_filtered 0.2870, coverage_base 1.0000}
+   s13 S0-5 FAIL {filtered_gold 0.0000, base_gold 1950.2280, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 PASS {filtered_PC 96.5892, base_PC 1465.1677, ratio 0.0659}
+   s17 S0-2 FAIL {AUC_G_DP 0.2104, filtered_DP_share 0.5999, base_DP_share 0.0985}
+   s17 S0-3 FAIL {GI_admitted_share 0.0082, GI_admitted 3, GI_occ 364}
+   s17 S0-4 FAIL {E1C_filtered {8 0.3274, 32 0.0686}, E1C_base {8 0.5035, 32 0.3315}, delta {8 -0.1761, 32 -0.2629}, coverage_filtered 0.2410, coverage_base 1.0000}
+   s17 S0-5 FAIL {filtered_gold 4.9119, base_gold 1968.0705, ratio 0.0025, role_ratio {NPobj 0.0016, NPsubj 0.0046, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.1931, NPsubj 0.8069, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 PASS {filtered_PC 66.8745, base_PC 1264.7683, ratio 0.0529}
+   s19 S0-2 FAIL {AUC_G_DP 0.1755, filtered_DP_share 0.6971, base_DP_share 0.1212}
+   s19 S0-3 FAIL {GI_admitted_share 0.0080, GI_admitted 3, GI_occ 375}
+   s19 S0-4 FAIL {E1C_filtered {8 0.3068, 32 0.1158}, E1C_base {8 0.4790, 32 0.2980}, delta {8 -0.1722, 32 -0.1822}, coverage_filtered 0.3120, coverage_base 1.0000}
+   s19 S0-5 FAIL {filtered_gold 0.0000, base_gold 2232.7637, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 PASS, S0-2 FAIL, S0-3 FAIL, S0-4 FAIL, S0-5 FAIL ; Stage 0 verdict m=6: FAIL
+
+====================================================================================================
+(e) TAG-STRING KEY CEILING, report only (neighbours = tags, markers kept)
+-- m = 1  (identity control)
+   s13 S0-1 FAIL {filtered_PC 1431.2044, base_PC 1431.2044, ratio 1.0000}
+   s13 S0-2 PASS {AUC_G_DP 0.8660, filtered_DP_share 0.1160, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 373, GI_occ 373}
+   s13 S0-5 PASS {filtered_gold 1950.2280, base_gold 1950.2280, ratio 1.0000, role_ratio {NPsubj 1.0000, NPobj 1.0000, PP 1.0000, VP 1.0000}, role_share_filtered {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 FAIL {filtered_PC 1465.1677, base_PC 1465.1677, ratio 1.0000}
+   s17 S0-2 PASS {AUC_G_DP 0.8584, filtered_DP_share 0.0985, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 364, GI_occ 364}
+   s17 S0-5 PASS {filtered_gold 1968.0705, base_gold 1968.0705, ratio 1.0000, role_ratio {NPobj 1.0000, NPsubj 1.0000, VP 1.0000, PP 1.0000}, role_share_filtered {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 FAIL {filtered_PC 1264.7683, base_PC 1264.7683, ratio 1.0000}
+   s19 S0-2 PASS {AUC_G_DP 0.8472, filtered_DP_share 0.1212, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 375, GI_occ 375}
+   s19 S0-5 PASS {filtered_gold 2232.7637, base_gold 2232.7637, ratio 1.0000, role_ratio {NPsubj 1.0000, NPobj 1.0000, PP 1.0000, VP 1.0000}, role_share_filtered {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 FAIL, S0-2 PASS, S0-3 PASS, S0-5 PASS ; Stage 0 verdict m=1: FAIL
+-- m = 2  (registered arm)
+   s13 S0-1 FAIL {filtered_PC 471.3573, base_PC 1431.2044, ratio 0.3293}
+   s13 S0-2 PASS {AUC_G_DP 0.8660, filtered_DP_share 0.0870, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 0.8606, GI_admitted 321, GI_occ 373}
+   s13 S0-5 PASS {filtered_gold 1479.4874, base_gold 1950.2280, ratio 0.7586, role_ratio {NPsubj 0.9988, NPobj 0.9993, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.6198, NPobj 0.3802, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 FAIL {filtered_PC 487.2334, base_PC 1465.1677, ratio 0.3325}
+   s17 S0-2 PASS {AUC_G_DP 0.8584, filtered_DP_share 0.0795, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 0.8571, GI_admitted 312, GI_occ 364}
+   s17 S0-5 PASS {filtered_gold 1444.1509, base_gold 1968.0705, ratio 0.7338, role_ratio {NPobj 0.9994, NPsubj 0.9997, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.4022, NPsubj 0.5978, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 FAIL {filtered_PC 412.8518, base_PC 1264.7683, ratio 0.3264}
+   s19 S0-2 PASS {AUC_G_DP 0.8472, filtered_DP_share 0.1006, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 0.7973, GI_admitted 299, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 1531.2100, base_gold 2232.7637, ratio 0.6858, role_ratio {NPsubj 0.9989, NPobj 0.9996, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.5973, NPobj 0.4027, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 FAIL, S0-2 PASS, S0-3 PASS, S0-5 FAIL ; Stage 0 verdict m=2: FAIL
+-- m = 3  (registered arm)
+   s13 S0-1 PASS {filtered_PC 167.8065, base_PC 1431.2044, ratio 0.1172}
+   s13 S0-2 PASS {AUC_G_DP 0.8660, filtered_DP_share 0.0000, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 0.4343, GI_admitted 162, GI_occ 373}
+   s13 S0-5 FAIL {filtered_gold 0.0000, base_gold 1950.2280, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 PASS {filtered_PC 196.0635, base_PC 1465.1677, ratio 0.1338}
+   s17 S0-2 PASS {AUC_G_DP 0.8584, filtered_DP_share 0.0000, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 0.4066, GI_admitted 148, GI_occ 364}
+   s17 S0-5 FAIL {filtered_gold 0.0000, base_gold 1968.0705, ratio 0.0000, role_ratio {NPobj 0.0000, NPsubj 0.0000, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.0000, NPsubj 0.0000, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 PASS {filtered_PC 150.1854, base_PC 1264.7683, ratio 0.1187}
+   s19 S0-2 PASS {AUC_G_DP 0.8472, filtered_DP_share 0.0000, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 0.4453, GI_admitted 167, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 0.0000, base_gold 2232.7637, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 PASS, S0-2 PASS, S0-3 PASS, S0-5 FAIL ; Stage 0 verdict m=3: FAIL
+-- m = 4  (extra, not registered)
+   s13 S0-1 PASS {filtered_PC 0.0000, base_PC 1431.2044, ratio 0.0000}
+   s13 S0-2 PASS {AUC_G_DP 0.8660, filtered_DP_share 0.0000, base_DP_share 0.1160}
+   s13 S0-3 FAIL {GI_admitted_share 0.0000, GI_admitted 0, GI_occ 373}
+   s13 S0-5 FAIL {filtered_gold 0.0000, base_gold 1950.2280, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 PASS {filtered_PC 0.0000, base_PC 1465.1677, ratio 0.0000}
+   s17 S0-2 PASS {AUC_G_DP 0.8584, filtered_DP_share 0.0000, base_DP_share 0.0985}
+   s17 S0-3 FAIL {GI_admitted_share 0.0000, GI_admitted 0, GI_occ 364}
+   s17 S0-5 FAIL {filtered_gold 0.0000, base_gold 1968.0705, ratio 0.0000, role_ratio {NPobj 0.0000, NPsubj 0.0000, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.0000, NPsubj 0.0000, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 PASS {filtered_PC 0.0000, base_PC 1264.7683, ratio 0.0000}
+   s19 S0-2 PASS {AUC_G_DP 0.8472, filtered_DP_share 0.0000, base_DP_share 0.1212}
+   s19 S0-3 FAIL {GI_admitted_share 0.0000, GI_admitted 0, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 0.0000, base_gold 2232.7637, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 PASS, S0-2 PASS, S0-3 FAIL, S0-5 FAIL ; Stage 0 verdict m=4: FAIL
+-- m = 5  (extra, not registered)
+   s13 S0-1 PASS {filtered_PC 0.0000, base_PC 1431.2044, ratio 0.0000}
+   s13 S0-2 PASS {AUC_G_DP 0.8660, filtered_DP_share 0.0000, base_DP_share 0.1160}
+   s13 S0-3 FAIL {GI_admitted_share 0.0000, GI_admitted 0, GI_occ 373}
+   s13 S0-5 FAIL {filtered_gold 0.0000, base_gold 1950.2280, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 PASS {filtered_PC 0.0000, base_PC 1465.1677, ratio 0.0000}
+   s17 S0-2 PASS {AUC_G_DP 0.8584, filtered_DP_share 0.0000, base_DP_share 0.0985}
+   s17 S0-3 FAIL {GI_admitted_share 0.0000, GI_admitted 0, GI_occ 364}
+   s17 S0-5 FAIL {filtered_gold 0.0000, base_gold 1968.0705, ratio 0.0000, role_ratio {NPobj 0.0000, NPsubj 0.0000, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.0000, NPsubj 0.0000, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 PASS {filtered_PC 0.0000, base_PC 1264.7683, ratio 0.0000}
+   s19 S0-2 PASS {AUC_G_DP 0.8472, filtered_DP_share 0.0000, base_DP_share 0.1212}
+   s19 S0-3 FAIL {GI_admitted_share 0.0000, GI_admitted 0, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 0.0000, base_gold 2232.7637, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 PASS, S0-2 PASS, S0-3 FAIL, S0-5 FAIL ; Stage 0 verdict m=5: FAIL
+-- m = 6  (extra, not registered)
+   s13 S0-1 PASS {filtered_PC 0.0000, base_PC 1431.2044, ratio 0.0000}
+   s13 S0-2 PASS {AUC_G_DP 0.8660, filtered_DP_share 0.0000, base_DP_share 0.1160}
+   s13 S0-3 FAIL {GI_admitted_share 0.0000, GI_admitted 0, GI_occ 373}
+   s13 S0-5 FAIL {filtered_gold 0.0000, base_gold 1950.2280, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 PASS {filtered_PC 0.0000, base_PC 1465.1677, ratio 0.0000}
+   s17 S0-2 PASS {AUC_G_DP 0.8584, filtered_DP_share 0.0000, base_DP_share 0.0985}
+   s17 S0-3 FAIL {GI_admitted_share 0.0000, GI_admitted 0, GI_occ 364}
+   s17 S0-5 FAIL {filtered_gold 0.0000, base_gold 1968.0705, ratio 0.0000, role_ratio {NPobj 0.0000, NPsubj 0.0000, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.0000, NPsubj 0.0000, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 PASS {filtered_PC 0.0000, base_PC 1264.7683, ratio 0.0000}
+   s19 S0-2 PASS {AUC_G_DP 0.8472, filtered_DP_share 0.0000, base_DP_share 0.1212}
+   s19 S0-3 FAIL {GI_admitted_share 0.0000, GI_admitted 0, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 0.0000, base_gold 2232.7637, ratio 0.0000, role_ratio {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.0000, NPobj 0.0000, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 PASS, S0-2 PASS, S0-3 FAIL, S0-5 FAIL ; Stage 0 verdict m=6: FAIL
+
+====================================================================================================
+(e) variant: TAG-STRING KEY with word neighbours, report only
+-- m = 1  (identity control)
+   s13 S0-1 FAIL {filtered_PC 1431.2044, base_PC 1431.2044, ratio 1.0000}
+   s13 S0-2 FAIL {AUC_G_DP 0.5970, filtered_DP_share 0.1160, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 373, GI_occ 373}
+   s13 S0-5 PASS {filtered_gold 1950.2280, base_gold 1950.2280, ratio 1.0000, role_ratio {NPsubj 1.0000, NPobj 1.0000, PP 1.0000, VP 1.0000}, role_share_filtered {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 FAIL {filtered_PC 1465.1677, base_PC 1465.1677, ratio 1.0000}
+   s17 S0-2 FAIL {AUC_G_DP 0.5889, filtered_DP_share 0.0985, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 364, GI_occ 364}
+   s17 S0-5 PASS {filtered_gold 1968.0705, base_gold 1968.0705, ratio 1.0000, role_ratio {NPobj 1.0000, NPsubj 1.0000, VP 1.0000, PP 1.0000}, role_share_filtered {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 FAIL {filtered_PC 1264.7683, base_PC 1264.7683, ratio 1.0000}
+   s19 S0-2 FAIL {AUC_G_DP 0.5216, filtered_DP_share 0.1212, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 375, GI_occ 375}
+   s19 S0-5 PASS {filtered_gold 2232.7637, base_gold 2232.7637, ratio 1.0000, role_ratio {NPsubj 1.0000, NPobj 1.0000, PP 1.0000, VP 1.0000}, role_share_filtered {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 FAIL, S0-2 FAIL, S0-3 PASS, S0-5 PASS ; Stage 0 verdict m=1: FAIL
+-- m = 2  (registered arm)
+   s13 S0-1 FAIL {filtered_PC 995.1493, base_PC 1431.2044, ratio 0.6953}
+   s13 S0-2 FAIL {AUC_G_DP 0.5970, filtered_DP_share 0.1280, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 373, GI_occ 373}
+   s13 S0-5 PASS {filtered_gold 1479.4874, base_gold 1950.2280, ratio 0.7586, role_ratio {NPsubj 0.9988, NPobj 0.9993, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.6198, NPobj 0.3802, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 FAIL {filtered_PC 1016.5345, base_PC 1465.1677, ratio 0.6938}
+   s17 S0-2 FAIL {AUC_G_DP 0.5889, filtered_DP_share 0.1089, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 364, GI_occ 364}
+   s17 S0-5 PASS {filtered_gold 1444.1509, base_gold 1968.0705, ratio 0.7338, role_ratio {NPobj 0.9994, NPsubj 0.9997, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.4022, NPsubj 0.5978, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 FAIL {filtered_PC 875.2475, base_PC 1264.7683, ratio 0.6920}
+   s19 S0-2 FAIL {AUC_G_DP 0.5216, filtered_DP_share 0.1324, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 1.0000, GI_admitted 375, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 1531.2100, base_gold 2232.7637, ratio 0.6858, role_ratio {NPsubj 0.9989, NPobj 0.9996, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.5973, NPobj 0.4027, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 FAIL, S0-2 FAIL, S0-3 PASS, S0-5 FAIL ; Stage 0 verdict m=2: FAIL
+-- m = 3  (registered arm)
+   s13 S0-1 FAIL {filtered_PC 973.5420, base_PC 1431.2044, ratio 0.6802}
+   s13 S0-2 FAIL {AUC_G_DP 0.5970, filtered_DP_share 0.1296, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 0.9866, GI_admitted 368, GI_occ 373}
+   s13 S0-5 PASS {filtered_gold 1477.8526, base_gold 1950.2280, ratio 0.7578, role_ratio {NPsubj 0.9972, NPobj 0.9990, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.6195, NPobj 0.3805, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 FAIL {filtered_PC 1006.4711, base_PC 1465.1677, ratio 0.6869}
+   s17 S0-2 FAIL {AUC_G_DP 0.5889, filtered_DP_share 0.1106, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 0.9780, GI_admitted 356, GI_occ 364}
+   s17 S0-5 PASS {filtered_gold 1441.5915, base_gold 1968.0705, ratio 0.7325, role_ratio {NPobj 0.9968, NPsubj 0.9985, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.4018, NPsubj 0.5982, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 FAIL {filtered_PC 848.1440, base_PC 1264.7683, ratio 0.6706}
+   s19 S0-2 FAIL {AUC_G_DP 0.5216, filtered_DP_share 0.1364, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 0.9920, GI_admitted 372, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 1529.3972, base_gold 2232.7637, ratio 0.6850, role_ratio {NPsubj 0.9975, NPobj 0.9987, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.5972, NPobj 0.4028, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 FAIL, S0-2 FAIL, S0-3 PASS, S0-5 FAIL ; Stage 0 verdict m=3: FAIL
+-- m = 4  (extra, not registered)
+   s13 S0-1 FAIL {filtered_PC 739.8036, base_PC 1431.2044, ratio 0.5169}
+   s13 S0-2 FAIL {AUC_G_DP 0.5970, filtered_DP_share 0.1112, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 0.9866, GI_admitted 368, GI_occ 373}
+   s13 S0-5 PASS {filtered_gold 1473.3055, base_gold 1950.2280, ratio 0.7555, role_ratio {NPsubj 0.9937, NPobj 0.9967, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.6192, NPobj 0.3808, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 FAIL {filtered_PC 764.4973, base_PC 1465.1677, ratio 0.5218}
+   s17 S0-2 FAIL {AUC_G_DP 0.5889, filtered_DP_share 0.0970, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 0.9753, GI_admitted 355, GI_occ 364}
+   s17 S0-5 PASS {filtered_gold 1440.8634, base_gold 1968.0705, ratio 0.7321, role_ratio {NPobj 0.9964, NPsubj 0.9979, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.4019, NPsubj 0.5981, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 FAIL {filtered_PC 664.8001, base_PC 1264.7683, ratio 0.5256}
+   s19 S0-2 FAIL {AUC_G_DP 0.5216, filtered_DP_share 0.1300, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 0.9867, GI_admitted 370, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 1526.4818, base_gold 2232.7637, ratio 0.6837, role_ratio {NPsubj 0.9950, NPobj 0.9978, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.5968, NPobj 0.4032, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 FAIL, S0-2 FAIL, S0-3 PASS, S0-5 FAIL ; Stage 0 verdict m=4: FAIL
+-- m = 5  (extra, not registered)
+   s13 S0-1 FAIL {filtered_PC 722.3337, base_PC 1431.2044, ratio 0.5047}
+   s13 S0-2 FAIL {AUC_G_DP 0.5970, filtered_DP_share 0.1119, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 0.9866, GI_admitted 368, GI_occ 373}
+   s13 S0-5 PASS {filtered_gold 1472.3501, base_gold 1950.2280, ratio 0.7550, role_ratio {NPsubj 0.9937, NPobj 0.9950, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.6196, NPobj 0.3804, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 FAIL {filtered_PC 742.3405, base_PC 1465.1677, ratio 0.5067}
+   s17 S0-2 FAIL {AUC_G_DP 0.5889, filtered_DP_share 0.0977, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 0.9725, GI_admitted 354, GI_occ 364}
+   s17 S0-5 PASS {filtered_gold 1439.2502, base_gold 1968.0705, ratio 0.7313, role_ratio {NPobj 0.9950, NPsubj 0.9970, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.4017, NPsubj 0.5983, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 FAIL {filtered_PC 658.3893, base_PC 1264.7683, ratio 0.5206}
+   s19 S0-2 FAIL {AUC_G_DP 0.5216, filtered_DP_share 0.1304, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 0.9867, GI_admitted 370, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 1524.8956, base_gold 2232.7637, ratio 0.6830, role_ratio {NPsubj 0.9943, NPobj 0.9962, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.5970, NPobj 0.4030, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 FAIL, S0-2 FAIL, S0-3 PASS, S0-5 FAIL ; Stage 0 verdict m=5: FAIL
+-- m = 6  (extra, not registered)
+   s13 S0-1 FAIL {filtered_PC 704.2884, base_PC 1431.2044, ratio 0.4921}
+   s13 S0-2 FAIL {AUC_G_DP 0.5970, filtered_DP_share 0.1128, base_DP_share 0.1160}
+   s13 S0-3 PASS {GI_admitted_share 0.9866, GI_admitted 368, GI_occ 373}
+   s13 S0-5 PASS {filtered_gold 1470.4586, base_gold 1950.2280, ratio 0.7540, role_ratio {NPsubj 0.9920, NPobj 0.9944, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.6194, NPobj 0.3806, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4708, NPobj 0.2886, PP 0.1068, VP 0.1338}}
+   s17 S0-1 FAIL {filtered_PC 729.5973, base_PC 1465.1677, ratio 0.4980}
+   s17 S0-2 FAIL {AUC_G_DP 0.5889, filtered_DP_share 0.0984, base_DP_share 0.0985}
+   s17 S0-3 PASS {GI_admitted_share 0.9698, GI_admitted 353, GI_occ 364}
+   s17 S0-5 PASS {filtered_gold 1433.9776, base_gold 1968.0705, ratio 0.7286, role_ratio {NPobj 0.9921, NPsubj 0.9929, VP 0.0000, PP 0.0000}, role_share_filtered {NPobj 0.4020, NPsubj 0.5980, VP 0.0000, PP 0.0000}, role_share_base {NPobj 0.2953, NPsubj 0.4388, VP 0.1763, PP 0.0896}}
+   s19 S0-1 FAIL {filtered_PC 640.1376, base_PC 1264.7683, ratio 0.5061}
+   s19 S0-2 FAIL {AUC_G_DP 0.5216, filtered_DP_share 0.1314, base_DP_share 0.1212}
+   s19 S0-3 PASS {GI_admitted_share 0.9867, GI_admitted 370, GI_occ 375}
+   s19 S0-5 FAIL {filtered_gold 1518.1145, base_gold 2232.7637, ratio 0.6799, role_ratio {NPsubj 0.9890, NPobj 0.9931, PP 0.0000, VP 0.0000}, role_share_filtered {NPsubj 0.5965, NPobj 0.4035, PP 0.0000, VP 0.0000}, role_share_base {NPsubj 0.4101, NPobj 0.2763, PP 0.0883, VP 0.2254}}
+   => every-seed pass per clause: S0-1 FAIL, S0-2 FAIL, S0-3 PASS, S0-5 FAIL ; Stage 0 verdict m=6: FAIL
+
+====================================================================================================
+OTHER REPORTED MEASURES (token key)
+g2 s13: AUC(G>PC) 0.5888 | AUC(G>DP) 0.1933 | (gold-committed variant) AUC(Gc>PC) 0.5917 AUC(Gc>DP) 0.1917 | n_G_occ 4878 n_PC_committed 1516 n_DP_committed 451
+   base composite mass by class {G 2275.9569, PC 1431.2044, SC 975.9145, DP 668.7002, O 412.9654} (total 5764.74)
+   m=1 filtered mass {G 2275.9569, PC 1431.2044, SC 975.9145, DP 668.7002, O 412.9654} total 5764.74 | GI share 1.0000 | admitted types 21383 provisional 0 (table 21383)
+   m=2 filtered mass {G 821.1564, PC 221.6343, SC 42.7252, DP 494.8121, O 82.1281} total 1662.46 | GI share 0.3673 | admitted types 1444 provisional 19939 (table 21383)
+   m=3 filtered mass {G 419.0740, PC 170.4629, SC 0.0000, DP 389.9121, O 32.5993} total 1012.05 | GI share 0.1823 | admitted types 511 provisional 20872 (table 21383)
+   m=4 filtered mass {G 190.6102, PC 139.8646, SC 0.0000, DP 296.8140, O 17.1127} total 644.40 | GI share 0.0858 | admitted types 245 provisional 21138 (table 21383)
+   m=5 filtered mass {G 69.0080, PC 118.6410, SC 0.0000, DP 270.8263, O 10.4228} total 468.90 | GI share 0.0429 | admitted types 157 provisional 21226 (table 21383)
+   m=6 filtered mass {G 32.5648, PC 92.4819, SC 0.0000, DP 236.2054, O 5.3133} total 366.57 | GI share 0.0134 | admitted types 101 provisional 21282 (table 21383)
+g1 s13: AUC(G>PC) 0.4472 | AUC(G>DP) 0.4116 | (gold-committed variant) AUC(Gc>PC) 0.4663 AUC(Gc>DP) 0.4324 | n_G_occ 2663 n_PC_committed 788 n_DP_committed 40
+   base composite mass by class {G 1950.2280, PC 763.5150, SC 236.0673, DP 201.2242, O 30.5554} (total 3181.59)
+   base gold role mass {NPsubj 918.1348, NPobj 562.8501, PP 208.3455, VP 260.8975}
+   m=1 filtered mass {G 1950.2280, PC 763.5150, SC 236.0673, DP 201.2242, O 30.5554} total 3181.59 | GI share None | admitted types 6178 provisional 0 (table 6178)
+   m=2 filtered mass {G 439.2636, PC 187.3596, SC 15.7221, DP 121.6460, O 5.2492} total 769.24 | GI share None | admitted types 621 provisional 5557 (table 6178)
+   m=3 filtered mass {G 159.3887, PC 134.8375, SC 0.0000, DP 79.2908, O 1.6846} total 375.20 | GI share None | admitted types 201 provisional 5977 (table 6178)
+   m=4 filtered mass {G 51.7830, PC 80.2454, SC 0.0000, DP 47.4705, O 0.9371} total 180.44 | GI share None | admitted types 104 provisional 6074 (table 6178)
+   m=5 filtered mass {G 6.5871, PC 59.6539, SC 0.0000, DP 33.3248, O 0.4345} total 100.00 | GI share None | admitted types 59 provisional 6119 (table 6178)
+   m=6 filtered mass {G 0.0000, PC 49.5457, SC 0.0000, DP 25.6253, O 0.3695} total 75.54 | GI share None | admitted types 43 provisional 6135 (table 6178)
+g2 s17: AUC(G>PC) 0.5902 | AUC(G>DP) 0.2104 | (gold-committed variant) AUC(Gc>PC) 0.5905 AUC(Gc>DP) 0.2081 | n_G_occ 4916 n_PC_committed 1535 n_DP_committed 312
+   base composite mass by class {G 2399.4385, PC 1465.1677, SC 1042.6094, DP 569.7268, O 309.7928} (total 5786.74)
+   m=1 filtered mass {G 2399.4385, PC 1465.1677, SC 1042.6094, DP 569.7268, O 309.7928} total 5786.74 | GI share 1.0000 | admitted types 21659 provisional 0 (table 21659)
+   m=2 filtered mass {G 850.2766, PC 218.3914, SC 41.8997, DP 416.6341, O 70.6759} total 1597.88 | GI share 0.3956 | admitted types 1416 provisional 20243 (table 21659)
+   m=3 filtered mass {G 417.2900, PC 159.4830, SC 0.0000, DP 335.6583, O 35.2534} total 947.68 | GI share 0.1566 | admitted types 507 provisional 21152 (table 21659)
+   m=4 filtered mass {G 212.6147, PC 130.5913, SC 0.0000, DP 253.4278, O 18.8854} total 615.52 | GI share 0.0797 | admitted types 253 provisional 21406 (table 21659)
+   m=5 filtered mass {G 73.2958, PC 108.2127, SC 0.0000, DP 226.0367, O 11.1005} total 418.65 | GI share 0.0192 | admitted types 148 provisional 21511 (table 21659)
+   m=6 filtered mass {G 31.5189, PC 96.5892, SC 0.0000, DP 204.9685, O 8.5910} total 341.67 | GI share 0.0082 | admitted types 93 provisional 21566 (table 21659)
+g1 s17: AUC(G>PC) 0.4338 | AUC(G>DP) 0.3306 | (gold-committed variant) AUC(Gc>PC) 0.4497 AUC(Gc>DP) 0.3471 | n_G_occ 2748 n_PC_committed 638 n_DP_committed 93
+   base composite mass by class {G 1968.0705, PC 666.3489, SC 248.6424, DP 313.4235, O 47.1352} (total 3243.62)
+   base gold role mass {NPobj 581.1060, NPsubj 863.6163, VP 346.9451, PP 176.4031}
+   m=1 filtered mass {G 1968.0705, PC 666.3489, SC 248.6424, DP 313.4235, O 47.1352} total 3243.62 | GI share None | admitted types 6284 provisional 0 (table 6284)
+   m=2 filtered mass {G 476.2282, PC 168.0258, SC 10.2018, DP 203.1895, O 9.3780} total 867.02 | GI share None | admitted types 590 provisional 5694 (table 6284)
+   m=3 filtered mass {G 151.7735, PC 116.7189, SC 0.0000, DP 146.3595, O 2.9972} total 417.85 | GI share None | admitted types 228 provisional 6056 (table 6284)
+   m=4 filtered mass {G 48.0400, PC 96.1208, SC 0.0000, DP 89.6078, O 1.5107} total 235.28 | GI share None | admitted types 108 provisional 6176 (table 6284)
+   m=5 filtered mass {G 13.3097, PC 80.2858, SC 0.0000, DP 69.2200, O 0.7361} total 163.55 | GI share None | admitted types 70 provisional 6214 (table 6284)
+   m=6 filtered mass {G 4.9119, PC 63.4408, SC 0.0000, DP 46.7636, O 0.4608} total 115.58 | GI share None | admitted types 49 provisional 6235 (table 6284)
+g2 s19: AUC(G>PC) 0.5711 | AUC(G>DP) 0.1755 | (gold-committed variant) AUC(Gc>PC) 0.5661 AUC(Gc>DP) 0.1692 | n_G_occ 4907 n_PC_committed 1373 n_DP_committed 466
+   base composite mass by class {G 2279.6517, PC 1264.7683, SC 1047.8700, DP 695.3456, O 448.1621} (total 5735.80)
+   m=1 filtered mass {G 2279.6517, PC 1264.7683, SC 1047.8700, DP 695.3456, O 448.1621} total 5735.80 | GI share 1.0000 | admitted types 21265 provisional 0 (table 21265)
+   m=2 filtered mass {G 769.0009, PC 233.2303, SC 33.9774, DP 524.3912, O 107.8287} total 1668.43 | GI share 0.3333 | admitted types 1404 provisional 19861 (table 21265)
+   m=3 filtered mass {G 410.6342, PC 177.9357, SC 0.0000, DP 432.7245, O 53.9809} total 1075.28 | GI share 0.1467 | admitted types 498 provisional 20767 (table 21265)
+   m=4 filtered mass {G 185.4239, PC 131.0190, SC 0.0000, DP 345.7818, O 29.8160} total 692.04 | GI share 0.0587 | admitted types 249 provisional 21016 (table 21265)
+   m=5 filtered mass {G 96.7225, PC 87.8052, SC 0.0000, DP 304.6100, O 18.4560} total 507.59 | GI share 0.0240 | admitted types 163 provisional 21102 (table 21265)
+   m=6 filtered mass {G 38.1366, PC 66.8745, SC 0.0000, DP 276.2534, O 15.0161} total 396.28 | GI share 0.0080 | admitted types 103 provisional 21162 (table 21265)
+g1 s19: AUC(G>PC) 0.3778 | AUC(G>DP) 0.2672 | (gold-committed variant) AUC(Gc>PC) 0.3855 AUC(Gc>DP) 0.2749 | n_G_occ 2758 n_PC_committed 440 n_DP_committed 106
+   base composite mass by class {G 2232.7637, PC 508.7013, SC 233.0259, DP 258.7132, O 32.3377} (total 3265.54)
+   base gold role mass {NPsubj 915.6123, NPobj 616.8348, PP 197.1490, VP 503.1677}
+   m=1 filtered mass {G 2232.7637, PC 508.7013, SC 233.0259, DP 258.7132, O 32.3377} total 3265.54 | GI share None | admitted types 6392 provisional 0 (table 6392)
+   m=2 filtered mass {G 547.4170, PC 172.1724, SC 7.2008, DP 182.8081, O 6.7820} total 916.38 | GI share None | admitted types 599 provisional 5793 (table 6392)
+   m=3 filtered mass {G 200.0825, PC 127.8650, SC 0.0000, DP 132.3132, O 2.9163} total 463.18 | GI share None | admitted types 232 provisional 6160 (table 6392)
+   m=4 filtered mass {G 71.1598, PC 92.9857, SC 0.0000, DP 80.7362, O 1.3564} total 246.24 | GI share None | admitted types 112 provisional 6280 (table 6392)
+   m=5 filtered mass {G 31.2917, PC 55.3253, SC 0.0000, DP 58.6637, O 0.7619} total 146.04 | GI share None | admitted types 70 provisional 6322 (table 6392)
+   m=6 filtered mass {G 0.0000, PC 35.6077, SC 0.0000, DP 42.7708, O 0.4933} total 78.87 | GI share None | admitted types 44 provisional 6348 (table 6392)
+
+TAG-KEY CEILING (e): AUC(G>PC)/AUC(G>DP) per grammar/seed, and per-m clause values are in the TAG-KEY blocks above.
+g2 s13 tag-key: AUC(G>PC) 0.8409 AUC(G>DP) 0.8660
+g1 s13 tag-key: AUC(G>PC) 0.8192 AUC(G>DP) 0.7692
+g2 s17 tag-key: AUC(G>PC) 0.8385 AUC(G>DP) 0.8584
+g1 s17 tag-key: AUC(G>PC) 0.8184 AUC(G>DP) 0.6948
+g2 s19 tag-key: AUC(G>PC) 0.8400 AUC(G>DP) 0.8472
+g1 s19 tag-key: AUC(G>PC) 0.8174 AUC(G>DP) 0.8174
+
+E1-C (g2, token key; syn share among draws hitting a composite unit; coverage = sentences with a composite unit):
+  s13 base: k8 0.5150 k32 0.3130 coverage 1.000 composite units 5770
+  s13 m=1: k8 0.5150 (hits 2000) k32 0.3130 (hits 2000) coverage 1.000 composite units 5770
+  s13 m=2: k8 0.4889 (hits 1710) k32 0.3444 (hits 1710) coverage 0.850 composite units 1590
+  s13 m=3: k8 0.5062 (hits 1296) k32 0.3395 (hits 1296) coverage 0.641 composite units 947
+  s13 m=4: k8 0.4989 (hits 892) k32 0.2960 (hits 892) coverage 0.458 composite units 594
+  s13 m=5: k8 0.4326 (hits 675) k32 0.1422 (hits 675) coverage 0.350 composite units 422
+  s13 m=6: k8 0.3763 (hits 566) k32 0.0883 (hits 566) coverage 0.287 composite units 331
+  s17 base: k8 0.5035 k32 0.3315 coverage 1.000 composite units 5792
+  s17 m=1: k8 0.5035 (hits 2000) k32 0.3315 (hits 2000) coverage 1.000 composite units 5792
+  s17 m=2: k8 0.5172 (hits 1655) k32 0.3764 (hits 1655) coverage 0.836 composite units 1495
+  s17 m=3: k8 0.4712 (hits 1163) k32 0.3078 (hits 1163) coverage 0.602 composite units 853
+  s17 m=4: k8 0.4272 (hits 817) k32 0.2632 (hits 817) coverage 0.431 composite units 540
+  s17 m=5: k8 0.3351 (hits 555) k32 0.1153 (hits 555) coverage 0.296 composite units 345
+  s17 m=6: k8 0.3274 (hits 452) k32 0.0686 (hits 452) coverage 0.241 composite units 273
+  s19 base: k8 0.4790 k32 0.2980 coverage 1.000 composite units 5741
+  s19 m=1: k8 0.4790 (hits 2000) k32 0.2980 (hits 2000) coverage 1.000 composite units 5741
+  s19 m=2: k8 0.4241 (hits 1740) k32 0.2879 (hits 1740) coverage 0.858 composite units 1589
+  s19 m=3: k8 0.4295 (hits 1355) k32 0.2509 (hits 1355) coverage 0.664 composite units 1009
+  s19 m=4: k8 0.3240 (hits 1031) k32 0.2027 (hits 1031) coverage 0.496 composite units 646
+  s19 m=5: k8 0.2966 (hits 826) k32 0.1114 (hits 826) coverage 0.389 composite units 467
+  s19 m=6: k8 0.3068 (hits 665) k32 0.1158 (hits 665) coverage 0.312 composite units 358
+
+(f) 20 most massive admitted NON-GOLD types (g2, token key; type [class] filtered mass / occurrences), m = 2 and 3 shown per seed; all m in the JSONs:
+  g2 s13 m=2: [with the] (DP) 40.7/178; [at the] (DP) 37.0/101; [the old] (DP) 27.4/57; [the big] (PC) 24.5/55; [at a] (DP) 21.3/68; [the quiet] (PC) 19.6/36; [the small] (PC) 19.1/51; [the tall] (PC) 18.7/26; [a small] (DP) 17.9/40; [a big] (PC) 15.6/36; [a quiet] (PC) 15.3/24; [with some] (DP) 15.0/67; [at some] (DP) 14.4/55; [with a] (DP) 14.0/93; [the hungry] (PC) 11.8/21; [some small] (DP) 11.4/24; [some big] (DP) 10.6/23; [a tall] (DP) 10.5/20; [a old] (DP) 10.2/17; [a sleepy] (PC) 10.1/12
+  g2 s13 m=3: [with the] (DP) 40.3/177; [at the] (DP) 36.7/100; [the old] (DP) 26.6/56; [the big] (PC) 23.4/53; [at a] (DP) 20.9/67; [the small] (PC) 18.7/50; [the tall] (PC) 17.8/25; [a small] (DP) 15.8/37; [a quiet] (PC) 15.2/23; [the quiet] (PC) 15.0/31; [a big] (PC) 14.6/35; [with some] (DP) 14.6/65; [at some] (DP) 14.2/54; [with a] (DP) 13.6/92; [the hungry] (PC) 10.8/20; [some big] (DP) 10.5/22; [a tall] (DP) 10.4/19; [some small] (DP) 10.3/22; [a old] (DP) 9.5/15; [some quiet] (PC) 9.2/12
+  g2 s17 m=2: [at the] (DP) 40.6/106; [with the] (DP) 30.8/167; [at a] (DP) 25.4/70; [the small] (DP) 25.0/54; [the old] (DP) 19.4/46; [the big] (DP) 18.2/44; [at some] (DP) 16.4/48; [a quiet] (PC) 15.6/32; [with some] (DP) 15.1/78; [some small] (PC) 15.0/28; [a old] (DP) 14.7/34; [with a] (DP) 13.6/82; [a big] (DP) 13.4/30; [the sleepy] (PC) 12.7/17; [a small] (DP) 11.9/36; [goes to] (DP) 11.3/49; [some quiet] (DP) 9.6/14; [the tall] (DP) 9.1/16; [to the] (DP) 8.8/74; [the quiet] (PC) 8.7/23
+  g2 s17 m=3: [at the] (DP) 40.1/103; [with the] (DP) 29.8/166; [at a] (DP) 25.1/69; [the small] (DP) 24.7/53; [the old] (DP) 19.4/46; [the big] (DP) 17.6/43; [at some] (DP) 16.0/47; [a quiet] (PC) 15.5/31; [with some] (DP) 14.8/77; [a old] (DP) 13.9/32; [some small] (PC) 13.8/26; [the sleepy] (PC) 12.7/16; [with a] (DP) 12.6/80; [a big] (DP) 12.5/27; [a small] (DP) 11.8/35; [goes to] (DP) 11.2/48; [to the] (DP) 8.3/73; [the quiet] (PC) 7.8/22; [some old] (DP) 7.2/20; [some big] (DP) 6.8/18
+  g2 s19 m=2: [with the] (DP) 48.4/161; [at the] (DP) 38.0/110; [the small] (DP) 29.9/57; [at a] (DP) 27.9/69; [with a] (DP) 25.2/96; [the old] (DP) 23.0/46; [the quiet] (DP) 22.9/36; [the big] (DP) 21.6/52; [with some] (DP) 17.1/60; [the happy] (PC) 17.0/22; [the tall] (DP) 15.9/30; [at some] (DP) 15.7/42; [the sleepy] (PC) 15.5/21; [the hungry] (PC) 15.5/19; [a big] (DP) 14.4/30; [to the] (DP) 12.0/79; [a happy] (PC) 10.7/16; [a quiet] (PC) 10.6/19; [a small] (DP) 9.9/24; [in the] (DP) 9.7/41
+  g2 s19 m=3: [with the] (DP) 47.6/160; [at the] (DP) 37.9/109; [the small] (DP) 29.3/56; [at a] (DP) 27.8/68; [with a] (DP) 24.8/95; [the old] (DP) 22.9/45; [the big] (DP) 20.7/51; [the quiet] (DP) 18.6/30; [with some] (DP) 16.7/59; [at some] (DP) 15.5/41; [the tall] (DP) 15.1/29; [the sleepy] (PC) 14.6/20; [a big] (DP) 13.8/29; [the happy] (PC) 13.3/16; [to the] (DP) 12.0/78; [a happy] (PC) 10.7/15; [in the] (DP) 9.3/40; [a quiet] (PC) 9.3/17; [a small] (DP) 9.1/23; [some old] (DP) 8.9/14
+
+STAGE 0 VERDICT (registered rule: every clause on every dev seed; m=1 is the identity control, never a candidate): m=1 FAIL, m=2 FAIL, m=3 FAIL, m=4 FAIL, m=5 FAIL, m=6 FAIL
+Registered arms passing: none ; -> neither registered arm passes: R41 stops (no learner run)

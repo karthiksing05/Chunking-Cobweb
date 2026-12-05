@@ -3649,3 +3649,22 @@ jobs = 60 jobs, ~12 CPU-h.
 Orchestrator note (part of the registration): only STAGE 0 runs now. Stage 1 runs only for m values passing every S0 clause on every
 dev seed; no clause is waived. The designer predicts S0-2 and S0-5 FAIL; that prediction is recorded here so it cannot be adjusted.
 Subclass location if Stage 1 runs: experiments/v3/diag/trellis3_r241.py (as drafted).
+
+### R41 STAGE 0 RESULT (2026-12-05; r41/s0/summary.txt; 7 jobs status 0; orchestrator recomputed S0-1, S0-2 and S0-5 from the raw
+### per-m masses in s0_g{1,2}_s*.json; registered FAIL, no claim, so no Opus review)
+Identity asserts all pass (g2 s13 units 14,540 / records 48,030; E1 = R32 on all three seeds; m=1 masses and E1-C = base exactly).
+Values for m = 2 / m = 3, seeds 13/17/19:
+  S0-1 PC mass ratio (<= .25): .155/.149/.184 PASS; .119/.109/.141 PASS.
+  S0-2 AUC(G > DP) (>= .60): .193/.210/.176 at every m -> FAIL; DP share of composite mass rises (base .116/.099/.121 -> m2
+       .298/.261/.314, m3 .385/.354/.402) -> FAIL.
+  S0-3 GI admitted (>= .30): m2 .367/.396/.333 PASS; m3 .182/.157/.147 FAIL.
+  S0-4 E1-C delta k8/k32: m2 s13 -.026/+.031, s17 +.014/+.045, s19 -.055/-.010 -> FAIL; m3 FAIL on every seed. Coverage m2 ~.85, m3 ~.63.
+  S0-5 g1 gold mass ratio (>= .70): m2 .225/.242/.245, m3 .082/.077/.090 -> FAIL; g1 VP and PP gold mass is exactly 0 at every m >= 2.
+STAGE 0 FAILS for both registered arms (and for m 4-6). R41 STOPS; no learner run, as registered.
+The designer's recorded prediction held on every clause it named: S0-1 passes; S0-2 fails (word-neighbour recurrence prefers
+distituent pairs: the most massive admitted non-gold types are [with the], [at the], [the old], [the big], [at a], [with a]);
+S0-5 fails (sentence-final g1 VPs/PPs never see two right neighbours). Tag-key ceiling (report only): with GOLD tags as the key, S0-2
+passes (AUC(G>DP) .85-.87) and m=3 passes S0-1/S0-3, but S0-5 still fails (0 g1 gold mass at m=3; .69-.76 at m=2), so even perfect
+word kinds cannot rescue a two-sided recurrence rule: its edge asymmetry is structural.
+Answer: admitting units by two-sided recurrence keeps prefix chains out but lets distituent pairs in and starves sentence-final
+phrases; the admission-by-recurrence route is closed. Next direction needs the user.
