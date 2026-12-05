@@ -1,0 +1,81 @@
+R33 summary (held-out seeds [641, 643, 647, 653, 659, 661]; n=1000; g1 / g2 generation, 1,600 attempts).  Criteria exactly as registered (r240_concept_chunks.md, R33 REGISTRATION).
+
+g1 per seed (seeds 641 643 647 653 659 661)
+  g1 sem share                  CU-N0   mean 0.7219 | 0.7064 0.7417 0.7135 0.7355 0.7324 0.7016
+  g1 sem share                  CUx-N0  mean 0.7427 | 0.7209 0.7488 0.7568 0.7541 0.7496 0.7259
+  g1 sem share                  SN-N0   mean 0.7972 | 0.8044 0.7931 0.8098 0.8116 0.7727 0.7914
+  g1 sem share                  SNp-N0  mean 0.7992 | 0.7820 0.7943 0.8283 0.8014 0.7984 0.7910
+  g1 syn share                  CU-N0   mean 0.9639 | 0.9646 0.9535 0.9650 0.9686 0.9691 0.9626
+  g1 syn share                  CUx-N0  mean 0.9606 | 0.9565 0.9392 0.9547 0.9736 0.9772 0.9624
+  g1 syn share                  SN-N0   mean 0.9245 | 0.9502 0.9162 0.9109 0.9287 0.9087 0.9325
+  g1 syn share                  SNp-N0  mean 0.9283 | 0.9459 0.9253 0.9176 0.9429 0.8949 0.9431
+  g1 distinct new               CU-N0   mean 1353.3 | 1356 1356 1371 1339 1361 1337
+  g1 distinct new               CUx-N0  mean 1355.3 | 1356 1348 1348 1362 1361 1357
+  g1 distinct new               SN-N0   mean 1239.0 | 1286 1229 1235 1206 1249 1229
+  g1 distinct new               SNp-N0  mean 1246.7 | 1256 1219 1238 1244 1275 1248
+  g1 n both syn+sem consistent  CU-N0   mean 941.7 | 924 959 944 954 966 903
+  g1 n both syn+sem consistent  CUx-N0  mean 967.0 | 935 948 974 1000 997 948
+  g1 n both syn+sem consistent  SN-N0   mean 913.3 | 983 893 911 909 877 907
+  g1 n both syn+sem consistent  SNp-N0  mean 924.7 | 929 896 941 940 911 931
+  g1 n syn-consistent (syn+sem) CU-N0   mean 1304.5 | 1308 1293 1323 1297 1319 1287
+  g1 n syn-consistent (syn+sem) CUx-N0  mean 1302.0 | 1297 1266 1287 1326 1330 1306
+  g1 n syn-consistent (syn+sem) SN-N0   mean 1145.7 | 1222 1126 1125 1120 1135 1146
+  g1 n syn-consistent (syn+sem) SNp-N0  mean 1157.2 | 1188 1128 1136 1173 1141 1177
+
+H1: g1 sem share among distinct new syn-consistent sentences; paired gains, central 97.5% t(5) CIs (Bonferroni over 2 SNML cells; t quantile 3.163)
+  SN-N0   vs CU-N0   gain +0.0753 CI97.5 [+0.0439, +0.1067] per seed +0.098 +0.051 +0.096 +0.076 +0.040 +0.090 -> excludes 0 above
+  SN-N0   vs CUx-N0  gain +0.0545 CI97.5 [+0.0282, +0.0807] per seed +0.084 +0.044 +0.053 +0.057 +0.023 +0.066 -> excludes 0 above
+    cost vs CU-N0 g1 syn share               diff -0.0394 95% CI [-0.0568, -0.0220]
+    cost vs CU-N0 distinct new               diff -114.3333 95% CI [-139.9934, -88.6733]
+    cost vs CU-N0 n both syn+sem consistent  diff -28.3333 95% CI [-84.0055, +27.3389]
+    cost vs CU-N0 n syn-consistent           diff -158.8333 95% CI [-201.2981, -116.3686]
+    mean syn-share change vs CU-N0 -0.0394 (fall > .03: True); distinct new ratio 0.916 (< 0.8: False) -> H1 PASS as TRADE-OFF (higher semantic consistency at lower syntactic share / novelty)
+  SNp-N0  vs CU-N0   gain +0.0774 CI97.5 [+0.0489, +0.1058] per seed +0.076 +0.053 +0.115 +0.066 +0.066 +0.089 -> excludes 0 above
+  SNp-N0  vs CUx-N0  gain +0.0565 CI97.5 [+0.0425, +0.0706] per seed +0.061 +0.046 +0.072 +0.047 +0.049 +0.065 -> excludes 0 above
+    cost vs CU-N0 g1 syn share               diff -0.0356 95% CI [-0.0583, -0.0130]
+    cost vs CU-N0 distinct new               diff -106.6667 95% CI [-130.2887, -83.0446]
+    cost vs CU-N0 n both syn+sem consistent  diff -17.0000 95% CI [-54.1743, +20.1743]
+    cost vs CU-N0 n syn-consistent           diff -147.3333 95% CI [-182.1750, -112.4916]
+    mean syn-share change vs CU-N0 -0.0356 (fall > .03: True); distinct new ratio 0.921 (< 0.8: False) -> H1 PASS as TRADE-OFF (higher semantic consistency at lower syntactic share / novelty)
+
+g2 generation (report only): syn share / sem share among syn-consistent / distinct new, per seed
+  CU-N0   g2 syn 0.7422 (0.735 0.763 0.762 0.730 0.743 0.721) | g2 sem share 0.7810 (0.779 0.802 0.756 0.772 0.784 0.793) | distinct new 1428.3
+  CUx-N0  g2 syn 0.7384 (0.753 0.754 0.756 0.708 0.728 0.731) | g2 sem share 0.7862 (0.789 0.793 0.756 0.765 0.810 0.804) | distinct new 1432.3
+  SN-N0   g2 syn 0.7652 (0.750 0.745 0.768 0.776 0.792 0.760) | g2 sem share 0.8095 (0.802 0.794 0.814 0.807 0.844 0.796) | distinct new 1350.7
+  SNp-N0  g2 syn 0.7644 (0.759 0.754 0.785 0.770 0.773 0.745) | g2 sem share 0.8159 (0.821 0.826 0.808 0.796 0.825 0.819) | distinct new 1369.7
+
+H2: G02 Exp 1 arm full, participants 48-95 (per cell n shown); D = trained% - untrained% (median-split endorsement) by set size
+  logZ D: cell  set 2 / 6 / 12 / 24   (n)
+      CU-N0      5.6 /   -5.6 /    5.6 /   -5.6   (48)
+      CUx-N0     0.0 /    0.0 /   -5.6 /   -5.6   (48)
+      SN-N0      0.0 /   27.8 /   41.7 /   19.4   (48)
+      SNp-N0    27.8 /   38.9 /   91.7 /   83.3   (48)
+  span_w D: cell  set 2 / 6 / 12 / 24   (n)
+      CU-N0    100.0 /  100.0 /  100.0 /  100.0   (48)
+      CUx-N0   100.0 /  100.0 /  100.0 /  100.0   (48)
+      SN-N0    100.0 /  100.0 /  100.0 /  100.0   (48)
+      SNp-N0   100.0 /  100.0 /  100.0 /  100.0   (48)
+  H2: logZ D(24) > 0, one-sided Welch trained vs untrained per-participant endorsement, p < .025 required for SNML cells
+      CU-N0   logZ D24 -5.6  p_welch 0.7818  -> p>=.025  (reported only)
+      CUx-N0  logZ D24 -5.6  p_welch 0.7818  -> p>=.025  (reported only)
+      SN-N0   logZ D24 19.4  p_welch 0.01551  -> PASS
+      SNp-N0  logZ D24 83.3  p_welch 1.537e-13  -> PASS
+  S2 (report only): D(24) - D(2) > 0, one-sided Welch on per-participant D
+      logZ   CU-N0   D24-D2 = -11.1  p_welch 0.7818
+      logZ   CUx-N0  D24-D2 = -5.6  p_welch 0.6512
+      logZ   SN-N0   D24-D2 = +19.4  p_welch 0.1131
+      logZ   SNp-N0  D24-D2 = +55.6  p_welch 0.0008079
+      span_w CU-N0   D24-D2 = +0.0  p_welch 1
+      span_w CUx-N0  D24-D2 = +0.0  p_welch 1
+      span_w SN-N0   D24-D2 = +0.0  p_welch 1
+      span_w SNp-N0  D24-D2 = +0.0  p_welch 1
+
+Mechanism (report only): stored 3-word chunks; distinct part-names (context-tree path of the first-/last-position word) per participant, mean over participants
+  CU-N0   set 2  (n=4) 3-word records 864.0 | first-pos names 6.0 (per word 2.0) | last-pos names 6.0 (per word 2.0) | depth-1 first 1.0 last 1.0
+  CU-N0   set 24 (n=4) 3-word records 864.0 | first-pos names 71.8 (per word 23.9) | last-pos names 72.0 (per word 24.0) | depth-1 first 1.0 last 1.0
+  CUx-N0  set 2  (n=4) 3-word records 864.0 | first-pos names 6.0 (per word 2.0) | last-pos names 6.0 (per word 2.0) | depth-1 first 1.0 last 1.0
+  CUx-N0  set 24 (n=4) 3-word records 864.0 | first-pos names 72.0 (per word 24.0) | last-pos names 72.0 (per word 24.0) | depth-1 first 1.0 last 1.0
+  SN-N0   set 2  (n=4) 3-word records 864.0 | first-pos names 2.0 (per word 1.6) | last-pos names 2.0 (per word 1.7) | depth-1 first 1.0 last 1.0
+  SN-N0   set 24 (n=4) 3-word records 864.0 | first-pos names 2.0 (per word 1.2) | last-pos names 2.0 (per word 1.1) | depth-1 first 1.0 last 1.0
+  SNp-N0  set 2  (n=4) 3-word records 864.0 | first-pos names 2.0 (per word 1.7) | last-pos names 2.0 (per word 1.7) | depth-1 first 1.0 last 1.0
+  SNp-N0  set 24 (n=4) 3-word records 864.0 | first-pos names 2.0 (per word 1.1) | last-pos names 2.0 (per word 1.2) | depth-1 first 1.0 last 1.0
