@@ -3352,3 +3352,22 @@ protocol participants, not used in any R32-R38 run = held-out for this line), bu
   largest set exceeds the smallest in Exps 2 and 3 where defined; otherwise "step" or "flat". (iv) Exps 2/3 are held-out: each arm's
   trained-X separation > 0 at its largest set size (floor + p) reported per arm.
 - No tuning; spot-check; Opus review before any claim; reviewers must not train on the login node. Results -> r240/r39/.
+
+### R39 RESULT (2026-12-05; r39/summary.txt; orchestrator recomputed every separation-by-set-size from raw JSON; Opus review pending,
+### to be done together with R37)
+(i) CUg (uniform 1-bit band grid) separates at Exp 1 set 24 under Am1 (+.118, t(11) 4.68) but not under A1 (+.0001, below the .02
+    floor) -> CU null attributed to the band grid; the grid alone does not suffice at alpha 1.
+(ii) alpha -1 in learning AND test keeps it: CUga +.153, CUpa +.222, CUla +.292, SNa +.475 (all p < 3e-7).
+(iii) "Graded like Gómez": NO arm. Every arm fails Exp 1 set 24 vs 12 (Welch p .13-.57). (The agent's operationalisation also required
+    Exp 1 24 vs 2, which every separating arm passes, so labels are unchanged.) Separation by set size (X* Exp 1; trained-X Exps 2/3):
+      Exp 1 (2/6/12/24): CUg .024/.093/.104/.118  CUga .029/.099/.149/.153  CUpa .045/.174/.212/.222  CUla .063/.240/.296/.292
+                         SNa .174/.287/.431/.475
+      Exp 2 (3/12/24):   CUg .192/.119/.055  CUga .212/.148/.063  CUpa .037/.079/.063  CUla .046/.111/.093  SNa .239/.476/.716
+      Exp 3 (2/6/12):    CUg .004/.070/.079  CUga .005/.087/.141  CUpa .003/.139/.203  CUla .008/.190/.282  SNa .131/.340/.453
+    SNa is the only arm rising with set size in all three experiments (strongly in Exps 2 and 3); CU-grid arms FALL with set size in
+    Exp 2. Every arm discriminates at the smallest set sizes too (humans: chance at 2/6/12 in Exp 1), SNa most.
+(iv) Held-out Exps 2/3: every alpha -1 arm and CUg-Am1 separates at the largest set (floor + p); CUg-A1 does not.
+Naming: Exp 1 a-position names partner-keyed in every CU arm at set 24 (X* names frame-invariant on CU arms; frame-specific on SNa);
+Exp 2 names NOT partner-keyed (all a-words share names) yet separation > 0 -> partner-keyed naming is not the only route.
+Reading: SNML trees + alpha -1 (SNa) are the strongest and most set-size-sensitive configuration on G02, but none reproduces the
+human step at 24; no recipe claim.

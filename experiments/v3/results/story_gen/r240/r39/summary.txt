@@ -1,0 +1,248 @@
+R39 summary. Criteria as registered (results/story_gen/r240_concept_chunks.md, R39 REGISTRATION). Report-only; no recipe claim.
+separation = within-participant mean logZ(trained-type items) - mean logZ(untrained-type items). AUC = within-participant P(trained > untrained), ties .5.
+SEPARATES = mean separation >= .02 nats AND one-sample t one-sided (sep > 0) p < .025 (registered floor + test). D = per-participant median-split endorsement D (trained% - untrained%), one-sample t one-sided.
+adjacent = Welch one-sided (larger set > next-smaller set) on per-participant separation; 'rise' flagged when p < .025.
+Operationalisations chosen by the runner (not in the registration text): reading (i)/(ii)/(iii) use X* items for Exp 1 (R34 primary), trained-X for Exps 2/3 (no X* there);
+  (ii) 'keeps separation' = Exp 1 set-24 X* SEPARATES at the arm's own (learning) alpha read-out; (iii) graded = [Exp 1: set24 > set12 adjacent rise AND set24 > set2 (Welch p<.025)] AND [Exp 2: set24 > set3; Exp 3: set12 > set2 (Welch p<.025)];
+  else 'flat' if the largest-set separation in Exp 1 fails the floor+p, else 'step'. Partner-keyed naming ids = first 4 participants per set size (2 per language): see NAMING header.
+
+
+======== Exp 1 (adults, X* items primary; trained-X reported), Xstar items: by set size (mean over participants; n; sep, AUC, one-sample t,p, SEPARATES?, D, D t-test p)
+  CU-N0     A1   k2  n12 sep -0.0003 AUC 0.537 t -0.9 p 0.817 --- D +5.6 pD 0.293 | k6  n12 sep +0.0001 AUC 0.472 t 2.4 p 0.0168 --- D -5.6 pD 0.707 | k12 n12 sep +0.0000 AUC 0.519 t 1.2 p 0.127 --- D +5.6 pD 0.293 | k24 n12 sep +0.0000 AUC 0.454 t 1.5 p 0.0824 --- D -5.6 pD 0.707
+      adjacent (Welch p, larger>smaller): 6v2 0.136  12v6 0.946  24v12 0.305  24v2(ends) 0.163
+  CU-N0     Am1  k2  n12 sep +0.0027 AUC 0.519 t 1.0 p 0.173 --- D +5.6 pD 0.293 | k6  n12 sep +0.0001 AUC 0.500 t 0.9 p 0.195 --- D +0.0 pD 0.5 | k12 n12 sep +0.0002 AUC 0.509 t 1.9 p 0.0447 --- D +5.6 pD 0.293 | k24 n12 sep -0.0011 AUC 0.444 t -1.5 p 0.919 --- D -22.2 pD 0.994
+      adjacent (Welch p, larger>smaller): 6v2 0.821  12v6 0.122  24v12 0.951  24v2(ends) 0.898
+  CUpath-N0 A1   k2  n12 sep +0.0019 AUC 0.491 t 1.7 p 0.0547 --- D -5.6 pD 0.707 | k6  n12 sep +0.0011 AUC 0.537 t 4.4 p 0.000509 --- D +5.6 pD 0.293 | k12 n12 sep +0.0009 AUC 0.556 t 3.1 p 0.00469 --- D +11.1 pD 0.133 | k24 n12 sep +0.0002 AUC 0.537 t 4.6 p 0.000411 --- D +0.0 pD 0.5
+      adjacent (Welch p, larger>smaller): 6v2 0.745  12v6 0.71  24v12 0.988  24v2(ends) 0.932
+  CUpath-N0 Am1  k2  n12 sep +0.0318 AUC 0.648 t 2.4 p 0.0189 SEP D +33.3 pD 0.00759 | k6  n12 sep +0.1795 AUC 1.000 t 37.3 p 3.1e-13 SEP D +100.0 pD 0 | k12 n12 sep +0.1905 AUC 1.000 t 40.0 p 1.44e-13 SEP D +100.0 pD 0 | k24 n12 sep +0.1998 AUC 1.000 t 37.6 p 2.84e-13 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 3.64e-08*  12v6 0.0602  24v12 0.101  24v2(ends) 5.51e-09*
+  CUleaf-N0 A1   k2  n12 sep +0.0023 AUC 0.444 t 1.2 p 0.131 --- D -11.1 pD 0.867 | k6  n12 sep +0.0017 AUC 0.546 t 3.1 p 0.00512 --- D +11.1 pD 0.133 | k12 n12 sep +0.0030 AUC 0.519 t 2.0 p 0.033 --- D +5.6 pD 0.293 | k24 n12 sep +0.0004 AUC 0.519 t 3.6 p 0.00207 --- D +5.6 pD 0.293
+      adjacent (Welch p, larger>smaller): 6v2 0.615  12v6 0.207  24v12 0.949  24v2(ends) 0.827
+  CUleaf-N0 Am1  k2  n12 sep +0.0404 AUC 0.630 t 2.6 p 0.0122 SEP D +27.8 pD 0.048 | k6  n12 sep +0.2401 AUC 1.000 t 19.6 p 3.36e-10 SEP D +100.0 pD 0 | k12 n12 sep +0.2805 AUC 1.000 t 18.9 p 4.96e-10 SEP D +100.0 pD 0 | k24 n12 sep +0.2932 AUC 1.000 t 43.2 p 6.17e-14 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 8.52e-10*  12v6 0.0241*  24v12 0.224  24v2(ends) 9.64e-11*
+  SNF-N0    A1   k2  n12 sep +0.0126 AUC 0.509 t 1.5 p 0.0796 --- D -5.6 pD 0.707 | k6  n12 sep +0.0354 AUC 0.620 t 3.4 p 0.00293 SEP D +22.2 pD 0.00641 | k12 n12 sep +0.0538 AUC 0.722 t 3.4 p 0.00286 SEP D +33.3 pD 0.00759 | k24 n12 sep +0.0547 AUC 0.713 t 6.0 p 4.54e-05 SEP D +33.3 pD 0.000938
+      adjacent (Welch p, larger>smaller): 6v2 0.0506  12v6 0.172  24v12 0.48  24v2(ends) 0.00128*
+  SNF-N0    Am1  k2  n12 sep +0.0596 AUC 0.657 t 2.9 p 0.00767 SEP D +22.2 pD 0.00641 | k6  n12 sep +0.1780 AUC 0.861 t 9.8 p 4.49e-07 SEP D +44.4 pD 4.92e-05 | k12 n12 sep +0.2800 AUC 0.926 t 10.0 p 3.75e-07 SEP D +72.2 pD 7.83e-06 | k24 n12 sep +0.4386 AUC 1.000 t 19.0 p 4.57e-10 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 0.000154*  12v6 0.00329*  24v12 0.000131*  24v2(ends) 1.65e-11*
+  CUg-N0    A1   k2  n12 sep -0.0005 AUC 0.472 t -0.7 p 0.75 --- D -5.6 pD 0.707 | k6  n12 sep +0.0022 AUC 0.519 t 0.9 p 0.194 --- D +0.0 pD 0.5 | k12 n12 sep +0.0003 AUC 0.463 t 0.4 p 0.345 --- D -5.6 pD 0.707 | k24 n12 sep +0.0001 AUC 0.519 t 2.5 p 0.0155 --- D +2.8 pD 0.389
+      adjacent (Welch p, larger>smaller): 6v2 0.156  12v6 0.761  24v12 0.584  24v2(ends) 0.188
+  CUg-N0    Am1  k2  n12 sep +0.0242 AUC 0.593 t 3.0 p 0.00607 SEP D +22.2 pD 0.068 | k6  n12 sep +0.0930 AUC 0.926 t 9.2 p 8.35e-07 SEP D +66.7 pD 1.85e-05 | k12 n12 sep +0.1038 AUC 0.954 t 6.9 p 1.33e-05 SEP D +77.8 pD 2.56e-06 | k24 n12 sep +0.1179 AUC 0.944 t 4.7 p 0.000335 SEP D +72.2 pD 7.83e-06
+      adjacent (Welch p, larger>smaller): 6v2 1.41e-05*  12v6 0.279  24v12 0.318  24v2(ends) 0.00175*
+  CUga-N0   Am1  k2  n12 sep +0.0290 AUC 0.676 t 2.8 p 0.00877 SEP D +27.8 pD 0.0686 | k6  n12 sep +0.0991 AUC 0.954 t 13.0 p 2.59e-08 SEP D +72.2 pD 7.83e-06 | k12 n12 sep +0.1487 AUC 0.944 t 7.0 p 1.13e-05 SEP D +72.2 pD 7.83e-06 | k24 n12 sep +0.1528 AUC 0.944 t 10.4 p 2.61e-07 SEP D +77.8 pD 2.56e-06
+      adjacent (Welch p, larger>smaller): 6v2 1.25e-05*  12v6 0.0229*  24v12 0.437  24v2(ends) 6.2e-07*
+  CUpa-N0   Am1  k2  n12 sep +0.0447 AUC 0.648 t 2.9 p 0.0073 SEP D +22.2 pD 0.097 | k6  n12 sep +0.1737 AUC 0.981 t 19.6 p 3.29e-10 SEP D +94.4 pD 1.52e-09 | k12 n12 sep +0.2117 AUC 1.000 t 33.7 p 9.33e-13 SEP D +100.0 pD 0 | k24 n12 sep +0.2215 AUC 1.000 t 40.7 p 1.2e-13 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 5.78e-07*  12v6 0.00112*  24v12 0.126  24v2(ends) 2.25e-08*
+  CUla-N0   Am1  k2  n12 sep +0.0634 AUC 0.583 t 2.6 p 0.0114 SEP D +5.6 pD 0.337 | k6  n12 sep +0.2398 AUC 0.972 t 13.2 p 2.23e-08 SEP D +88.9 pD 6.53e-08 | k12 n12 sep +0.2958 AUC 0.991 t 15.3 p 4.57e-09 SEP D +94.4 pD 1.52e-09 | k24 n12 sep +0.2921 AUC 1.000 t 55.5 p 4.01e-15 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 4.39e-06*  12v6 0.0233*  24v12 0.571  24v2(ends) 3.61e-07*
+  SNa-N0    Am1  k2  n12 sep +0.1742 AUC 0.750 t 6.9 p 1.26e-05 SEP D +27.8 pD 0.00859 | k6  n12 sep +0.2872 AUC 0.861 t 7.3 p 8.14e-06 SEP D +50.0 pD 0.000769 | k12 n12 sep +0.4308 AUC 0.944 t 9.2 p 8.41e-07 SEP D +77.8 pD 2.56e-06 | k24 n12 sep +0.4746 AUC 1.000 t 23.5 p 4.76e-11 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 0.0133*  12v6 0.0144*  24v12 0.202  24v2(ends) 3.38e-09*
+
+======== Exp 1 (adults, X* items primary; trained-X reported), trainedX items: by set size (mean over participants; n; sep, AUC, one-sample t,p, SEPARATES?, D, D t-test p)
+  CU-N0     A1   k2  n12 sep -0.0003 AUC 0.537 t -0.9 p 0.817 --- D +5.6 pD 0.293 | k6  n12 sep +0.0001 AUC 0.472 t 2.4 p 0.0168 --- D -5.6 pD 0.707 | k12 n12 sep +0.0000 AUC 0.519 t 1.2 p 0.127 --- D +5.6 pD 0.293 | k24 n12 sep +0.0000 AUC 0.456 t 2.1 p 0.0298 --- D -5.6 pD 0.707
+      adjacent (Welch p, larger>smaller): 6v2 0.136  12v6 0.946  24v12 0.249  24v2(ends) 0.162
+  CU-N0     Am1  k2  n12 sep +0.0027 AUC 0.519 t 1.0 p 0.173 --- D +5.6 pD 0.293 | k6  n12 sep +0.0001 AUC 0.500 t 0.9 p 0.195 --- D +0.0 pD 0.5 | k12 n12 sep +0.0002 AUC 0.509 t 1.9 p 0.0447 --- D +5.6 pD 0.293 | k24 n12 sep -0.0004 AUC 0.454 t -1.1 p 0.847 --- D -25.0 pD 0.999
+      adjacent (Welch p, larger>smaller): 6v2 0.821  12v6 0.122  24v12 0.943  24v2(ends) 0.854
+  CUpath-N0 A1   k2  n12 sep +0.0021 AUC 0.493 t 1.6 p 0.0684 --- D -2.8 pD 0.611 | k6  n12 sep +0.0011 AUC 0.537 t 4.4 p 0.000509 --- D +5.6 pD 0.293 | k12 n12 sep +0.0009 AUC 0.556 t 3.1 p 0.00469 --- D +11.1 pD 0.133 | k24 n12 sep +0.0001 AUC 0.530 t 3.8 p 0.00144 --- D -2.8 pD 0.611
+      adjacent (Welch p, larger>smaller): 6v2 0.755  12v6 0.71  24v12 0.99  24v2(ends) 0.92
+  CUpath-N0 Am1  k2  n12 sep +0.0322 AUC 0.620 t 2.4 p 0.0171 SEP D +22.2 pD 0.0437 | k6  n12 sep +0.1795 AUC 1.000 t 37.3 p 3.1e-13 SEP D +100.0 pD 0 | k12 n12 sep +0.1905 AUC 1.000 t 40.0 p 1.44e-13 SEP D +100.0 pD 0 | k24 n12 sep +0.1956 AUC 1.000 t 38.0 p 2.54e-13 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 3.26e-08*  12v6 0.0602  24v12 0.235  24v2(ends) 7.41e-09*
+  CUleaf-N0 A1   k2  n12 sep +0.0022 AUC 0.454 t 1.2 p 0.119 --- D -11.1 pD 0.89 | k6  n12 sep +0.0017 AUC 0.546 t 3.1 p 0.00512 --- D +11.1 pD 0.133 | k12 n12 sep +0.0030 AUC 0.519 t 2.0 p 0.033 --- D +5.6 pD 0.293 | k24 n12 sep +0.0004 AUC 0.519 t 4.5 p 0.000452 --- D +5.6 pD 0.293
+      adjacent (Welch p, larger>smaller): 6v2 0.614  12v6 0.207  24v12 0.945  24v2(ends) 0.832
+  CUleaf-N0 Am1  k2  n12 sep +0.0408 AUC 0.644 t 2.6 p 0.0127 SEP D +25.0 pD 0.0279 | k6  n12 sep +0.2401 AUC 1.000 t 19.6 p 3.36e-10 SEP D +100.0 pD 0 | k12 n12 sep +0.2805 AUC 1.000 t 18.9 p 4.96e-10 SEP D +100.0 pD 0 | k24 n12 sep +0.2886 AUC 1.000 t 51.9 p 8.3e-15 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 1.17e-09*  12v6 0.0241*  24v12 0.31  24v2(ends) 4.16e-10*
+  SNF-N0    A1   k2  n12 sep +0.0126 AUC 0.509 t 1.5 p 0.0796 --- D -5.6 pD 0.707 | k6  n12 sep +0.0384 AUC 0.662 t 3.4 p 0.00316 SEP D +22.2 pD 0.0123 | k12 n12 sep +0.0647 AUC 0.757 t 4.4 p 0.00055 SEP D +30.6 pD 0.00237 | k24 n12 sep +0.0526 AUC 0.685 t 5.0 p 0.000208 SEP D +25.0 pD 6.47e-05
+      adjacent (Welch p, larger>smaller): 6v2 0.0412  12v6 0.0869  24v12 0.743  24v2(ends) 0.00363*
+  SNF-N0    Am1  k2  n12 sep +0.0596 AUC 0.657 t 2.9 p 0.00767 SEP D +22.2 pD 0.00641 | k6  n12 sep +0.1900 AUC 0.856 t 10.8 p 1.75e-07 SEP D +50.0 pD 4.65e-06 | k12 n12 sep +0.3218 AUC 0.954 t 17.3 p 1.28e-09 SEP D +80.6 pD 3.75e-08 | k24 n12 sep +0.4285 AUC 1.000 t 22.2 p 8.53e-11 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 4.77e-05*  12v6 1.91e-05*  24v12 0.000316*  24v2(ends) 4.48e-12*
+  CUg-N0    A1   k2  n12 sep -0.0005 AUC 0.475 t -0.8 p 0.782 --- D -2.8 pD 0.611 | k6  n12 sep +0.0022 AUC 0.519 t 0.9 p 0.194 --- D +0.0 pD 0.5 | k12 n12 sep +0.0003 AUC 0.463 t 0.4 p 0.345 --- D -5.6 pD 0.707 | k24 n12 sep +0.0001 AUC 0.519 t 0.7 p 0.254 --- D +2.8 pD 0.389
+      adjacent (Welch p, larger>smaller): 6v2 0.151  12v6 0.761  24v12 0.62  24v2(ends) 0.192
+  CUg-N0    Am1  k2  n12 sep +0.0241 AUC 0.586 t 3.0 p 0.00604 SEP D +5.6 pD 0.319 | k6  n12 sep +0.0930 AUC 0.926 t 9.2 p 8.35e-07 SEP D +66.7 pD 1.85e-05 | k12 n12 sep +0.1038 AUC 0.954 t 6.9 p 1.33e-05 SEP D +77.8 pD 2.56e-06 | k24 n12 sep +0.1159 AUC 0.944 t 4.6 p 0.000381 SEP D +72.2 pD 7.83e-06
+      adjacent (Welch p, larger>smaller): 6v2 1.35e-05*  12v6 0.279  24v12 0.343  24v2(ends) 0.00201*
+  CUga-N0   Am1  k2  n12 sep +0.0257 AUC 0.630 t 2.7 p 0.0104 SEP D +25.0 pD 0.0217 | k6  n12 sep +0.0991 AUC 0.954 t 13.0 p 2.59e-08 SEP D +72.2 pD 7.83e-06 | k12 n12 sep +0.1487 AUC 0.944 t 7.0 p 1.13e-05 SEP D +72.2 pD 7.83e-06 | k24 n12 sep +0.1496 AUC 0.944 t 10.6 p 2.14e-07 SEP D +77.8 pD 2.56e-06
+      adjacent (Welch p, larger>smaller): 6v2 2.91e-06*  12v6 0.0229*  24v12 0.486  24v2(ends) 3.2e-07*
+  CUpa-N0   Am1  k2  n12 sep +0.0445 AUC 0.676 t 2.9 p 0.00711 SEP D +33.3 pD 0.0161 | k6  n12 sep +0.1696 AUC 0.965 t 13.9 p 1.27e-08 SEP D +91.7 pD 1.42e-07 | k12 n12 sep +0.2117 AUC 1.000 t 33.7 p 9.33e-13 SEP D +100.0 pD 0 | k24 n12 sep +0.2188 AUC 1.000 t 38.7 p 2.06e-13 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 1.24e-06*  12v6 0.00355*  24v12 0.205  24v2(ends) 2.11e-08*
+  CUla-N0   Am1  k2  n12 sep +0.0613 AUC 0.586 t 2.6 p 0.0118 SEP D +8.3 pD 0.215 | k6  n12 sep +0.2369 AUC 0.944 t 11.9 p 6.26e-08 SEP D +86.1 pD 1.07e-06 | k12 n12 sep +0.2940 AUC 0.991 t 16.4 p 2.18e-09 SEP D +94.4 pD 1.52e-09 | k24 n12 sep +0.2885 AUC 1.000 t 52.3 p 7.62e-15 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 5.08e-06*  12v6 0.0222*  24v12 0.613  24v2(ends) 2.78e-07*
+  SNa-N0    Am1  k2  n12 sep +0.1742 AUC 0.750 t 6.9 p 1.26e-05 SEP D +27.8 pD 0.00859 | k6  n12 sep +0.2679 AUC 0.819 t 7.0 p 1.08e-05 SEP D +44.4 pD 0.00033 | k12 n12 sep +0.4439 AUC 0.942 t 10.6 p 2.09e-07 SEP D +72.2 pD 2.54e-08 | k24 n12 sep +0.4704 AUC 0.995 t 25.4 p 1.99e-11 SEP D +97.2 pD 6.22e-13
+      adjacent (Welch p, larger>smaller): 6v2 0.0271  12v6 0.00258*  24v12 0.286  24v2(ends) 3.54e-09*
+
+======== Exp 2 (infant design, protocol participants 0-47, held-out), trainedX items: by set size (mean over participants; n; sep, AUC, one-sample t,p, SEPARATES?, D, D t-test p)
+  CUg-N0    A1   k3  n16 sep +0.0003 AUC 0.513 t 0.2 p 0.434 --- D -2.6 pD 0.608 | k12 n16 sep +0.0004 AUC 0.523 t 1.6 p 0.0667 --- D +1.6 pD 0.167 | k24 n16 sep -0.0001 AUC 0.490 t -1.0 p 0.826 --- D -1.6 pD 0.673
+      adjacent (Welch p, larger>smaller): 12v3 0.482  24v12 0.958  24v3(ends) 0.583
+  CUg-N0    Am1  k3  n16 sep +0.1918 AUC 0.858 t 5.3 p 4.16e-05 SEP D +68.8 pD 1.94e-05 | k12 n16 sep +0.1195 AUC 0.747 t 2.7 p 0.00832 SEP D +35.4 pD 0.00809 | k24 n16 sep +0.0548 AUC 0.688 t 2.2 p 0.0221 SEP D +25.0 pD 0.0167
+      adjacent (Welch p, larger>smaller): 12v3 0.892  24v12 0.892  24v3(ends) 0.998
+  CUga-N0   Am1  k3  n16 sep +0.2119 AUC 0.781 t 4.8 p 0.000117 SEP D +47.9 pD 0.00153 | k12 n16 sep +0.1484 AUC 0.755 t 4.0 p 0.000599 SEP D +43.8 pD 0.00192 | k24 n16 sep +0.0631 AUC 0.661 t 2.8 p 0.00675 SEP D +19.3 pD 0.0403
+      adjacent (Welch p, larger>smaller): 12v3 0.86  24v12 0.969  24v3(ends) 0.997
+  CUpa-N0   Am1  k3  n16 sep +0.0374 AUC 0.837 t 4.5 p 0.000202 SEP D +54.2 pD 0.000295 | k12 n16 sep +0.0795 AUC 0.922 t 12.4 p 1.32e-09 SEP D +75.0 pD 3.5e-06 | k24 n16 sep +0.0630 AUC 0.922 t 9.5 p 4.62e-08 SEP D +68.8 pD 1.94e-05
+      adjacent (Welch p, larger>smaller): 12v3 0.000194*  24v12 0.958  24v3(ends) 0.0111*
+  CUla-N0   Am1  k3  n16 sep +0.0458 AUC 0.757 t 5.0 p 7.76e-05 SEP D +33.3 pD 0.00635 | k12 n16 sep +0.1105 AUC 0.938 t 9.5 p 4.95e-08 SEP D +75.0 pD 3.5e-06 | k24 n16 sep +0.0934 AUC 0.884 t 7.6 p 8.64e-07 SEP D +60.9 pD 4.1e-05
+      adjacent (Welch p, larger>smaller): 12v3 7.57e-05*  24v12 0.84  24v3(ends) 0.00226*
+  SNa-N0    Am1  k3  n16 sep +0.2393 AUC 0.812 t 7.1 p 1.89e-06 SEP D +25.0 pD 0.0205 | k12 n16 sep +0.4761 AUC 1.000 t 13.7 p 3.38e-10 SEP D +100.0 pD 0 | k24 n16 sep +0.7161 AUC 1.000 t 15.5 p 5.87e-11 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 12v3 1.6e-05*  24v12 0.000137*  24v3(ends) 2.55e-09*
+
+======== Exp 3 (follow-up, protocol participants 0-35, held-out), trainedX items: by set size (mean over participants; n; sep, AUC, one-sample t,p, SEPARATES?, D, D t-test p)
+  CUg-N0    A1   k2  n12 sep +0.0001 AUC 0.539 t 2.7 p 0.00999 --- D +11.1 pD 0.083 | k6  n12 sep +0.0005 AUC 0.519 t 2.1 p 0.0321 --- D +5.6 pD 0.293 | k12 n12 sep +0.0009 AUC 0.491 t 2.1 p 0.03 --- D -5.6 pD 0.707
+      adjacent (Welch p, larger>smaller): 6v2 0.048  12v6 0.196  12v2(ends) 0.0373
+  CUg-N0    Am1  k2  n12 sep +0.0035 AUC 0.556 t 1.5 p 0.0767 --- D +11.1 pD 0.11 | k6  n12 sep +0.0699 AUC 0.944 t 3.8 p 0.00136 SEP D +72.2 pD 7.83e-06 | k12 n12 sep +0.0790 AUC 0.972 t 10.1 p 3.37e-07 SEP D +83.3 pD 5.7e-07
+      adjacent (Welch p, larger>smaller): 6v2 0.0019*  12v6 0.326  12v2(ends) 2.36e-07*
+  CUga-N0   Am1  k2  n12 sep +0.0049 AUC 0.509 t 1.1 p 0.138 --- D -2.8 pD 0.639 | k6  n12 sep +0.0865 AUC 0.824 t 3.7 p 0.00171 SEP D +44.4 pD 0.00104 | k12 n12 sep +0.1411 AUC 0.917 t 7.2 p 9e-06 SEP D +66.7 pD 1.85e-05
+      adjacent (Welch p, larger>smaller): 6v2 0.00249*  12v6 0.0439  12v2(ends) 9.75e-06*
+  CUpa-N0   Am1  k2  n12 sep +0.0033 AUC 0.618 t 1.7 p 0.0622 --- D +19.4 pD 0.0553 | k6  n12 sep +0.1387 AUC 0.991 t 23.3 p 5.09e-11 SEP D +94.4 pD 1.52e-09 | k12 n12 sep +0.2032 AUC 1.000 t 20.6 p 1.95e-10 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 3.97e-12*  12v6 1.28e-05*  12v2(ends) 8.67e-11*
+  CUla-N0   Am1  k2  n12 sep +0.0083 AUC 0.546 t 1.7 p 0.0622 --- D +0.0 pD 0.5 | k6  n12 sep +0.1904 AUC 0.991 t 21.6 p 1.17e-10 SEP D +94.4 pD 1.52e-09 | k12 n12 sep +0.2820 AUC 1.000 t 23.5 p 4.7e-11 SEP D +100.0 pD 0
+      adjacent (Welch p, larger>smaller): 6v2 5.53e-13*  12v6 2.51e-06*  12v2(ends) 1.07e-12*
+  SNa-N0    Am1  k2  n12 sep +0.1311 AUC 0.620 t 4.8 p 0.000259 SEP D +2.8 pD 0.389 | k6  n12 sep +0.3396 AUC 0.940 t 9.3 p 7.99e-07 SEP D +69.4 pD 9.39e-07 | k12 n12 sep +0.4534 AUC 0.951 t 9.1 p 9.7e-07 SEP D +80.6 pD 3.75e-08
+      adjacent (Welch p, larger>smaller): 6v2 9.01e-05*  12v6 0.0406  12v2(ends) 1.4e-05*
+
+======== REGISTERED READINGS (applied verbatim with the operationalisations above)
+(i) CUg Exp 1 set 24 X* Am1: sep +0.1179, t(11) 4.68, p 0.000335 -> SEPARATES
+(i) CUg Exp 1 set 24 X* A1: sep +0.0001, t(11) 2.47, p 0.0155 -> does not separate
+  READING (i): CUg separates under Am1 only -> the CU null is the band grid (with light smoothing); grid alone does not suffice at A1.
+(ii) CUga-N0 Exp 1 set 24 X* Am1: sep +0.1528, t(11) 10.36, p 2.61e-07 -> keeps separation
+(ii) CUpa-N0 Exp 1 set 24 X* Am1: sep +0.2215, t(11) 40.68, p 1.2e-13 -> keeps separation
+(ii) CUla-N0 Exp 1 set 24 X* Am1: sep +0.2921, t(11) 55.50, p 4.01e-15 -> keeps separation
+  READING (ii): CUga-N0 keeps; CUpa-N0 keeps; CUla-N0 keeps -> the fix survives a coherent alpha (per arm as listed).
+  (extra, SNa) Exp 1 set 24 X* Am1: sep +0.4746 p 4.76e-11 SEPARATES
+(iii) CUg-N0 A1: Exp1 24v12 p 0.584 n, 24v2 p 0.188 n | Exp2 24v3 p 0.583 n | Exp3 12v2 p 0.0373 n -> FLAT
+(iii) CUg-N0 Am1: Exp1 24v12 p 0.318 n, 24v2 p 0.00175 Y | Exp2 24v3 p 0.998 n | Exp3 12v2 p 2.36e-07 Y -> STEP
+(iii) CUga-N0 Am1: Exp1 24v12 p 0.437 n, 24v2 p 6.2e-07 Y | Exp2 24v3 p 0.997 n | Exp3 12v2 p 9.75e-06 Y -> STEP
+(iii) CUpa-N0 Am1: Exp1 24v12 p 0.126 n, 24v2 p 2.25e-08 Y | Exp2 24v3 p 0.0111 Y | Exp3 12v2 p 8.67e-11 Y -> STEP
+(iii) CUla-N0 Am1: Exp1 24v12 p 0.571 n, 24v2 p 3.61e-07 Y | Exp2 24v3 p 0.00226 Y | Exp3 12v2 p 1.07e-12 Y -> STEP
+(iii) SNa-N0 Am1: Exp1 24v12 p 0.202 n, 24v2 p 3.38e-09 Y | Exp2 24v3 p 2.55e-09 Y | Exp3 12v2 p 1.4e-05 Y -> STEP
+(iii ref, Exp 1 only) CUpath-N0 Am1: 24v12 p 0.101, 24v6 p 0.0602, 6v2 p 3.64e-08
+(iii ref, Exp 1 only) CUleaf-N0 Am1: 24v12 p 0.224, 24v6 p 0.0241, 6v2 p 8.52e-10
+(iii ref, Exp 1 only) SNF-N0 Am1: 24v12 p 0.000131, 24v6 p 0.00329, 6v2 p 0.000154
+(iii ref, Exp 1 only) CU-N0 Am1: 24v12 p 0.951, 24v6 p 0.122, 6v2 p 0.821
+(iv) CUg-N0 A1 Exp 2 set 24 trained-X: sep -0.0001, t(15) -0.97, p 0.826 -> not > 0 (floor+p)
+(iv) CUg-N0 A1 Exp 3 set 12 trained-X: sep +0.0009, t(11) 2.10, p 0.03 -> not > 0 (floor+p)
+(iv) CUg-N0 Am1 Exp 2 set 24 trained-X: sep +0.0548, t(15) 2.20, p 0.0221 -> > 0 (floor+p)
+(iv) CUg-N0 Am1 Exp 3 set 12 trained-X: sep +0.0790, t(11) 10.09, p 3.37e-07 -> > 0 (floor+p)
+(iv) CUga-N0 Am1 Exp 2 set 24 trained-X: sep +0.0631, t(15) 2.80, p 0.00675 -> > 0 (floor+p)
+(iv) CUga-N0 Am1 Exp 3 set 12 trained-X: sep +0.1411, t(11) 7.18, p 9e-06 -> > 0 (floor+p)
+(iv) CUpa-N0 Am1 Exp 2 set 24 trained-X: sep +0.0630, t(15) 9.54, p 4.62e-08 -> > 0 (floor+p)
+(iv) CUpa-N0 Am1 Exp 3 set 12 trained-X: sep +0.2032, t(11) 20.60, p 1.95e-10 -> > 0 (floor+p)
+(iv) CUla-N0 Am1 Exp 2 set 24 trained-X: sep +0.0934, t(15) 7.56, p 8.64e-07 -> > 0 (floor+p)
+(iv) CUla-N0 Am1 Exp 3 set 12 trained-X: sep +0.2820, t(11) 23.51, p 4.7e-11 -> > 0 (floor+p)
+(iv) SNa-N0 Am1 Exp 2 set 24 trained-X: sep +0.7161, t(15) 15.54, p 5.87e-11 -> > 0 (floor+p)
+(iv) SNa-N0 Am1 Exp 3 set 12 trained-X: sep +0.4534, t(11) 9.07, p 9.7e-07 -> > 0 (floor+p)
+
+======== NAMING (partner-keyed statistic; R34/R38 definition): a-word name = L facet of node [a X] (0,1,2); d-word name = R facet of node [X d] (1,2,3).
+  4 fixed participants per set size (first 2 per language): Exp 1 ids {2: (48, 49, 56, 57), 6: (50, 51, 58, 59), 12: (52, 53, 60, 61), 24: (54, 55, 62, 63)}; Exp 2 {3: (0, 1, 6, 7), 12: (2, 3, 8, 9), 24: (4, 5, 10, 11)}; Exp 3 {2: (0, 1, 6, 7), 6: (2, 3, 8, 9), 12: (4, 5, 10, 11)}
+  per-a = mean over a-words of distinct a-position names across the participant's items; per-d likewise for d-words. In a partner-keyed (frame-aware) scheme per-a ~ number of d-partners seen with that a at that set size (2 in Exps 2/3 trained items pooled over languages... see items).
+  tot = distinct names pooled over all a (d) words; sh = names shared by every a (d) word. X* cols (Exp 1): distinct names of the X part across the 3 trained-language frames ([aX].R, [Xd].L): 1 = frame-invariant, 3 = frame-specific.
+    exp1 CU-N0     set 2  trainedX (n=4) per-a 1.0, per-d 1.0 | tot a 1.0 d 1.0 | sh a 1.0 d 1.0
+    exp1 CU-N0     set 2  Xstar    (n=4) per-a 1.0, per-d 1.0 | tot a 1.0 d 1.0 | sh a 1.0 d 1.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CU-N0     set 24 trainedX (n=4) per-a 1.0, per-d 1.0 | tot a 1.0 d 1.0 | sh a 1.0 d 1.0
+    exp1 CU-N0     set 24 Xstar    (n=4) per-a 1.2, per-d 1.0 | tot a 1.2 d 1.0 | sh a 1.0 d 1.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUpath-N0 set 2  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 2.2 d 2.2 | sh a 1.5 d 1.5
+    exp1 CUpath-N0 set 2  Xstar    (n=4) per-a 1.2, per-d 1.2 | tot a 1.5 d 1.5 | sh a 0.8 d 0.8 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUpath-N0 set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUpath-N0 set 6  Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUpath-N0 set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUpath-N0 set 12 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUpath-N0 set 24 trainedX (n=4) per-a 2.0, per-d 2.2 | tot a 3.0 d 3.2 | sh a 0.0 d 0.0
+    exp1 CUpath-N0 set 24 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUleaf-N0 set 2  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 2.2 d 2.2 | sh a 1.5 d 1.5
+    exp1 CUleaf-N0 set 2  Xstar    (n=4) per-a 1.2, per-d 1.2 | tot a 1.5 d 1.5 | sh a 0.8 d 0.8 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUleaf-N0 set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUleaf-N0 set 6  Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUleaf-N0 set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUleaf-N0 set 12 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.25 [Xd].L 1.25
+    exp1 CUleaf-N0 set 24 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUleaf-N0 set 24 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 SNF-N0    set 2  trainedX (n=4) per-a 1.0, per-d 1.0 | tot a 1.0 d 1.0 | sh a 1.0 d 1.0
+    exp1 SNF-N0    set 2  Xstar    (n=4) per-a 1.0, per-d 1.0 | tot a 1.0 d 1.0 | sh a 1.0 d 1.0 | X*: [aX].R 2.00 [Xd].L 2.00
+    exp1 SNF-N0    set 6  trainedX (n=4) per-a 2.8, per-d 2.7 | tot a 4.2 d 4.0 | sh a 0.0 d 0.0
+    exp1 SNF-N0    set 6  Xstar    (n=4) per-a 2.0, per-d 1.9 | tot a 3.0 d 2.8 | sh a 0.0 d 0.2 | X*: [aX].R 2.00 [Xd].L 2.00
+    exp1 SNF-N0    set 12 trainedX (n=4) per-a 3.5, per-d 3.8 | tot a 5.2 d 5.8 | sh a 0.0 d 0.0
+    exp1 SNF-N0    set 12 Xstar    (n=4) per-a 1.9, per-d 1.9 | tot a 2.8 d 2.8 | sh a 0.2 d 0.2 | X*: [aX].R 2.00 [Xd].L 2.00
+    exp1 SNF-N0    set 24 trainedX (n=4) per-a 4.0, per-d 4.0 | tot a 6.0 d 6.0 | sh a 0.0 d 0.0
+    exp1 SNF-N0    set 24 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 2.00 [Xd].L 2.00
+    exp1 CUg-N0    set 2  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 2.2 d 2.2 | sh a 1.5 d 1.5
+    exp1 CUg-N0    set 2  Xstar    (n=4) per-a 1.2, per-d 1.2 | tot a 1.5 d 1.5 | sh a 0.8 d 0.8 | X*: [aX].R 1.25 [Xd].L 1.25
+    exp1 CUg-N0    set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUg-N0    set 6  Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.25 [Xd].L 1.25
+    exp1 CUg-N0    set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUg-N0    set 12 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.25 [Xd].L 1.25
+    exp1 CUg-N0    set 24 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUg-N0    set 24 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUga-N0   set 2  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 2.2 d 2.2 | sh a 1.5 d 1.5
+    exp1 CUga-N0   set 2  Xstar    (n=4) per-a 1.2, per-d 1.2 | tot a 1.5 d 1.5 | sh a 0.8 d 0.8 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUga-N0   set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUga-N0   set 6  Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUga-N0   set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUga-N0   set 12 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.50 [Xd].L 1.50
+    exp1 CUga-N0   set 24 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUga-N0   set 24 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUpa-N0   set 2  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 2.2 d 2.2 | sh a 1.5 d 1.5
+    exp1 CUpa-N0   set 2  Xstar    (n=4) per-a 1.2, per-d 1.2 | tot a 1.5 d 1.5 | sh a 0.8 d 0.8 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUpa-N0   set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUpa-N0   set 6  Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUpa-N0   set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUpa-N0   set 12 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUpa-N0   set 24 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUpa-N0   set 24 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUla-N0   set 2  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 2.2 d 2.2 | sh a 1.5 d 1.5
+    exp1 CUla-N0   set 2  Xstar    (n=4) per-a 1.2, per-d 1.2 | tot a 1.5 d 1.5 | sh a 0.8 d 0.8 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 CUla-N0   set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUla-N0   set 6  Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.25 [Xd].L 1.25
+    exp1 CUla-N0   set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp1 CUla-N0   set 12 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.25 [Xd].L 1.25
+    exp1 CUla-N0   set 24 trainedX (n=4) per-a 2.0, per-d 2.2 | tot a 3.0 d 3.2 | sh a 0.0 d 0.0
+    exp1 CUla-N0   set 24 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 1.00 [Xd].L 1.00
+    exp1 SNa-N0    set 2  trainedX (n=4) per-a 1.0, per-d 1.0 | tot a 1.0 d 1.0 | sh a 1.0 d 1.0
+    exp1 SNa-N0    set 2  Xstar    (n=4) per-a 1.0, per-d 1.0 | tot a 1.0 d 1.0 | sh a 1.0 d 1.0 | X*: [aX].R 2.75 [Xd].L 2.75
+    exp1 SNa-N0    set 6  trainedX (n=4) per-a 2.8, per-d 2.4 | tot a 3.5 d 3.0 | sh a 1.2 d 1.2
+    exp1 SNa-N0    set 6  Xstar    (n=4) per-a 1.4, per-d 1.7 | tot a 1.8 d 2.2 | sh a 0.8 d 0.5 | X*: [aX].R 2.00 [Xd].L 2.00
+    exp1 SNa-N0    set 12 trainedX (n=4) per-a 3.6, per-d 4.0 | tot a 5.2 d 6.0 | sh a 0.2 d 0.0
+    exp1 SNa-N0    set 12 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 2.00 [Xd].L 2.00
+    exp1 SNa-N0    set 24 trainedX (n=4) per-a 3.8, per-d 3.7 | tot a 5.8 d 5.5 | sh a 0.0 d 0.0
+    exp1 SNa-N0    set 24 Xstar    (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0 | X*: [aX].R 2.00 [Xd].L 2.00
+    exp2 CUg-N0    set 3  trainedX (n=4) per-a 2.2, per-d 2.2 | tot a 2.2 d 2.2 | sh a 2.2 d 2.2
+    exp2 CUg-N0    set 12 trainedX (n=4) per-a 2.2, per-d 2.0 | tot a 2.2 d 2.0 | sh a 2.2 d 2.0
+    exp2 CUg-N0    set 24 trainedX (n=4) per-a 2.8, per-d 2.2 | tot a 2.8 d 2.2 | sh a 2.8 d 2.2
+    exp2 CUga-N0   set 3  trainedX (n=4) per-a 2.2, per-d 2.2 | tot a 2.2 d 2.2 | sh a 2.2 d 2.2
+    exp2 CUga-N0   set 12 trainedX (n=4) per-a 2.0, per-d 2.2 | tot a 2.0 d 2.2 | sh a 2.0 d 2.2
+    exp2 CUga-N0   set 24 trainedX (n=4) per-a 2.5, per-d 2.2 | tot a 2.5 d 2.2 | sh a 2.5 d 2.2
+    exp2 CUpa-N0   set 3  trainedX (n=4) per-a 2.2, per-d 2.2 | tot a 2.2 d 2.2 | sh a 2.2 d 2.2
+    exp2 CUpa-N0   set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 2.0 d 2.0 | sh a 2.0 d 2.0
+    exp2 CUpa-N0   set 24 trainedX (n=4) per-a 2.5, per-d 2.2 | tot a 2.5 d 2.2 | sh a 2.5 d 2.2
+    exp2 CUla-N0   set 3  trainedX (n=4) per-a 2.2, per-d 2.2 | tot a 2.2 d 2.2 | sh a 2.2 d 2.2
+    exp2 CUla-N0   set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 2.0 d 2.0 | sh a 2.0 d 2.0
+    exp2 CUla-N0   set 24 trainedX (n=4) per-a 2.2, per-d 2.5 | tot a 2.2 d 2.5 | sh a 2.2 d 2.5
+    exp2 SNa-N0    set 3  trainedX (n=4) per-a 1.0, per-d 1.0 | tot a 1.0 d 1.0 | sh a 1.0 d 1.0
+    exp2 SNa-N0    set 12 trainedX (n=4) per-a 3.5, per-d 3.8 | tot a 3.5 d 3.8 | sh a 3.5 d 3.8
+    exp2 SNa-N0    set 24 trainedX (n=4) per-a 5.8, per-d 5.8 | tot a 5.8 d 5.8 | sh a 5.8 d 5.8
+    exp3 CUg-N0    set 2  trainedX (n=4) per-a 2.2, per-d 2.2 | tot a 2.5 d 2.5 | sh a 1.5 d 1.5
+    exp3 CUg-N0    set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp3 CUg-N0    set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp3 CUga-N0   set 2  trainedX (n=4) per-a 2.2, per-d 2.2 | tot a 2.5 d 2.5 | sh a 1.5 d 1.5
+    exp3 CUga-N0   set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp3 CUga-N0   set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp3 CUpa-N0   set 2  trainedX (n=4) per-a 2.2, per-d 2.2 | tot a 2.5 d 2.5 | sh a 1.5 d 1.5
+    exp3 CUpa-N0   set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp3 CUpa-N0   set 12 trainedX (n=4) per-a 2.2, per-d 2.0 | tot a 3.2 d 3.0 | sh a 0.0 d 0.0
+    exp3 CUla-N0   set 2  trainedX (n=4) per-a 2.2, per-d 2.2 | tot a 2.5 d 2.5 | sh a 1.5 d 1.5
+    exp3 CUla-N0   set 6  trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp3 CUla-N0   set 12 trainedX (n=4) per-a 2.0, per-d 2.0 | tot a 3.0 d 3.0 | sh a 0.0 d 0.0
+    exp3 SNa-N0    set 2  trainedX (n=4) per-a 1.0, per-d 1.0 | tot a 1.0 d 1.0 | sh a 1.0 d 1.0
+    exp3 SNa-N0    set 6  trainedX (n=4) per-a 2.9, per-d 3.5 | tot a 4.2 d 5.0 | sh a 0.2 d 0.5
+    exp3 SNa-N0    set 12 trainedX (n=4) per-a 3.8, per-d 3.8 | tot a 5.8 d 5.5 | sh a 0.0 d 0.2
+
+======== COMPLETENESS and default read-out repeat check (max |diff|)
+  exp1 CUg-N0    n=48 (expected 48) repeat max 0
+  exp1 CUga-N0   n=48 (expected 48) repeat max 0
+  exp1 CUpa-N0   n=48 (expected 48) repeat max 0
+  exp1 CUla-N0   n=48 (expected 48) repeat max 0
+  exp1 SNa-N0    n=48 (expected 48) repeat max 0
+  exp2 CUg-N0    n=48 (expected 48) repeat max 0
+  exp2 CUga-N0   n=48 (expected 48) repeat max 0
+  exp2 CUpa-N0   n=48 (expected 48) repeat max 0
+  exp2 CUla-N0   n=48 (expected 48) repeat max 0
+  exp2 SNa-N0    n=48 (expected 48) repeat max 0
+  exp3 CUg-N0    n=36 (expected 36) repeat max 0
+  exp3 CUga-N0   n=36 (expected 36) repeat max 0
+  exp3 CUpa-N0   n=36 (expected 36) repeat max 0
+  exp3 CUla-N0   n=36 (expected 36) repeat max 0
+  exp3 SNa-N0    n=36 (expected 36) repeat max 0
