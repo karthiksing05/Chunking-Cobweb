@@ -3142,3 +3142,32 @@ logZ(untrained-type items) within a participant; AUC = within-participant P(trai
   CUx-N0 (R33 numbers reused, same seeds) with the near-copy / farther split (one-substitution of a training sentence).
 - Identity check first: SNp-N0 participant 48 and SN-N0 participant 54 retrained must reproduce R33's logZ scores exactly.
 - No tuning; spot-check; Opus adversarial review before any claim. Results -> results/story_gen/r240/r34/.
+
+### R34 RESULT (2026-12-05; outputs ecc1e736; Opus-reviewed; orchestrator spot-checks)
+
+Identity check exact (SNp p48, SN p54 = R33, max diff 0). Decomposition reconstructs logZ exactly (residual <= 9e-16).
+- H3 (unseen middle X*, set 24, one-sample t(11)): SN-N0 +.115, t 4.70 -> PASS; SNp-N0 +.591, t 11.63 -> PASS (12/12 positive,
+  both languages). CU-N0 ~0. Caveats: all 4 X* give identical logZ for each (a,d) in 288/288 files (an unseen value is
+  non-discriminating in sorting), so each participant has 3 effective items per type (per-participant t unaffected; AUC is a
+  replicated 3x3). Correct reading: the discrimination is not exact whole-string lookup or adjacent bigrams. It is NOT separable from
+  partial-match string memory: with word_cnt=False no word is described by its own identity; a part's name is a band name of its
+  context (window 7 covers the whole string), so "a..d dependency" and "string memory with a wildcard middle" are the same object in
+  this design. CU's ~0 is uninformative (CU's logZ is flat even on trained-X items).
+- Orchestrator's "logZ ignores the middle word" claim: TRUE only at set 2 (names constant there); at sets 6-24 X changes item logZ
+  (SNp p54: vot wadim tood 1.465, vot kicey tood 1.276, vot X* tood 1.282); the trained/untrained separation is only approximately
+  X-invariant on average (.591 X* vs .579 trained X at set 24).
+- (c) 2x2 learning prob x test prob (same trees, read-out swapped; switch verified complete): set-size growth comes with the SNML
+  read-out (SN -> SNt trend -.010 -> +.266; SNpA -> SNp +.040 -> +.365). HIGH CONFOUND: the alpha read-out uses alpha = 1 per value
+  over the root vocabulary (trellis3.py:62-63, 141), so smoothing mass grows with set size; "SNML read-out enables growth" may be
+  "alpha=1 over-smooths at large k". SNpF (insert_only off) also grows: insert-only is not necessary. Attribution to the objective vs
+  CU is NOT shown (no CU tree x SNML read-out arm; constructor forbids it).
+- (b) Mechanism: growth sits in the content-tree gains (SNp [[aX]d] content gap .45 -> 1.57 bits set 2 -> 24). Naming: at set 24
+  a-names share more bands with same-d than same-X items (Jaccard SNp .59 vs .33) but SN (no growth) has the same naming
+  organisation, so naming does not explain growth; set-size contrast of names is confounded with distinct-string count,
+  repetitions per string and the leaf-excluded band rule. Variability account NOT supported as a mechanism.
+- SNpF g1: sem share +.061 vs CU, +.040 vs CUx [+.020,+.060]; syn share -.057; near-copy sem vs CUx +.057 [+.029,+.085], farther
+  -.000 [-.020,+.020]; both-consistent count unchanged (942.8 vs 941.6) -> trade-off/denominator effect, as R33.
+  Label bug in r34 summary: "g1 n syn-consistent (syn+sem)" is the syntactically consistent count.
+- Registered span_w report omitted by the aggregator (uninformative: X* span_w = 0 for every item).
+- Next (proposed, not registered): re-score SN/SNp learners with alpha read-out at alpha=-1 (fixed total pseudo-count) and 0.01 to test
+  the smoothing confound; names with leaf included at set 2.
