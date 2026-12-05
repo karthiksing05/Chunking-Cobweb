@@ -3407,3 +3407,35 @@ All 15 arm x experiment separation series match summary.txt; "SNa is the only ar
 ## USER decision (2026-12-05): SNML line CLOSED
 User: "we can close the SNML line and let's revisit iteration on grammar2." No SNML option enters the recipe (R32-R39 net: not better
 on g2 consistency, not better on psych set 2; only gain = logZ graded G02 sensitivity, not human-like). Next: iterate on grammar 2.
+
+### R40 REGISTRATION (2026-12-05, before any code or run; user: "let's revisit iteration on grammar2" ... "Go for it")
+Question: does a vocabulary-independent smoothing mass make TRELLIS's own grammar-2 categories more intrinsically consistent?
+Measured weakness: on g2 the parser's content term is silent (R13: cnt share 0.00 in every class) because per-value Laplace (alpha=1)
+over ~8k values outweighs the tree mass (R13 M4); R35/R38/R39 found the same per-value smoothing suppresses learned content structure
+(G02 frame visible to CU trees only at alpha -1). Principle: the pseudo-count is a fixed total per attribute (alpha = -1, existing
+option, trellis3.py log_prob), not one per value, so smoothing does not grow with vocabulary. Never scored on the user's g2 criterion:
+R13b tested alpha -1 only together with store="best" and gated on gold recall (drift noted in the R19 write-up).
+Arms (alpha -1 in learning AND every read, as R39 Am1; everything else = today's recipe, posterior storage, bands naming unless stated;
+option sets copied verbatim from r240_r37_run.py (CUa) and r240_r39_arms.py (CUga, CUpa, CUla)):
+  CU   = reference (today); CUa = alpha -1; CUga = 1-bit band grid (band_bits 1..12) + alpha -1; CUpa = naming path + alpha -1;
+  CUla = naming leaf + alpha -1.
+Evaluations = the R32 harness UNCHANGED (r240_r32_{e1,gen,parse}.py; injection via make_cls; build = today's TRELLIS build):
+  E1 g2 intrinsic consistency (PRIMARY): syn-consistent share of the 2,000 seed-fixed substitution draws at k in {8, 32}; ns report.
+  E2 g2 generation (word generator, 1,600 attempts): syn share of distinct new, distinct new count.
+  E3 g1: parse recall / F1 (500 held-out), generation sem share among syn-consistent new, syn share, distinct new.
+  E5 g2 parse consistency C1/C2/C3 (report only).
+  M  mechanism (report only): cnt share of the parser score on g2 committed trees, s13 n=1000, measured as in R13b (Trellis3._gain on
+     cnt vs ctx). Expected under the principle: CU ~0, alpha -1 arms > 0.
+Reference values: R32 CU-N0 dev values (seeds 13/17/19), after an identity gate: CU-N0 E1 on seed 13 rerun with the R40 scripts must
+reproduce R32 exactly (.452 k8 / .329 k32); if not, CU is rerun on all dev seeds and used instead.
+Criteria (cell X vs CU, dev seeds 13/17/19, n=1000), copied from R32:
+  P1: E1 syn share X - CU >= +.03 in the mean at both k, and > 0 on every seed.
+  G1: E2 g2 syn share >= CU - .03 and distinct new >= 0.8x CU.   G2: E3 g1 parse recall >= CU - .03 and g1 sem share >= CU - .03 (3-seed means;
+  recall is noisy across seeds, as R32 noted; reported as registered).
+Selection: among cells passing P1, G1 and G2, the one with the largest mean E1 gain -> confirmation on held-out seeds 641/643/647/653/659/661
+(CU and that cell both run there): P1 with paired t(5) 95% CI excluding 0 at both k, plus G1/G2 on the 6-seed means. Only a confirmed cell
+is reported as "improves g2 intrinsic consistency". No dev passer -> report the table and the mechanism readout; stop.
+Known cost, stated now: R37 found CUa WORSE than CU on psych set 2 span_w (TN07). A confirmed cell is therefore a CANDIDATE only; adopting it
+into the recipe needs the user's decision with the psych cost on the table. Unsupervised throughout; gold only inside judges/scorers.
+No tuning after results; spot-check; Opus adversarial review before any claim.
+Code: experiments/v3/diag/r240_r40*.py (new files only) -> results/story_gen/r240/r40/; jobs logs/r40_*.sh.
