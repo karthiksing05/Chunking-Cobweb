@@ -3060,3 +3060,29 @@ Unsupervised throughout; gold only inside judges/scorers.
 - Spot-checked by the orchestrator against raw e1_/parse_ JSON and psych logs (cell options confirmed applied; the cfg dump in
   psych participant files is the base CFG before the cell override). No Opus review: no pass or claim is made.
 - Answer to the registered question: on intrinsic g2 consistency, SNML does not make TRELLIS better.
+
+### R33 REGISTRATION (2026-12-04, before any run): held-out confirmation of the two SNML effects seen in R32
+
+Motivation: R32's registered question failed (SNML does not raise g2 intrinsic consistency). Two effects appeared that were not R32
+targets: (a) g1 semantic share +.065 to +.086 for SNML cells, (b) G02 logZ discrimination (S1) in all SNML cells and no CU cell.
+R33 tests both on data no R32 number came from. Nothing about the arms changes; code = R32's scripts unchanged
+(r240_r32_arms/gen/psych; options exactly as in R32), build-trellis-snml.
+- Cells: CU-N0 (reference), CUx-N0 (exact_alone off: SNML cannot use exact_alone, so this attributes the effect to the objective),
+  SN-N0, SNp-N0. Per-type naming dropped (no R32 effect).
+- H1 (g1 semantic consistency): g1 generation (R22b BASE pipeline, n=1000, 1,600 attempts) on the 6 held-out seeds
+  641/643/647/653/659/661. Measure = sem share among distinct new syntactically consistent sentences. For X in {SN-N0, SNp-N0}:
+  PASS if the paired gain X - CU-N0 has a t(5) 97.5% CI (Bonferroni over the 2 SNML cells) excluding 0 above, AND the paired
+  gain X - CUx-N0 also has a 97.5% CI excluding 0 above.
+  Costs reported with paired 95% CIs: g1 syn share, distinct new count, and the count of distinct new sentences that are both
+  syntactically and semantically consistent (R32 dev: CU-N0 ~948 vs SN ~912, i.e. the gain may be a precision shift, not more
+  good sentences). Wording rule fixed now: if H1 passes but syn share falls by more than .03 or distinct new falls below 0.8x
+  (R32's guard values, not loosened), the result is reported as a trade-off ("higher semantic consistency at lower syntactic
+  share / novelty"), never as "better". g2 generation sem share on the same seeds: report only.
+- H2 (G02 dependency in the parse score): psych_g02 Exp 1, arm "full", 48 NEW simulated adults per cell (participant indices
+  48-95: learner seeds 5048-5095, new stimulus orders; same balanced set-size x language assignment), output to r33/psych.
+  For X in {SN-N0, SNp-N0}: PASS if logZ D at set size 24 > 0 by one-sided Welch (trained vs untrained endorsement) p < .025.
+  CU-N0 and CUx-N0 reported. Human set-size signature S2 (report only): D(24) - D(2) > 0 (one-sided Welch); R32 dev suggests no.
+  Mechanism (report only, unsupervised read of memory): at set sizes 2 and 24, the number of distinct part-names the learner gives
+  the three first-position words (pel/vot/dak) and the three last-position words in its stored 3-word chunks.
+- Identity check first: CU-N0 g1 seed 13 rerun must reproduce R32 dev numbers exactly; if not, stop and report.
+- No tuning; spot-check; Opus adversarial review before any claim. Results -> results/story_gen/r240/r33/.
