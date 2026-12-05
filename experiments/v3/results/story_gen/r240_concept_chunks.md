@@ -3171,3 +3171,40 @@ Identity check exact (SNp p48, SN p54 = R33, max diff 0). Decomposition reconstr
 - Registered span_w report omitted by the aggregator (uninformative: X* span_w = 0 for every item).
 - Next (proposed, not registered): re-score SN/SNp learners with alpha read-out at alpha=-1 (fixed total pseudo-count) and 0.01 to test
   the smoothing confound; names with leaf included at set 2.
+
+### R35 REGISTRATION (2026-12-05, before any run; user: "Keep iterating overnight"): is the G02 set-size growth SNML-specific or a smoothing artefact?
+
+R34 review: the alpha read-out uses alpha = 1 per value over the root vocabulary (trellis3.py:62-63), so smoothing mass grows with set
+size. Test-time read-out swap only (learning unchanged; trees identical), as R34's SNt/SNpA.
+- Learners: CU-N0, SN-N0, SNp-N0 (R33/R34 options), G02 Exp 1 participants 48-95 retrained. Identity: the learner's own read-out must
+  reproduce R34's logZ exactly (CU-N0/SN-N0 alpha=1, SNp-N0 snml).
+- Read-outs at test: A1 alpha=1 (default), Am1 alpha=-1 (fixed total pseudo-count 1 per attribute), A001 alpha=0.01, S prob="snml"
+  (SNML trees only). Every read-out on every learner it applies to. Items: R34's X* items (primary) and trained-X items (report).
+- Measures (one-sample / Welch on per-participant separations, as R34): separation and AUC by set size; growth = set-24 minus set-2
+  separation, one-sided Welch p < .025.
+- Decision (fixed now): on SN trees, the claim "the SNML read-out is what produces set-size growth" SURVIVES iff S grows and neither Am1
+  nor A001 grows; if Am1 or A001 grows, it FALLS ("growth arises from lighter smoothing, not SNML-specific"). The same rule is reported
+  for SNp trees. Report-only: CU trees under Am1/A001 (does CU's flat logZ come from smoothing?).
+- No tuning; spot-check; Opus review before any claim. Results -> results/story_gen/r240/r35/.
+
+### R36 REGISTRATION (2026-12-05, before any run): option 2, tree-chosen cuts at TYPE level, offline naming comparison (R31 harness)
+
+R31: no naming scheme matched raw words; occurrence band names are nearly unique per occurrence (~200 per type); pooling by type
+recovered most of the gap (W_ty -.019). Option 2 (registered next in R31) names a word by a cut the TREE chooses, and the type-level
+variant makes that name stable. Offline, read-only, unsupervised (own memory; gold only in the judge).
+- Harness: exactly R31 (r240_r31.py code path): g2 n=1000, dev seeds 13/17/19, the same units and 2,000 seed-fixed draws; memory
+  factor M in {CU (R30/R31 memory, asserted identical), SN (the R32 SN-N0 learner's own memory, same draws where units coincide;
+  W recomputed on SN memory)}.
+- Values in the window slots l5..r5 (attribute set = R31's):
+  W raw tokens (reference); W_ty R31 type-pooled band bag (reference);
+  W_bl occurrence tree-chosen cut = the basic-level node (Corter & Gluck category utility, the implementation used in R27-R29; the
+     agent states which) on the occurrence's context-tree leaf->root path;
+  W_blT TYPE-level: each word type's modal W_bl over its training occurrences, one stable symbol per type at every occurrence.
+- Size matching: R31's 64 target was unreachable; targets fixed now = realised sizes 256 and 512 (log-linear interpolation over the
+  k grid {2..128}; "not evaluable" if not spanned). Full same-k grid reported.
+- Criteria per scheme X in {W_bl, W_blT} vs W, per memory: NON-INFERIOR mean(X - W) >= -.01 at both sizes; BETTER >= +.03 at both
+  sizes and > 0 on every seed. Diagnostics: distinct W_bl names per type, share of occurrences at the type's modal name, basic-level
+  depth distribution.
+- Decision: a NON-INFERIOR or BETTER scheme is proposed (not run) for a registered stage-2 learner change, pending user OK. Otherwise
+  report and close option 2.
+- No tuning; spot-check; Opus review before a scheme is proposed. Results -> results/story_gen/r240/r36/.
