@@ -1,0 +1,73 @@
+R32 DEV summary (seeds [13, 17, 19]; n=1000; reference CU-N0).  Criteria exactly as registered (r240_concept_chunks.md, R32 registration).
+
+E1 = g2 intrinsic consistency: syntactically consistent share of 2,000 substitution draws (per seed values 13 17 19); ns = syn-consistent new-structure count
+cell     E1 k=8    per seed                 E1 k=32   per seed                 ns(k8/k32) mean
+CU-N0    0.448     0.452 0.441 0.452        0.320     0.329 0.325 0.305        6.3/5.7
+CU-NT    0.456     0.446 0.457 0.466        0.325     0.314 0.334 0.329        7.3/4.0
+CUx-N0   0.464     0.462 0.462 0.467        0.333     0.334 0.336 0.330        6.0/7.0
+CUx-NT   0.457     0.468 0.462 0.442        0.323     0.311 0.325 0.333        6.3/3.0
+SN-N0    0.413     0.402 0.428 0.409        0.313     0.306 0.323 0.309        5.7/5.7
+SN-NT    0.412     0.427 0.414 0.396        0.309     0.306 0.315 0.306        6.7/8.3
+SNp-N0   0.431     0.459 0.428 0.407        0.339     0.362 0.340 0.315        4.7/8.0
+SNp-NT   0.443     0.450 0.445 0.435        0.335     0.346 0.343 0.318        4.3/4.7
+
+E2 = g2 generation (1,600 attempts): syn share of distinct new, distinct new count.  E3 = g1: parse recall / micro-F1 (500 held-out), generation sem share among syn-consistent new, syn share, distinct new.
+cell     E2 syn   E2 new    | E3 rec  E3 F1   | E3 sem   g1 syn   g1 new  
+CU-N0    0.746    1407.0    | 0.929   0.830   | 0.729    0.968    1344.0  
+CU-NT    0.744    1429.7    | 0.858   0.770   | 0.723    0.970    1353.0  
+CUx-N0   0.745    1413.0    | 0.861   0.770   | 0.725    0.957    1348.7  
+CUx-NT   0.753    1423.0    | 0.920   0.821   | 0.721    0.954    1349.0  
+SN-N0    0.777    1357.0    | 0.889   0.790   | 0.794    0.930    1235.0  
+SN-NT    0.765    1355.0    | 0.905   0.807   | 0.794    0.928    1232.0  
+SNp-N0   0.738    1374.7    | 0.883   0.783   | 0.801    0.928    1237.0  
+SNp-NT   0.741    1380.3    | 0.690   0.642   | 0.816    0.934    1236.3  
+
+E4 = G02 Exp 1 (48 simulated adults per cell): D by set size (median-split endorsement, trained% - untrained%); S1 = logZ D(24) > 0, one-sided Welch trained vs untrained
+  span_w D: cell     set 2 / 6 / 12 / 24   (participants)
+      CU-N0     100.0 /  100.0 /  100.0 /  100.0   (48)
+      CU-NT     100.0 /  100.0 /  100.0 /  100.0   (48)
+      CUx-N0    100.0 /  100.0 /  100.0 /  100.0   (48)
+      CUx-NT    100.0 /  100.0 /  100.0 /  100.0   (48)
+      SN-N0     100.0 /  100.0 /  100.0 /  100.0   (48)
+      SN-NT     100.0 /  100.0 /  100.0 /  100.0   (48)
+      SNp-N0    100.0 /  100.0 /  100.0 /  100.0   (48)
+      SNp-NT    100.0 /  100.0 /  100.0 /  100.0   (48)
+  logZ D: cell     set 2 / 6 / 12 / 24   (participants)
+      CU-N0      -5.6 /    5.6 /    5.6 /   -2.8   (48)
+      CU-NT      16.7 /    8.3 /   13.9 /  -22.2   (48)
+      CUx-N0      0.0 /    0.0 /  -16.7 /    2.8   (48)
+      CUx-NT     38.9 /   52.8 /    8.3 /    5.6   (48)
+      SN-N0      16.7 /   52.8 /   22.2 /   36.1   (48)
+      SN-NT      38.9 /   13.9 /    2.8 /   30.6   (48)
+      SNp-N0     44.4 /   75.0 /   75.0 /   94.4   (48)
+      SNp-NT     75.0 /  100.0 /  100.0 /  100.0   (48)
+  S1 (logZ D24 > 0; Welch p; one-sample p on D):
+      CU-N0    FAIL  p_welch 0.6570  p_onesample 0.6113
+      CU-NT    FAIL  p_welch 1.0000  p_onesample 0.9977
+      CUx-N0   FAIL  p_welch 0.3430  p_onesample 0.3887
+      CUx-NT   FAIL  p_welch 0.1966  p_onesample 0.2753
+      SN-N0    PASS  p_welch 0.0003  p_onesample 0.0077
+      SN-NT    PASS  p_welch 0.0000  p_onesample 0.0024
+      SNp-N0   PASS  p_welch 0.0000  p_onesample 0.0000
+      SNp-NT   PASS  p_welch 0.0000  p_onesample 0.0000
+
+E5 (report only; g2, n=1000, set A 500 held-out): C1 pattern consistency, C2 span consistency, C2(>=3), gold recall, F1; C3 = mean bracket F1 between the cell's trees on shared set B across the dev-seed pairs
+  CU-N0    C1 0.732 C2 0.492 C2(>=3) 0.455 recall 0.586 F1 0.472 C3 0.826
+  CU-NT    C1 0.733 C2 0.497 C2(>=3) 0.452 recall 0.570 F1 0.470 C3 0.866
+  CUx-N0   C1 0.710 C2 0.514 C2(>=3) 0.472 recall 0.621 F1 0.522 C3 0.856
+  CUx-NT   C1 0.816 C2 0.613 C2(>=3) 0.579 recall 0.611 F1 0.521 C3 0.844
+  SN-N0    C1 0.715 C2 0.478 C2(>=3) 0.443 recall 0.607 F1 0.480 C3 0.779
+  SN-NT    C1 0.739 C2 0.480 C2(>=3) 0.443 recall 0.570 F1 0.450 C3 0.712
+  SNp-N0   C1 0.630 C2 0.435 C2(>=3) 0.393 recall 0.496 F1 0.425 C3 0.619
+  SNp-NT   C1 0.490 C2 0.457 C2(>=3) 0.419 recall 0.470 F1 0.385 C3 0.577
+
+CRITERIA vs CU-N0 (3-seed means)
+  CU-NT    E1 gain k8 +0.008 (per seed -0.006 +0.016 +0.014) k32 +0.006 (per seed -0.015 +0.009 +0.023) -> P1 FAIL | G1 PASS (syn -0.001, new x1.02) | G2 FAIL (recall -0.071, sem -0.006) | S1 FAIL
+  CUx-N0   E1 gain k8 +0.015 (per seed +0.011 +0.021 +0.015) k32 +0.014 (per seed +0.005 +0.011 +0.025) -> P1 FAIL | G1 PASS (syn -0.001, new x1.00) | G2 FAIL (recall -0.069, sem -0.004) | S1 FAIL
+  CUx-NT   E1 gain k8 +0.009 (per seed +0.017 +0.021 -0.011) k32 +0.003 (per seed -0.018 +0.001 +0.027) -> P1 FAIL | G1 PASS (syn +0.008, new x1.01) | G2 PASS (recall -0.010, sem -0.008) | S1 FAIL
+  SN-N0    E1 gain k8 -0.035 (per seed -0.049 -0.013 -0.043) k32 -0.007 (per seed -0.023 -0.002 +0.004) -> P1 FAIL | G1 PASS (syn +0.031, new x0.96) | G2 FAIL (recall -0.040, sem +0.065) | S1 PASS
+  SN-NT    E1 gain k8 -0.036 (per seed -0.025 -0.027 -0.056) k32 -0.011 (per seed -0.023 -0.010 +0.001) -> P1 FAIL | G1 PASS (syn +0.019, new x0.96) | G2 PASS (recall -0.024, sem +0.065) | S1 PASS
+  SNp-N0   E1 gain k8 -0.017 (per seed +0.008 -0.013 -0.045) k32 +0.019 (per seed +0.033 +0.015 +0.009) -> P1 FAIL | G1 PASS (syn -0.008, new x0.98) | G2 FAIL (recall -0.046, sem +0.072) | S1 PASS
+  SNp-NT   E1 gain k8 -0.005 (per seed -0.002 +0.004 -0.017) k32 +0.016 (per seed +0.017 +0.018 +0.013) -> P1 FAIL | G1 PASS (syn -0.004, new x0.98) | G2 FAIL (recall -0.239, sem +0.086) | S1 PASS
+
+SELECTION: no dev cell passes P1 and both guards -> stop after dev

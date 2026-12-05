@@ -3041,3 +3041,22 @@ Unsupervised throughout; gold only inside judges/scorers.
   reported as "SNML makes TRELLIS better". If no dev cell passes: report the full table; stop.
 - No tuning of any arm after results; spot-check numbers; Opus adversarial review before any claim.
 - Code: experiments/v3/diag/r240_r32*.py -> results/story_gen/r240/r32/.
+
+### R32 RESULT (2026-12-04; dev seeds 13/17/19; results/story_gen/r240/r32/summary_dev.txt)
+
+- PRIMARY P1 FAILS in all 7 cells; no cell passes P1 and both guards, so confirmation seeds were not run (as registered).
+  E1 g2 intrinsic consistency, gain vs CU-N0 (.448 at k=8, .320 at k=32):
+  CU-NT +.008/+.006, CUx-N0 +.015/+.014, CUx-NT +.009/+.003, SN-N0 -.035/-.007, SN-NT -.036/-.011, SNp-N0 -.017/+.019,
+  SNp-NT -.005/+.016. SNML trees are WORSE at k=8 (SN: every seed negative) and no better than noise at k=32.
+- Guards: G1 (g2 generation) passes everywhere. G2 (g1) passes only CUx-NT and SN-NT; the others fail on parse recall (SNp-NT -.239).
+  Parse recall varies by up to .11 between seeds within a cell (e.g. CU-NT .850/.801/.923), so the -.03 recall guard on 3 seeds is
+  noisy; reported as registered.
+- S1 (G02 logZ D at set 24 > 0): PASS for all four SNML cells (SN-N0 36.1, SN-NT 30.6, SNp-N0 94.4, SNp-NT 100), FAIL for all four
+  CU cells (-22.2 to +5.6). span_w D = 100 everywhere (saturated). SNML cells discriminate at small set sizes too (SNp-NT D = 75 at
+  set 2), so the parse score now sees the a_X_d dependency but shows no set-size effect.
+- Unregistered observations (not claims; need registration and held-out seeds): SNML trees raise g1 sem share by +.065 to +.086
+  (.729 -> .794-.816) with g1 syn share -.03 to -.04 and ~8% fewer distinct new; SNML memory is smaller (g2 n=1000: 28.7k vs 48.0k
+  records) and its concepts finer (largest unit concept 59-243 vs 1,445 unit types).
+- Spot-checked by the orchestrator against raw e1_/parse_ JSON and psych logs (cell options confirmed applied; the cfg dump in
+  psych participant files is the base CFG before the cell override). No Opus review: no pass or claim is made.
+- Answer to the registered question: on intrinsic g2 consistency, SNML does not make TRELLIS better.
