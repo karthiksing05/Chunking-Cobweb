@@ -3086,3 +3086,31 @@ R33 tests both on data no R32 number came from. Nothing about the arms changes; 
   the three first-position words (pel/vot/dak) and the three last-position words in its stored 3-word chunks.
 - Identity check first: CU-N0 g1 seed 13 rerun must reproduce R32 dev numbers exactly; if not, stop and report.
 - No tuning; spot-check; Opus adversarial review before any claim. Results -> results/story_gen/r240/r33/.
+
+### R33 RESULT (2026-12-04; held-out seeds 641-661 / fresh G02 participants 48-95; r33/summary.txt; code+outputs 406f636d)
+
+Identity check: CU-N0 g1 seed 13 byte-identical to R32. Numbers reproduced independently by the orchestrator and by an Opus review.
+- H1 (g1 sem share among distinct new syn-consistent): CU-N0 .722, CUx-N0 .743, SN-N0 .797, SNp-N0 .799. Paired gains, t(5)
+  97.5% CIs: SN vs CU +.075 [+.044,+.107], vs CUx +.055 [+.028,+.081]; SNp vs CU +.077 [+.049,+.106], vs CUx +.057 [+.043,+.071].
+  PASS for both. Costs vs CU: syn share -.039 / -.036 (> .03) and distinct new 0.92x -> registered wording: TRADE-OFF (higher
+  semantic consistency at lower syntactic share / novelty), not "better". Count of sentences both syn- and sem-consistent: no change
+  (CU 942, SN 913 [-84,+27], SNp 925 [-54,+20]).
+  Review finding (post hoc, binding on wording): no length or POS-pattern shift (standardised gain = raw gain); every semantic error
+  in every cell is verb-object selection; the gain beyond CUx is confined to one-edit variants of training sentences (orchestrator's
+  one-substitution split, pooled 6 seeds: sub1 CUx .759 -> SN .836; farther CUx .690 -> SN .698 / SNp .703). Correct reading:
+  fewer object-selection errors in near-copies; no detectable semantic gain on genuinely novel sentences (~300 per seed, low power).
+- H2 (G02 logZ D at set 24): the registered one-sided Welch on per-participant trained% vs untrained% is INVALID (median split makes
+  trained% + untrained% = 100 in every participant; verified); it is anti-conservative. Correct test = one-sample t on per-participant D
+  (aggregator already computes S1_p_onesample). On it: SN-N0 D 19.4, t(11) 1.63, p ~ .066 -> FAIL; SNp-N0 D 83.3, t(11) 10.9,
+  p ~ 1.6e-7 -> PASS. CU-N0 / CUx-N0 D -5.6. (R32's S1 used the same Welch; its one-sample p's were all < .01 for the SNML cells, so
+  R32 S1 verdicts stand at .05.) Continuous separation (mean logZ trained - untrained per participant): CU ~1e-5 nats (CU's logZ is
+  ~flat, ~1.81 for every item); SN +.125 (set 2) / +.116 (set 24), positive in 12/12 participants at every set size, no set-size
+  effect; SNp +.225 -> +.579, within-participant AUC .71 -> .97 (grows with set size, human direction; not a registered criterion).
+- Not supported: "growth with set size shows the dependency rather than exact memory". Test X's are trained strings and window 7
+  covers the whole a_X_d string, so the a..d co-occurrence is literally in each part's context; dependency and exact memory are not
+  separable with these items. Separation is X-invariant (SNp set 24: wadim .577, kicey .580).
+- Mechanism readout (r240_r33_mech.py) measured the wrong quantity (_ctx_ids = top 3 context-tree levels, not the band names parts
+  use); its "2 vs 72 names" is not interpretable. Attribution caveats: SN arms change objective AND insert_only; SNp changes what is
+  stored (learn parses with prob), not only the read-out.
+- Open follow-ups (not registered): unseen-middle test (a X* d vs a X* d'); per-factor logZ decomposition; SNML insert_only=False arm;
+  SN-trained learner scored with SNML probs at test only.
