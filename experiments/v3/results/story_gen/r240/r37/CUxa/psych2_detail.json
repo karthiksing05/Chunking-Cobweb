@@ -1,0 +1,292 @@
+{
+ "RNA13b/E1": {
+  "span_w": {
+   "pass": false,
+   "detail": "nov>ung 1.60 p=1.09e-18; fam>ung 2.52 p=5.89e-18; |R|=0.37"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "nov>ung 1.62 p=5.66e-11; fam>ung 1.69 p=1.41e-12; |R|=0.05"
+  }
+ },
+ "RNA13b/E2": {
+  "span_w": {
+   "pass": false,
+   "detail": "nov>ung 1.25 p=5.71e-21; fam>ung 2.81 p=1.07e-18; |R|=0.56"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "nov>ung 1.56 p=2.33e-14; fam>ung 1.55 p=6.65e-14; |R|=0.01"
+  }
+ },
+ "RNA13b/E3": {
+  "span_w": {
+   "pass": true,
+   "detail": "fam>nov p=7.47e-34; nov>ung p=1.75e-21; gap E3 2.15 vs E2 1.57 p=5.37e-09"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "fam>nov p=0.000297; nov>ung p=4.67e-14; gap E3 0.19 vs E2 -0.01 p=0.000459"
+  }
+ },
+ "RNA13b/E4": {
+  "span_w": {
+   "pass": false,
+   "detail": "fam>nov p=2.41e-22; nov>ung p=3.32e-15; gap E4 2.15 vs E3 2.15 p=0.516"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "fam>nov p=0.000648; nov>ung p=1.3e-11; gap E4 0.31 vs E3 0.19 p=0.104"
+  }
+ },
+ "GG99/GG1": {
+  "span_w": {
+   "pass": true,
+   "detail": "diff +1.021 p=1.14e-10 k=16/16 ties 0"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "diff -0.04315 p=0.942 k=5/16 ties 0"
+  }
+ },
+ "GG99/GG2": {
+  "span_w": {
+   "pass": true,
+   "detail": "diff +1.468 p=3.8e-11 k=16/16 ties 0"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "diff +0.5 p=3.77e-10 k=16/16 ties 0"
+  }
+ },
+ "GG99/GG3": {
+  "span_w": {
+   "pass": true,
+   "detail": "diff +3.068 p=2.3e-07 k=16/16 ties 0; halves G1 +1.785 G2 +4.351 both positive"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "diff +1.201 p=0.000758 k=12/16 ties 0; halves G1 +0.02829 G2 +2.373 both positive"
+  }
+ },
+ "S01/S1": {
+  "span_w": {
+   "pass": true,
+   "detail": "rt1 14.93 p>ch 2.54e-11 p>ctl 2.54e-11; rt2 14.24 p>ch 9.28e-11 p>ctl 9.28e-11; frag 15.66 p>ch 6.99e-05 p>ctl 6.99e-05"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "rt1 16.86 p>ch 4.24e-23 p>ctl 6.04e-06; rt2 16.31 p>ch 1.21e-22 p>ctl 0.0238; frag 13.29 p>ch 0.0026 p>ctl 0.0026"
+  }
+ },
+ "S01/S2": {
+  "span_w": {
+   "pass": false,
+   "detail": "RT2 rules R1 0.69 p=1, R4 1.83 p=0.899, R5 2.66 p=1.81e-06, R6 2.41 p=0.000693"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "RT2 rules R1 3.97 p=8.29e-31, R4 3.97 p=8.29e-31, R5 3.86 p=6.88e-20, R6 3.97 p=8.29e-31"
+  }
+ },
+ "S01/S3": {
+  "span_w": {
+   "pass": false,
+   "detail": "A 5.34 B 5.24 (p=0.00268) C 5.07 (p=4.14e-05)"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "A 4.19 B 4.69 (p=0.0298) C 4.41 (p=0.0217)"
+  }
+ },
+ "S01/S4": {
+  "span_w": {
+   "pass": false,
+   "detail": "mean(RT1,RT2) 14.59 vs Fragment 15.66 paired p=0.916"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "mean(RT1,RT2) 16.59 vs Fragment 13.29 paired p=5.45e-08"
+  }
+ },
+ "S01/S5": {
+  "span_w": {
+   "pass": true,
+   "detail": "rt1 13.77 p>ch 1.48e-08; rt2 13.77 p>ch 2.43e-06; frag 15.73 p>ch 0.00159"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "rt1 16.77 p>ch 3.14e-20; rt2 16.58 p>ch 1.92e-23; frag 12.40 p>ch 0.201"
+  }
+ },
+ "S01/M1": {
+  "span_w": {
+   "pass": false,
+   "detail": "RT2 full 14.24 vs conceptsoff 15.00 p=0.999"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "RT2 full 16.31 vs conceptsoff 16.00 p=0.0238"
+  }
+ },
+ "S01/M2": {
+  "span_w": {
+   "pass": false,
+   "detail": "RT1 full 14.93 vs conceptsoff 17.00 p=1"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "RT1 full 16.86 vs conceptsoff 16.00 p=6.04e-06"
+  }
+ },
+ "TN07/E1-P": {
+  "span_w": {
+   "pass": false,
+   "detail": "D1 -1.4pts p=0.581; D5 -1.0pts p=0.567"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "D1 +1.0pts p=0.37; D5 -4.0pts p=0.807"
+  }
+ },
+ "TN07/E1-S": {
+  "span_w": {
+   "pass": false,
+   "detail": "D5 +0.0pts p=1"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "D5 -0.4pts p=0.55"
+  }
+ },
+ "TN07/E1-D": {
+  "span_w": {
+   "pass": false,
+   "detail": "opt Phrase D5-D1 -0.3pts p=0.71"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "opt Phrase D5-D1 -1.6pts p=0.726"
+  }
+ },
+ "TN07/E2-P-rep": {
+  "span_w": {
+   "pass": true,
+   "detail": "D1 +20.8pts p=0.00264; D5 +21.2pts p=0.00266"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "D1 -1.2pts p=0.833; D5 +0.0pts p=1"
+  }
+ },
+ "TN07/E2-P-mov": {
+  "span_w": {
+   "pass": true,
+   "detail": "D1 +9.4pts p=3.68e-05; D5 +9.4pts p=5.56e-05"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "D1 +5.4pts p=0.106; D5 +1.9pts p=0.225"
+  }
+ },
+ "TN07/E2-P-size": {
+  "span_w": {
+   "pass": true,
+   "detail": "D1 -6.5pts p=0.92; D5 -7.0pts p=0.933 vs half(rep,mov) 7.6pts"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "D1 +3.4pts p=0.0448; D5 -0.8pts p=0.687 vs half(rep,mov) 0.5pts"
+  }
+ },
+ "TN07/E2-S": {
+  "span_w": {
+   "pass": false,
+   "detail": "pooled D5 sentence +0.0pts p=0.328"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "pooled D5 sentence -0.3pts p=0.533"
+  }
+ },
+ "TN07/E2-D": {
+  "span_w": {
+   "pass": true,
+   "detail": "cls -0.5pts p=0.906; clsc +0.0pts p=1"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "cls -3.4pts p=0.955; clsc +0.8pts p=0.313"
+  }
+ },
+ "TN07/E3-P": {
+  "span_w": {
+   "pass": true,
+   "detail": "D1 +20.4pts p=0.00207; D5 +20.8pts p=0.00178"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "D1 +0.2pts p=0.458; D5 +1.6pts p=0.14"
+  }
+ },
+ "TN07/E3-S": {
+  "span_w": {
+   "pass": true,
+   "detail": "D1 +0.0pts p=1; D5 +0.0pts p=1"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "D1 +0.6pts p=0.148; D5 +0.3pts p=0.169"
+  }
+ },
+ "TN07/E3-X": {
+  "span_w": {
+   "pass": true,
+   "detail": "D1 Phrase Exp3-Exp1 +21.8pts boot p=0.0036"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "D1 Phrase Exp3-Exp1 -0.8pts boot p=0.599"
+  }
+ },
+ "TN07/E4-P": {
+  "span_w": {
+   "pass": true,
+   "detail": "D1 +44.7pts p=1.63e-08; D5 +43.1pts p=3.06e-11"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "D1 +1.7pts p=0.0557; D5 +1.9pts p=0.233"
+  }
+ },
+ "TN07/E4-S": {
+  "span_w": {
+   "pass": false,
+   "detail": "D1 +8.7pts p=1.8e-07; D5 +9.0pts p=1.21e-07"
+  },
+  "logZ": {
+   "pass": false,
+   "detail": "D1 +9.0pts p=0.00032; D5 +7.7pts p=0.01"
+  }
+ },
+ "TN07/E4-C": {
+  "span_w": {
+   "pass": false,
+   "detail": "D1 ctrl 54.4% p=0.0685; D5 ctrl 56.1% p=0.00162"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "D1 ctrl 50.0% p=1; D5 ctrl 47.5% p=0.828"
+  }
+ },
+ "TN07/E4-X": {
+  "span_w": {
+   "pass": true,
+   "detail": "D5 Sentence Exp4-Exp3 +9.0pts boot p=0"
+  },
+  "logZ": {
+   "pass": true,
+   "detail": "D5 Sentence Exp4-Exp3 +7.4pts boot p=0.0037"
+  }
+ }
+}

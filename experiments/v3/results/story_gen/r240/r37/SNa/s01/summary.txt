@@ -1,0 +1,112 @@
+S01: Saffran (2001) JML 44:493-515 Exps 1 (adults) and 2 (children), TRELLIS simulation. Criteria: docs/S01_PROTOCOL.md section 3. Primary score: parse logZ per token, forced choice (ties .5).
+Human numbers: rule means / fragment means VERIFIED (Tables 4,5,8,9); test-level means = sums of those tables (exp) or READ FROM FIGURE 1 / 2 (controls, children).
+
+=== adult: score PRIMARY logZ/token ===
+  [full] N=29
+    Rule Test 1: model 16.72/24 (chance 12), human 16.06; p>chance 2.01e-27; control model 16.00 (human control 13.1); p>control 1.88e-07
+    Rule Test 2: model 16.72/24 (chance 12), human 17.03; p>chance 2.6e-26; control model 16.00 (human control 12.0); p>control 8.94e-07
+    Fragment Test: model 14.10/24 (chance 12), human 14.35; p>chance 0.00176; control model 12.00 (human control 11.8); p>control 0.00176
+    Rule Test 1 rules (model / human, out of 4): R1 4.00/3.31  R2 0.86/2.52  R3 0.03/1.17  R4 4.00/3.48  R5 3.86/3.03  R6 3.97/2.55
+    Rule Test 2 rules (model / human, out of 4): R1 3.90/3.10  R2 0.90/2.59  R3 0.03/1.72  R4 4.00/3.45  R5 3.93/3.03  R6 3.97/3.14
+    Fragment by phrase (model / human, out of 8): A 6.00/4.00 (p>chance 1.12e-06)  B 4.62/5.21 (p>chance 0.0623)  C 3.48/5.14 (p>chance 0.907)
+
+=== adult: score secondary total logZ ===
+  [full] N=29
+    Rule Test 1: model 16.03/24 (chance 12), human 16.06; p>chance 1.63e-39; control model 16.00 (human control 13.1); p>control 0.163
+    Rule Test 2: model 16.03/24 (chance 12), human 17.03; p>chance 1.63e-39; control model 16.00 (human control 12.0); p>control 0.163
+    Fragment Test: model 14.10/24 (chance 12), human 14.35; p>chance 0.00176; control model 12.00 (human control 11.8); p>control 0.00176
+    Rule Test 1 rules (model / human, out of 4): R1 4.00/3.31  R2 0.03/2.52  R3 0.00/1.17  R4 4.00/3.48  R5 4.00/3.03  R6 4.00/2.55
+    Rule Test 2 rules (model / human, out of 4): R1 4.00/3.10  R2 0.03/2.59  R3 0.00/1.72  R4 4.00/3.45  R5 4.00/3.03  R6 4.00/3.14
+    Fragment by phrase (model / human, out of 8): A 6.00/4.00 (p>chance 1.12e-06)  B 4.62/5.21 (p>chance 0.0623)  C 3.48/5.14 (p>chance 0.907)
+
+=== adult: score secondary span_w ===
+  [full] N=29
+    Rule Test 1: model 14.72/24 (chance 12), human 16.06; p>chance 9.7e-10; control model 12.00 (human control 13.1); p>control 9.7e-10
+    Rule Test 2: model 14.97/24 (chance 12), human 17.03; p>chance 2.33e-13; control model 12.00 (human control 12.0); p>control 2.33e-13
+    Fragment Test: model 15.55/24 (chance 12), human 14.35; p>chance 5.14e-07; control model 12.00 (human control 11.8); p>control 5.14e-07
+    Rule Test 1 rules (model / human, out of 4): R1 0.24/3.31  R2 3.24/2.52  R3 3.17/1.17  R4 3.52/3.48  R5 1.21/3.03  R6 3.34/2.55
+    Rule Test 2 rules (model / human, out of 4): R1 1.17/3.10  R2 3.93/2.59  R3 3.07/1.72  R4 2.48/3.45  R5 2.48/3.03  R6 1.83/3.14
+    Fragment by phrase (model / human, out of 8): A 6.45/4.00 (p>chance 3.52e-09)  B 4.55/5.21 (p>chance 0.0027)  C 4.55/5.14 (p>chance 0.0118)
+
+=== adult: score word-bigram TP baseline ===
+  [baseline (from full-arm exposure)] N=29
+    Rule Test 1: model 18.00/24 (chance 12), human 16.06; p>chance 0
+    Rule Test 2: model 17.00/24 (chance 12), human 17.03; p>chance 0
+    Fragment Test: model 16.00/24 (chance 12), human 14.35; p>chance 0
+    Rule Test 1 rules (model / human, out of 4): R1 0.00/3.31  R2 4.00/2.52  R3 3.00/1.17  R4 3.00/3.48  R5 4.00/3.03  R6 4.00/2.55
+    Rule Test 2 rules (model / human, out of 4): R1 0.00/3.10  R2 4.00/2.59  R3 2.00/1.72  R4 4.00/3.45  R5 3.00/3.03  R6 4.00/3.14
+    Fragment by phrase (model / human, out of 8): A 5.00/4.00 (p>chance 0)  B 7.00/5.21 (p>chance 0)  C 4.00/5.14 (p>chance 1)
+
+=== adult: score TP with boundaries (secondary baseline) ===
+  [baseline (from full-arm exposure)] N=29
+    Rule Test 1: model 20.00/24 (chance 12), human 16.06; p>chance 0
+    Rule Test 2: model 21.00/24 (chance 12), human 17.03; p>chance 0
+    Fragment Test: model 16.00/24 (chance 12), human 14.35; p>chance 0
+    Rule Test 1 rules (model / human, out of 4): R1 3.00/3.31  R2 4.00/2.52  R3 4.00/1.17  R4 4.00/3.48  R5 2.00/3.03  R6 3.00/2.55
+    Rule Test 2 rules (model / human, out of 4): R1 4.00/3.10  R2 4.00/2.59  R3 3.00/1.72  R4 4.00/3.45  R5 3.00/3.03  R6 3.00/3.14
+    Fragment by phrase (model / human, out of 8): A 5.00/4.00 (p>chance 0)  B 7.00/5.21 (p>chance 0)  C 4.00/5.14 (p>chance 1)
+
+=== child: score PRIMARY logZ/token ===
+  [full] N=26
+    Rule Test 1: model 16.88/24 (chance 12), human 14.00; p>chance 4.29e-25; control model 16.00 (human control 12.3); p>control 2.53e-08
+    Rule Test 2: model 16.35/24 (chance 12), human 14.70; p>chance 2.48e-21; control model 16.00 (human control 11.8); p>control 0.013
+    Fragment Test: model 14.77/24 (chance 12), human 13.60; p>chance 0.00187; control model 12.00 (human control 12.0); p>control 0.00187
+    Rule Test 1 rules (model, out of 4): R1 3.96  R2 0.92  R3 0.12  R4 4.00  R5 3.92  R6 3.96
+    Rule Test 2 rules (model, out of 4): R1 3.96  R2 0.62  R3 0.04  R4 3.96  R5 3.92  R6 3.85
+    Fragment by phrase (model / human, out of 8): A 5.79/4.39 (p>chance 4.57e-06)  B 4.96/4.69 (p>chance 0.0232)  C 4.02/4.39 (p>chance 0.483)
+
+=== child: score secondary total logZ ===
+  [full] N=26
+    Rule Test 1: model 16.00/24 (chance 12), human 14.00; p>chance 0; control model 16.00 (human control 12.3); p>control 1
+    Rule Test 2: model 16.12/24 (chance 12), human 14.70; p>chance 1.31e-29; control model 16.00 (human control 11.8); p>control 0.0415
+    Fragment Test: model 14.77/24 (chance 12), human 13.60; p>chance 0.00187; control model 12.00 (human control 12.0); p>control 0.00187
+    Rule Test 1 rules (model, out of 4): R1 3.96  R2 0.04  R3 0.00  R4 4.00  R5 4.00  R6 4.00
+    Rule Test 2 rules (model, out of 4): R1 4.00  R2 0.15  R3 0.00  R4 4.00  R5 4.00  R6 3.96
+    Fragment by phrase (model / human, out of 8): A 5.79/4.39 (p>chance 4.57e-06)  B 4.96/4.69 (p>chance 0.0232)  C 4.02/4.39 (p>chance 0.483)
+
+=== child: score secondary span_w ===
+  [full] N=26
+    Rule Test 1: model 14.88/24 (chance 12), human 14.00; p>chance 1.19e-08; control model 12.00 (human control 12.3); p>control 1.19e-08
+    Rule Test 2: model 14.81/24 (chance 12), human 14.70; p>chance 1.17e-08; control model 12.00 (human control 11.8); p>control 1.17e-08
+    Fragment Test: model 15.58/24 (chance 12), human 13.60; p>chance 7.37e-05; control model 12.00 (human control 12.0); p>control 7.37e-05
+    Rule Test 1 rules (model, out of 4): R1 0.31  R2 3.31  R3 3.08  R4 3.38  R5 1.27  R6 3.54
+    Rule Test 2 rules (model, out of 4): R1 0.92  R2 3.81  R3 3.19  R4 2.38  R5 2.42  R6 2.08
+    Fragment by phrase (model / human, out of 8): A 6.50/4.39 (p>chance 9.27e-07)  B 4.31/4.69 (p>chance 0.0874)  C 4.77/4.39 (p>chance 0.00608)
+
+=== child: score word-bigram TP baseline ===
+  [baseline (from full-arm exposure)] N=26
+    Rule Test 1: model 18.00/24 (chance 12), human 14.00; p>chance 0
+    Rule Test 2: model 17.00/24 (chance 12), human 14.70; p>chance 0
+    Fragment Test: model 16.00/24 (chance 12), human 13.60; p>chance 0
+    Rule Test 1 rules (model, out of 4): R1 0.00  R2 4.00  R3 3.00  R4 3.00  R5 4.00  R6 4.00
+    Rule Test 2 rules (model, out of 4): R1 0.00  R2 4.00  R3 2.00  R4 4.00  R5 3.00  R6 4.00
+    Fragment by phrase (model / human, out of 8): A 5.00/4.39 (p>chance 0)  B 7.00/4.69 (p>chance 0)  C 4.00/4.39 (p>chance 1)
+
+=== child: score TP with boundaries (secondary baseline) ===
+  [baseline (from full-arm exposure)] N=26
+    Rule Test 1: model 20.00/24 (chance 12), human 14.00; p>chance 0
+    Rule Test 2: model 21.00/24 (chance 12), human 14.70; p>chance 0
+    Fragment Test: model 16.00/24 (chance 12), human 13.60; p>chance 0
+    Rule Test 1 rules (model, out of 4): R1 3.00  R2 4.00  R3 4.00  R4 4.00  R5 2.00  R6 3.00
+    Rule Test 2 rules (model, out of 4): R1 4.00  R2 4.00  R3 3.00  R4 4.00  R5 3.00  R6 3.00
+    Fragment by phrase (model / human, out of 8): A 5.00/4.39 (p>chance 0)  B 7.00/4.69 (p>chance 0)  C 4.00/4.39 (p>chance 1)
+
+##### PRE-REGISTERED CRITERIA (primary score logZ/token) #####
+  [full] S1 PASS: rt1 16.72 p>chance 2.01e-27 p>ctl 1.88e-07; rt2 16.72 p>chance 2.6e-26 p>ctl 8.94e-07; frag 14.10 p>chance 0.00176 p>ctl 0.00176
+  [full] S2 PASS: RT2 rules p>chance R1 3.90 p=3.04e-24, R4 4.00 p=0, R5 3.93 p=1.19e-26, R6 3.97 p=8.29e-31
+  [full] S3 FAIL: B 4.62 p=0.0623, C 3.48 p=0.907, A 6.00 < B and C: False
+  [full] S4 PASS: mean(RT1,RT2) 16.72 > Fragment 14.10, paired p=0.000318
+  [full] S5 (children) PASS: rt1 16.88 p>chance 4.29e-25 p>ctl 2.53e-08; rt2 16.35 p>chance 2.48e-21 p>ctl 0.013; frag 14.77 p>chance 0.00187 p>ctl 0.00187
+  [descriptive] child vs adult overall mean (model): 16.00 vs 15.85 (human adults > children, F(1,53)=10.52)
+
+Descriptive: the same S1-S4 criteria on the removal arm and on the TP baselines (a criterion the TP baseline meets is not evidence for chunks or concepts)
+  [word-bigram TP] S1 PASS: rt1 18.00 p>chance 0; rt2 17.00 p>chance 0; frag 16.00 p>chance 0
+  [word-bigram TP] S2 FAIL: RT2 rules p>chance R1 0.00 p=1, R4 4.00 p=0, R5 3.00 p=0, R6 4.00 p=0
+  [word-bigram TP] S3 FAIL: B 7.00 p=0, C 4.00 p=1, A 5.00 < B and C: False
+  [word-bigram TP] S4 PASS: mean(RT1,RT2) 17.50 > Fragment 16.00, paired p=0
+  [TP with boundaries] S1 PASS: rt1 20.00 p>chance 0; rt2 21.00 p>chance 0; frag 16.00 p>chance 0
+  [TP with boundaries] S2 PASS: RT2 rules p>chance R1 4.00 p=0, R4 4.00 p=0, R5 3.00 p=0, R6 3.00 p=0
+  [TP with boundaries] S3 FAIL: B 7.00 p=0, C 4.00 p=1, A 5.00 < B and C: False
+  [TP with boundaries] S4 PASS: mean(RT1,RT2) 20.50 > Fragment 16.00, paired p=0
+
+Notes: TP scores are identical across participants (deterministic given exposure counts), so p-values are 0/1 by convention. Generation not done (see protocol section 2). Language P vs N not run.

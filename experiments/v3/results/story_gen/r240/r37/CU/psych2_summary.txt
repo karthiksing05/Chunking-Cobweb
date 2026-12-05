@@ -1,0 +1,144 @@
+PSYCH2 readout re-registration (docs/PSYCH2_READOUT.md): span_w (paper-1 stored-chunk score) PRIMARY, logZ (originally registered primary) alongside.
+STEP 2 CHECK (read code, no re-run needed): psych_rna13b.py l.173-174, psych_gg99.py l.190-191, psych_s01.py l.142-143, psych_tn07.py l.281-282 all compute
+  spans = [tuple(t[a:b]) for a in range(n) for b in range(a+2, n+1)]; span_w = sum(L.S(x) for x in spans)/len(spans)  -- identical to psych_agl.py (sub-spans of length >= 2, mean, unseen = 0 via L.S).
+  The per-participant JSONs therefore already hold the registered paper-1 span_w for every arm; nothing was recomputed or re-run.
+The switch from logZ to span_w is post hoc (logZ outcomes were known). 'span_w' PASS/FAIL is the new primary; 'logZ' is the originally registered verdict. span_w is 0 for unstored sub-spans.
+
+######## RNA13b: Reeder, Newport & Aslin 2013 Exps 1-4 (docs/RNA13_PROTOCOL.md section 5; scaled 1-5 per participant) ########
+Model scaled means (familiar / novel / ungram) vs human 1-5 ratings:
+  span_w full        Exp1 N=17: model 4.86 / 3.73 / 1.52 (R 0.34) | human 3.78 / 3.69 / 2.58 (R 0.07)
+  span_w full        Exp2 N=16: model 4.82 / 2.98 / 1.35 (R 0.53) | human 3.54 / 3.47 / 2.74 (R 0.09)
+  span_w full        Exp3 N=24: model 4.43 / 2.28 / 1.77 (R 0.81) | human 3.79 / 3.48 / 2.85 (R 0.33)
+  span_w full        Exp4 N=16: model 4.43 / 2.34 / 1.80 (R 0.80) | human 4.01 / 3.46 / 2.01 (R 0.28)
+  span_w conceptsoff Exp1 N=17: model 5.00 / 3.46 / 1.00 (R 0.39) | human 3.78 / 3.69 / 2.58 (R 0.07)
+  span_w conceptsoff Exp2 N=16: model 5.00 / 2.77 / 1.00 (R 0.56) | human 3.54 / 3.47 / 2.74 (R 0.09)
+  span_w conceptsoff Exp3 N=24: model 4.49 / 2.27 / 1.76 (R 0.81) | human 3.79 / 3.48 / 2.85 (R 0.33)
+  span_w conceptsoff Exp4 N=16: model 4.49 / 2.27 / 1.76 (R 0.81) | human 4.01 / 3.46 / 2.01 (R 0.28)
+  logZ   full        Exp1 N=17: model 4.65 / 4.67 / 2.37 (R -0.01) | human 3.78 / 3.69 / 2.58 (R 0.07)
+  logZ   full        Exp2 N=16: model 4.72 / 4.71 / 2.28 (R 0.00) | human 3.54 / 3.47 / 2.74 (R 0.09)
+  logZ   full        Exp3 N=24: model 4.59 / 4.62 / 2.33 (R -0.01) | human 3.79 / 3.48 / 2.85 (R 0.33)
+  logZ   full        Exp4 N=16: model 4.69 / 4.75 / 2.50 (R -0.03) | human 4.01 / 3.46 / 2.01 (R 0.28)
+  logZ   conceptsoff Exp1 N=17: model 3.00 / 3.00 / 3.00 (R nan) | human 3.78 / 3.69 / 2.58 (R 0.07)
+  logZ   conceptsoff Exp2 N=16: model 3.00 / 3.00 / 3.00 (R nan) | human 3.54 / 3.47 / 2.74 (R 0.09)
+  logZ   conceptsoff Exp3 N=24: model 3.00 / 3.00 / 3.00 (R nan) | human 3.79 / 3.48 / 2.85 (R 0.33)
+  logZ   conceptsoff Exp4 N=16: model 3.00 / 3.00 / 3.00 (R nan) | human 4.01 / 3.46 / 2.01 (R 0.28)
+  tp     baseline    Exp1: 5.00 / 5.00 / 1.00 (R 0.00)
+  tp     baseline    Exp2: 5.00 / 5.00 / 1.00 (R 0.00)
+  tp     baseline    Exp3: 4.33 / 2.67 / 2.00 (R 0.71)
+  tp     baseline    Exp4: 4.33 / 2.67 / 2.00 (R 0.71)
+Criteria (full model), span_w PRIMARY vs logZ originally registered; TP baseline and conceptsoff-span_w descriptive:
+  E1: span_w FAIL [nov>ung 2.21 p=2.38e-17; fam>ung 3.33 p=1.27e-17; |R|=0.34] | logZ PASS [nov>ung 2.30 p=3.61e-09; fam>ung 2.28 p=3.22e-09; |R|=0.01] | TP PASS | conceptsoff span_w FAIL
+  E2: span_w FAIL [nov>ung 1.62 p=1.39e-19; fam>ung 3.47 p=1.3e-19; |R|=0.53] | logZ PASS [nov>ung 2.43 p=3.95e-10; fam>ung 2.43 p=4.17e-10; |R|=0.00] | TP PASS | conceptsoff span_w FAIL
+  E3: span_w PASS [fam>nov p=1.53e-45; nov>ung p=1.08e-30; gap E3 2.15 vs E2 1.84 p=1.48e-08] | logZ FAIL [fam>nov p=0.831; nov>ung p=1.38e-13; gap E3 -0.03 vs E2 0.00 p=0.848] | TP PASS | conceptsoff span_w FAIL
+  E4: span_w FAIL [fam>nov p=1.08e-28; nov>ung p=7.38e-20; gap E4 2.09 vs E3 2.15 p=1] | logZ FAIL [fam>nov p=0.996; nov>ung p=6.98e-10; gap E4 -0.06 vs E3 -0.03 p=0.837] | TP FAIL | conceptsoff span_w FAIL
+  M1 (concepts needed, gap conceptsoff > gap full): span_w PASS [gap conceptsoff 1.54 vs full 1.12 p=1.93e-11] | logZ FAIL [gap conceptsoff 0.00 vs full -0.02 p=0.151]
+  M2 (concepts needed, gap conceptsoff > gap full): span_w PASS [gap conceptsoff 2.23 vs full 1.84 p=1.19e-09] | logZ FAIL [gap conceptsoff 0.00 vs full 0.00 p=0.645]
+
+######## GG99: Gomez & Gerken 1999 Exps 1-3 (docs/GG99_PROTOCOL.md section 6), N=16 infants ########
+  Exp1 human: looking time grammatical 6.71 s vs ungrammatical 4.61 s, 10/16 longer to grammatical
+    span_w full       : G 1.848 U 0.7655 diff +1.083 p=1.33e-10 k=16/16 ties 0
+    span_w conceptsoff: G 1.736 U 0.8811 diff +0.8546 p=3.9e-11 k=16/16 ties 0
+    logZ   full       : G 1.504 U 1.584 diff -0.07961 p=1 k=0/16 ties 0
+    logZ   conceptsoff: G 0.5165 U 0.5216 diff -0.00504 p=1 k=0/16 ties 5
+    tp     full       : G 0.4189 U 0.2379 diff +0.181 p=8.38e-28 k=16/16 ties 0
+  Exp2 human: looking time grammatical 8.00 s vs ungrammatical 5.99 s, 12/16 longer to grammatical
+    span_w full       : G 2.047 U 0.4883 diff +1.559 p=4.48e-11 k=16/16 ties 0
+    span_w conceptsoff: G 1.921 U 0.3988 diff +1.522 p=4.49e-11 k=16/16 ties 0
+    logZ   full       : G 1.566 U 1.436 diff +0.1295 p=6.03e-08 k=16/16 ties 0
+    logZ   conceptsoff: G 0.519 U 0.5111 diff +0.007897 p=6.77e-05 k=12/16 ties 4
+    tp     full       : G 0.4176 U 0.097 diff +0.3206 p=3.64e-30 k=16/16 ties 0
+  Exp3 human: looking time grammatical 8.82 s vs ungrammatical 6.45 s, 13/16 longer to grammatical
+    span_w full       : G 2.935 U 0 diff +2.935 p=7.85e-08 k=16/16 ties 0
+    span_w conceptsoff: G 2.516 U 0 diff +2.516 p=2.2e-08 k=16/16 ties 0
+    logZ   full       : G 1.88 U 1.428 diff +0.4528 p=0.00215 k=8/16 ties 0
+    logZ   conceptsoff: G 0.5221 U 0.5221 diff +0 p=0.5 k=8/16 ties 0
+    tp     full       : G 0.5007 U 0 diff +0.5007 p=4.44e-12 k=16/16 ties 0
+Criteria (full model), span_w PRIMARY vs logZ originally registered; TP and conceptsoff-span_w descriptive:
+  GG1: span_w PASS [diff +1.083 p=1.33e-10 k=16/16 ties 0] | logZ FAIL [diff -0.07961 p=1 k=0/16 ties 0] | TP PASS | conceptsoff span_w PASS
+  GG2: span_w PASS [diff +1.559 p=4.48e-11 k=16/16 ties 0] | logZ PASS [diff +0.1295 p=6.03e-08 k=16/16 ties 0] | TP PASS | conceptsoff span_w PASS
+  GG3: span_w PASS [diff +2.935 p=7.85e-08 k=16/16 ties 0; halves G1 +1.814 G2 +4.056 both positive] | logZ FAIL [diff +0.4528 p=0.00215 k=8/16 ties 0; halves G1 -0.06154 G2 +0.9671 NOT both positive] | TP PASS | conceptsoff span_w PASS
+C1 removal classification (span_w both arms; unchanged by this re-registration since the protocol already used span_w):
+  Exp1: chunks suffice (full p=1.33e-10 k=16; conceptsoff p=3.9e-11 k=16)
+  Exp2: chunks suffice (full p=4.48e-11 k=16; conceptsoff p=4.49e-11 k=16)
+  Exp3: chunks suffice (full p=7.85e-08 k=16; conceptsoff p=2.2e-08 k=16)
+
+######## S01: Saffran 2001 Exps 1-2 (docs/S01_PROTOCOL.md section 3; forced choice, tie = 0.5) ########
+Mean score out of 24 (chance 12): model vs human (adult human verified sums; controls read from figure)
+  adult span_w   full        N=29: RT1 15.00 RT2 12.76 Frag 15.97
+  adult span_w   conceptsoff N=29: RT1 17.00 RT2 15.00 Frag 16.52
+  adult span_w   control     N=16: RT1 12.00 RT2 12.00 Frag 12.00
+  adult logZ_tok full        N=29: RT1 16.17 RT2 16.14 Frag 12.28
+  adult logZ_tok conceptsoff N=29: RT1 16.00 RT2 16.00 Frag 12.00
+  adult logZ_tok control     N=16: RT1 16.00 RT2 16.00 Frag 12.00
+  adult human: RT1 16.06 RT2 17.03 Frag 14.35 | human control 13.1/12.0/11.8
+Criteria, span_w PRIMARY vs logZ originally registered; TP and conceptsoff-span_w descriptive (the span_w control arm is an untrained learner, which scores all ties):
+  S1: span_w PASS [rt1 15.00 p>ch 6.6e-22 p>ctl 6.6e-22; rt2 12.76 p>ch 1.73e-05 p>ctl 1.73e-05; frag 15.97 p>ch 7.66e-21 p>ctl 7.66e-21] | logZ FAIL [rt1 16.17 p>ch 4.13e-31 p>ctl 0.0113; rt2 16.14 p>ch 2.36e-29 p>ctl 0.0517; frag 12.28 p>ch 0.303 p>ctl 0.303] | TP PASS | conceptsoff span_w PASS
+  S2: span_w FAIL [RT2 rules R1 1.00 p=1, R4 2.00 p=1, R5 1.41 p=1, R6 1.34 p=1] | logZ PASS [RT2 rules R1 4.00 p=0, R4 4.00 p=0, R5 4.00 p=0, R6 3.97 p=8.29e-31] | TP FAIL | conceptsoff span_w FAIL
+  S3: span_w FAIL [A 7.79 B 4.00 (p=1) C 4.17 (p=0.101)] | logZ FAIL [A 3.22 B 5.07 (p=0.00354) C 3.98 (p=0.543)] | TP FAIL | conceptsoff span_w PASS
+  S4: span_w FAIL [mean(RT1,RT2) 13.88 vs Fragment 15.97 paired p=1] | logZ PASS [mean(RT1,RT2) 16.16 vs Fragment 12.28 paired p=4.91e-08] | TP PASS | conceptsoff span_w FAIL
+  S5: span_w PASS [rt1 15.19 p>ch 7.63e-19; rt2 13.35 p>ch 9.04e-09; frag 16.15 p>ch 4.76e-21] | logZ FAIL [rt1 16.15 p>ch 2.13e-28; rt2 16.08 p>ch 1.81e-31; frag 12.79 p>ch 0.0918] | TP n/a | conceptsoff span_w n/a
+  M1: span_w FAIL [RT2 full 12.76 vs conceptsoff 15.00 p=1] | logZ FAIL [RT2 full 16.14 vs conceptsoff 16.00 p=0.0517] | TP n/a | conceptsoff span_w n/a
+  M2: span_w FAIL [RT1 full 15.00 vs conceptsoff 17.00 p=1] | logZ PASS [RT1 full 16.17 vs conceptsoff 16.00 p=0.0113] | TP n/a | conceptsoff span_w n/a
+  M-desc (not a criterion): span_w Fragment full 15.97 vs conceptsoff 16.52 p=0.998; logZ Fragment full 12.28 vs conceptsoff 12.00 p=0.303
+
+######## TN07: Thompson & Newport 2007 Exps 1-4 (docs/TN07_PROTOCOL.md section 5; effects = experimental minus control accuracy) ########
+Model effect (exp - ctrl, points) by score; human effects from figures (+-1.5) in psych_tn07_summary.py:
+  opt   phrase: span_w D1 +9.7; span_w D5 +7.6; logZ D1 +2.6; logZ D5 +1.2
+  opt   sent  : span_w D1 +0.0; span_w D5 +0.0; logZ D1 +2.1; logZ D5 +4.2
+  rep   phrase: span_w D1 +8.7; span_w D5 +8.7; logZ D1 +0.2; logZ D5 +0.3
+  rep   sent  : span_w D1 +0.0; span_w D5 +0.0; logZ D1 -1.0; logZ D5 -1.2
+  mov   phrase: span_w D1 +14.9; span_w D5 +15.3; logZ D1 +0.7; logZ D5 +1.2
+  mov   sent  : span_w D1 +0.0; span_w D5 +0.0; logZ D1 +0.4; logZ D5 -1.0
+  cls   phrase: span_w D1 +0.0; span_w D5 +0.0; logZ D1 -0.3; logZ D5 +0.0
+  cls   sent  : span_w D1 +0.0; span_w D5 +0.0; logZ D1 +0.8; logZ D5 +0.8
+  comb  phrase: span_w D1 +22.2; span_w D5 +22.2; logZ D1 +2.8; logZ D5 -3.0
+  comb  sent  : span_w D1 +0.0; span_w D5 +0.0; logZ D1 +0.0; logZ D5 +0.0
+  c5    phrase: span_w D1 +47.2; span_w D5 +42.8; logZ D1 -0.3; logZ D5 +5.8
+  c5    sent  : span_w D1 +7.0; span_w D5 +6.3; logZ D1 +19.3; logZ D5 +5.3
+Criteria (full model), span_w PRIMARY vs logZ originally registered; word TP, oracle class TP and conceptsoff-span_w descriptive:
+  E1-P: span_w PASS [D1 +9.7pts p=2.89e-11; D5 +7.6pts p=9.44e-08] | logZ FAIL | wordTP PASS | classTP PASS | conceptsoff span_w PASS
+  E1-S: span_w FAIL [D5 +0.0pts p=1] | logZ PASS | wordTP FAIL | classTP FAIL | conceptsoff span_w FAIL
+  E1-D: span_w FAIL [opt Phrase D5-D1 +0.0pts p=1] | logZ FAIL | wordTP FAIL | classTP FAIL | conceptsoff span_w FAIL
+  E2-P-rep: span_w PASS [D1 +8.7pts p=1.2e-10; D5 +8.7pts p=1.2e-10] | logZ FAIL | wordTP PASS | classTP PASS | conceptsoff span_w FAIL
+  E2-P-mov: span_w PASS [D1 +14.9pts p=1.52e-09; D5 +15.3pts p=2.1e-10] | logZ FAIL | wordTP PASS | classTP PASS | conceptsoff span_w PASS
+  E2-P-size: span_w PASS [D1 +0.0pts p=0.5; D5 +0.0pts p=0.5 vs half(rep,mov) 6.0pts] | logZ PASS | wordTP FAIL | classTP PASS | conceptsoff span_w PASS
+  E2-S: span_w FAIL [pooled D5 sentence +0.0pts p=1] | logZ FAIL | wordTP FAIL | classTP FAIL | conceptsoff span_w FAIL
+  E2-D: span_w PASS [cls +0.0pts p=1; clsc +0.0pts p=1] | logZ PASS | wordTP PASS | classTP PASS | conceptsoff span_w PASS
+  E3-P: span_w PASS [D1 +22.2pts p=0; D5 +22.2pts p=0] | logZ FAIL | wordTP PASS | classTP PASS | conceptsoff span_w PASS
+  E3-S: span_w PASS [D1 +0.0pts p=1; D5 +0.0pts p=1] | logZ PASS | wordTP PASS | classTP PASS | conceptsoff span_w PASS
+  E3-X: span_w PASS [D1 Phrase Exp3-Exp1 +12.5pts boot p=0] | logZ FAIL | wordTP FAIL | classTP PASS | conceptsoff span_w PASS
+  E4-P: span_w PASS [D1 +47.2pts p=1.08e-12; D5 +42.8pts p=1.41e-10] | logZ FAIL | wordTP PASS | classTP PASS | conceptsoff span_w PASS
+  E4-S: span_w FAIL [D1 +7.0pts p=2.13e-07; D5 +6.3pts p=5.01e-07] | logZ FAIL | wordTP FAIL | classTP FAIL | conceptsoff span_w FAIL
+  E4-C: span_w PASS [D1 ctrl 47.2% p=0.993; D5 ctrl 51.7% p=0.139] | logZ PASS | wordTP FAIL | classTP PASS | conceptsoff span_w PASS
+  E4-X: span_w PASS [D5 Sentence Exp4-Exp3 +6.3pts boot p=0] | logZ PASS | wordTP PASS | classTP FAIL | conceptsoff span_w PASS
+  M1 (concepts needed for class-size signature, span_w both arms, registered amendment; unchanged by this re-registration): FAIL [conceptsoff -1.3pts present=False; full +0.0pts; diff -1.3 boot p=0.627]
+
+######## OVERVIEW: criterion families, number of criteria PASS (full model), span_w primary vs logZ ########
+study    family                                       result
+RNA13b   novel=familiar > ungram, E1-E2 (Exps 1-2)    0/2 span_w vs 2/2 logZ
+RNA13b   fam>nov gap grows with overlap/exposure, E3-E4 1/2 span_w vs 0/2 logZ
+RNA13b   concepts needed M1-M2                        2/2 span_w vs 0/2 logZ
+GG99     grammatical > ungrammatical GG1-GG3          3/3 span_w vs 1/3 logZ
+S01      rule/fragment above chance+control S1-S4     1/4 span_w vs 2/4 logZ
+S01      children S5                                  1/1 span_w vs 0/1 logZ
+S01      concepts needed M1-M2                        0/2 span_w vs 1/2 logZ
+TN07     Exp1 E1-P E1-S E1-D                          1/3 span_w vs 1/3 logZ
+TN07     Exp2 repeated/moved/size/sentence/day        4/5 span_w vs 2/5 logZ
+TN07     Exps 3-4 E3-P E3-S E3-X E4-P E4-S E4-C E4-X  6/7 span_w vs 3/7 logZ
+TN07     concepts needed M1 (unchanged, span_w)       0/1 span_w vs 0/1 logZ
+GG99 C1 removal classification per Exp (span_w, unchanged): ['chunks suffice', 'chunks suffice', 'chunks suffice']
+
+TP baseline passes (full-model criteria also met by a chunk/concept-free baseline; flagged as not evidence beyond TP):
+  RNA13b: E1, E2, E3
+  GG99: GG1, GG2, GG3
+  S01: S1, S4
+  TN07: E1-P, E2-P-rep, E2-P-mov, E2-D, E3-P, E3-S, E4-P, E4-X
+conceptsoff-span_w passes (concepts-off arm, same score):
+  RNA13b: none
+  GG99: GG1, GG2, GG3
+  S01: S1, S3
+  TN07: E1-P, E2-P-mov, E2-P-size, E2-D, E3-P, E3-S, E3-X, E4-P, E4-C, E4-X
+
+Paper 1 (read from existing summaries, NOT re-run; stored-chunk span_w was already the primary there):
+  P2 segmentation (results/psych_segment/SUMMARY.txt): Frank Exp 1/2 full Luce correlates with human condition means r=.93/.95 (Exp1) and .90/.94 (Exp2) (Pearson/Spearman); concepts-off .77/.90 and .63/-.03; TP .76/.95 and .75/.49; Frank Exp 3 negative for every arm incl. TP (-.96, -.99, -.94). SAN96: full words more familiar in 16/16 infants in both experiments. Project verdict: replicates.
+  P4 AGL (results/psych_agl/SUMMARY.txt, KS96 Exp 1, span_w primary): full grammaticality effect G-NG +1.4 (H -10.4, L +13.2) vs human +22.0; chunk-strength effect 32.6 vs human 14.4; r with human cell means .641 (TP .803); mechanism criterion 'exceeds' acs (-10.4) and conceptsoff (0.0), but P4c stage 1 failed and the project verdict is negative (docs/PLAN_PSYCH.md P4c).

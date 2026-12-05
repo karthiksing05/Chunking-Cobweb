@@ -1,0 +1,469 @@
+R37 summary (registration + amendments A1-A7). 31 counted criteria per readout, full arm only; removal criteria and baseline flags not counted.
+Configs with complete summaries: CU, CUa, SNa, SNp, CUxa
+Null-pattern criteria (A2): G02:G2, TN07:E2-D, TN07:E2-P-size, TN07:E3-S, TN07:E4-C
+
+==================== readout span_w: criteria PASS/FAIL per config (p-values / details from the registered summary code) ====================
+GG99:GG1  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [diff +1.083 p=1.33e-10 k=16/16 ties 0]
+      CUa   PASS [diff +1.009 p=9.59e-11 k=16/16 ties 0]
+      SNa   PASS [diff +1.106 p=2.14e-09 k=16/16 ties 0]
+      SNp   PASS [diff +1.064 p=3.84e-09 k=16/16 ties 0]
+      CUxa  PASS [diff +1.021 p=1.14e-10 k=16/16 ties 0]
+GG99:GG2  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [diff +1.559 p=4.48e-11 k=16/16 ties 0]
+      CUa   PASS [diff +1.547 p=3.11e-11 k=16/16 ties 0]
+      SNa   PASS [diff +1.501 p=4.18e-11 k=16/16 ties 0]
+      SNp   PASS [diff +1.528 p=1.8e-10 k=16/16 ties 0]
+      CUxa  PASS [diff +1.468 p=3.8e-11 k=16/16 ties 0]
+GG99:GG3  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [diff +2.935 p=7.85e-08 k=16/16 ties 0; halves G1 +1.814 G2 +4.056 both positive]
+      CUa   PASS [diff +2.973 p=2.23e-07 k=16/16 ties 0; halves G1 +1.758 G2 +4.188 both positive]
+      SNa   PASS [diff +2.917 p=1.22e-07 k=16/16 ties 0; halves G1 +1.799 G2 +4.035 both positive]
+      SNp   PASS [diff +2.858 p=1.27e-07 k=16/16 ties 0; halves G1 +1.792 G2 +3.924 both positive]
+      CUxa  PASS [diff +3.068 p=2.3e-07 k=16/16 ties 0; halves G1 +1.785 G2 +4.351 both positive]
+S01:S1  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [rt1 15.00 p>ch 6.6e-22 p>ctl 6.6e-22; rt2 12.76 p>ch 1.73e-05 p>ctl 1.73e-05; frag 15.97 p>ch 7.66e-21 p>ctl 7.66e-21]
+      CUa   PASS [rt1 14.28 p>ch 2.46e-07 p>ctl 2.46e-07; rt2 14.14 p>ch 6.73e-10 p>ctl 6.73e-10; frag 15.57 p>ch 1.89e-06 p>ctl 1.89e-06]
+      SNa   PASS [rt1 14.72 p>ch 9.7e-10 p>ctl 9.7e-10; rt2 14.97 p>ch 2.33e-13 p>ctl 2.33e-13; frag 15.55 p>ch 5.14e-07 p>ctl 5.14e-07]
+      SNp   PASS [rt1 15.76 p>ch 1.86e-11 p>ctl 1.86e-11; rt2 14.90 p>ch 2.04e-08 p>ctl 2.04e-08; frag 14.62 p>ch 1.65e-06 p>ctl 1.65e-06]
+      CUxa  PASS [rt1 14.93 p>ch 2.54e-11 p>ctl 2.54e-11; rt2 14.24 p>ch 9.28e-11 p>ctl 9.28e-11; frag 15.66 p>ch 6.99e-05 p>ctl 6.99e-05]
+S01:S2  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [RT2 rules R1 1.00 p=1, R4 2.00 p=1, R5 1.41 p=1, R6 1.34 p=1]
+      CUa   FAIL [RT2 rules R1 0.69 p=1, R4 2.07 p=0.268, R5 2.59 p=0.000544, R6 2.00 p=0.5]
+      SNa   FAIL [RT2 rules R1 1.17 p=1, R4 2.48 p=0.000159, R5 2.48 p=0.00677, R6 1.83 p=0.933]
+      SNp   FAIL [RT2 rules R1 1.31 p=1, R4 2.79 p=7.64e-06, R5 1.97 p=0.588, R6 1.72 p=0.996]
+      CUxa  FAIL [RT2 rules R1 0.69 p=1, R4 1.83 p=0.899, R5 2.66 p=1.81e-06, R6 2.41 p=0.000693]
+S01:S3  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [A 7.79 B 4.00 (p=1) C 4.17 (p=0.101)]
+      CUa   FAIL [A 6.10 B 4.90 (p=0.00229) C 4.57 (p=0.00915)]
+      SNa   FAIL [A 6.45 B 4.55 (p=0.0027) C 4.55 (p=0.0118)]
+      SNp   FAIL [A 6.38 B 4.10 (p=0.207) C 4.14 (p=0.23)]
+      CUxa  FAIL [A 5.34 B 5.24 (p=0.00268) C 5.07 (p=4.14e-05)]
+S01:S4  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [mean(RT1,RT2) 13.88 vs Fragment 15.97 paired p=1]
+      CUa   FAIL [mean(RT1,RT2) 14.21 vs Fragment 15.57 paired p=0.983]
+      SNa   FAIL [mean(RT1,RT2) 14.84 vs Fragment 15.55 paired p=0.882]
+      SNp   FAIL [mean(RT1,RT2) 15.33 vs Fragment 14.62 paired p=0.0833]
+      CUxa  FAIL [mean(RT1,RT2) 14.59 vs Fragment 15.66 paired p=0.916]
+S01:S5  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [rt1 15.19 p>ch 7.63e-19; rt2 13.35 p>ch 9.04e-09; frag 16.15 p>ch 4.76e-21]
+      CUa   PASS [rt1 13.92 p>ch 1.4e-07; rt2 13.92 p>ch 4.49e-09; frag 17.73 p>ch 1.17e-07]
+      SNa   PASS [rt1 14.88 p>ch 1.19e-08; rt2 14.81 p>ch 1.17e-08; frag 15.58 p>ch 7.37e-05]
+      SNp   PASS [rt1 15.42 p>ch 3.47e-09; rt2 14.46 p>ch 3.95e-08; frag 14.42 p>ch 0.000944]
+      CUxa  PASS [rt1 13.77 p>ch 1.48e-08; rt2 13.77 p>ch 2.43e-06; frag 15.73 p>ch 0.00159]
+TN07:E1-P  CU:PASS  CUa:FAIL  SNa:PASS  SNp:PASS  CUxa:FAIL
+      CU    PASS [D1 +9.7pts p=2.89e-11; D5 +7.6pts p=9.44e-08]
+      CUa   FAIL [D1 -15.3pts p=0.988; D5 -13.9pts p=0.982]
+      SNa   PASS [D1 +18.1pts p=2.31e-07; D5 +17.4pts p=6.71e-07]
+      SNp   PASS [D1 +7.6pts p=3.95e-05; D5 +6.2pts p=1e-05]
+      CUxa  FAIL [D1 -1.4pts p=0.581; D5 -1.0pts p=0.567]
+TN07:E1-S  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [D5 +0.0pts p=1]
+      CUa   FAIL [D5 +0.4pts p=0.0519]
+      SNa   FAIL [D5 +0.0pts p=1]
+      SNp   FAIL [D5 +0.0pts p=1]
+      CUxa  FAIL [D5 +0.0pts p=1]
+TN07:E1-D  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [opt Phrase D5-D1 +0.0pts p=1]
+      CUa   FAIL [opt Phrase D5-D1 +0.3pts p=0.167]
+      SNa   FAIL [opt Phrase D5-D1 +0.0pts p=1]
+      SNp   FAIL [opt Phrase D5-D1 +0.3pts p=0.167]
+      CUxa  FAIL [opt Phrase D5-D1 -0.3pts p=0.71]
+TN07:E2-P-rep  CU:PASS  CUa:PASS  SNa:PASS  SNp:FAIL  CUxa:PASS
+      CU    PASS [D1 +8.7pts p=1.2e-10; D5 +8.7pts p=1.2e-10]
+      CUa   PASS [D1 +28.3pts p=0.000136; D5 +28.3pts p=0.000136]
+      SNa   PASS [D1 +29.0pts p=4.64e-05; D5 +29.0pts p=2.94e-05]
+      SNp   FAIL [D1 +1.7pts p=0.0849; D5 +1.7pts p=0.0849]
+      CUxa  PASS [D1 +20.8pts p=0.00264; D5 +21.2pts p=0.00266]
+TN07:E2-P-mov  CU:PASS  CUa:PASS  SNa:FAIL  SNp:PASS  CUxa:PASS
+      CU    PASS [D1 +14.9pts p=1.52e-09; D5 +15.3pts p=2.1e-10]
+      CUa   PASS [D1 +11.1pts p=6.39e-07; D5 +11.1pts p=6.39e-07]
+      SNa   FAIL [D1 +2.1pts p=0.0413; D5 +2.1pts p=0.0413]
+      SNp   PASS [D1 +14.9pts p=2.93e-13; D5 +14.9pts p=2.93e-13]
+      CUxa  PASS [D1 +9.4pts p=3.68e-05; D5 +9.4pts p=5.56e-05]
+TN07:E2-P-size (null-pattern)  CU:PASS  CUa:PASS  SNa:FAIL  SNp:FAIL  CUxa:PASS
+      CU    PASS [D1 +0.0pts p=0.5; D5 +0.0pts p=0.5 vs half(rep,mov) 6.0pts]
+      CUa   PASS [D1 -11.4pts p=0.998; D5 -11.8pts p=0.998 vs half(rep,mov) 9.9pts]
+      SNa   FAIL [D1 +8.7pts p=4.85e-08; D5 +8.3pts p=3.7e-07 vs half(rep,mov) 7.8pts]
+      SNp   FAIL [D1 +20.3pts p=4.48e-17; D5 +15.2pts p=6.92e-07 vs half(rep,mov) 4.2pts]
+      CUxa  PASS [D1 -6.5pts p=0.92; D5 -7.0pts p=0.933 vs half(rep,mov) 7.6pts]
+TN07:E2-S  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [pooled D5 sentence +0.0pts p=1]
+      CUa   FAIL [pooled D5 sentence -0.1pts p=0.689]
+      SNa   FAIL [pooled D5 sentence -0.0pts p=0.839]
+      SNp   FAIL [pooled D5 sentence -0.0pts p=0.839]
+      CUxa  FAIL [pooled D5 sentence +0.0pts p=0.328]
+TN07:E2-D (null-pattern)  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [cls +0.0pts p=1; clsc +0.0pts p=1]
+      CUa   PASS [cls -0.3pts p=0.834; clsc +0.0pts p=1]
+      SNa   PASS [cls +0.0pts p=1; clsc +0.3pts p=0.166]
+      SNp   PASS [cls -2.1pts p=0.946; clsc +2.9pts p=0.0704]
+      CUxa  PASS [cls -0.5pts p=0.906; clsc +0.0pts p=1]
+TN07:E3-P  CU:PASS  CUa:FAIL  SNa:FAIL  SNp:PASS  CUxa:PASS
+      CU    PASS [D1 +22.2pts p=0; D5 +22.2pts p=0]
+      CUa   FAIL [D1 +8.8pts p=0.0797; D5 +8.8pts p=0.0797]
+      SNa   FAIL [D1 -0.9pts p=0.653; D5 +0.5pts p=0.392]
+      SNp   PASS [D1 +14.8pts p=5.3e-10; D5 +14.8pts p=5.3e-10]
+      CUxa  PASS [D1 +20.4pts p=0.00207; D5 +20.8pts p=0.00178]
+TN07:E3-S (null-pattern)  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [D1 +0.0pts p=1; D5 +0.0pts p=1]
+      CUa   PASS [D1 +0.0pts p=1; D5 +0.0pts p=1]
+      SNa   PASS [D1 +0.0pts p=1; D5 +0.0pts p=1]
+      SNp   PASS [D1 +0.0pts p=1; D5 +0.0pts p=1]
+      CUxa  PASS [D1 +0.0pts p=1; D5 +0.0pts p=1]
+TN07:E3-X  CU:PASS  CUa:PASS  SNa:FAIL  SNp:PASS  CUxa:PASS
+      CU    PASS [D1 Phrase Exp3-Exp1 +12.5pts boot p=0]
+      CUa   PASS [D1 Phrase Exp3-Exp1 +24.1pts boot p=0.0026]
+      SNa   FAIL [D1 Phrase Exp3-Exp1 -19.0pts boot p=1]
+      SNp   PASS [D1 Phrase Exp3-Exp1 +7.2pts boot p=0.0001]
+      CUxa  PASS [D1 Phrase Exp3-Exp1 +21.8pts boot p=0.0036]
+TN07:E4-P  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [D1 +47.2pts p=1.08e-12; D5 +42.8pts p=1.41e-10]
+      CUa   PASS [D1 +46.1pts p=1.49e-07; D5 +44.4pts p=5.49e-08]
+      SNa   PASS [D1 +50.3pts p=1.16e-09; D5 +49.7pts p=1.35e-09]
+      SNp   PASS [D1 +51.1pts p=5.68e-09; D5 +50.6pts p=3.59e-09]
+      CUxa  PASS [D1 +44.7pts p=1.63e-08; D5 +43.1pts p=3.06e-11]
+TN07:E4-S  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [D1 +7.0pts p=2.13e-07; D5 +6.3pts p=5.01e-07]
+      CUa   FAIL [D1 +9.5pts p=2.66e-07; D5 +9.5pts p=2.66e-07]
+      SNa   FAIL [D1 +0.8pts p=0.196; D5 +0.8pts p=0.196]
+      SNp   FAIL [D1 +2.7pts p=0.0201; D5 +2.7pts p=0.0201]
+      CUxa  FAIL [D1 +8.7pts p=1.8e-07; D5 +9.0pts p=1.21e-07]
+TN07:E4-C (null-pattern)  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:FAIL
+      CU    PASS [D1 ctrl 47.2% p=0.993; D5 ctrl 51.7% p=0.139]
+      CUa   PASS [D1 ctrl 52.8% p=0.226; D5 ctrl 54.4% p=0.0912]
+      SNa   PASS [D1 ctrl 46.7% p=0.87; D5 ctrl 47.2% p=0.828]
+      SNp   PASS [D1 ctrl 47.8% p=0.769; D5 ctrl 48.3% p=0.72]
+      CUxa  FAIL [D1 ctrl 54.4% p=0.0685; D5 ctrl 56.1% p=0.00162]
+TN07:E4-X  CU:PASS  CUa:PASS  SNa:FAIL  SNp:PASS  CUxa:PASS
+      CU    PASS [D5 Sentence Exp4-Exp3 +6.3pts boot p=0]
+      CUa   PASS [D5 Sentence Exp4-Exp3 +9.5pts boot p=0]
+      SNa   FAIL [D5 Sentence Exp4-Exp3 +0.8pts boot p=0.206]
+      SNp   PASS [D5 Sentence Exp4-Exp3 +2.7pts boot p=0.0073]
+      CUxa  PASS [D5 Sentence Exp4-Exp3 +9.0pts boot p=0]
+RNA13b:E1  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [nov>ung 2.21 p=2.38e-17; fam>ung 3.33 p=1.27e-17; |R|=0.34]
+      CUa   FAIL [nov>ung 1.73 p=3.86e-15; fam>ung 2.72 p=6.65e-15; |R|=0.36]
+      SNa   FAIL [nov>ung 2.03 p=1.8e-15; fam>ung 2.91 p=1.61e-16; |R|=0.30]
+      SNp   FAIL [nov>ung 1.89 p=6.84e-14; fam>ung 2.56 p=2.82e-14; |R|=0.26]
+      CUxa  FAIL [nov>ung 1.60 p=1.09e-18; fam>ung 2.52 p=5.89e-18; |R|=0.37]
+RNA13b:E2  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [nov>ung 1.62 p=1.39e-19; fam>ung 3.47 p=1.3e-19; |R|=0.53]
+      CUa   FAIL [nov>ung 1.29 p=4.09e-18; fam>ung 2.76 p=8.21e-16; |R|=0.53]
+      SNa   FAIL [nov>ung 1.51 p=1.97e-15; fam>ung 2.82 p=1.12e-17; |R|=0.46]
+      SNp   FAIL [nov>ung 1.41 p=5.03e-14; fam>ung 2.56 p=1.26e-16; |R|=0.45]
+      CUxa  FAIL [nov>ung 1.25 p=5.71e-21; fam>ung 2.81 p=1.07e-18; |R|=0.56]
+RNA13b:E3  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [fam>nov p=1.53e-45; nov>ung p=1.08e-30; gap E3 2.15 vs E2 1.84 p=1.48e-08]
+      CUa   PASS [fam>nov p=1.11e-30; nov>ung p=1.18e-19; gap E3 2.05 vs E2 1.46 p=1.55e-08]
+      SNa   PASS [fam>nov p=1.27e-31; nov>ung p=3.56e-19; gap E3 1.98 vs E2 1.31 p=3.2e-14]
+      SNp   PASS [fam>nov p=1.43e-29; nov>ung p=3.01e-22; gap E3 1.95 vs E2 1.15 p=2.35e-24]
+      CUxa  PASS [fam>nov p=7.47e-34; nov>ung p=1.75e-21; gap E3 2.15 vs E2 1.57 p=5.37e-09]
+RNA13b:E4  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [fam>nov p=1.08e-28; nov>ung p=7.38e-20; gap E4 2.09 vs E3 2.15 p=1]
+      CUa   FAIL [fam>nov p=2.96e-21; nov>ung p=1.71e-14; gap E4 2.09 vs E3 2.05 p=0.163]
+      SNa   FAIL [fam>nov p=5.06e-22; nov>ung p=2.38e-16; gap E4 1.97 vs E3 1.98 p=0.562]
+      SNp   FAIL [fam>nov p=6.67e-24; nov>ung p=1.23e-15; gap E4 1.88 vs E3 1.95 p=0.98]
+      CUxa  FAIL [fam>nov p=2.41e-22; nov>ung p=3.32e-15; gap E4 2.15 vs E3 2.15 p=0.516]
+G02:G1  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [mean D24 100.0 vs D12 100.0, Welch one-sided p 1; D24>0 one-sample p 0]
+      CUa   FAIL [mean D24 100.0 vs D12 100.0, Welch one-sided p 1; D24>0 one-sample p 0]
+      SNa   FAIL [mean D24 100.0 vs D12 100.0, Welch one-sided p 1; D24>0 one-sample p 0]
+      SNp   FAIL [mean D24 100.0 vs D12 100.0, Welch one-sided p 1; D24>0 one-sample p 0]
+      CUxa  FAIL [mean D24 100.0 vs D12 100.0, Welch one-sided p 1; D24>0 one-sample p 0]
+G02:G2 (null-pattern)  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [mean D24 100.0 vs D2 100.0, one-sided Welch D2>D24 p 1]
+      CUa   PASS [mean D24 100.0 vs D2 100.0, one-sided Welch D2>D24 p 1]
+      SNa   PASS [mean D24 100.0 vs D2 100.0, one-sided Welch D2>D24 p 1]
+      SNp   PASS [mean D24 100.0 vs D2 100.0, one-sided Welch D2>D24 p 1]
+      CUxa  PASS [mean D24 100.0 vs D2 100.0, one-sided Welch D2>D24 p 1]
+G02:G3  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [p(24) 4.26e-238 (need <.05), p(3) 0, p(12) 0 (need >=.05); |mean diff| 24 0.3333 vs 12 0.6667, Welch two-sided on |diff| p 4.26e-238]
+      CUa   FAIL [p(24) 5.92e-235 (need <.05), p(3) 0, p(12) 0 (need >=.05); |mean diff| 24 0.3333 vs 12 0.6667, Welch two-sided on |diff| p 5.92e-235]
+      SNa   FAIL [p(24) 4.64e-237 (need <.05), p(3) 4.26e-238, p(12) 8.91e-237 (need >=.05); |mean diff| 24 0.3333 vs 12 0.6667, Welch two-sided on |diff| p 0]
+      SNp   FAIL [p(24) 5.92e-235 (need <.05), p(3) 0, p(12) 4.26e-238 (need >=.05); |mean diff| 24 0.3333 vs 12 0.6667, Welch two-sided on |diff| p 0]
+      CUxa  FAIL [p(24) 1.03e-237 (need <.05), p(3) 4.26e-238, p(12) 7.71e-236 (need >=.05); |mean diff| 24 0.3333 vs 12 0.6667, Welch two-sided on |diff| p 3.19e-293]
+G02:G4  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [mean D24 (Exp 1) 100.0 vs D12 (follow-up) 100.0, Welch one-sided p 1]
+      CUa   FAIL [mean D24 (Exp 1) 100.0 vs D12 (follow-up) 100.0, Welch one-sided p 1]
+      SNa   FAIL [mean D24 (Exp 1) 100.0 vs D12 (follow-up) 100.0, Welch one-sided p 1]
+      SNp   FAIL [mean D24 (Exp 1) 100.0 vs D12 (follow-up) 100.0, Welch one-sided p 1]
+      CUxa  FAIL [mean D24 (Exp 1) 100.0 vs D12 (follow-up) 100.0, Welch one-sided p 1]
+
+Counts per study (span_w):
+  CU    GG99 3/3, S01 2/5, TN07 11/15, RNA13b 1/4, G02 1/4 | total 18/31
+  CUa   GG99 3/3, S01 2/5, TN07 9/15, RNA13b 1/4, G02 1/4 | total 16/31
+  SNa   GG99 3/3, S01 2/5, TN07 6/15, RNA13b 1/4, G02 1/4 | total 13/31
+  SNp   GG99 3/3, S01 2/5, TN07 9/15, RNA13b 1/4, G02 1/4 | total 16/31
+  CUxa  GG99 3/3, S01 2/5, TN07 9/15, RNA13b 1/4, G02 1/4 | total 16/31
+
+==================== readout logZ: criteria PASS/FAIL per config (p-values / details from the registered summary code) ====================
+GG99:GG1  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:PASS  CUxa:FAIL
+      CU    FAIL [diff -0.07961 p=1 k=0/16 ties 0]
+      CUa   FAIL [diff -0.02897 p=0.795 k=8/16 ties 0]
+      SNa   FAIL [diff -0.0004214 p=0.505 k=8/16 ties 0]
+      SNp   PASS [diff +0.56 p=2.3e-07 k=16/16 ties 0]
+      CUxa  FAIL [diff -0.04315 p=0.942 k=5/16 ties 0]
+GG99:GG2  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [diff +0.1295 p=6.03e-08 k=16/16 ties 0]
+      CUa   PASS [diff +0.5258 p=4.36e-11 k=16/16 ties 0]
+      SNa   PASS [diff +0.8495 p=6.81e-10 k=16/16 ties 0]
+      SNp   PASS [diff +1.246 p=1.49e-10 k=16/16 ties 0]
+      CUxa  PASS [diff +0.5 p=3.77e-10 k=16/16 ties 0]
+GG99:GG3  CU:FAIL  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    FAIL [diff +0.4528 p=0.00215 k=8/16 ties 0; halves G1 -0.06154 G2 +0.9671 NOT both positive]
+      CUa   PASS [diff +1.314 p=0.000543 k=13/16 ties 0; halves G1 +0.08599 G2 +2.543 both positive]
+      SNa   PASS [diff +1.556 p=0.000122 k=16/16 ties 0; halves G1 +0.3241 G2 +2.789 both positive]
+      SNp   PASS [diff +2.203 p=1.62e-05 k=16/16 ties 0; halves G1 +0.808 G2 +3.597 both positive]
+      CUxa  PASS [diff +1.201 p=0.000758 k=12/16 ties 0; halves G1 +0.02829 G2 +2.373 both positive]
+S01:S1  CU:FAIL  CUa:FAIL  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    FAIL [rt1 16.17 p>ch 4.13e-31 p>ctl 0.0113; rt2 16.14 p>ch 2.36e-29 p>ctl 0.0517; frag 12.28 p>ch 0.303 p>ctl 0.303]
+      CUa   FAIL [rt1 16.72 p>ch 1.43e-24 p>ctl 8.2e-06; rt2 16.17 p>ch 9.38e-24 p>ctl 0.101; frag 12.43 p>ch 0.216 p>ctl 0.216]
+      SNa   PASS [rt1 16.72 p>ch 2.01e-27 p>ctl 1.88e-07; rt2 16.72 p>ch 2.6e-26 p>ctl 8.94e-07; frag 14.10 p>ch 0.00176 p>ctl 0.00176]
+      SNp   PASS [rt1 17.31 p>ch 6.67e-20 p>ctl 2.58e-06; rt2 16.48 p>ch 1.13e-21 p>ctl 0.00402; frag 13.84 p>ch 0.022 p>ctl 0.022]
+      CUxa  PASS [rt1 16.86 p>ch 4.24e-23 p>ctl 6.04e-06; rt2 16.31 p>ch 1.21e-22 p>ctl 0.0238; frag 13.29 p>ch 0.0026 p>ctl 0.0026]
+S01:S2  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [RT2 rules R1 4.00 p=0, R4 4.00 p=0, R5 4.00 p=0, R6 3.97 p=8.29e-31]
+      CUa   PASS [RT2 rules R1 3.97 p=8.29e-31, R4 4.00 p=0, R5 3.83 p=2.86e-21, R6 3.93 p=1.19e-26]
+      SNa   PASS [RT2 rules R1 3.90 p=3.04e-24, R4 4.00 p=0, R5 3.93 p=1.19e-26, R6 3.97 p=8.29e-31]
+      SNp   PASS [RT2 rules R1 3.86 p=6.88e-20, R4 3.97 p=8.29e-31, R5 3.90 p=3.04e-24, R6 3.86 p=1.47e-22]
+      CUxa  PASS [RT2 rules R1 3.97 p=8.29e-31, R4 3.97 p=8.29e-31, R5 3.86 p=6.88e-20, R6 3.97 p=8.29e-31]
+S01:S3  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:PASS
+      CU    FAIL [A 3.22 B 5.07 (p=0.00354) C 3.98 (p=0.543)]
+      CUa   FAIL [A 3.50 B 4.24 (p=0.239) C 4.69 (p=0.00128)]
+      SNa   FAIL [A 6.00 B 4.62 (p=0.0623) C 3.48 (p=0.907)]
+      SNp   FAIL [A 5.24 B 4.90 (p=0.0207) C 3.71 (p=0.786)]
+      CUxa  PASS [A 4.19 B 4.69 (p=0.0298) C 4.41 (p=0.0217)]
+S01:S4  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [mean(RT1,RT2) 16.16 vs Fragment 12.28 paired p=4.91e-08]
+      CUa   PASS [mean(RT1,RT2) 16.45 vs Fragment 12.43 paired p=2.61e-08]
+      SNa   PASS [mean(RT1,RT2) 16.72 vs Fragment 14.10 paired p=0.000318]
+      SNp   PASS [mean(RT1,RT2) 16.90 vs Fragment 13.84 paired p=0.000906]
+      CUxa  PASS [mean(RT1,RT2) 16.59 vs Fragment 13.29 paired p=5.45e-08]
+S01:S5  CU:FAIL  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:FAIL
+      CU    FAIL [rt1 16.15 p>ch 2.13e-28; rt2 16.08 p>ch 1.81e-31; frag 12.79 p>ch 0.0918]
+      CUa   PASS [rt1 16.69 p>ch 2.81e-22; rt2 16.42 p>ch 2.4e-21; frag 12.85 p>ch 0.0487]
+      SNa   PASS [rt1 16.88 p>ch 4.29e-25; rt2 16.35 p>ch 2.48e-21; frag 14.77 p>ch 0.00187]
+      SNp   PASS [rt1 16.62 p>ch 2.92e-18; rt2 16.50 p>ch 6.17e-18; frag 13.62 p>ch 0.0102]
+      CUxa  FAIL [rt1 16.77 p>ch 3.14e-20; rt2 16.58 p>ch 1.92e-23; frag 12.40 p>ch 0.201]
+TN07:E1-P  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [D1 +2.6pts p=0.288; D5 +1.2pts p=0.415]
+      CUa   FAIL [D1 +2.3pts p=0.242; D5 +5.9pts p=0.0689]
+      SNa   FAIL [D1 +8.7pts p=0.126; D5 +12.2pts p=0.0636]
+      SNp   FAIL [D1 +25.7pts p=0.00417; D5 +12.0pts p=0.0798]
+      CUxa  FAIL [D1 +1.0pts p=0.37; D5 -4.0pts p=0.807]
+TN07:E1-S  CU:PASS  CUa:FAIL  SNa:PASS  SNp:FAIL  CUxa:FAIL
+      CU    PASS [D5 +4.2pts p=3.83e-07]
+      CUa   FAIL [D5 -9.8pts p=1]
+      SNa   PASS [D5 +4.4pts p=0.00198]
+      SNp   FAIL [D5 +3.7pts p=0.0157]
+      CUxa  FAIL [D5 -0.4pts p=0.55]
+TN07:E1-D  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [opt Phrase D5-D1 -4.3pts p=0.714]
+      CUa   FAIL [opt Phrase D5-D1 +1.7pts p=0.299]
+      SNa   FAIL [opt Phrase D5-D1 -1.4pts p=0.635]
+      SNp   FAIL [opt Phrase D5-D1 -13.0pts p=0.984]
+      CUxa  FAIL [opt Phrase D5-D1 -1.6pts p=0.726]
+TN07:E2-P-rep  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:PASS  CUxa:FAIL
+      CU    FAIL [D1 +0.2pts p=0.463; D5 +0.3pts p=0.441]
+      CUa   FAIL [D1 +0.5pts p=0.275; D5 -1.0pts p=0.916]
+      SNa   FAIL [D1 +29.2pts p=0.00031; D5 +4.7pts p=0.294]
+      SNp   PASS [D1 +44.3pts p=2.94e-06; D5 +42.0pts p=1.74e-06]
+      CUxa  FAIL [D1 -1.2pts p=0.833; D5 +0.0pts p=1]
+TN07:E2-P-mov  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [D1 +0.7pts p=0.167; D5 +1.2pts p=0.338]
+      CUa   FAIL [D1 -0.7pts p=0.713; D5 +2.6pts p=0.121]
+      SNa   FAIL [D1 -15.1pts p=0.998; D5 +1.6pts p=0.423]
+      SNp   FAIL [D1 -12.3pts p=0.972; D5 -17.2pts p=1]
+      CUxa  FAIL [D1 +5.4pts p=0.106; D5 +1.9pts p=0.225]
+TN07:E2-P-size (null-pattern)  CU:PASS  CUa:PASS  SNa:PASS  SNp:FAIL  CUxa:PASS
+      CU    PASS [D1 -0.3pts p=0.834; D5 +0.0pts p=1 vs half(rep,mov) 0.4pts]
+      CUa   PASS [D1 -1.6pts p=0.812; D5 -1.1pts p=0.899 vs half(rep,mov) 0.4pts]
+      SNa   PASS [D1 -23.5pts p=1; D5 -18.6pts p=1 vs half(rep,mov) 1.6pts]
+      SNp   FAIL [D1 +14.4pts p=0.0067; D5 +0.5pts p=0.47 vs half(rep,mov) 6.2pts]
+      CUxa  PASS [D1 +3.4pts p=0.0448; D5 -0.8pts p=0.687 vs half(rep,mov) 0.5pts]
+TN07:E2-S  CU:FAIL  CUa:FAIL  SNa:PASS  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [pooled D5 sentence -0.5pts p=0.564]
+      CUa   FAIL [pooled D5 sentence +0.1pts p=0.492]
+      SNa   PASS [pooled D5 sentence +5.2pts p=0.0314]
+      SNp   FAIL [pooled D5 sentence +1.4pts p=0.311]
+      CUxa  FAIL [pooled D5 sentence -0.3pts p=0.533]
+TN07:E2-D (null-pattern)  CU:PASS  CUa:PASS  SNa:FAIL  SNp:PASS  CUxa:PASS
+      CU    PASS [cls +0.3pts p=0.166; clsc +0.0pts p=1]
+      CUa   PASS [cls +1.8pts p=0.0827; clsc +1.3pts p=0.114]
+      SNa   FAIL [cls +4.9pts p=0.0279; clsc +0.0pts p=1]
+      SNp   PASS [cls -10.5pts p=0.994; clsc +3.4pts p=0.0562]
+      CUxa  PASS [cls -3.4pts p=0.955; clsc +0.8pts p=0.313]
+TN07:E3-P  CU:FAIL  CUa:FAIL  SNa:PASS  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [D1 +2.8pts p=0.154; D5 -3.0pts p=0.892]
+      CUa   FAIL [D1 -2.3pts p=0.817; D5 -4.4pts p=0.887]
+      SNa   PASS [D1 +10.6pts p=0.0405; D5 +11.6pts p=0.0454]
+      SNp   FAIL [D1 -2.1pts p=0.605; D5 +7.9pts p=0.214]
+      CUxa  FAIL [D1 +0.2pts p=0.458; D5 +1.6pts p=0.14]
+TN07:E3-S (null-pattern)  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [D1 +0.0pts p=1; D5 +0.0pts p=1]
+      CUa   PASS [D1 +0.0pts p=1; D5 +0.0pts p=0.5]
+      SNa   PASS [D1 +0.0pts p=1; D5 +0.0pts p=1]
+      SNp   PASS [D1 +0.3pts p=0.169; D5 +0.3pts p=0.169]
+      CUxa  PASS [D1 +0.6pts p=0.148; D5 +0.3pts p=0.169]
+TN07:E3-X  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [D1 Phrase Exp3-Exp1 +0.2pts boot p=0.492]
+      CUa   FAIL [D1 Phrase Exp3-Exp1 -4.6pts boot p=0.883]
+      SNa   FAIL [D1 Phrase Exp3-Exp1 +2.0pts boot p=0.417]
+      SNp   FAIL [D1 Phrase Exp3-Exp1 -27.8pts boot p=0.995]
+      CUxa  FAIL [D1 Phrase Exp3-Exp1 -0.8pts boot p=0.599]
+TN07:E4-P  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [D1 -0.3pts p=0.52; D5 +5.8pts p=0.0565]
+      CUa   FAIL [D1 +6.4pts p=0.106; D5 -0.8pts p=0.597]
+      SNa   FAIL [D1 +15.6pts p=0.114; D5 -26.1pts p=0.973]
+      SNp   FAIL [D1 -15.3pts p=0.853; D5 -3.6pts p=0.593]
+      CUxa  FAIL [D1 +1.7pts p=0.0557; D5 +1.9pts p=0.233]
+TN07:E4-S  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [D1 +19.3pts p=1.34e-08; D5 +5.3pts p=0.0247]
+      CUa   FAIL [D1 +9.0pts p=0.00145; D5 +4.3pts p=0.0937]
+      SNa   FAIL [D1 +12.3pts p=0.000559; D5 +11.3pts p=0.00434]
+      SNp   FAIL [D1 +12.0pts p=0.0125; D5 +13.0pts p=0.000436]
+      CUxa  FAIL [D1 +9.0pts p=0.00032; D5 +7.7pts p=0.01]
+TN07:E4-C (null-pattern)  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [D1 ctrl 51.4% p=0.0886; D5 ctrl 44.2% p=0.98]
+      CUa   PASS [D1 ctrl 48.9% p=0.889; D5 ctrl 51.1% p=0.172]
+      SNa   PASS [D1 ctrl 45.6% p=0.83; D5 ctrl 49.2% p=0.616]
+      SNp   PASS [D1 ctrl 48.1% p=0.851; D5 ctrl 45.6% p=0.952]
+      CUxa  PASS [D1 ctrl 50.0% p=1; D5 ctrl 47.5% p=0.828]
+TN07:E4-X  CU:PASS  CUa:FAIL  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [D5 Sentence Exp4-Exp3 +5.3pts boot p=0.0079]
+      CUa   FAIL [D5 Sentence Exp4-Exp3 +4.3pts boot p=0.0736]
+      SNa   PASS [D5 Sentence Exp4-Exp3 +11.3pts boot p=0.0014]
+      SNp   PASS [D5 Sentence Exp4-Exp3 +12.7pts boot p=0]
+      CUxa  PASS [D5 Sentence Exp4-Exp3 +7.4pts boot p=0.0037]
+RNA13b:E1  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [nov>ung 2.30 p=3.61e-09; fam>ung 2.28 p=3.22e-09; |R|=0.01]
+      CUa   PASS [nov>ung 1.61 p=4.48e-14; fam>ung 1.65 p=8.7e-15; |R|=0.02]
+      SNa   PASS [nov>ung 1.48 p=7.52e-12; fam>ung 1.52 p=1.37e-13; |R|=0.03]
+      SNp   PASS [nov>ung 1.33 p=4.06e-13; fam>ung 1.50 p=4.29e-14; |R|=0.12]
+      CUxa  PASS [nov>ung 1.62 p=5.66e-11; fam>ung 1.69 p=1.41e-12; |R|=0.05]
+RNA13b:E2  CU:PASS  CUa:PASS  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [nov>ung 2.43 p=3.95e-10; fam>ung 2.43 p=4.17e-10; |R|=0.00]
+      CUa   PASS [nov>ung 1.53 p=1.55e-13; fam>ung 1.59 p=1.46e-13; |R|=0.04]
+      SNa   PASS [nov>ung 1.43 p=7.83e-11; fam>ung 1.43 p=7.06e-11; |R|=0.00]
+      SNp   PASS [nov>ung 1.26 p=2.18e-09; fam>ung 1.51 p=2.83e-11; |R|=0.16]
+      CUxa  PASS [nov>ung 1.56 p=2.33e-14; fam>ung 1.55 p=6.65e-14; |R|=0.01]
+RNA13b:E3  CU:FAIL  CUa:FAIL  SNa:PASS  SNp:FAIL  CUxa:PASS
+      CU    FAIL [fam>nov p=0.831; nov>ung p=1.38e-13; gap E3 -0.03 vs E2 0.00 p=0.848]
+      CUa   FAIL [fam>nov p=0.0092; nov>ung p=4.21e-23; gap E3 0.09 vs E2 0.06 p=0.281]
+      SNa   PASS [fam>nov p=0.00123; nov>ung p=1.26e-15; gap E3 0.17 vs E2 0.01 p=0.0108]
+      SNp   FAIL [fam>nov p=1.18e-07; nov>ung p=2.79e-15; gap E3 0.29 vs E2 0.25 p=0.269]
+      CUxa  PASS [fam>nov p=0.000297; nov>ung p=4.67e-14; gap E3 0.19 vs E2 -0.01 p=0.000459]
+RNA13b:E4  CU:FAIL  CUa:PASS  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [fam>nov p=0.996; nov>ung p=6.98e-10; gap E4 -0.06 vs E3 -0.03 p=0.837]
+      CUa   PASS [fam>nov p=1.12e-05; nov>ung p=2.68e-11; gap E4 0.28 vs E3 0.09 p=0.00161]
+      SNa   FAIL [fam>nov p=0.0155; nov>ung p=3.35e-09; gap E4 0.24 vs E3 0.17 p=0.281]
+      SNp   FAIL [fam>nov p=0.000198; nov>ung p=2.16e-09; gap E4 0.39 vs E3 0.29 p=0.149]
+      CUxa  FAIL [fam>nov p=0.000648; nov>ung p=1.3e-11; gap E4 0.31 vs E3 0.19 p=0.104]
+G02:G1  CU:FAIL  CUa:FAIL  SNa:PASS  SNp:PASS  CUxa:FAIL
+      CU    FAIL [mean D24 -2.8 vs D12 5.6, Welch one-sided p 0.724; D24>0 one-sample p 0.611  [logZ G02 verdict applied post hoc (A1)]]
+      CUa   FAIL [mean D24 -11.1 vs D12 0.0, Welch one-sided p 0.785; D24>0 one-sample p 0.867  [logZ G02 verdict applied post hoc (A1)]]
+      SNa   PASS [mean D24 94.4 vs D12 72.2, Welch one-sided p 0.00581; D24>0 one-sample p 2.2e-11  [logZ G02 verdict applied post hoc (A1)]]
+      SNp   PASS [mean D24 94.4 vs D12 75.0, Welch one-sided p 0.00641; D24>0 one-sample p 2.2e-11  [logZ G02 verdict applied post hoc (A1)]]
+      CUxa  FAIL [mean D24 11.1 vs D12 0.0, Welch one-sided p 0.215; D24>0 one-sample p 0.133  [logZ G02 verdict applied post hoc (A1)]]
+G02:G2 (null-pattern)  CU:PASS  CUa:FAIL  SNa:PASS  SNp:PASS  CUxa:PASS
+      CU    PASS [mean D24 -2.8 vs D2 -5.6, one-sided Welch D2>D24 p 0.579  [logZ G02 verdict applied post hoc (A1)]]
+      CUa   FAIL [mean D24 -11.1 vs D2 11.1, one-sided Welch D2>D24 p 0.0557  [logZ G02 verdict applied post hoc (A1)]]
+      SNa   PASS [mean D24 94.4 vs D2 33.3, one-sided Welch D2>D24 p 0.998  [logZ G02 verdict applied post hoc (A1)]]
+      SNp   PASS [mean D24 94.4 vs D2 44.4, one-sided Welch D2>D24 p 1  [logZ G02 verdict applied post hoc (A1)]]
+      CUxa  PASS [mean D24 11.1 vs D2 -5.6, one-sided Welch D2>D24 p 0.881  [logZ G02 verdict applied post hoc (A1)]]
+G02:G3  CU:FAIL  CUa:FAIL  SNa:FAIL  SNp:FAIL  CUxa:FAIL
+      CU    FAIL [p(24) 0.466 (need <.05), p(3) 0.129, p(12) 0.435 (need >=.05); |mean diff| 24 2.955e-05 vs 12 0.0004633, Welch two-sided on |diff| p 0.29  [logZ G02 verdict applied post hoc (A1)]]
+      CUa   FAIL [p(24) 0.632 (need <.05), p(3) 0.0371, p(12) 0.139 (need >=.05); |mean diff| 24 0.0002764 vs 12 0.02218, Welch two-sided on |diff| p 0.165  [logZ G02 verdict applied post hoc (A1)]]
+      SNa   FAIL [p(24) 1.17e-10 (need <.05), p(3) 3.78e-06, p(12) 6.77e-10 (need >=.05); |mean diff| 24 0.7161 vs 12 0.4761, Welch two-sided on |diff| p 0.000274  [logZ G02 verdict applied post hoc (A1)]]
+      SNp   FAIL [p(24) 4.16e-12 (need <.05), p(3) 0.000735, p(12) 7.96e-08 (need >=.05); |mean diff| 24 0.816 vs 12 0.6095, Welch two-sided on |diff| p 0.0112  [logZ G02 verdict applied post hoc (A1)]]
+      CUxa  FAIL [p(24) 0.213 (need <.05), p(3) 0.0213, p(12) 0.207 (need >=.05); |mean diff| 24 0.001127 vs 12 0.03491, Welch two-sided on |diff| p 0.122  [logZ G02 verdict applied post hoc (A1)]]
+G02:G4  CU:FAIL  CUa:FAIL  SNa:PASS  SNp:PASS  CUxa:FAIL
+      CU    FAIL [mean D24 (Exp 1) -2.8 vs D12 (follow-up) 5.6, Welch one-sided p 0.724  [logZ G02 verdict applied post hoc (A1)]]
+      CUa   FAIL [mean D24 (Exp 1) -11.1 vs D12 (follow-up) 0.0, Welch one-sided p 0.785  [logZ G02 verdict applied post hoc (A1)]]
+      SNa   PASS [mean D24 (Exp 1) 94.4 vs D12 (follow-up) 80.6, Welch one-sided p 0.0394  [logZ G02 verdict applied post hoc (A1)]]
+      SNp   PASS [mean D24 (Exp 1) 94.4 vs D12 (follow-up) 76.4, Welch one-sided p 0.0267  [logZ G02 verdict applied post hoc (A1)]]
+      CUxa  FAIL [mean D24 (Exp 1) 11.1 vs D12 (follow-up) 11.1, Welch one-sided p 0.5  [logZ G02 verdict applied post hoc (A1)]]
+
+Counts per study (logZ):
+  CU    GG99 1/3, S01 2/5, TN07 6/15, RNA13b 2/4, G02 1/4 | total 12/31
+  CUa   GG99 2/3, S01 3/5, TN07 4/15, RNA13b 3/4, G02 0/4 | total 12/31
+  SNa   GG99 2/3, S01 4/5, TN07 7/15, RNA13b 3/4, G02 3/4 | total 19/31
+  SNp   GG99 3/3, S01 4/5, TN07 5/15, RNA13b 2/4, G02 3/4 | total 17/31
+  CUxa  GG99 2/3, S01 4/5, TN07 5/15, RNA13b 3/4, G02 1/4 | total 15/31
+
+==================== A2 verdicts vs CU (BETTER iff passes every criterion CU passes and at least one more) ====================
+CUa vs CU on span_w: WORSE (loses only); draft count rule (>= CU on every study and > CU total): not better (totals 16 vs 18)
+    gained: none
+    lost:   TN07:E1-P, TN07:E3-P
+    flipped TN07:E1-P (span_w): CU PASS [D1 +9.7pts p=2.89e-11; D5 +7.6pts p=9.44e-08]  ->  CUa FAIL [D1 -15.3pts p=0.988; D5 -13.9pts p=0.982]
+    flipped TN07:E3-P (span_w): CU PASS [D1 +22.2pts p=0; D5 +22.2pts p=0]  ->  CUa FAIL [D1 +8.8pts p=0.0797; D5 +8.8pts p=0.0797]
+CUa vs CU on logZ: TRADE-OFF; draft count rule (>= CU on every study and > CU total): not better (totals 12 vs 12)
+    gained: GG99:GG3, S01:S5, RNA13b:E4
+    lost:   TN07:E1-S, TN07:E4-X, G02:G2
+    flipped GG99:GG3 (logZ): CU FAIL [diff +0.4528 p=0.00215 k=8/16 ties 0; halves G1 -0.06154 G2 +0.9671 NOT both positive]  ->  CUa PASS [diff +1.314 p=0.000543 k=13/16 ties 0; halves G1 +0.08599 G2 +2.543 both positive]
+    flipped S01:S5 (logZ): CU FAIL [rt1 16.15 p>ch 2.13e-28; rt2 16.08 p>ch 1.81e-31; frag 12.79 p>ch 0.0918]  ->  CUa PASS [rt1 16.69 p>ch 2.81e-22; rt2 16.42 p>ch 2.4e-21; frag 12.85 p>ch 0.0487]
+    flipped RNA13b:E4 (logZ): CU FAIL [fam>nov p=0.996; nov>ung p=6.98e-10; gap E4 -0.06 vs E3 -0.03 p=0.837]  ->  CUa PASS [fam>nov p=1.12e-05; nov>ung p=2.68e-11; gap E4 0.28 vs E3 0.09 p=0.00161]
+    flipped TN07:E1-S (logZ): CU PASS [D5 +4.2pts p=3.83e-07]  ->  CUa FAIL [D5 -9.8pts p=1]
+    flipped TN07:E4-X (logZ): CU PASS [D5 Sentence Exp4-Exp3 +5.3pts boot p=0.0079]  ->  CUa FAIL [D5 Sentence Exp4-Exp3 +4.3pts boot p=0.0736]
+    flipped G02:G2 (logZ): CU PASS [mean D24 -2.8 vs D2 -5.6, one-sided Welch D2>D24 p 0.579  [logZ G02 verdict applied post hoc (A1)]]  ->  CUa FAIL [mean D24 -11.1 vs D2 11.1, one-sided Welch D2>D24 p 0.0557  [logZ G02 verdict applied post hoc (A1)]]
+CUa HEADLINE 'better on psych set 2' (BETTER on span_w AND no criterion lost on logZ): NO
+
+SNa vs CU on span_w: WORSE (loses only); draft count rule (>= CU on every study and > CU total): not better (totals 13 vs 18)
+    gained: none
+    lost:   TN07:E2-P-mov, TN07:E2-P-size, TN07:E3-P, TN07:E3-X, TN07:E4-X
+    flipped TN07:E2-P-mov (span_w): CU PASS [D1 +14.9pts p=1.52e-09; D5 +15.3pts p=2.1e-10]  ->  SNa FAIL [D1 +2.1pts p=0.0413; D5 +2.1pts p=0.0413]
+    flipped TN07:E2-P-size (span_w): CU PASS [D1 +0.0pts p=0.5; D5 +0.0pts p=0.5 vs half(rep,mov) 6.0pts]  ->  SNa FAIL [D1 +8.7pts p=4.85e-08; D5 +8.3pts p=3.7e-07 vs half(rep,mov) 7.8pts]
+    flipped TN07:E3-P (span_w): CU PASS [D1 +22.2pts p=0; D5 +22.2pts p=0]  ->  SNa FAIL [D1 -0.9pts p=0.653; D5 +0.5pts p=0.392]
+    flipped TN07:E3-X (span_w): CU PASS [D1 Phrase Exp3-Exp1 +12.5pts boot p=0]  ->  SNa FAIL [D1 Phrase Exp3-Exp1 -19.0pts boot p=1]
+    flipped TN07:E4-X (span_w): CU PASS [D5 Sentence Exp4-Exp3 +6.3pts boot p=0]  ->  SNa FAIL [D5 Sentence Exp4-Exp3 +0.8pts boot p=0.206]
+SNa vs CU on logZ: TRADE-OFF; draft count rule (>= CU on every study and > CU total): better (totals 19 vs 12)
+    gained: GG99:GG3, S01:S1, S01:S5, TN07:E2-S, TN07:E3-P, RNA13b:E3, G02:G1, G02:G4
+    lost:   TN07:E2-D
+    flipped GG99:GG3 (logZ): CU FAIL [diff +0.4528 p=0.00215 k=8/16 ties 0; halves G1 -0.06154 G2 +0.9671 NOT both positive]  ->  SNa PASS [diff +1.556 p=0.000122 k=16/16 ties 0; halves G1 +0.3241 G2 +2.789 both positive]
+    flipped S01:S1 (logZ): CU FAIL [rt1 16.17 p>ch 4.13e-31 p>ctl 0.0113; rt2 16.14 p>ch 2.36e-29 p>ctl 0.0517; frag 12.28 p>ch 0.303 p>ctl 0.303]  ->  SNa PASS [rt1 16.72 p>ch 2.01e-27 p>ctl 1.88e-07; rt2 16.72 p>ch 2.6e-26 p>ctl 8.94e-07; frag 14.10 p>ch 0.00176 p>ctl 0.00176]
+    flipped S01:S5 (logZ): CU FAIL [rt1 16.15 p>ch 2.13e-28; rt2 16.08 p>ch 1.81e-31; frag 12.79 p>ch 0.0918]  ->  SNa PASS [rt1 16.88 p>ch 4.29e-25; rt2 16.35 p>ch 2.48e-21; frag 14.77 p>ch 0.00187]
+    flipped TN07:E2-S (logZ): CU FAIL [pooled D5 sentence -0.5pts p=0.564]  ->  SNa PASS [pooled D5 sentence +5.2pts p=0.0314]
+    flipped TN07:E3-P (logZ): CU FAIL [D1 +2.8pts p=0.154; D5 -3.0pts p=0.892]  ->  SNa PASS [D1 +10.6pts p=0.0405; D5 +11.6pts p=0.0454]
+    flipped RNA13b:E3 (logZ): CU FAIL [fam>nov p=0.831; nov>ung p=1.38e-13; gap E3 -0.03 vs E2 0.00 p=0.848]  ->  SNa PASS [fam>nov p=0.00123; nov>ung p=1.26e-15; gap E3 0.17 vs E2 0.01 p=0.0108]
+    flipped G02:G1 (logZ): CU FAIL [mean D24 -2.8 vs D12 5.6, Welch one-sided p 0.724; D24>0 one-sample p 0.611  [logZ G02 verdict applied post hoc (A1)]]  ->  SNa PASS [mean D24 94.4 vs D12 72.2, Welch one-sided p 0.00581; D24>0 one-sample p 2.2e-11  [logZ G02 verdict applied post hoc (A1)]]
+    flipped G02:G4 (logZ): CU FAIL [mean D24 (Exp 1) -2.8 vs D12 (follow-up) 5.6, Welch one-sided p 0.724  [logZ G02 verdict applied post hoc (A1)]]  ->  SNa PASS [mean D24 (Exp 1) 94.4 vs D12 (follow-up) 80.6, Welch one-sided p 0.0394  [logZ G02 verdict applied post hoc (A1)]]
+    flipped TN07:E2-D (logZ): CU PASS [cls +0.3pts p=0.166; clsc +0.0pts p=1]  ->  SNa FAIL [cls +4.9pts p=0.0279; clsc +0.0pts p=1]
+SNa HEADLINE 'better on psych set 2' (BETTER on span_w AND no criterion lost on logZ): NO
+
+SNp vs CU on span_w: WORSE (loses only); draft count rule (>= CU on every study and > CU total): not better (totals 16 vs 18)
+    gained: none
+    lost:   TN07:E2-P-rep, TN07:E2-P-size
+    flipped TN07:E2-P-rep (span_w): CU PASS [D1 +8.7pts p=1.2e-10; D5 +8.7pts p=1.2e-10]  ->  SNp FAIL [D1 +1.7pts p=0.0849; D5 +1.7pts p=0.0849]
+    flipped TN07:E2-P-size (span_w): CU PASS [D1 +0.0pts p=0.5; D5 +0.0pts p=0.5 vs half(rep,mov) 6.0pts]  ->  SNp FAIL [D1 +20.3pts p=4.48e-17; D5 +15.2pts p=6.92e-07 vs half(rep,mov) 4.2pts]
+SNp vs CU on logZ: TRADE-OFF; draft count rule (>= CU on every study and > CU total): not better (totals 17 vs 12)
+    gained: GG99:GG1, GG99:GG3, S01:S1, S01:S5, TN07:E2-P-rep, G02:G1, G02:G4
+    lost:   TN07:E1-S, TN07:E2-P-size
+    flipped GG99:GG1 (logZ): CU FAIL [diff -0.07961 p=1 k=0/16 ties 0]  ->  SNp PASS [diff +0.56 p=2.3e-07 k=16/16 ties 0]
+    flipped GG99:GG3 (logZ): CU FAIL [diff +0.4528 p=0.00215 k=8/16 ties 0; halves G1 -0.06154 G2 +0.9671 NOT both positive]  ->  SNp PASS [diff +2.203 p=1.62e-05 k=16/16 ties 0; halves G1 +0.808 G2 +3.597 both positive]
+    flipped S01:S1 (logZ): CU FAIL [rt1 16.17 p>ch 4.13e-31 p>ctl 0.0113; rt2 16.14 p>ch 2.36e-29 p>ctl 0.0517; frag 12.28 p>ch 0.303 p>ctl 0.303]  ->  SNp PASS [rt1 17.31 p>ch 6.67e-20 p>ctl 2.58e-06; rt2 16.48 p>ch 1.13e-21 p>ctl 0.00402; frag 13.84 p>ch 0.022 p>ctl 0.022]
+    flipped S01:S5 (logZ): CU FAIL [rt1 16.15 p>ch 2.13e-28; rt2 16.08 p>ch 1.81e-31; frag 12.79 p>ch 0.0918]  ->  SNp PASS [rt1 16.62 p>ch 2.92e-18; rt2 16.50 p>ch 6.17e-18; frag 13.62 p>ch 0.0102]
+    flipped TN07:E2-P-rep (logZ): CU FAIL [D1 +0.2pts p=0.463; D5 +0.3pts p=0.441]  ->  SNp PASS [D1 +44.3pts p=2.94e-06; D5 +42.0pts p=1.74e-06]
+    flipped G02:G1 (logZ): CU FAIL [mean D24 -2.8 vs D12 5.6, Welch one-sided p 0.724; D24>0 one-sample p 0.611  [logZ G02 verdict applied post hoc (A1)]]  ->  SNp PASS [mean D24 94.4 vs D12 75.0, Welch one-sided p 0.00641; D24>0 one-sample p 2.2e-11  [logZ G02 verdict applied post hoc (A1)]]
+    flipped G02:G4 (logZ): CU FAIL [mean D24 (Exp 1) -2.8 vs D12 (follow-up) 5.6, Welch one-sided p 0.724  [logZ G02 verdict applied post hoc (A1)]]  ->  SNp PASS [mean D24 (Exp 1) 94.4 vs D12 (follow-up) 76.4, Welch one-sided p 0.0267  [logZ G02 verdict applied post hoc (A1)]]
+    flipped TN07:E1-S (logZ): CU PASS [D5 +4.2pts p=3.83e-07]  ->  SNp FAIL [D5 +3.7pts p=0.0157]
+    flipped TN07:E2-P-size (logZ): CU PASS [D1 -0.3pts p=0.834; D5 +0.0pts p=1 vs half(rep,mov) 0.4pts]  ->  SNp FAIL [D1 +14.4pts p=0.0067; D5 +0.5pts p=0.47 vs half(rep,mov) 6.2pts]
+SNp HEADLINE 'better on psych set 2' (BETTER on span_w AND no criterion lost on logZ): NO
+
+==================== CUxa (A7, report-only, no decision role): criteria differing from CU ====================
+CUxa vs CU on span_w: WORSE (loses only); gained none; lost TN07:E1-P, TN07:E4-C
+CUxa vs CUa on span_w (exact_alone at alpha=-1): TRADE-OFF; gained TN07:E3-P; lost TN07:E4-C
+CUxa vs CU on logZ: TRADE-OFF; gained GG99:GG3, S01:S1, S01:S3, RNA13b:E3; lost TN07:E1-S
+CUxa vs CUa on logZ (exact_alone at alpha=-1): TRADE-OFF; gained S01:S1, S01:S3, TN07:E4-X, RNA13b:E3, G02:G2; lost S01:S5, RNA13b:E4
+
+==================== G02 human set-size signature (Exp 1 D = trained% - untrained% by set size; human 2:20 6:33 12:30 24:80), per config ====================
+  CU    span_w  mean D: set 2: 100.0  set 6: 100.0  set 12: 100.0  set 24: 100.0 | G1 FAIL, G2 PASS, G3 FAIL, G4 FAIL
+  CU    logZ    mean D: set 2: -5.6  set 6: 5.6  set 12: 5.6  set 24: -2.8 | G1 FAIL, G2 PASS, G3 FAIL, G4 FAIL
+  CUa   span_w  mean D: set 2: 100.0  set 6: 100.0  set 12: 100.0  set 24: 100.0 | G1 FAIL, G2 PASS, G3 FAIL, G4 FAIL
+  CUa   logZ    mean D: set 2: 11.1  set 6: 16.7  set 12: 0.0  set 24: -11.1 | G1 FAIL, G2 FAIL, G3 FAIL, G4 FAIL
+  SNa   span_w  mean D: set 2: 100.0  set 6: 100.0  set 12: 100.0  set 24: 100.0 | G1 FAIL, G2 PASS, G3 FAIL, G4 FAIL
+  SNa   logZ    mean D: set 2: 33.3  set 6: 61.1  set 12: 72.2  set 24: 94.4 | G1 PASS, G2 PASS, G3 FAIL, G4 PASS
+  SNp   span_w  mean D: set 2: 100.0  set 6: 100.0  set 12: 100.0  set 24: 100.0 | G1 FAIL, G2 PASS, G3 FAIL, G4 FAIL
+  SNp   logZ    mean D: set 2: 44.4  set 6: 75.0  set 12: 75.0  set 24: 94.4 | G1 PASS, G2 PASS, G3 FAIL, G4 PASS
+  CUxa  span_w  mean D: set 2: 100.0  set 6: 100.0  set 12: 100.0  set 24: 100.0 | G1 FAIL, G2 PASS, G3 FAIL, G4 FAIL
+  CUxa  logZ    mean D: set 2: -5.6  set 6: 16.7  set 12: 0.0  set 24: 11.1 | G1 FAIL, G2 PASS, G3 FAIL, G4 FAIL

@@ -1,0 +1,239 @@
+TN07: Thompson & Newport (2007) Exps 1-4, TRELLIS simulation. Criteria: docs/TN07_PROTOCOL.md section 5 (amendment on M1 noted there).
+Primary score logZ/token of the test string, forced choice, accuracy per participant; effects = experimental minus control accuracy; 'present' = one-sided Welch p<.05 and >= 4 points.
+Human percent correct is READ FROM FIGURES 1-8 (+-1.5 points, bars; verified values: Exp3 Day5 sentence 81%); only significance tests are verified text.
+
+=== PRIMARY: logZ, full model: model % correct mean +- SE (N) vs human (read from figure) ===
+condition              test   day        model exp       model ctrl    diff | human exp human ctrl   diff
+Exp1 optional          sent   1     62.5+- 0.8 (16)   71.7+- 1.3 (16)    -9.2 |      68.5       61.5   +7.0
+Exp1 optional          sent   5     61.5+- 0.8 (16)   71.2+- 1.4 (16)    -9.8 |      86.5       78.5   +8.0
+Exp1 optional          phrase 1     52.3+- 2.4 (16)   50.0+- 2.0 (16)    +2.3 |      72.5       61.0  +11.5
+Exp1 optional          phrase 5     54.0+- 2.9 (16)   48.1+- 2.5 (16)    +5.9 |      89.0       78.5  +10.5
+Exp2 repeated          sent   1     97.7+- 0.6 (16)   97.3+- 1.0 (16)    +0.4 |      64.0       64.5   -0.5
+Exp2 repeated          sent   5     97.3+- 0.7 (16)   96.7+- 1.3 (16)    +0.6 |      76.5       74.5   +2.0
+Exp2 repeated          phrase 1     50.3+- 0.8 (16)   49.8+- 0.2 (16)    +0.5 |      73.5       57.5  +16.0
+Exp2 repeated          phrase 5     49.5+- 0.5 (16)   50.5+- 0.5 (16)    -1.0 |      87.5       62.0  +25.5
+Exp2 moved             sent   1     99.4+- 0.3 (16)   98.8+- 0.4 (16)    +0.6 |      64.0       55.5   +8.5
+Exp2 moved             sent   5     99.4+- 0.3 (16)   99.4+- 0.3 (16)    +0.0 |      77.5       69.0   +8.5
+Exp2 moved             phrase 1     49.5+- 1.2 (16)   50.2+- 0.2 (16)    -0.7 |      71.5       60.5  +11.0
+Exp2 moved             phrase 5     50.5+- 0.5 (16)   47.9+- 2.1 (16)    +2.6 |      87.5       66.0  +21.5
+Exp2 class size        sent   1     66.9+- 1.5 (17)   67.5+- 2.3 (17)    -0.6 |      70.5       60.0  +10.5
+Exp2 class size        sent   5     66.1+- 1.6 (17)   66.5+- 2.2 (17)    -0.4 |      82.5       76.0   +6.5
+Exp2 class size        phrase 1     48.2+- 1.2 (17)   49.8+- 1.3 (17)    -1.6 |      67.5       68.0   -0.5
+Exp2 class size        phrase 5     50.0+- 0.0 (17)   51.1+- 0.9 (17)    -1.1 |      69.0       72.0   -3.0
+Exp3 all-combined      sent   1    100.0+- 0.0 (12)  100.0+- 0.0 (12)    +0.0 |      66.0       63.0   +3.0
+Exp3 all-combined      sent   5     99.7+- 0.3 (12)   99.7+- 0.3 (12)    +0.0 |      81.0       81.0   +0.0
+Exp3 all-combined      phrase 1     48.8+- 2.2 (12)   51.2+- 1.2 (12)    -2.3 |      86.0       55.0  +31.0
+Exp3 all-combined      phrase 5     47.7+- 2.8 (12)   52.1+- 2.1 (12)    -4.4 |      91.0       65.5  +25.5
+Exp4 all-combined 5%   sent   1     90.3+- 1.9 (10)   81.3+- 1.8 (10)    +9.0 |      58.5       58.0   +0.5
+Exp4 all-combined 5%   sent   5     90.7+- 1.9 (10)   86.3+- 2.5 (10)    +4.3 |      77.0       66.5  +10.5
+Exp4 all-combined 5%   phrase 1     55.3+- 4.7 (10)   48.9+- 0.8 (10)    +6.4 |      78.5       52.0  +26.5
+Exp4 all-combined 5%   phrase 5     50.3+- 3.1 (10)   51.1+- 1.1 (10)    -0.8 |      89.5       53.0  +36.5
+
+=== logZ, concepts off (constant logZ: ties): model % correct mean +- SE (N) vs human (read from figure) ===
+condition              test   day        model exp       model ctrl    diff | human exp human ctrl   diff
+Exp1 optional          sent   1   missing
+Exp1 optional          sent   5   missing
+Exp1 optional          phrase 1   missing
+Exp1 optional          phrase 5   missing
+Exp2 repeated          sent   1   missing
+Exp2 repeated          sent   5   missing
+Exp2 repeated          phrase 1   missing
+Exp2 repeated          phrase 5   missing
+Exp2 moved             sent   1   missing
+Exp2 moved             sent   5   missing
+Exp2 moved             phrase 1   missing
+Exp2 moved             phrase 5   missing
+Exp2 class size        sent   1   missing
+Exp2 class size        sent   5   missing
+Exp2 class size        phrase 1   missing
+Exp2 class size        phrase 5   missing
+Exp3 all-combined      sent   1   missing
+Exp3 all-combined      sent   5   missing
+Exp3 all-combined      phrase 1   missing
+Exp3 all-combined      phrase 5   missing
+Exp4 all-combined 5%   sent   1   missing
+Exp4 all-combined 5%   sent   5   missing
+Exp4 all-combined 5%   phrase 1   missing
+Exp4 all-combined 5%   phrase 5   missing
+
+=== secondary: span_w, full model: model % correct mean +- SE (N) vs human (read from figure) ===
+condition              test   day        model exp       model ctrl    diff | human exp human ctrl   diff
+Exp1 optional          sent   1    100.0+- 0.0 (16)   99.6+- 0.2 (16)    +0.4 |      68.5       61.5   +7.0
+Exp1 optional          sent   5    100.0+- 0.0 (16)   99.6+- 0.2 (16)    +0.4 |      86.5       78.5   +8.0
+Exp1 optional          phrase 1     71.5+- 4.7 (16)   86.8+- 4.4 (16)   -15.3 |      72.5       61.0  +11.5
+Exp1 optional          phrase 5     71.9+- 4.6 (16)   85.8+- 4.4 (16)   -13.9 |      89.0       78.5  +10.5
+Exp2 repeated          sent   1     99.7+- 0.2 (16)   99.5+- 0.3 (16)    +0.2 |      64.0       64.5   -0.5
+Exp2 repeated          sent   5     99.7+- 0.2 (16)   99.5+- 0.3 (16)    +0.2 |      76.5       74.5   +2.0
+Exp2 repeated          phrase 1     96.4+- 1.7 (16)   68.1+- 6.0 (16)   +28.3 |      73.5       57.5  +16.0
+Exp2 repeated          phrase 5     96.4+- 1.7 (16)   68.1+- 6.0 (16)   +28.3 |      87.5       62.0  +25.5
+Exp2 moved             sent   1    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      64.0       55.5   +8.5
+Exp2 moved             sent   5    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      77.5       69.0   +8.5
+Exp2 moved             phrase 1    100.0+- 0.0 (16)   88.9+- 1.4 (16)   +11.1 |      71.5       60.5  +11.0
+Exp2 moved             phrase 5    100.0+- 0.0 (16)   88.9+- 1.4 (16)   +11.1 |      87.5       66.0  +21.5
+Exp2 class size        sent   1     99.5+- 0.2 (17)   99.9+- 0.1 (17)    -0.4 |      70.5       60.0  +10.5
+Exp2 class size        sent   5     99.5+- 0.2 (17)   99.9+- 0.1 (17)    -0.4 |      82.5       76.0   +6.5
+Exp2 class size        phrase 1     77.8+- 2.8 (17)   89.2+- 2.4 (17)   -11.4 |      67.5       68.0   -0.5
+Exp2 class size        phrase 5     77.5+- 2.9 (17)   89.2+- 2.4 (17)   -11.8 |      69.0       72.0   -3.0
+Exp3 all-combined      sent   1    100.0+- 0.0 (12)  100.0+- 0.0 (12)    +0.0 |      66.0       63.0   +3.0
+Exp3 all-combined      sent   5    100.0+- 0.0 (12)  100.0+- 0.0 (12)    +0.0 |      81.0       81.0   +0.0
+Exp3 all-combined      phrase 1     93.5+- 4.4 (12)   84.7+- 4.2 (12)    +8.8 |      86.0       55.0  +31.0
+Exp3 all-combined      phrase 5     93.5+- 4.4 (12)   84.7+- 4.2 (12)    +8.8 |      91.0       65.5  +25.5
+Exp4 all-combined 5%   sent   1     97.7+- 1.0 (10)   88.2+- 0.7 (10)    +9.5 |      58.5       58.0   +0.5
+Exp4 all-combined 5%   sent   5     97.7+- 1.0 (10)   88.2+- 0.7 (10)    +9.5 |      77.0       66.5  +10.5
+Exp4 all-combined 5%   phrase 1     98.9+- 0.5 (10)   52.8+- 3.5 (10)   +46.1 |      78.5       52.0  +26.5
+Exp4 all-combined 5%   phrase 5     98.9+- 0.5 (10)   54.4+- 3.1 (10)   +44.4 |      89.5       53.0  +36.5
+
+=== secondary: span_w, concepts off: model % correct mean +- SE (N) vs human (read from figure) ===
+condition              test   day        model exp       model ctrl    diff | human exp human ctrl   diff
+Exp1 optional          sent   1   missing
+Exp1 optional          sent   5   missing
+Exp1 optional          phrase 1   missing
+Exp1 optional          phrase 5   missing
+Exp2 repeated          sent   1   missing
+Exp2 repeated          sent   5   missing
+Exp2 repeated          phrase 1   missing
+Exp2 repeated          phrase 5   missing
+Exp2 moved             sent   1   missing
+Exp2 moved             sent   5   missing
+Exp2 moved             phrase 1   missing
+Exp2 moved             phrase 5   missing
+Exp2 class size        sent   1   missing
+Exp2 class size        sent   5   missing
+Exp2 class size        phrase 1   missing
+Exp2 class size        phrase 5   missing
+Exp3 all-combined      sent   1   missing
+Exp3 all-combined      sent   5   missing
+Exp3 all-combined      phrase 1   missing
+Exp3 all-combined      phrase 5   missing
+Exp4 all-combined 5%   sent   1   missing
+Exp4 all-combined 5%   sent   5   missing
+Exp4 all-combined 5%   phrase 1   missing
+Exp4 all-combined 5%   phrase 5   missing
+
+=== baseline: word-bigram TP: model % correct mean +- SE (N) vs human (read from figure) ===
+condition              test   day        model exp       model ctrl    diff | human exp human ctrl   diff
+Exp1 optional          sent   1    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      68.5       61.5   +7.0
+Exp1 optional          sent   5    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      86.5       78.5   +8.0
+Exp1 optional          phrase 1     83.3+- 0.0 (16)   38.9+- 0.0 (16)   +44.4 |      72.5       61.0  +11.5
+Exp1 optional          phrase 5     83.3+- 0.0 (16)   38.9+- 0.0 (16)   +44.4 |      89.0       78.5  +10.5
+Exp2 repeated          sent   1    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      64.0       64.5   -0.5
+Exp2 repeated          sent   5    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      76.5       74.5   +2.0
+Exp2 repeated          phrase 1     66.7+- 0.0 (16)   61.1+- 0.0 (16)    +5.6 |      73.5       57.5  +16.0
+Exp2 repeated          phrase 5     66.7+- 0.0 (16)   61.1+- 0.0 (16)    +5.6 |      87.5       62.0  +25.5
+Exp2 moved             sent   1    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      64.0       55.5   +8.5
+Exp2 moved             sent   5    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      77.5       69.0   +8.5
+Exp2 moved             phrase 1     83.3+- 0.0 (16)   50.0+- 0.0 (16)   +33.3 |      71.5       60.5  +11.0
+Exp2 moved             phrase 5     83.3+- 0.0 (16)   50.0+- 0.0 (16)   +33.3 |      87.5       66.0  +21.5
+Exp2 class size        sent   1    100.0+- 0.0 (17)  100.0+- 0.0 (17)    +0.0 |      70.5       60.0  +10.5
+Exp2 class size        sent   5    100.0+- 0.0 (17)  100.0+- 0.0 (17)    +0.0 |      82.5       76.0   +6.5
+Exp2 class size        phrase 1    100.0+- 0.0 (17)   38.9+- 0.0 (17)   +61.1 |      67.5       68.0   -0.5
+Exp2 class size        phrase 5    100.0+- 0.0 (17)   38.9+- 0.0 (17)   +61.1 |      69.0       72.0   -3.0
+Exp3 all-combined      sent   1    100.0+- 0.0 (12)  100.0+- 0.0 (12)    +0.0 |      66.0       63.0   +3.0
+Exp3 all-combined      sent   5    100.0+- 0.0 (12)  100.0+- 0.0 (12)    +0.0 |      81.0       81.0   +0.0
+Exp3 all-combined      phrase 1    100.0+- 0.0 (12)   88.9+- 0.0 (12)   +11.1 |      86.0       55.0  +31.0
+Exp3 all-combined      phrase 5    100.0+- 0.0 (12)   88.9+- 0.0 (12)   +11.1 |      91.0       65.5  +25.5
+Exp4 all-combined 5%   sent   1    100.0+- 0.0 (10)   95.0+- 0.0 (10)    +5.0 |      58.5       58.0   +0.5
+Exp4 all-combined 5%   sent   5    100.0+- 0.0 (10)   95.0+- 0.0 (10)    +5.0 |      77.0       66.5  +10.5
+Exp4 all-combined 5%   phrase 1    100.0+- 0.0 (10)   86.1+- 0.0 (10)   +13.9 |      78.5       52.0  +26.5
+Exp4 all-combined 5%   phrase 5    100.0+- 0.0 (10)   86.1+- 0.0 (10)   +13.9 |      89.5       53.0  +36.5
+
+=== baseline: oracle class-level TP: model % correct mean +- SE (N) vs human (read from figure) ===
+condition              test   day        model exp       model ctrl    diff | human exp human ctrl   diff
+Exp1 optional          sent   1    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      68.5       61.5   +7.0
+Exp1 optional          sent   5    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      86.5       78.5   +8.0
+Exp1 optional          phrase 1    100.0+- 0.0 (16)   50.0+- 0.0 (16)   +50.0 |      72.5       61.0  +11.5
+Exp1 optional          phrase 5    100.0+- 0.0 (16)   50.0+- 0.0 (16)   +50.0 |      89.0       78.5  +10.5
+Exp2 repeated          sent   1    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      64.0       64.5   -0.5
+Exp2 repeated          sent   5    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      76.5       74.5   +2.0
+Exp2 repeated          phrase 1    100.0+- 0.0 (16)   50.0+- 0.0 (16)   +50.0 |      73.5       57.5  +16.0
+Exp2 repeated          phrase 5    100.0+- 0.0 (16)   50.0+- 0.0 (16)   +50.0 |      87.5       62.0  +25.5
+Exp2 moved             sent   1    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      64.0       55.5   +8.5
+Exp2 moved             sent   5    100.0+- 0.0 (16)  100.0+- 0.0 (16)    +0.0 |      77.5       69.0   +8.5
+Exp2 moved             phrase 1    100.0+- 0.0 (16)   50.0+- 0.0 (16)   +50.0 |      71.5       60.5  +11.0
+Exp2 moved             phrase 5    100.0+- 0.0 (16)   50.0+- 0.0 (16)   +50.0 |      87.5       66.0  +21.5
+Exp2 class size        sent   1    100.0+- 0.0 (17)  100.0+- 0.0 (17)    +0.0 |      70.5       60.0  +10.5
+Exp2 class size        sent   5    100.0+- 0.0 (17)  100.0+- 0.0 (17)    +0.0 |      82.5       76.0   +6.5
+Exp2 class size        phrase 1     50.0+- 0.0 (17)   50.0+- 0.0 (17)    +0.0 |      67.5       68.0   -0.5
+Exp2 class size        phrase 5     50.0+- 0.0 (17)   50.0+- 0.0 (17)    +0.0 |      69.0       72.0   -3.0
+Exp3 all-combined      sent   1    100.0+- 0.0 (12)  100.0+- 0.0 (12)    +0.0 |      66.0       63.0   +3.0
+Exp3 all-combined      sent   5    100.0+- 0.0 (12)  100.0+- 0.0 (12)    +0.0 |      81.0       81.0   +0.0
+Exp3 all-combined      phrase 1    100.0+- 0.0 (12)    0.0+- 0.0 (12)  +100.0 |      86.0       55.0  +31.0
+Exp3 all-combined      phrase 5    100.0+- 0.0 (12)    0.0+- 0.0 (12)  +100.0 |      91.0       65.5  +25.5
+Exp4 all-combined 5%   sent   1    100.0+- 0.0 (10)  100.0+- 0.0 (10)    +0.0 |      58.5       58.0   +0.5
+Exp4 all-combined 5%   sent   5    100.0+- 0.0 (10)  100.0+- 0.0 (10)    +0.0 |      77.0       66.5  +10.5
+Exp4 all-combined 5%   phrase 1    100.0+- 0.0 (10)    0.0+- 0.0 (10)  +100.0 |      78.5       52.0  +26.5
+Exp4 all-combined 5%   phrase 5    100.0+- 0.0 (10)    0.0+- 0.0 (10)  +100.0 |      89.5       53.0  +36.5
+
+##### PRE-REGISTERED CRITERIA (primary score logZ, full model) #####
+  [full] E1-P FAIL: Day1 +2.3 pts p=0.242; Day5 +5.9 pts p=0.0689
+  [full] E1-S FAIL: Day5 -9.8 pts p=1 (Day1 -9.2 pts p=1, not scored)
+  [full] E1-D FAIL: opt Phrase Day5-Day1 +1.7 pts paired p=0.299
+  [full] E2-P-rep FAIL: Day1 +0.5 pts p=0.275; Day5 -1.0 pts p=0.916
+  [full] E2-P-mov FAIL: Day1 -0.7 pts p=0.713; Day5 +2.6 pts p=0.121
+  [full] E2-P-size PASS: Day1 -1.6 pts p=0.812; Day5 -1.1 pts p=0.899 vs half of mean(rep, mov) Day5 0.4 pts
+  [full] E2-S FAIL: pooled Day5 Sentence exp-ctrl +0.1 pts p=0.492
+  [full] E2-D PASS: Phrase Day5-Day1: cls +1.8 pts p=0.0827; clsc +1.3 pts p=0.114
+  [full] E3-P FAIL: Day1 -2.3 pts p=0.817; Day5 -4.4 pts p=0.887
+  [full] E3-S PASS: Day1 +0.0 pts p=1; Day5 +0.0 pts p=0.5
+  [full] E3-X FAIL: Day1 Phrase effect Exp3 - Exp1 = -4.6 pts bootstrap p=0.883
+  [full] E4-P FAIL: Day1 +6.4 pts p=0.106; Day5 -0.8 pts p=0.597
+  [full] E4-S FAIL: Day1 +9.0 pts p=0.00145; Day5 +4.3 pts p=0.0937
+  [full] E4-C PASS: Day1 ctrl 48.9% p=0.889; Day5 ctrl 51.1% p=0.172
+  [full] E4-X FAIL: Day5 Sentence effect Exp4 - Exp3 = +4.3 pts bootstrap p=0.0797
+  SUMMARY full model: 4 of 15 criteria PASS; FAIL: ['E1-P', 'E1-S', 'E1-D', 'E2-P-rep', 'E2-P-mov', 'E2-S', 'E3-P', 'E3-X', 'E4-P', 'E4-S', 'E4-X']
+
+##### M1: concepts needed for the class-level signature (class size Phrase effect, Day 5) #####
+
+##### M2 (descriptive): the same criteria for the removal arm and the baselines; a PASS by a baseline is not evidence for concepts or chunks #####
+  SUMMARY conceptsoff logZ: 0 of 0 PASS; FAIL: []
+  [full span_w] E1-P FAIL: Day1 -15.3 pts p=0.988; Day5 -13.9 pts p=0.982
+  [full span_w] E1-S FAIL: Day5 +0.4 pts p=0.0519 (Day1 +0.4 pts p=0.0519, not scored)
+  [full span_w] E1-D FAIL: opt Phrase Day5-Day1 +0.3 pts paired p=0.167
+  [full span_w] E2-P-rep PASS: Day1 +28.3 pts p=0.000136; Day5 +28.3 pts p=0.000136
+  [full span_w] E2-P-mov PASS: Day1 +11.1 pts p=6.39e-07; Day5 +11.1 pts p=6.39e-07
+  [full span_w] E2-P-size PASS: Day1 -11.4 pts p=0.998; Day5 -11.8 pts p=0.998 vs half of mean(rep, mov) Day5 9.9 pts
+  [full span_w] E2-S FAIL: pooled Day5 Sentence exp-ctrl -0.1 pts p=0.689
+  [full span_w] E2-D PASS: Phrase Day5-Day1: cls -0.3 pts p=0.834; clsc +0.0 pts p=1
+  [full span_w] E3-P FAIL: Day1 +8.8 pts p=0.0797; Day5 +8.8 pts p=0.0797
+  [full span_w] E3-S PASS: Day1 +0.0 pts p=1; Day5 +0.0 pts p=1
+  [full span_w] E3-X PASS: Day1 Phrase effect Exp3 - Exp1 = +24.1 pts bootstrap p=0.0029
+  [full span_w] E4-P PASS: Day1 +46.1 pts p=1.49e-07; Day5 +44.4 pts p=5.49e-08
+  [full span_w] E4-S FAIL: Day1 +9.5 pts p=2.66e-07; Day5 +9.5 pts p=2.66e-07
+  [full span_w] E4-C PASS: Day1 ctrl 52.8% p=0.226; Day5 ctrl 54.4% p=0.0912
+  [full span_w] E4-X PASS: Day5 Sentence effect Exp4 - Exp3 = +9.5 pts bootstrap p=0
+  SUMMARY full span_w: 9 of 15 PASS; FAIL: ['E1-P', 'E1-S', 'E1-D', 'E2-S', 'E3-P', 'E4-S']
+  SUMMARY conceptsoff span_w: 0 of 0 PASS; FAIL: []
+  [word-bigram TP] E1-P PASS: Day1 +44.4 pts p=0; Day5 +44.4 pts p=0
+  [word-bigram TP] E1-S FAIL: Day5 +0.0 pts p=1 (Day1 +0.0 pts p=1, not scored)
+  [word-bigram TP] E1-D FAIL: opt Phrase Day5-Day1 +0.0 pts paired p=1
+  [word-bigram TP] E2-P-rep PASS: Day1 +5.6 pts p=0; Day5 +5.6 pts p=0
+  [word-bigram TP] E2-P-mov PASS: Day1 +33.3 pts p=0; Day5 +33.3 pts p=0
+  [word-bigram TP] E2-P-size FAIL: Day1 +61.1 pts p=0; Day5 +61.1 pts p=0 vs half of mean(rep, mov) Day5 9.7 pts
+  [word-bigram TP] E2-S FAIL: pooled Day5 Sentence exp-ctrl +0.0 pts p=1
+  [word-bigram TP] E2-D PASS: Phrase Day5-Day1: cls +0.0 pts p=1; clsc +0.0 pts p=1
+  [word-bigram TP] E3-P PASS: Day1 +11.1 pts p=0; Day5 +11.1 pts p=0
+  [word-bigram TP] E3-S PASS: Day1 +0.0 pts p=1; Day5 +0.0 pts p=1
+  [word-bigram TP] E3-X FAIL: Day1 Phrase effect Exp3 - Exp1 = -33.3 pts bootstrap p=1
+  [word-bigram TP] E4-P PASS: Day1 +13.9 pts p=0; Day5 +13.9 pts p=0
+  [word-bigram TP] E4-S FAIL: Day1 +5.0 pts p=0; Day5 +5.0 pts p=0
+  [word-bigram TP] E4-C FAIL: Day1 ctrl 86.1% p=0; Day5 ctrl 86.1% p=0
+  [word-bigram TP] E4-X PASS: Day5 Sentence effect Exp4 - Exp3 = +5.0 pts bootstrap p=0
+  SUMMARY word-bigram TP: 8 of 15 PASS; FAIL: ['E1-S', 'E1-D', 'E2-P-size', 'E2-S', 'E3-X', 'E4-S', 'E4-C']
+  [oracle class TP] E1-P PASS: Day1 +50.0 pts p=0; Day5 +50.0 pts p=0
+  [oracle class TP] E1-S FAIL: Day5 +0.0 pts p=1 (Day1 +0.0 pts p=1, not scored)
+  [oracle class TP] E1-D FAIL: opt Phrase Day5-Day1 +0.0 pts paired p=1
+  [oracle class TP] E2-P-rep PASS: Day1 +50.0 pts p=0; Day5 +50.0 pts p=0
+  [oracle class TP] E2-P-mov PASS: Day1 +50.0 pts p=0; Day5 +50.0 pts p=0
+  [oracle class TP] E2-P-size PASS: Day1 +0.0 pts p=1; Day5 +0.0 pts p=1 vs half of mean(rep, mov) Day5 25.0 pts
+  [oracle class TP] E2-S FAIL: pooled Day5 Sentence exp-ctrl +0.0 pts p=1
+  [oracle class TP] E2-D PASS: Phrase Day5-Day1: cls +0.0 pts p=1; clsc +0.0 pts p=1
+  [oracle class TP] E3-P PASS: Day1 +100.0 pts p=0; Day5 +100.0 pts p=0
+  [oracle class TP] E3-S PASS: Day1 +0.0 pts p=1; Day5 +0.0 pts p=1
+  [oracle class TP] E3-X PASS: Day1 Phrase effect Exp3 - Exp1 = +50.0 pts bootstrap p=0
+  [oracle class TP] E4-P PASS: Day1 +100.0 pts p=0; Day5 +100.0 pts p=0
+  [oracle class TP] E4-S FAIL: Day1 +0.0 pts p=1; Day5 +0.0 pts p=1
+  [oracle class TP] E4-C PASS: Day1 ctrl 0.0% p=1; Day5 ctrl 0.0% p=1
+  [oracle class TP] E4-X FAIL: Day5 Sentence effect Exp4 - Exp3 = +0.0 pts bootstrap p=1
+  SUMMARY oracle class TP: 10 of 15 PASS; FAIL: ['E1-S', 'E1-D', 'E2-S', 'E4-S', 'E4-X']
+
+NOTES: (1) concepts off returns a constant logZ for every string (documented in the psych_rna13 summary), so its logZ rows are all ties (50%); span_w is its only readout. (2) Baseline TPs are deterministic given the sentences (zero variance): p = 0 or 1 by convention. (3) The model has no binary-grouping bias, so control accuracies are not comparable to the human controls; effects are. (4) Deviations: see docs/TN07_PROTOCOL.md section 6. Exp 5 does not exist.
