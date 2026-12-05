@@ -3291,3 +3291,21 @@ depth 1-2 on CU, 1-5 on SN; only 3-7 distinct type-level symbols for ~150 word t
 band names), so type-level names are stable but nearly uninformative.
 Reading: stability alone does not make a concept name carry what raw words carry; option 2 at the basic level is too coarse.
 Not Opus-reviewed (registered closure, no claim made).
+
+### R38 REGISTRATION (2026-12-05, before any run; overnight): what makes CU trees blind to the a..d frame - naming or objective?
+
+R35 review: at parse time CU names every a-word / d-word / X* identically (band naming, leaf skipped), SNML trees give frame-specific
+names; objective vs insert_only vs naming rule not separated. Representation-first (user: fix representation, not machinery).
+- G02 Exp 1, participants 48-95 retrained, build-trellis-snml, R34 items (trained-X and X*), learning off at test.
+- Arms (learning config; everything else = psych CFG):
+  CU-path  CU with naming="path" (every inner path node; finest existing naming without the leaf)
+  CU-leaf  CU with naming="leaf" (the depth=3 concepts nearest the leaf)
+  SNF      SN-N0 with tree_insert_only=False (objective without insert-only, alpha learning)
+  references CU-N0 and SN-N0 taken from R35 (identical learners; not rerun).
+- Read-outs at test (R35 swap, trees untouched): A1 and Am1.
+- Measures: X* separation (primary) and AUC by set size; one-sample t(11) at set 24; growth (Welch set24 vs set2); R34 naming read-out
+  (distinct parse-time names across the three a-words / d-words; whether X* names differ by (a,d) frame).
+- Registered readings (fixed now): if CU-path or CU-leaf separates at set 24 under Am1 (one-sided p < .025), the CU null is attributed
+  to the band-naming rule (a representation fix exists on CU trees); if neither does and SNF does, to the SNML objective independent of
+  insert_only; if none does, insert_only (or its interaction) remains. Report-only otherwise; no learner change follows without user OK.
+- No tuning; spot-check; Opus review before any claim. Results -> results/story_gen/r240/r38/.
