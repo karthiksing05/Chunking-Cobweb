@@ -3456,3 +3456,196 @@ term audible), but audible content does not make the learner's own categories mo
 the learner already commits (prefix chains, distituent pairs) instead of correcting them.
 Answer: vocabulary-independent smoothing does not improve g2 intrinsic consistency. Smoothing / read-out levers on g2 are now exhausted
 (R13b, R35-R40). Next direction needs the user.
+
+### R41 REGISTRATION (2026-12-05, before any code or run; designed by Opus from the registry + code, adopted verbatim by the orchestrator)
+### user: "I think 2 makes sense" -- admission to memory by recurrence
+
+USER DIRECTION (accepted proposal, verbatim): "One structural round on how units are admitted to memory. A span would enter memory as a
+unit only after it recurs as the same span across distinct contexts. Until then it stays provisional, so early prefix chains can't
+entrench. This changes what counts as a chunk, so it is a representation change, not generator machinery."
+
+Question: if a span enters memory only after it has recurred, as the same token string, with at least m distinct neighbours on EACH
+side, does TRELLIS's own g2 grammar become more intrinsically consistent (R32 E1), without breaking g1?
+
+Measured weakness (R13 M1-M3, R13b, R40 M). On g2 the learner's own objective prefers prefix chains and distituent pairs over gold
+phrases by 10.3 / 10.9 bits per sentence (RC 21.4 / 18.0, with 19.5 / 20.0; s13 / s17 n=1000). The same objective prefers phrases
+when memory holds only gold units (recall .819 / .764, top split .807 / .717): the objective takes its idea of a unit from memory, and
+today's memory is the posterior over every chart span. A prefix earns ~10 bits per composite (left markers 4.3, right-window words 9.8,
+share -4.0), partly because "memory is full of prefix-like records whose right windows are the next words" (M5). Read-out and
+smoothing levers are exhausted (R13b, R35-R40). Once the content facets can be heard, they confirm whatever memory already holds
+(R13 A/C, R13b, R18, R40).
+
+Principle (one): memory holds a span as a unit only once the same span has been seen in more than one place. Recurrence across
+distinct contexts is the evidence; the parser's posterior is not, so the evidence cannot confirm itself (R13b / R18 / R19 lesson).
+
+#### The rule, exactly (Trellis3R241 extends Trellis3R233; nothing else edited)
+- Candidates: every chart span (i, j) with 2 <= j - i < n, i.e. every substring of the experience below the sentence. Words (j - i = 1)
+  are always admitted: they are stored at weight 1 from the first sentence, whatever the parse, as now. The sentence span (0, n)
+  is always admitted. It is the experience's own record (SENT / NEXT / pv facets), not a chunk candidate. Effect on E1 flagged below.
+- Key: the span's token string, tuple(tokens[i:j]). Why not something more general: the string is parse-independent and
+  memory-independent, and it has no free parameter. A learned-class key (e.g. word context concepts) would make admission depend on the
+  memory admission builds. It would also bring back the R8 confound ("with" / "that" share a class with transitive verbs, R8-R8c). The
+  cost of string keys is sparsity for long spans (risk 3). Stage 0 reports a gold-tag-string key as a ceiling, for diagnosis only.
+- Context of an occurrence: (left neighbour token, right neighbour token), with the sentence markers <s> / </s> counted as tokens.
+  Statistic: Lset(key), Rset(key) = the distinct left / right neighbours over every occurrence of the string seen so far, the current
+  one included. Every occurrence counts, whatever its parse: parse-independent. ADMITTED when |Lset| >= m AND |Rset| >= m. Admission
+  is permanent, and the sets are then dropped.
+  Why per side and not distinct (left, right) pairs: the number of distinct pairs grows from one side's variety alone. A prefix chain
+  ([the girl that buys some]: left always <s>, right varied) would then be admitted. The user's stated purpose ("so early prefix chains
+  can't entrench") requires both sides.
+- Timing: at the start of learn(), the experience's substrings update Lset / Rset. Then the experience is parsed exactly as now (chart,
+  inside-outside, MBR). Only the learn-time parse is affected: the hook is the parse override under Trellis3R233's _r233_learning
+  flag, as R233's force path does. The returned post keeps only keys (i, k, j) whose span is admitted, plus the sentence's splits.
+  Store "posterior" then gives every other composite weight 0 < min_weight (1e-3), so it is not stored.
+- Provisional mass is DISCARDED: non-admitted occurrences are never stored, before or after admission, and only occurrences at or
+  after admission are stored, at their posterior weight. Why discard: two alternatives were rejected. (a) Buffering the occurrences
+  and storing them on admission re-stores past experiences with descriptions made under an older memory. That is a small batch
+  replay, against the continuous-learning rule. (b) Adding the buffered mass to the admitting occurrence gives one record mass from
+  other contexts and distorts the context tree. Cost of discarding: each admitted type loses its first few occurrences (typically
+  2-4 at m = 2).
+- What the parser sees: unchanged code. Every chart span is still scored against memory, and provisional spans can be committed (MBR).
+  They are simply not remembered.
+- What generation-read statistics see: FILL ("c", rid), LPART / RPART and SENT are written only for stored records, through the existing
+  guards `if e.cleaf is None or e.leaf is None: continue` and `if part.leaf is not None`. A committed but non-admitted composite
+  therefore leaves no generation statistic, and an admitted parent does not record a non-admitted part. Words' FILL is unchanged.
+- Bookkeeping: at most n(n-1)/2 - 1 keys per experience, with per-side sets capped at m entries. That is ~40k keys at g2 n=1000. The
+  table grows quadratically with sentence length, so TinyStories would need a span-length cap. Not an issue on g1 / g2; flagged only.
+- Identity: admit_m = 1 admits every occurring span at its first occurrence, so the learner must reproduce CU-N0 byte-identically.
+- No night: the table is updated once per experience. No past experience is re-parsed or re-stored.
+
+#### What the rule can and cannot separate (designer's analysis, written before any number; the reason Stage 0 exists)
+1. Distituent pairs are NOT kept out, and word-level context variety favours them. [V DT], [P DT], [N that], [N with] and [that V] are
+   flanked on both sides by open-class words (40 nouns x 2 numbers, the verbs, the adjectives). [DT (JJ) N] is flanked by verbs,
+   prepositions, "that" / "with" / "at" and the markers. So pairs reach m distinct neighbours per side at least as fast as NPs, and they
+   are more frequent, because they are short and made of function words. Expected: AUC(gold > distituent pair) <= .5 on the
+   statistic. This is the trap the orchestrator named. No count of distinct neighbouring words removes it. The separating information
+   would have to be contrastive (constituent vs distituent contexts, CCM), and R18 / R19 showed that its optimum on these grammars is
+   anti-gold under the learner's own analyses (r233: the CCM MAP prefers the anti-gold analysis).
+2. Edge symmetry: the rule keeps out every string the grammar places only at a sentence edge, units included. On g2, relative clauses
+   occur only on subjects and the subject is sentence-initial. So every prefix chain ([the girl that], [the girl that buys some],
+   [the teacher helps the]) has left = <s> only and is never admitted at any m >= 2. That is the intended effect. But the COMPLETE RC
+   subject NP [the girl that buys some hats] is also <s>-only, as is every main VP that ends at </s> and never recurs inside an RC
+   (all VPs with an at-PP). On g1 every VP and every PP is sentence-final (R13 M5), so none is ever admitted, while subject / object
+   NPs are. A one-sided rule (left variety only) would admit g1 VPs. It would also admit suffix chains, and it is asymmetric without
+   a principle. No count of contexts per side can tell [the girl that buys] from [chases the cat]: their distributions are mirror
+   images.
+3. Sparsity: long internal g2 units ([that V DT (JJ) N], [with DT JJ N]) rarely recur as exact strings at n = 1000, because the lexicon
+   is Zipf-sampled and has thousands of such strings. Short spans recur constantly. So admitted memory would be words, NPs, distituent
+   pairs and some short VPs / PPs. That is the memory the content facets turned into anti-gold pairs once audible (R13 A/C, R18). Fewer
+   stored composites also shrinks V (R13b: store best cut V to gold scale), so the facets are likely to become audible here too.
+4. Order is not the cause (R13 M5: reversed / shuffled streams reach the same fixed point, and re-parsing under the final memory does
+   not move it). So the rule can act only by EXCLUDING strings (edge-only strings and strings seen once), not by DELAYING them. "Early
+   chains can't entrench" is true only through that exclusion.
+5. Leak at m = 2 (designer's knowledge of the grammar, stated now so the second m value is not read as tuned): subject strings with an
+   object / animal / food head also occur after "with" ("a man with [a dog chases] ..."). So [DT N V ...] prefixes can reach
+   |Lset| = 2 = {<s>, with} and be admitted at m = 2. At m = 3 no subject-initial string can be admitted.
+Net prediction: memory loses prefix chains (good) and the RC subject NP and main VPs (bad), and keeps NPs and distituent pairs. On g1
+it loses every VP and PP.
+
+#### Arms (chosen now; no tuning after results)
+  AD2  admit_m = 2: the first recurrence on each side. This is the plainest reading of "after it recurs ... across distinct
+       contexts".
+  AD3  admit_m = 3: the smallest m at which recurrence must exceed one alternative context, so that a single construction opening a
+       second slot does not suffice (item 5).
+  AD1  admit_m = 1: identity control only (must equal CU-N0), never a candidate.
+All: cfg_w5 (today's recipe), store posterior, bands naming, alpha 1, parse_min_bits 0, today's TRELLIS build (R40's
+TRELLIS_CWP_BUILD).
+
+#### STAGE 0: offline gate, no learner change (dev seeds 13/17/19; g2 and g1; n = 1000; compute jobs only)
+r240_r41_s0.py <gr> <seed> trains today's learner (CU-N0, exactly as r240_r32_e1.py builds it). Identity assert, g2 s13: E1 units
+14,540 and records 48,030, as R32. A quiet parse wrapper records, per experience, the chart span posteriors (summed over splits), the
+stored weight of every (i, k, j) and the MBR chosen keys. Learning is untouched. Admission is parse-independent, so the set of
+admitted occurrences is computed EXACTLY as Trellis3R241 would compute it, for m in {1..6}. Only the posteriors are today's, not
+R41's; R41's own memory would differ, and Stage 0 cannot see that (stated limitation). m = 1 must reproduce the base masses exactly.
+Classes (gold used ONLY as the diagnostic judge), by span:
+- G = gold span.
+- PC = non-gold with i = 0 and j < n (prefix; R14's definition).
+- SC = non-gold with j = n and i > 0 (suffix; report).
+- DP = non-gold inner pair (j - i = 2, 0 < i, j < n).
+- O = other non-gold inner.
+- GI = gold inner units of length >= 3 (0 < i, j < n: RCs, with-PPs, object NPs before at, RC-internal VPs).
+Measures per m:
+- (a) stored composite mass (posterior weight, sentence span excluded) by class, base vs filtered;
+- (b) AUC of the statistic s = min(|Lset|, |Rset|) (capped at 8, ties .5) at the time of each occurrence, gold occurrences vs committed
+  PC and vs committed DP (Mann-Whitney over occurrences);
+- (c) admitted share of GI occurrences in sentences 501-1000;
+- (d) INTRINSIC, gold-free method (the exact judge is only the scorer, as in E1): E1-C = r240_r32_e1's E1 recomputed on the base tree
+  with units restricted to words + sentence + committed composites admitted at their occurrence (members recomputed). Draws use
+  r32's (si, u, v) scheme restricted to composite units strictly below the sentence. The score is the syn-consistent share among draws
+  that hit a composite unit; coverage (sentences with none) is reported. Base E1-C uses the same code with no filter.
+- (e) report only: the same (a)-(c) with the key = the gold TAG string (r234 / r230 TAG; markers kept as words). This is a ceiling
+  for any learned word-class key: if it fails S0-2 / S0-3, no class key would pass.
+- (f) report only: admitted types, provisional table size, examples of the 20 most massive admitted non-gold types.
+PASS for an m (every clause on every dev seed):
+  S0-1 prefix chains kept out (g2): filtered PC mass <= .25 x base PC mass.
+  S0-2 distituent trap (g2): AUC(G > DP) >= .60 AND filtered DP share of composite mass <= base DP share.
+  S0-3 internal units reach memory (g2): admitted share of GI occurrences (sentences 501-1000) >= .30.
+  S0-4 intrinsic (g2): filtered E1-C - base E1-C > 0 at k = 8 and k = 32.
+  S0-5 g1 not starved: filtered g1 gold composite mass >= .70 x base gold mass (VP / PP / NP shares reported separately).
+Report AUC(G > PC) too (expected high). Only m values that pass go to Stage 1. Neither passes -> R41 stops; report the Stage 0 table
+and the tag ceiling; no learner run.
+Designer's prediction, stated now: S0-1 passes at m = 3 (and probably at m = 2), S0-2 fails (item 1), S0-5 fails (item 2: no g1 VP or
+PP is ever admitted), S0-3 is doubtful (item 3).
+
+#### STAGE 1: learner arms (only m values that passed Stage 0)
+Evaluation = the R32 harness UNCHANGED (r240_r32_{e1,parse,gen}.py through a runpy wrapper r240_r41_run.py; r240_r41_arms.install()
+swaps the base class to Trellis3R241(admit_m) for AD cells and asserts admit_m in every log, as R40 asserted alpha):
+  E1 g2 intrinsic consistency (PRIMARY), k in {8, 32}, 2,000 seed-fixed draws; E2 g2 generation (word generator, 1,600 attempts);
+  E3 g1 parse recall / F1 (500 held-out) + g1 generation (sem share among syn-consistent new, syn share, distinct new); E5 g2 parse
+  consistency C1 / C2 / C3 (report only).
+  E1s (new script r240_r41_e1s.py, same learner, same draws): E1 split into word units / composite units below the sentence / sentence
+  units, and by composite length (2, 3, 4-5, 6+); unit composition per sentence. Run for CU-N0 too.
+  Why E1s is needed: E1's units are words + committed composites + the sentence span (r240_cgen3.committed accepts FILL "w" and "c").
+  CU s13 has 14,540 units: ~7.8k words, ~5.8k composites below the sentence, 1.0k sentences. A sentence-span swap with a training
+  sentence of the same concept is always syn-consistent. If AD stores ~2 composites per sentence, the word share of units rises from
+  ~.53 to ~.72 and the sentence share from ~.07 to ~.09, so E1 can move from the unit mix alone.
+Identity gate first: AD1-N0 E1 s13 must equal R32 CU-N0 s13 exactly (.4515 / .3290; full E1 and E5 blocks). If it does not, stop
+and fix the hook. CU-N0 reference = the R32 dev values (already reproduced in R40).
+Criteria (cell X vs CU-N0, dev seeds 13/17/19, n = 1000), copied from R32 / R40:
+  P1: E1 syn share X - CU >= +.03 in the mean at both k, and > 0 on every seed.
+  G1: E2 g2 syn share >= CU - .03 and distinct new >= 0.8x CU.
+  G2: E3 g1 parse recall >= CU - .03 and g1 sem share >= CU - .03 (3-seed means; recall is noisy across seeds, reported as registered).
+  G3 (added for R41, binding, because the arm changes which units E1 samples): E1s composite-stratum syn share X - CU >= 0 in the mean
+     at both k.
+  Wording rule (fixed now): if X's composite units per sentence fall below 0.5x CU's, a pass is reported as "a smaller, more
+  consistent grammar" (trade-off wording), never as "improves".
+Selection: among cells passing P1, G1, G2 and G3, the one with the largest mean E1 gain, then confirmation on held-out seeds
+641/643/647/653/659/661 (CU-N0 and that cell both run there): P1 with a paired t(5) 95% CI excluding 0 at both k, plus G1 / G2 / G3 on
+the 6-seed means. Only a confirmed cell is reported as "improves g2 intrinsic consistency". It is then a CANDIDATE: adopting it needs
+the user's decision after a psych-set check (R37 lesson). No dev passer -> report the table and M; stop.
+Mechanism readout M (report only, with readings fixed now; r240_r41_mech.py, dev seeds 13/17/19 g2 n = 1000, AD cells and CU):
+  M1 stored composite mass by class (G / PC / SC / DP / O; gold as scorer), admitted types, provisional table size, discarded mass.
+     Reading "prefix chains kept out" iff X's PC share <= .25x CU's on every seed. Reading "replaced by pairs" iff X's DP share > CU's.
+  M2 V sizes of L / R / LC / RC / cc (as R13b) and cnt share of the parser score on committed trees (R13b / R40 M method).
+  M3 S(Viterbi) - S(gold-best) bits per sentence (r240_r13diag.run, s13 n = 1000; base 10.3; RC / with split). Reading "the
+     objective moved toward phrases under this memory" iff below base. Committed recall / top split reported (secondary).
+  M4 five committed g2 bracketings (s13; 2 rc, 2 with, 1 at; stream order), as R13b.
+Unsupervised throughout: gold only inside the judges / scorers and in the Stage 0 diagnostic classes. No tuning after results;
+spot-check every number against the raw JSON; Opus adversarial review before any claim.
+
+#### Files (new only; nothing existing edited)
+experiments/v3/diag/trellis3_r241.py (Trellis3R241; the harness puts experiments/v3/diag on sys.path, so it imports from there.
+Existing learner subclasses live in src/trellis2/trellis3_r240*.py; src/trellis2/trellis3_r241.py would follow that convention.
+Orchestrator to choose), r240_r41_s0.py, r240_r41_s0_agg.py, r240_r41_arms.py, r240_r41_run.py, r240_r41_e1s.py,
+r240_r41_mech.py, r240_r41_agg.py; logs/r41_job.sh, logs/r41_submit.sh (R40's sbatch line: -A overcap -p overcap, R40's exclude list
+incl. sky1, 2 CPUs, 16G) -> results/story_gen/r240/r41/.
+
+#### Cost (rough, from R32 / R40 job times)
+Stage 0: 6 jobs (g2 ~6 min, g1 ~3 min each; one base training + counting + E1-C), ~30 CPU-min.
+Stage 1 dev, per arm: e1 3 x ~6 min, parse 3 x ~2, gen1 3 x ~9, gen2 3 x ~30, e1s 3 x ~6, mech 3 x ~8 + one r13diag ~10 = ~3 CPU-h.
+Plus AD1 identity (1 job) and CU e1s (3 jobs). Two arms: ~7 CPU-h, ~30 jobs, ~1 h wall on overcap. Confirmation: 2 cells x 6 seeds x 5
+jobs = 60 jobs, ~12 CPU-h.
+
+#### What would make me predict failure (stated now)
+- Stage 0 S0-5: no g1 VP or PP can ever be admitted (all are sentence-final), so g1 memory loses its predicate units. R13b showed that
+  g1 recall drops by .27 under far milder memory changes, so expect G2 to fail even if Stage 0 were waived.
+- Stage 0 S0-2: distituent pairs reach m distinct neighbours as fast as NPs. Once prefix chains are gone, memory's composites are NPs +
+  pairs, the R13 A/C / R18 memory, and the facets (louder as V shrinks) vouch for [V DT] / [N P] pairs.
+- Stage 0 S0-3: long internal units (RC, with-PP) rarely recur as strings, so nothing in memory vouches for them. M3's phrase optimum
+  needed exactly those units.
+- The complete RC subject NP is excluded together with its prefix chain, so the g2 top split (subject | predicate) loses its subject
+  unit.
+- An E1 gain that appears only in the word / sentence strata (G3 catches this).
+Orchestrator note (part of the registration): only STAGE 0 runs now. Stage 1 runs only for m values passing every S0 clause on every
+dev seed; no clause is waived. The designer predicts S0-2 and S0-5 FAIL; that prediction is recorded here so it cannot be adjusted.
+Subclass location if Stage 1 runs: experiments/v3/diag/trellis3_r241.py (as drafted).
