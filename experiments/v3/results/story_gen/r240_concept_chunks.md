@@ -3236,3 +3236,43 @@ today's recipe on the CogSci psych set 2 (GG99, S01, TN07, RNA13, G02), by each 
 - Primary (per readout): criteria passed per study per configuration vs CU. A configuration is "better on psych set 2" on a readout iff
   it passes >= CU's count on every study and > CU's total. G02 human set-size signature (protocol's own criterion) reported separately.
 - No tuning; spot-check; Opus review before any claim. Results -> results/story_gen/r240/r37/.
+
+### R35 REVIEW ADDENDUM (Opus, 2026-12-05) - corrects the R35 RESULT reading (ii)
+(i) "growth is not SNML-read-out-specific" SUPPORTED (alpha = 1 keeps SN separation ~+.12 but stops growth).
+(ii) OVERSTATED. CU's flatness is not a gain floor (CU per-node gains are positive) and not smoothing: at parse time CU gives every
+a-word one name, every d-word one name and every X* one name (R34 naming read-out; orchestrator check: CU-N0 p54 set 24 all six
+(a,d) frames score 1.495 +- .002, SN-N0 1.46-1.90 with trained frames higher), so trained and untrained items get the same
+descriptions and no probability read-out can separate them; "CU x light alpha is flat" follows by construction. SNML trees give
+the frame-specific names (unseen X* gets a different name per (a,d) frame). Defensible wording: the CU null is a representation
+property of CU-built trees under today's band naming (parse-time names collapse), not a read-out or smoothing effect; objective vs
+insert_only vs the leaf-excluded naming rule NOT separated (CUx only measured under A1; context tree already has exact_alone off in
+every arm). Mechanism guess (unverified): CU context trees are bushy (1,628-1,890 nodes vs SN 339-973), pair-specific information
+sits at leaves, and band naming skips leaves.
+
+### R37 AMENDMENTS (appended before any R37 run; from the Opus design review; the draft above is read with these)
+A1 Studies/criteria. RNA13 = psych_rna13b.py (corrected materials; the TABLE1/PSYCH2_READOUT version), criteria RNA13_PROTOCOL sec. 5.
+   Counted per readout, full arm only: GG99 GG1-GG3; S01 S1-S5; TN07 E1-P, E1-S, E1-D, E2-P-rep, E2-P-mov, E2-P-size, E2-S, E2-D,
+   E3-P, E3-S, E3-X, E4-P, E4-S, E4-C, E4-X; RNA13b E1-E4; G02 G1-G4 (31). Removal criteria (RNA13 M1/M2, S01 M1/M2, GG99 C1,
+   TN07 M1/M2, G02 C1) and baseline flags are not counted. The same criterion code is applied to span_w and logZ; G02 logZ verdicts
+   (protocol: "reported, not criteria") are labelled as applied post hoc.
+A2 Decision (replaces the draft rule). X is BETTER than CU on readout r iff X passes every criterion CU passes on r and at least one
+   more. Gains with any loss are reported as TRADE-OFF (criteria listed), never as better; the draft count rule is reported alongside.
+   Null-pattern criteria (TN07 E2-P-size, E2-D, E3-S, E4-C; G02 G2) are listed separately; a gain made only of null-pattern criteria is
+   reported as weaker discrimination, not better. Headline "better on psych set 2" requires BETTER on span_w (registered psych2 primary)
+   and no criterion lost on logZ; otherwise per-readout statements only. Every flipped criterion is printed with both configurations'
+   p-values.
+A3 Injection. Before any runner is imported, psych_segment.Trellis3Seg is replaced by a wrapper subclass whose options override CFG, and
+   psych_segment.CFG is updated in place, so every runner (psych_tn07 imports inside run_one) gets the options and every output "cfg"
+   records them. The wrapper asserts and prints tree_objective, tree_insert_only, prob, alpha and cnt/ctx exact_alone. Outputs go to
+   results/story_gen/r240/r37/<config>/<study>/; existing files are skipped. Summaries: psych_{gg99,s01,tn07,rna13b,g02}_summary.py <dir>,
+   and a path-parameterised copy of psych2_readout_summary.py with criteria unchanged.
+A4 Gates, in order. (a) CU: every per-participant score list identical (max |diff| = 0) to results/psych_{gg99,s01,tn07,rna13b,g02}
+   full-arm JSONs (already true for G02 Exp 1: R32 CU-N0 = published, 48/48). Any mismatch: rerun that participant once, then stop and
+   report. (b) SNp G02 Exp 1 participants 0-47 must reproduce r32/psych/SNp-N0 exactly (injection check). (c) One TN07 participant per
+   SNML configuration as a timing smoke before the rest. The CU concepts-off arm is not rerun; published files are cited.
+A5 Disclosure. G02 Exp 1 is already seen for CU and SNp (R32: span_w D = 100 everywhere, saturated; SNp logZ S1 pass). Participants are
+   the published ones; R37 is a comparison, not a held-out confirmation.
+A6 Interpretation. span_w is fixed at learning time; test-time read-out does not enter it. SNa learns with alpha = -1, so its trees
+   differ from SN-N0's and R35 does not predict it. CUa vs CU = smoothing on CU trees; SNa vs CUa = tree (objective + insert_only +
+   exact_alone) at equal smoothing; SNa vs CU confounds both.
+A7 (report-only) CUxa = CU with exact_alone False and alpha = -1, all studies, no decision role.
