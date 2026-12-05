@@ -3403,3 +3403,7 @@ Review notes (Opus): (1) SNa's logZ TRADE-OFF rests on a single loss, E2-D at p 
     (p .06-.14); only SNa separates (.131, p .0003). Restrict that sentence to Exps 1-2. Humans are at chance there.
 All 15 arm x experiment separation series match summary.txt; "SNa is the only arm rising in all three experiments" and
 "CU-grid arms fall with set size in Exp 2" are confirmed.
+
+## USER decision (2026-12-05): SNML line CLOSED
+User: "we can close the SNML line and let's revisit iteration on grammar2." No SNML option enters the recipe (R32-R39 net: not better
+on g2 consistency, not better on psych set 2; only gain = logZ graded G02 sensitivity, not human-like). Next: iterate on grammar 2.
