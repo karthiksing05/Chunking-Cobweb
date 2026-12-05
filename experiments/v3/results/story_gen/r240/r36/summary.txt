@@ -1,0 +1,103 @@
+== R36 memory cu, seeds (13, 17, 19) ==
+asserts (full run) per seed: {13: True, 17: True, 19: True}
+units per seed: {13: 14540, 17: 14584, 19: 14482}
+
+Interpolated syn share at realised size (n/e = not evaluable)
+  [cu] size 256 seed 13: W 0.328  W_ty 0.293  W_bl n/e  W_blT 0.274
+  [cu] size 256 seed 17: W 0.342  W_ty 0.328  W_bl n/e  W_blT 0.294
+  [cu] size 256 seed 19: W 0.273  W_ty 0.265  W_bl n/e  W_blT 0.260
+  [cu] size 512 seed 13: W n/e  W_ty n/e  W_bl n/e  W_blT n/e
+  [cu] size 512 seed 17: W n/e  W_ty n/e  W_bl n/e  W_blT n/e
+  [cu] size 512 seed 19: W n/e  W_ty n/e  W_bl n/e  W_blT n/e
+
+Same-k grid, syn share per k (k: realised size / syn share / new share / syn new-struct / new-struct)
+  [cu] seed 13 W     k2:201.8/0.747/0.865/7/217 k4:206.5/0.628/0.888/11/452 k8:213.9/0.568/0.895/9/532 k16:227.5/0.439/0.905/9/724 k32:259.1/0.317/0.911/9/1041 k64:294.2/0.247/0.915/9/1308 k128:412.1/0.204/0.920/8/1412
+  [cu] seed 13 W_ty  k2:200.9/0.670/0.867/4/242 k4:204.6/0.567/0.885/10/444 k8:211.8/0.494/0.896/10/579 k16:223.3/0.412/0.904/9/782 k32:252.4/0.297/0.911/9/1104 k64:305.7/0.234/0.912/7/1308 k128:377.8/0.203/0.918/7/1434
+  [cu] seed 13 W_bl  k2:311.5/0.505/0.902/0/510 k4:312.5/0.398/0.906/0/687 k8:314.3/0.357/0.908/0/903 k16:318.3/0.298/0.911/0/1041 k32:330.8/0.244/0.912/0/1247 k64:355.6/0.207/0.915/6/1399 k128:425.6/0.178/0.919/7/1527
+  [cu] seed 13 W_blT k2:216.3/0.620/0.894/4/340 k4:218.6/0.576/0.901/8/479 k8:222.4/0.522/0.904/10/545 k16:229.1/0.393/0.906/10/844 k32:255.2/0.275/0.911/13/1196 k64:307.4/0.231/0.915/7/1317 k128:398.5/0.217/0.918/4/1392
+  [cu] seed 17 W     k2:200.3/0.707/0.835/10/254 k4:205.5/0.641/0.855/8/362 k8:213.6/0.505/0.876/3/662 k16:227.6/0.448/0.883/5/784 k32:251.8/0.345/0.885/9/1042 k64:315.0/0.295/0.893/7/1173 k128:419.9/0.234/0.902/12/1366
+  [cu] seed 17 W_ty  k2:199.5/0.595/0.840/8/225 k4:203.3/0.569/0.856/8/346 k8:209.8/0.454/0.871/12/711 k16:222.2/0.420/0.881/7/814 k32:247.3/0.336/0.889/10/1068 k64:303.7/0.288/0.892/11/1230 k128:386.4/0.220/0.904/7/1384
+  [cu] seed 17 W_bl  k2:310.7/0.477/0.891/0/512 k4:312.0/0.452/0.893/4/591 k8:315.4/0.338/0.896/3/955 k16:319.7/0.329/0.895/3/997 k32:331.9/0.273/0.897/4/1177 k64:355.5/0.224/0.899/6/1375 k128:380.1/0.204/0.901/5/1423
+  [cu] seed 17 W_blT k2:212.2/0.555/0.876/9/566 k4:213.9/0.501/0.882/13/629 k8:218.5/0.471/0.884/8/664 k16:226.9/0.386/0.886/6/924 k32:244.4/0.305/0.888/5/1124 k64:293.4/0.261/0.894/5/1268 k128:412.4/0.218/0.906/6/1379
+  [cu] seed 19 W     k2:201.1/0.696/0.844/12/324 k4:206.8/0.616/0.868/10/534 k8:214.4/0.517/0.880/11/684 k16:226.3/0.393/0.887/9/870 k32:248.8/0.284/0.892/6/1185 k64:296.6/0.215/0.899/6/1352 k128:427.0/0.184/0.905/5/1458
+  [cu] seed 19 W_ty  k2:200.5/0.597/0.864/15/297 k4:204.0/0.517/0.870/15/529 k8:210.6/0.418/0.882/15/780 k16:222.5/0.337/0.885/8/1015 k32:246.1/0.280/0.896/9/1190 k64:299.2/0.206/0.901/10/1422 k128:400.8/0.188/0.903/7/1474
+  [cu] seed 19 W_bl  k2:331.5/0.453/0.896/1/545 k4:332.8/0.414/0.893/1/650 k8:334.7/0.331/0.897/4/981 k16:339.1/0.283/0.898/4/1109 k32:348.8/0.232/0.901/3/1269 k64:372.6/0.200/0.902/4/1399 k128:436.7/0.184/0.906/4/1450
+  [cu] seed 19 W_blT k2:217.8/0.600/0.883/6/377 k4:219.4/0.538/0.891/8/511 k8:223.0/0.453/0.893/7/768 k16:230.8/0.356/0.895/5/950 k32:246.4/0.269/0.899/14/1215 k64:302.3/0.223/0.904/7/1357 k128:412.9/0.176/0.905/1/1446
+  same-k mean over seeds, syn share: k2: W 0.716 W_ty 0.620 W_bl 0.478 W_blT 0.592 | k4: W 0.628 W_ty 0.551 W_bl 0.421 W_blT 0.538 | k8: W 0.530 W_ty 0.455 W_bl 0.342 W_blT 0.482 | k16: W 0.427 W_ty 0.390 W_bl 0.303 W_blT 0.378 | k32: W 0.315 W_ty 0.304 W_bl 0.250 W_blT 0.283 | k64: W 0.253 W_ty 0.243 W_bl 0.210 W_blT 0.238 | k128: W 0.208 W_ty 0.203 W_bl 0.189 W_blT 0.204
+
+Diagnostics per seed
+  [cu] seed 13: types 150, occurrences 7770 | W_f band names (R31): freq-wtd distinct 191.94, unwtd 38.26, modal share 0.055
+      W_bl: distinct names per type freq-weighted 2.86, unweighted 2.87, modal-name share 0.585, distinct W_blT symbols 4
+      basic-level depth from root (depth:count): {'1': 5518, '2': 2252}
+      depth from path end/leaf (0 = leaf): {'5': 142, '6': 534, '7': 1572, '8': 2445, '9': 1944, '10': 875, '11': 223, '12': 35} ; kinds {'inner': 7770}
+  [cu] seed 17: types 150, occurrences 7792 | W_f band names (R31): freq-wtd distinct 201.64, unwtd 38.82, modal share 0.055
+      W_bl: distinct names per type freq-weighted 2.57, unweighted 2.31, modal-name share 0.608, distinct W_blT symbols 3
+      basic-level depth from root (depth:count): {'1': 5879, '2': 1913}
+      depth from path end/leaf (0 = leaf): {'5': 6, '6': 393, '7': 2212, '8': 3078, '9': 1643, '10': 382, '11': 70, '12': 7, '13': 1} ; kinds {'inner': 7792}
+  [cu] seed 19: types 150, occurrences 7741 | W_f band names (R31): freq-wtd distinct 182.87, unwtd 37.23, modal share 0.055
+      W_bl: distinct names per type freq-weighted 2.30, unweighted 2.00, modal-name share 0.642, distinct W_blT symbols 3
+      basic-level depth from root (depth:count): {'1': 6741, '2': 1000}
+      depth from path end/leaf (0 = leaf): {'4': 1, '5': 223, '6': 600, '7': 1168, '8': 2310, '9': 2157, '10': 1035, '11': 214, '12': 27, '13': 6} ; kinds {'inner': 7741}
+
+[cu] W_bl - W size 256: per-seed ['n/e', 'n/e', 'n/e'] -> not evaluable
+[cu] W_bl - W size 512: per-seed ['n/e', 'n/e', 'n/e'] -> not evaluable
+  => [cu] W_bl: NON-INFERIOR False, BETTER False
+[cu] W_blT - W size 256: per-seed -0.055 -0.048 -0.013, mean -0.0384 -> NI no, BETTER no
+[cu] W_blT - W size 512: per-seed ['n/e', 'n/e', 'n/e'] -> not evaluable
+  => [cu] W_blT: NON-INFERIOR False, BETTER False
+[cu] W_ty - W size 256: per-seed -0.036 -0.014 -0.008, mean -0.0191 -> NI no, BETTER no
+[cu] W_ty - W size 512: per-seed ['n/e', 'n/e', 'n/e'] -> not evaluable
+  => [cu] W_ty: NON-INFERIOR False, BETTER False (reference only)
+
+== R36 memory sn, seeds (13, 17, 19) ==
+asserts (full run) per seed: {13: True, 17: True, 19: True}
+units per seed: {13: 14540, 17: 14584, 19: 14482}
+
+Interpolated syn share at realised size (n/e = not evaluable)
+  [sn] size 256 seed 13: W 0.307  W_ty 0.294  W_bl 0.332  W_blT 0.293
+  [sn] size 256 seed 17: W 0.333  W_ty 0.296  W_bl n/e  W_blT 0.313
+  [sn] size 256 seed 19: W 0.280  W_ty 0.279  W_bl 0.472  W_blT 0.292
+  [sn] size 512 seed 13: W n/e  W_ty n/e  W_bl n/e  W_blT n/e
+  [sn] size 512 seed 17: W n/e  W_ty n/e  W_bl n/e  W_blT n/e
+  [sn] size 512 seed 19: W n/e  W_ty n/e  W_bl n/e  W_blT n/e
+
+Same-k grid, syn share per k (k: realised size / syn share / new share / syn new-struct / new-struct)
+  [sn] seed 13 W     k2:205.5/0.714/0.872/3/269 k4:210.4/0.617/0.888/11/420 k8:217.0/0.528/0.901/14/604 k16:228.0/0.398/0.904/11/847 k32:264.1/0.283/0.906/5/1161 k64:314.7/0.210/0.907/8/1400 k128:401.9/0.178/0.909/6/1484
+  [sn] seed 13 W_ty  k2:204.9/0.664/0.873/9/250 k4:208.7/0.526/0.886/6/402 k8:214.8/0.487/0.900/11/589 k16:226.0/0.399/0.905/15/807 k32:260.2/0.280/0.909/10/1161 k64:330.8/0.214/0.909/3/1317 k128:416.3/0.194/0.910/6/1460
+  [sn] seed 13 W_bl  k2:223.4/0.565/0.899/2/303 k4:225.1/0.535/0.901/12/412 k8:227.8/0.499/0.906/12/508 k16:235.0/0.415/0.906/12/773 k32:255.8/0.332/0.906/8/1046 k64:299.6/0.274/0.910/6/1230 k128:378.6/0.228/0.910/4/1357
+  [sn] seed 13 W_blT k2:222.0/0.560/0.898/12/394 k4:223.9/0.531/0.896/13/443 k8:228.3/0.476/0.901/14/568 k16:238.4/0.386/0.905/9/814 k32:254.7/0.294/0.904/4/1067 k64:302.0/0.256/0.908/1/1200 k128:398.2/0.208/0.910/7/1374
+  [sn] seed 17 W     k2:205.2/0.617/0.868/8/484 k4:210.7/0.625/0.884/14/489 k8:218.4/0.534/0.896/11/592 k16:231.3/0.422/0.905/11/807 k32:252.8/0.336/0.908/10/1056 k64:314.9/0.281/0.910/11/1212 k128:395.8/0.213/0.911/5/1378
+  [sn] seed 17 W_ty  k2:204.8/0.569/0.874/13/257 k4:208.3/0.521/0.882/16/400 k8:215.1/0.468/0.895/16/594 k16:226.8/0.386/0.904/13/829 k32:254.5/0.297/0.908/9/1140 k64:321.0/0.248/0.910/7/1261 k128:407.5/0.190/0.910/4/1464
+  [sn] seed 17 W_bl  k2:283.9/0.516/0.902/3/446 k4:285.8/0.477/0.905/5/516 k8:288.5/0.422/0.907/7/742 k16:293.3/0.354/0.907/5/913 k32:303.6/0.296/0.910/9/1121 k64:334.5/0.236/0.910/4/1278 k128:415.2/0.188/0.911/3/1462
+  [sn] seed 17 W_blT k2:229.8/0.519/0.897/7/349 k4:232.0/0.497/0.902/11/505 k8:235.1/0.475/0.906/9/572 k16:241.3/0.371/0.905/11/880 k32:255.7/0.314/0.905/8/1073 k64:313.0/0.282/0.909/10/1185 k128:384.7/0.209/0.911/1/1357
+  [sn] seed 19 W     k2:205.4/0.653/0.868/9/397 k4:210.1/0.593/0.881/10/526 k8:217.0/0.481/0.901/7/716 k16:231.1/0.365/0.908/6/948 k32:255.3/0.281/0.911/7/1202 k64:305.2/0.207/0.913/6/1354 k128:391.7/0.191/0.917/4/1418
+  [sn] seed 19 W_ty  k2:204.8/0.567/0.881/11/287 k4:208.4/0.505/0.892/11/475 k8:215.2/0.406/0.908/9/762 k16:224.6/0.367/0.908/10/885 k32:260.7/0.267/0.912/6/1180 k64:308.8/0.211/0.914/8/1341 k128:392.2/0.183/0.915/3/1460
+  [sn] seed 19 W_bl  k2:255.3/0.496/0.912/7/442 k4:256.8/0.442/0.909/7/585 k8:260.0/0.419/0.913/10/695 k16:266.3/0.356/0.913/10/928 k32:285.7/0.286/0.915/6/1116 k64:323.1/0.215/0.916/3/1331 k128:413.7/0.190/0.916/3/1422
+  [sn] seed 19 W_blT k2:221.0/0.547/0.900/9/388 k4:223.2/0.509/0.903/11/481 k8:226.8/0.477/0.905/7/573 k16:235.3/0.365/0.908/6/882 k32:250.4/0.298/0.911/6/1096 k64:289.0/0.255/0.913/3/1235 k128:414.9/0.186/0.915/6/1437
+  same-k mean over seeds, syn share: k2: W 0.661 W_ty 0.600 W_bl 0.525 W_blT 0.542 | k4: W 0.612 W_ty 0.517 W_bl 0.485 W_blT 0.513 | k8: W 0.514 W_ty 0.454 W_bl 0.447 W_blT 0.476 | k16: W 0.395 W_ty 0.384 W_bl 0.375 W_blT 0.374 | k32: W 0.300 W_ty 0.282 W_bl 0.305 W_blT 0.302 | k64: W 0.233 W_ty 0.225 W_bl 0.242 W_blT 0.265 | k128: W 0.194 W_ty 0.189 W_bl 0.202 W_blT 0.201
+
+Diagnostics per seed
+  [sn] seed 13: types 150, occurrences 7770 | W_f band names (R31): freq-wtd distinct 259.93, unwtd 44.52, modal share 0.037
+      W_bl: distinct names per type freq-weighted 5.21, unweighted 4.14, modal-name share 0.447, distinct W_blT symbols 7
+      basic-level depth from root (depth:count): {'1': 1941, '2': 3837, '3': 725, '4': 1267}
+      depth from path end/leaf (0 = leaf): {'7': 5, '8': 47, '9': 209, '10': 654, '11': 1394, '12': 1678, '13': 1601, '14': 1386, '15': 616, '16': 153, '17': 24, '18': 3} ; kinds {'inner': 7770}
+  [sn] seed 17: types 150, occurrences 7792 | W_f band names (R31): freq-wtd distinct 262.82, unwtd 44.70, modal share 0.041
+      W_bl: distinct names per type freq-weighted 2.57, unweighted 2.36, modal-name share 0.635, distinct W_blT symbols 3
+      basic-level depth from root (depth:count): {'1': 6940, '3': 852}
+      depth from path end/leaf (0 = leaf): {'7': 8, '8': 15, '9': 53, '10': 234, '11': 658, '12': 1368, '13': 2098, '14': 1986, '15': 984, '16': 315, '17': 69, '18': 4} ; kinds {'inner': 7792}
+  [sn] seed 19: types 150, occurrences 7741 | W_f band names (R31): freq-wtd distinct 255.41, unwtd 44.05, modal share 0.041
+      W_bl: distinct names per type freq-weighted 3.14, unweighted 3.11, modal-name share 0.556, distinct W_blT symbols 5
+      basic-level depth from root (depth:count): {'1': 5098, '2': 1871, '4': 438, '5': 334}
+      depth from path end/leaf (0 = leaf): {'7': 4, '8': 31, '9': 88, '10': 456, '11': 865, '12': 1737, '13': 2171, '14': 1617, '15': 599, '16': 146, '17': 22, '18': 4, '19': 1} ; kinds {'inner': 7741}
+
+[sn] W_bl - W size 256: per-seed ['+0.024', 'n/e', '+0.192'] -> not evaluable
+[sn] W_bl - W size 512: per-seed ['n/e', 'n/e', 'n/e'] -> not evaluable
+  => [sn] W_bl: NON-INFERIOR False, BETTER False
+[sn] W_blT - W size 256: per-seed -0.015 -0.019 +0.011, mean -0.0075 -> NI ok, BETTER no
+[sn] W_blT - W size 512: per-seed ['n/e', 'n/e', 'n/e'] -> not evaluable
+  => [sn] W_blT: NON-INFERIOR False, BETTER False
+[sn] W_ty - W size 256: per-seed -0.014 -0.037 -0.001, mean -0.0171 -> NI no, BETTER no
+[sn] W_ty - W size 512: per-seed ['n/e', 'n/e', 'n/e'] -> not evaluable
+  => [sn] W_ty: NON-INFERIOR False, BETTER False (reference only)
+
+DECISION: no scheme is NON-INFERIOR on any memory -> report and close option 2.

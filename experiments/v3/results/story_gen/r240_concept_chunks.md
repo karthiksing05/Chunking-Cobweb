@@ -3276,3 +3276,18 @@ A6 Interpretation. span_w is fixed at learning time; test-time read-out does not
    differ from SN-N0's and R35 does not predict it. CUa vs CU = smoothing on CU trees; SNa vs CUa = tree (objective + insert_only +
    exact_alone) at equal smoothing; SNa vs CU confounds both.
 A7 (report-only) CUxa = CU with exact_alone False and alpha = -1, all studies, no decision role.
+
+### R36 RESULT (2026-12-05; r36/summary.txt; orchestrator checked verdict lines against summary and the agent's table)
+Registered outcome: no scheme NON-INFERIOR on either memory -> option 2 (tree-chosen cuts, basic level) CLOSED.
+Asserts: CU memory and draws identical to R30/R31 under build-trellis-snml; SN memory = R32 SN-N0 logs (draws re-drawn on SN's own units).
+Size 512 NOT EVALUABLE for any arm (type-weighted realised size spans only ~200-440 over k 2..128) - a second size-target flaw in my
+registrations (R31: 64), disclosed; verdicts therefore rest on size 256 plus the same-k grid, and the outcome does not hinge on 512:
+size 256, X - W: CU W_blT -.038 (every seed negative); W_bl not evaluable on CU (basic-level concepts >= ~311). SN W_blT -.0075
+(-.015/-.019/+.011; within -.01 at this one size only; not counted); SN W_bl not evaluable on seed 17 (+.024 / +.192 on 13 / 19,
+the latter a fragile interpolation at the grid edge).
+Same-k grid: CU W highest at every k; SN W highest at k2-k16, basic-level arms marginally ahead at k >= 32 (not size-matched).
+Diagnostics: the basic level (Corter & Gluck, argmax P(n)(EC(n) - EC(root)), r240_r28 basic_level re-implemented) is very coarse:
+depth 1-2 on CU, 1-5 on SN; only 3-7 distinct type-level symbols for ~150 word types; W_bl modal-name share .45-.64 (vs .04-.06 for
+band names), so type-level names are stable but nearly uninformative.
+Reading: stability alone does not make a concept name carry what raw words carry; option 2 at the basic level is too coarse.
+Not Opus-reviewed (registered closure, no claim made).
