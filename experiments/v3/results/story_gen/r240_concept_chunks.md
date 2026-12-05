@@ -3439,3 +3439,20 @@ Known cost, stated now: R37 found CUa WORSE than CU on psych set 2 span_w (TN07)
 into the recipe needs the user's decision with the psych cost on the table. Unsupervised throughout; gold only inside judges/scorers.
 No tuning after results; spot-check; Opus adversarial review before any claim.
 Code: experiments/v3/diag/r240_r40*.py (new files only) -> results/story_gen/r240/r40/; jobs logs/r40_*.sh.
+
+### R40 RESULT (2026-12-05; r40/summary_dev.txt; orchestrator recomputed every E1 value from raw e1_*.json and checked the alpha
+### injection line in the logs and the M tables; no pass or claim is made, so no Opus review)
+Gate PASS: CU-N0 E1 s13 through the R40 wrappers = R32 exactly (.4515 / .3290; full E1 and E5 blocks identical) -> R32 CU-N0 dev values
+are the reference. 55 jobs, all status 0.
+E1 g2 intrinsic consistency, k8 / k32 mean (per seed 13/17/19 in summary): CU .448 / .320; CUa .452 / .316; CUga .438 / .302;
+CUpa .432 / .304; CUla .452 / .310. Gains: CUa +.004/-.004, CUga -.011/-.017, CUpa -.016/-.016, CUla +.003/-.010.
+P1 FAILS in every cell. G1 (g2 generation) passes CUa/CUpa/CUla (syn -.016 to -.024, new x1.01-1.02), fails CUga (-.039).
+G2 (g1) FAILS in every cell on parse recall (-.087 CUa, -.107 CUpa, -.130 CUga, -.258 CUla; g1 sem within -.013).
+No dev passer -> no confirmation run, as registered. STOP.
+Mechanism M (g2 s13 n=1000, posterior storage, share = mean cnt / (mean cnt + mean ctx) as the R13b table): CU .000 (cnt 0.00 bits);
+CUa .254 online / .216 final; CUga .278/.255; CUpa .247/.221; CUla .332/.343. The principle's prediction holds (alpha -1 makes the content
+term audible), but audible content does not make the learner's own categories more substitutable, and it LOWERS parse consistency (E5 C1
+.732 -> .573-.645; cross-seed C3 .826 -> .504-.667) and g1 recall. Same pattern as R13b: once audible, the content facets confirm the units
+the learner already commits (prefix chains, distituent pairs) instead of correcting them.
+Answer: vocabulary-independent smoothing does not improve g2 intrinsic consistency. Smoothing / read-out levers on g2 are now exhausted
+(R13b, R35-R40). Next direction needs the user.

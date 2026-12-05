@@ -1,0 +1,50 @@
+R40 DEV summary (seeds [13, 17, 19]; n=1000).  Criteria exactly as registered (r240_concept_chunks.md, R40 registration; copied from R32).
+
+IDENTITY GATE (CU-N0 s13 via R40 scripts vs R32): PASS
+  E1 k=8: r32 0.4515 r40 0.4515; full E1 block (counts, sizes, examples) identical: True
+  E1 k=32: r32 0.3290 r40 0.3290; full E1 block (counts, sizes, examples) identical: True
+  E5 block (incl. B_trees) identical: True ; memory r32 {'records': 48030, 'ctx_root_count': 14534.271089269856, 'cnt_root_count': 6764.271089269735} r40 {'records': 48030, 'ctx_root_count': 14534.271089269856, 'cnt_root_count': 6764.271089269735}
+CU reference source: R32 CU-N0 dev files
+
+E1 = g2 intrinsic consistency: syn share of 2,000 substitution draws (per seed 13 17 19); ns = syn-consistent new-structure count
+cell     E1 k=8    per seed                 E1 k=32   per seed                 ns(k8/k32) mean
+CU-N0    0.448     0.452 0.441 0.452        0.320     0.329 0.325 0.305        6.3/5.7
+CUa-N0   0.452     0.445 0.448 0.464        0.316     0.314 0.319 0.315        9.7/3.7
+CUga-N0  0.438     0.430 0.446 0.437        0.302     0.301 0.308 0.297        6.3/3.3
+CUpa-N0  0.432     0.445 0.433 0.417        0.304     0.295 0.312 0.303        5.7/5.0
+CUla-N0  0.452     0.471 0.447 0.438        0.310     0.319 0.298 0.312        6.3/5.0
+
+E2 = g2 generation (1,600 attempts): syn share of distinct new, distinct new count.  E3 = g1: parse recall / micro-F1 (500 held-out), generation sem share, syn share, distinct new.
+cell     E2 syn   E2 new    | E3 rec  E3 F1   | E3 sem   g1 syn   g1 new  
+CU-N0    0.746    1407.0    | 0.929   0.830   | 0.729    0.968    1344.0  
+         per seed: E2 syn 0.750 0.758 0.729 | E2 new 1429 1377 1415 | E3 rec 0.902 0.920 0.966 | E3 sem 0.744 0.733 0.709
+CUa-N0   0.726    1437.0    | 0.843   0.749   | 0.723    0.960    1339.0  
+         per seed: E2 syn 0.738 0.723 0.718 | E2 new 1453 1431 1427 | E3 rec 0.799 0.884 0.845 | E3 sem 0.730 0.714 0.726
+CUga-N0  0.707    1426.3    | 0.800   0.724   | 0.719    0.961    1330.0  
+         per seed: E2 syn 0.712 0.692 0.717 | E2 new 1423 1430 1426 | E3 rec 0.762 0.859 0.778 | E3 sem 0.738 0.709 0.710
+CUpa-N0  0.721    1426.0    | 0.823   0.725   | 0.716    0.965    1341.3  
+         per seed: E2 syn 0.723 0.723 0.718 | E2 new 1435 1438 1405 | E3 rec 0.845 0.848 0.775 | E3 sem 0.722 0.717 0.710
+CUla-N0  0.730    1430.3    | 0.671   0.609   | 0.719    0.962    1336.0  
+         per seed: E2 syn 0.732 0.731 0.728 | E2 new 1449 1407 1435 | E3 rec 0.664 0.675 0.674 | E3 sem 0.716 0.727 0.715
+
+E5 (report only; g2, n=1000, set A 500 held-out): C1, C2, C2(>=3), gold recall, F1; C3 = mean bracket F1 between trees on shared set B across dev-seed pairs
+  CU-N0    C1 0.732 C2 0.492 C2(>=3) 0.455 recall 0.586 F1 0.472 C3 0.826
+  CUa-N0   C1 0.612 C2 0.455 C2(>=3) 0.423 recall 0.549 F1 0.426 C3 0.667
+  CUga-N0  C1 0.645 C2 0.462 C2(>=3) 0.436 recall 0.547 F1 0.434 C3 0.558
+  CUpa-N0  C1 0.632 C2 0.443 C2(>=3) 0.409 recall 0.564 F1 0.451 C3 0.605
+  CUla-N0  C1 0.573 C2 0.481 C2(>=3) 0.456 recall 0.519 F1 0.425 C3 0.504
+
+M (report only): cnt share of the parser score on g2 committed trees, s13 n=1000 (cnt/(cnt+ctx) of per-sentence mean bits, Trellis3._gain on cnt vs ctx tree); online = memory before storing, final = first 300 sentences re-parsed
+  CU-N0    online cnt 0.00 ctx 44.51 share 0.000 | final cnt 0.00 ctx 52.83 share 0.000
+  CUa-N0   online cnt 32.06 ctx 94.30 share 0.254 | final cnt 37.80 ctx 137.11 share 0.216
+  CUga-N0  online cnt 37.84 ctx 98.08 share 0.278 | final cnt 49.90 ctx 145.83 share 0.255
+  CUpa-N0  online cnt 31.72 ctx 96.77 share 0.247 | final cnt 39.84 ctx 140.27 share 0.221
+  CUla-N0  online cnt 48.47 ctx 97.61 share 0.332 | final cnt 75.47 ctx 144.34 share 0.343
+
+CRITERIA vs CU-N0 (3-seed means)
+  CUa-N0   E1 gain k8 +0.004 (per seed -0.007 +0.007 +0.012) k32 -0.004 (per seed -0.015 -0.006 +0.010) -> P1 FAIL | G1 PASS (syn -0.019, new x1.02) | G2 FAIL (recall -0.087, sem -0.006)
+  CUga-N0  E1 gain k8 -0.011 (per seed -0.022 +0.005 -0.015) k32 -0.017 (per seed -0.028 -0.016 -0.008) -> P1 FAIL | G1 FAIL (syn -0.039, new x1.01) | G2 FAIL (recall -0.130, sem -0.010)
+  CUpa-N0  E1 gain k8 -0.016 (per seed -0.007 -0.008 -0.035) k32 -0.016 (per seed -0.034 -0.012 -0.002) -> P1 FAIL | G1 PASS (syn -0.024, new x1.01) | G2 FAIL (recall -0.107, sem -0.013)
+  CUla-N0  E1 gain k8 +0.003 (per seed +0.019 +0.006 -0.015) k32 -0.010 (per seed -0.011 -0.026 +0.007) -> P1 FAIL | G1 PASS (syn -0.016, new x1.02) | G2 FAIL (recall -0.258, sem -0.010)
+
+SELECTION: no dev cell passes P1 + G1 + G2 -> stop after dev
