@@ -3208,3 +3208,31 @@ variant makes that name stable. Offline, read-only, unsupervised (own memory; go
 - Decision: a NON-INFERIOR or BETTER scheme is proposed (not run) for a registered stage-2 learner change, pending user OK. Otherwise
   report and close option 2.
 - No tuning; spot-check; Opus review before a scheme is proposed. Results -> results/story_gen/r240/r36/.
+
+### R35 RESULT (2026-12-05; outputs in r35/; orchestrator recomputed every growth statistic from the raw JSON)
+
+Identity exact (default read-out = R34 for all 3 learners x 48 participants; repeat after other read-outs identical; tree signatures
+asserted unchanged across swaps). Registered decision: FALLS for SN trees and for SNp trees. On X* items, growth set24 - set2:
+SN trees: A1 -.010 (no), Am1 +.263, A001 +.279, S +.266 (all p < 2e-5). SNp trees: A1 +.040 (no), Am1 +.360, A001 +.370, S +.365.
+CU trees: no read-out separates or grows (A1/Am1/A001 separations within +-.004).
+Reading: the set-size growth is not specific to the SNML read-out; alpha = 1 per-value smoothing suppresses it (any lighter read-out,
+SNML or alpha -1 / .01, gives the same growth). What remains SNML-specific is the TREE: CU trees give no separation under any read-out,
+including the light ones, so the CU null is not a smoothing artefact (this partly answers R34's "no CU tree x SNML read-out arm" gap:
+CU x light alpha is flat). Attribution within the tree: exact_alone off alone (CUx, R33) is flat; insert_only off (SNpF, R34) keeps it;
+so the objective is the remaining difference. Pending Opus review.
+
+### R37 REGISTRATION (2026-12-05, before any run; DRAFT pending Opus design review; any change is appended before running)
+
+Question: does a coherent TRELLIS configuration built from R33-R35 (SNML trees + a read-out that does not over-smooth) do better than
+today's recipe on the CogSci psych set 2 (GG99, S01, TN07, RNA13, G02), by each study's own registered criteria?
+- Configurations (one setting used for learning AND test, every study):
+  CU   today's psych CFG (as published; rerun in this build; must reproduce the published per-study numbers, else stop)
+  CUa  CU with alpha = -1 (control: lighter smoothing on CU trees)
+  SNa  tree_objective snml, tree_insert_only True, exact_alone False, prob alpha, alpha = -1
+  SNp  tree_objective snml, tree_insert_only True, exact_alone False, prob snml
+- Studies, participants, materials, criteria: exactly each protocol (docs/GG99_PROTOCOL.md, S01, TN07, RNA13, G02) and its summary
+  script; arms "full" (and the protocols' concepts-off arm only for CU, as published). Readouts: span_w (the registered psych2 readout)
+  and logZ, both reported for every criterion.
+- Primary (per readout): criteria passed per study per configuration vs CU. A configuration is "better on psych set 2" on a readout iff
+  it passes >= CU's count on every study and > CU's total. G02 human set-size signature (protocol's own criterion) reported separately.
+- No tuning; spot-check; Opus review before any claim. Results -> results/story_gen/r240/r37/.
