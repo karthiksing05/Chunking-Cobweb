@@ -469,40 +469,45 @@ def make_fig3():
                ncol=5, frameon=False, fontsize=5.7, columnspacing=0.85, handletextpad=0.4)
 
     # Panel (c): Held-out parsing F1 across G1 & G2 (Fresh12* first, then Prior18)
-    # Shows Full (closure) vs. No categories (v15 A1!) vs. Backward TP vs. Right-branching
-    v15 = json.loads(rd("experiments/v3/results/snml_v2/v15_tests.json"))
+    # Shows graded thesis: True cat. (diag.) > Full (learned) > Wrong cat. (shuf.) vs. Backward TP & Right-branch.
+    v16 = json.loads(rd("experiments/v3/results/snml_v2/v16_tests.json"))
     ax = axs[2]
     labels = ["G1\nFresh12*", "G1\nPrior18", "G2\nFresh12*", "G2\nPrior18"]
     keys = [("G1", "fresh12"), ("G1", "prior18"), ("G2", "fresh12"), ("G2", "prior18")]
+    true_m = [v16["grammars"][g][sp]["true_cat"]["mean"] for g, sp in keys]
+    true_ci = [v16["grammars"][g][sp]["true_cat"]["ci95"] for g, sp in keys]
     full_m = [hg[g][sp]["summary"]["parse_f1"][0] for g, sp in keys]
     full_ci = [hg[g][sp]["summary"]["parse_f1"][1] for g, sp in keys]
-    nocat_m = [v15["grammar_ablations"][g][sp]["no_cat"]["mean"] for g, sp in keys]
-    nocat_ci = [v15["grammar_ablations"][g][sp]["no_cat"]["ci95"] for g, sp in keys]
+    wrong_m = [v16["grammars"][g][sp]["wrong_cat"]["mean"] for g, sp in keys]
+    wrong_ci = [v16["grammars"][g][sp]["wrong_cat"]["ci95"] for g, sp in keys]
     btp_m = [pb["baselines"][g][sp]["summary"]["btp"][0] for g, sp in keys]
     rb_m = [hg[g][sp]["summary"]["rb_f1"][0] for g, sp in keys]
 
     xi3 = np.arange(len(labels))
-    w3 = 0.20
-    ax.bar(xi3 - 1.5 * w3, full_m, width=w3, yerr=full_ci, color=C_BLUE, alpha=0.88, capsize=1.5,
-           error_kw=dict(lw=0.55, capthick=0.55), label="Full (closure)", zorder=3)
+    w3 = 0.165
+    ax.bar(xi3 - 2.0 * w3, true_m, width=w3, yerr=true_ci, color=C_TEAL, alpha=0.82, hatch="///",
+           edgecolor="#0a5c53", lw=0.4, capsize=1.2, error_kw=dict(lw=0.5, capthick=0.5), label="True cat. (diag.)", zorder=3)
+    ax.bar(xi3 - 1.0 * w3, full_m, width=w3, yerr=full_ci, color=C_BLUE, alpha=0.90, capsize=1.2,
+           error_kw=dict(lw=0.5, capthick=0.5), label="Full (learned)", zorder=3)
     for idx_k, (g, sp) in enumerate(keys):
         vals = sorted(r["parse_f1"] for r in hg[g][sp]["rows"])
-        jits = np.linspace(-0.07, 0.07, len(vals))
-        ax.scatter(np.full(len(vals), xi3[idx_k] - 1.5 * w3) + jits, vals,
-                   s=3.8, color="#111111", alpha=0.68, zorder=5, linewidths=0)
-    ax.bar(xi3 - 0.5 * w3, nocat_m, width=w3, yerr=nocat_ci, color=C_ORANGE, alpha=0.88, capsize=1.5,
-           error_kw=dict(lw=0.55, capthick=0.55), label="No cat.", zorder=3)
-    ax.bar(xi3 + 0.5 * w3, btp_m, width=w3, color=C_RED, alpha=0.72, label="Backward TP", zorder=3)
-    ax.bar(xi3 + 1.5 * w3, rb_m, width=w3, color="#b8bec4", label="Right-branch.", zorder=3)
+        jits = np.linspace(-0.055, 0.055, len(vals))
+        ax.scatter(np.full(len(vals), xi3[idx_k] - 1.0 * w3) + jits, vals,
+                   s=3.2, color="#111111", alpha=0.68, zorder=5, linewidths=0)
+    ax.bar(xi3 + 0.0 * w3, wrong_m, width=w3, yerr=wrong_ci, color=C_ORANGE, alpha=0.88, capsize=1.2,
+           error_kw=dict(lw=0.5, capthick=0.5), label="Wrong cat. (shuf.)", zorder=3)
+    ax.bar(xi3 + 1.0 * w3, btp_m, width=w3, color=C_RED, alpha=0.72, label="Backward TP", zorder=3)
+    ax.bar(xi3 + 2.0 * w3, rb_m, width=w3, color="#b8bec4", label="Right-branch.", zorder=3)
     ax.axvline(1.5, color="0.75", ls="--", lw=0.7)
     ax.set_xticks(xi3)
-    ax.set_xticklabels(labels, fontsize=5.6)
-    ax.set_ylim(0.0, 1.15)
+    ax.set_xticklabels(labels, fontsize=5.5)
+    ax.set_ylim(0.0, 1.24)
     ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
     ax.set_ylabel("Held-out Parse F1", fontsize=6.7, labelpad=2)
     ax.set_title("(c) Unsupervised Parsing F1", fontweight="bold", fontsize=7.3, pad=4)
     ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(loc="upper right", fontsize=4.3, ncol=2, frameon=True, framealpha=0.90, edgecolor="0.85", columnspacing=0.5)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.02), fontsize=4.15, ncol=2,
+              frameon=True, framealpha=0.92, edgecolor="0.85", columnspacing=0.45, handletextpad=0.35)
 
     fig.subplots_adjust(left=0.07, right=0.99, top=0.83, bottom=0.22)
     fig.savefig(os.path.join(OUT, "fig3_parsing_production.pdf"), bbox_inches="tight")
