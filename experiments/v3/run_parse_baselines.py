@@ -135,8 +135,9 @@ def eval_baselines_seed(args):
                 bi[(w, s[i + 1])] += 1
     held = corp["held"][:500]
     res = {"name": name, "split": split, "seed": seed}
+    mode_seeds = {"btp": 1, "ftp": 2, "pmi": 3, "rand": 4}
     for mode in ("btp", "ftp", "pmi", "rand"):
-        rng = random.Random(seed * 31 + hash(mode) % 10007)
+        rng = random.Random(seed * 31 + mode_seeds[mode])
         tp = fp = fn = 0
         for s in held:
             pred = greedy_parse(s, mode, uni, bi, total_tok, rng)

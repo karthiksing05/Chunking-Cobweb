@@ -369,19 +369,85 @@ def make_fig2():
 
 
 def make_fig3():
-    """Fig 3: Three-panel controlled grammar & segmentation visual directly from
-    heldout_g1g2.json, ablations.json, and psych_verified.json."""
+    """Fig 3: Three-panel Concepts-vs-Chunks Dissociation (human paradigms) +
+    Unsupervised Parsing F1 directly from psych_dissociation.json,
+    heldout_g1g2.json, ablations.json, and parse_baselines.json."""
     rd = lambda rel: open(os.path.join(ROOT, rel), encoding="utf-8").read()
+    pd = json.loads(rd("experiments/v3/results/snml_v2/psych_dissociation.json"))
     hg = json.loads(rd("experiments/v3/results/snml_v2/heldout_g1g2.json"))
     ab = json.loads(rd("experiments/v3/results/snml_v2/ablations.json"))
     pb = json.loads(rd("experiments/v3/results/snml_v2/parse_baselines.json"))
-    pv = json.loads(rd("experiments/v3/results/snml_v2/psych_verified.json"))
 
-    fig, axs = plt.subplots(1, 3, figsize=(7.1, 1.98),
-                            gridspec_kw={"width_ratios": [1.32, 1.25, 1.05], "wspace": 0.36})
+    fig, axs = plt.subplots(1, 3, figsize=(7.1, 2.02),
+                            gridspec_kw={"width_ratios": [1.05, 1.18, 1.25], "wspace": 0.36})
 
-    # Panel (a): Held-out parsing F1 across G1 & G2 (Fresh Blind n=12 first, then Prior n=18)
+    a_full = pd["arms"]["full"]
+    a_noctx = pd["arms"]["no_ctx_readout"]
+    a_nospan = pd["arms"]["no_span_readout"]
+    a_reg = pd["arms"]["concepts_off_reg"]
+
+    # Panel (a): Concept-driven human signatures (normalized: higher = better match)
+    # 1) Reeder E1/E2 overlap gen (1 - mean(R_E1, R_E2))
+    # 2) Saffran rule lift above chance ((mean(RT1,RT2) - 12) / 6)
+    # 3) Frank E1 length correlation r
     ax = axs[0]
+    def _c_vals(arm):
+        r12 = 0.5 * (arm["rna13_reg"]["E1"]["R"] + arm["rna13_reg"]["E2"]["R"])
+        s_rt = 0.5 * (arm["s01"]["RT1"] + arm["s01"]["RT2"])
+        return [1.0 - r12, (s_rt - 12.0) / 6.0, arm["frank10"]["E1_r"]]
+
+    c_labels = ["Reeder\n(1 − R)", "Saffran\nRule Lift", "Frank E1\n(r)"]
+    xi = np.arange(3)
+    w = 0.25
+    ax.axhline(0.0, color="0.55", lw=0.7)
+    ax.bar(xi - w, _c_vals(a_full), width=w, color=C_BLUE, alpha=0.90, label="Full", zorder=3)
+    ax.bar(xi, _c_vals(a_noctx), width=w, color=C_RED, alpha=0.82, label="Concept term off", zorder=3)
+    ax.bar(xi + w, _c_vals(a_nospan), width=w, color=C_TEAL, alpha=0.80, label="Chunk counts off", zorder=3)
+    ax.set_xticks(xi)
+    ax.set_xticklabels(c_labels, fontsize=5.8)
+    ax.set_ylim(-0.50, 1.12)
+    ax.set_yticks([-0.4, 0.0, 0.4, 0.8])
+    ax.set_ylabel("Normalized score", fontsize=6.7, labelpad=2)
+    ax.set_title("(a) Concept-Driven Signatures", fontweight="bold", fontsize=7.4, pad=4)
+    ax.grid(axis="y", ls=":", alpha=0.45)
+    ax.legend(loc="lower left", fontsize=4.6, frameon=True, framealpha=0.90, edgecolor="0.85")
+
+    # Panel (b): Chunk-driven human signatures (normalized: higher = stronger effect)
+    # 1) TN07 criteria share (passed / 15)
+    # 2) Frank E2 exposure r
+    # 3) KS96 chunk strength H-L / 26.4 (or / 20)
+    # 4) TN07 Size neutrality (1 - Size_diff / 20), showing full concepts_off_reg drops it!
+    ax = axs[1]
+    def _k_vals(arm):
+        tn = arm["tn07"]["passed"] / 15.0
+        f2 = arm["frank10"]["E2_r"]
+        hl = arm["ks96"]["H_minus_L"] / 20.0
+        sz_neut = 1.0 - max(0.0, arm["tn07"]["size_d5_diff"]) / 20.0
+        return [tn, f2, min(hl, 1.15), sz_neut]
+
+    k_labels = ["TN07\n(/15)", "Frank E2\n(r)", "KS96\nH−L", "TN07 Size\n(null)"]
+    xi2 = np.arange(4)
+    w2 = 0.20
+    ax.axhline(0.0, color="0.55", lw=0.7)
+    ax.bar(xi2 - 1.5 * w2, _k_vals(a_full), width=w2, color=C_BLUE, alpha=0.90, label="Full", zorder=3)
+    ax.bar(xi2 - 0.5 * w2, _k_vals(a_noctx), width=w2, color=C_RED, alpha=0.82, label="Concept off", zorder=3)
+    ax.bar(xi2 + 0.5 * w2, _k_vals(a_nospan), width=w2, color=C_TEAL, alpha=0.80, label="Chunks off", zorder=3)
+    ax.bar(xi2 + 1.5 * w2, _k_vals(a_reg), width=w2, color=C_ORANGE, alpha=0.85, label="Concepts off (learn)", zorder=3)
+    ax.set_xticks(xi2)
+    ax.set_xticklabels(k_labels, fontsize=5.6)
+    ax.set_ylim(0.0, 1.25)
+    ax.set_yticks([0.0, 0.4, 0.8, 1.2])
+    ax.set_ylabel("Normalized score", fontsize=6.7, labelpad=2)
+    ax.set_title("(b) Chunk- & Learning-Driven", fontweight="bold", fontsize=7.4, pad=4)
+    ax.grid(axis="y", ls=":", alpha=0.45)
+    ax.legend(loc="upper right", fontsize=4.3, ncol=2, frameon=True, framealpha=0.90, edgecolor="0.85", columnspacing=0.5)
+    ax.annotate("M1:\n+18.9", xy=(3 + 1.5 * w2, _k_vals(a_reg)[3] + 0.02), xytext=(3 + 1.5 * w2, 0.42),
+                ha="center", va="bottom", fontsize=4.4, color=C_ORANGE, fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor=C_ORANGE, lw=0.5, alpha=0.92),
+                arrowprops=dict(arrowstyle="->", lw=0.6, color=C_ORANGE))
+
+    # Panel (c): Held-out parsing F1 across G1 & G2 (Fresh12* first, then Prior18)
+    ax = axs[2]
     labels = ["G1\nFresh12*", "G1\nPrior18", "G2\nFresh12*", "G2\nPrior18"]
     keys = [("G1", "fresh12"), ("G1", "prior18"), ("G2", "fresh12"), ("G2", "prior18")]
     full_m = [hg[g][sp]["summary"]["parse_f1"][0] for g, sp in keys]
@@ -391,91 +457,28 @@ def make_fig3():
     btp_m = [pb["baselines"][g][sp]["summary"]["btp"][0] for g, sp in keys]
     rb_m = [hg[g][sp]["summary"]["rb_f1"][0] for g, sp in keys]
 
-    xi = np.arange(len(labels))
-    w = 0.20
-    ax.bar(xi - 1.5 * w, full_m, width=w, yerr=full_ci, color=C_BLUE, alpha=0.88, capsize=1.6,
-           error_kw=dict(lw=0.58, capthick=0.58), label="Full (closure)", zorder=3)
-    # Overlay per-seed Full F1 dots to expose G2 seed spread directly
+    xi3 = np.arange(len(labels))
+    w3 = 0.20
+    ax.bar(xi3 - 1.5 * w3, full_m, width=w3, yerr=full_ci, color=C_BLUE, alpha=0.88, capsize=1.5,
+           error_kw=dict(lw=0.55, capthick=0.55), label="Full (closure)", zorder=3)
     for idx_k, (g, sp) in enumerate(keys):
         vals = sorted(r["parse_f1"] for r in hg[g][sp]["rows"])
         jits = np.linspace(-0.07, 0.07, len(vals))
-        ax.scatter(np.full(len(vals), xi[idx_k] - 1.5 * w) + jits, vals,
-                   s=4.0, color="#111111", alpha=0.68, zorder=5, linewidths=0)
-    ax.bar(xi - 0.5 * w, p2_m, width=w, yerr=p2_ci, color=C_TEAL, alpha=0.80, capsize=1.6,
-           error_kw=dict(lw=0.58, capthick=0.58), label="P2-off (bin.)", zorder=3)
-    ax.bar(xi + 0.5 * w, btp_m, width=w, color=C_RED, alpha=0.72, label="Backward TP", zorder=3)
-    ax.bar(xi + 1.5 * w, rb_m, width=w, color="#b8bec4", label="Right-branch.", zorder=3)
+        ax.scatter(np.full(len(vals), xi3[idx_k] - 1.5 * w3) + jits, vals,
+                   s=3.8, color="#111111", alpha=0.68, zorder=5, linewidths=0)
+    ax.bar(xi3 - 0.5 * w3, p2_m, width=w3, yerr=p2_ci, color=C_TEAL, alpha=0.80, capsize=1.5,
+           error_kw=dict(lw=0.55, capthick=0.55), label="P2-off (bin.)", zorder=3)
+    ax.bar(xi3 + 0.5 * w3, btp_m, width=w3, color=C_RED, alpha=0.72, label="Backward TP", zorder=3)
+    ax.bar(xi3 + 1.5 * w3, rb_m, width=w3, color="#b8bec4", label="Right-branch.", zorder=3)
     ax.axvline(1.5, color="0.75", ls="--", lw=0.7)
-    ax.set_xticks(xi)
-    ax.set_xticklabels(labels, fontsize=5.8)
-    ax.set_ylim(0.0, 1.08)
-    ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
-    ax.set_ylabel("Held-out Parse F1", fontsize=6.8, labelpad=2)
-    ax.set_title("(a) Unsupervised Parsing F1", fontweight="bold", fontsize=7.5, pad=4)
-    ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(loc="upper right", fontsize=4.5, ncol=2, frameon=True, framealpha=0.88, edgecolor="0.85", columnspacing=0.6)
-
-    # Panel (b): Unseen-pair semantic validity (U-Sem) — Full vs Flat NN vs Raw anchor vs P3-off
-    ax = axs[1]
-    u_full = [hg[g][sp]["summary"]["full"]["unseen_pair_sem_given_syn"][0] for g, sp in keys]
-    u_full_ci = [hg[g][sp]["summary"]["full"]["unseen_pair_sem_given_syn"][1] for g, sp in keys]
-    u_flat = [hg[g][sp]["summary"]["flat_nn"]["unseen_pair_sem_given_syn"][0] for g, sp in keys]
-    u_flat_ci = [hg[g][sp]["summary"]["flat_nn"]["unseen_pair_sem_given_syn"][1] for g, sp in keys]
-    u_raw = [hg[g][sp]["summary"]["raw_anchor"]["unseen_pair_sem_given_syn"][0] for g, sp in keys]
-    u_raw_ci = [hg[g][sp]["summary"]["raw_anchor"]["unseen_pair_sem_given_syn"][1] for g, sp in keys]
-    u_ctx = [hg[g][sp]["summary"]["ctx_only"]["unseen_pair_sem_given_syn"][0] for g, sp in keys]
-    u_ctx_ci = [hg[g][sp]["summary"]["ctx_only"]["unseen_pair_sem_given_syn"][1] for g, sp in keys]
-
-    w2 = 0.20
-    ax.bar(xi - 1.5 * w2, u_full, width=w2, yerr=u_full_ci, color=C_ORANGE, capsize=1.5,
-           error_kw=dict(lw=0.55, capthick=0.55), label=r"Full ($T_{\mathrm{cnt}}$)", zorder=3)
-    ax.bar(xi - 0.5 * w2, u_flat, width=w2, yerr=u_flat_ci, color=C_TEAL, alpha=0.85, capsize=1.5,
-           error_kw=dict(lw=0.55, capthick=0.55), label="Flat NN (no tree)", zorder=3)
-    ax.bar(xi + 0.5 * w2, u_raw, width=w2, yerr=u_raw_ci, color=C_PURPLE, alpha=0.80, capsize=1.5,
-           error_kw=dict(lw=0.55, capthick=0.55), label="Raw anchor", zorder=3)
-    ax.bar(xi + 1.5 * w2, u_ctx, width=w2, yerr=u_ctx_ci, color="#d6dce3", edgecolor="#555555", lw=0.5, capsize=1.5,
-           error_kw=dict(lw=0.55, capthick=0.55), label=r"P3-off ($T_{\mathrm{ctx}}$)", zorder=3)
-    ax.axvline(1.5, color="0.75", ls="--", lw=0.7)
-    ax.set_xticks(xi)
-    ax.set_xticklabels(labels, fontsize=5.8)
-    ax.set_ylim(0.0, 0.85)
-    ax.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
-    ax.set_ylabel(r"Unseen-Pair Valid. (U-Sem)", fontsize=6.6, labelpad=2)
-    ax.set_title("(b) Partner-Profile Generalization", fontweight="bold", fontsize=7.5, pad=4)
-    ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(loc="upper right", fontsize=4.6, ncol=2, frameon=True, framealpha=0.88, edgecolor="0.85", columnspacing=0.6)
-
-    # Panel (c): Frank et al. (2010) E1, E2, E3 endpoint change (pp) — Exact SAN96_PROTOCOL.md Human vs Model + Pearson r
-    ax = axs[2]
-    f_exps = ["E1\n(Len.)", "E2\n(Exp.)", "E3\n(Vocab)"]
-    h_delta = [
-        100.0 * (pv["frank10"]["f1"]["human_protocol"][-1] - pv["frank10"]["f1"]["human_protocol"][0]),
-        100.0 * (pv["frank10"]["f2"]["human_protocol"][-1] - pv["frank10"]["f2"]["human_protocol"][0]),
-        100.0 * (pv["frank10"]["f3"]["human_protocol"][-1] - pv["frank10"]["f3"]["human_protocol"][0]),
-    ]
-    m_delta = [
-        100.0 * (pv["frank10"]["f1"]["model"][-1] - pv["frank10"]["f1"]["model"][0]),
-        100.0 * (pv["frank10"]["f2"]["model"][-1] - pv["frank10"]["f2"]["model"][0]),
-        100.0 * (pv["frank10"]["f3"]["model"][-1] - pv["frank10"]["f3"]["model"][0]),
-    ]
-    f_rs = [float(pv["frank10"]["f1"]["r"]), float(pv["frank10"]["f2"]["r"]), float(pv["frank10"]["f3"]["r"])]
-    xi3 = np.arange(3)
-    w3 = 0.34
-    ax.axhline(0.0, color="0.45", lw=0.7)
-    ax.bar(xi3 - w3 / 2, h_delta, width=w3, color=C_BLUE, alpha=0.85, label="Human", zorder=3)
-    ax.bar(xi3 + w3 / 2, m_delta, width=w3, color=C_ORANGE, label="TRELLIS", zorder=3)
-    for i, (rval, md) in enumerate(zip(f_rs, m_delta)):
-        y_r = 28.0 if i == 1 else 5.0
-        ax.text(xi3[i], y_r, f"$r={rval:.2f}$", ha="center", va="bottom",
-                fontsize=5.4, fontweight="bold", color="#222222")
     ax.set_xticks(xi3)
-    ax.set_xticklabels(f_exps, fontsize=6.0)
-    ax.set_ylim(-36.0, 40.0)
-    ax.set_yticks([-30, -15, 0, 15, 30])
-    ax.set_ylabel("Endpoint shift (pp)", fontsize=6.8, labelpad=2)
-    ax.set_title("(c) Frank (2010) Shift & $r$", fontweight="bold", fontsize=7.5, pad=4)
+    ax.set_xticklabels(labels, fontsize=5.6)
+    ax.set_ylim(0.0, 1.12)
+    ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
+    ax.set_ylabel("Held-out Parse F1", fontsize=6.7, labelpad=2)
+    ax.set_title("(c) Unsupervised Parsing F1", fontweight="bold", fontsize=7.4, pad=4)
     ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(loc="lower center", fontsize=5.0, frameon=True, framealpha=0.88, edgecolor="0.85")
+    ax.legend(loc="upper right", fontsize=4.3, ncol=2, frameon=True, framealpha=0.90, edgecolor="0.85", columnspacing=0.5)
 
     fig.subplots_adjust(left=0.07, right=0.99, top=0.88, bottom=0.22)
     fig.savefig(os.path.join(OUT, "fig3_parsing_production.pdf"), bbox_inches="tight")
