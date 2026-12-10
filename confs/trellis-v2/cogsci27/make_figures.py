@@ -240,7 +240,7 @@ def make_fig2():
     """Fig 2: Four-panel human vs. pure zero-weight SNML TRELLIS v2 profiles."""
     rd = lambda rel: open(os.path.join(ROOT, rel), encoding="utf-8").read()
     pv = json.loads(rd("experiments/v3/results/snml_v2/psych_verified.json"))
-    ab = json.loads(rd("experiments/v3/results/snml_v2/ablations.json"))
+    pd = json.loads(rd("experiments/v3/results/snml_v2/psych_dissociation.json"))
     tnp = rd("docs/TN07_PROTOCOL.md")
     rnp = rd("docs/RNA13_PROTOCOL.md")
 
@@ -257,14 +257,14 @@ def make_fig2():
     tn_h["Comb5%"] = c_ - d
     tn_m = {c: float(pv["tn07"]["conditions"][c]["diff"]) for c in conds}
 
-    # (b) RNA13 Exps 1-4 R ratio (+ within-model P1-off ablation!)
+    # (b) RNA13 Exps 1-4 R ratio (+ strict no-categories ablation!)
     rna_h = []
     for e in range(1, 5):
         mm = re.search(r"^\| %d \|.*\| ([\d.]+)(?: \(SE [\d.]+\))? / ([\d.]+)(?: \([\d.]+\))? / ([\d.]+)" % e, rnp, re.M)
         f, n, u = map(float, mm.groups())
         rna_h.append((f - n) / (f - u))
     rna_m = [float(pv["rna13"][f"E{e}"]["R"]) for e in range(1, 5)]
-    rna_p1 = [float(ab["p1_off_memrestored_rna13"][f"E{e}"]["R"]) for e in range(1, 5)]
+    rna_nc = [float(pd["arms"]["strict_no_cat"]["rna13_reg"][f"E{e}"]["R"]) for e in range(1, 5)]
 
     # (c) Saffran (2001) Adults (out of 24): RT1, RT2, Frag
     s01_h = [16.1, 17.0, 14.4]
@@ -304,23 +304,22 @@ def make_fig2():
                 ha="center", va="bottom", fontsize=4.9, color=C_TEAL, fontweight="bold",
                 arrowprops=dict(arrowstyle="->", lw=0.65, color=C_TEAL))
 
-    # Panel (b) Reeder E1-E4 + P1-off
+    # Panel (b) Reeder E1-E4 + strict No cat. (all)
     ax = axs[1]
     xi = np.arange(4)
     ax.axhline(0, color="0.72", lw=0.6, zorder=0)
     ax.plot(xi, rna_h, "o-", ms=4.0, lw=1.0, color=C_BLUE, label="Human", zorder=3)
     ax.plot(xi, rna_m, "s-", ms=3.9, lw=1.1, color=C_ORANGE, label="Full", zorder=4)
-    ax.plot(xi, rna_p1, "^:", ms=3.5, lw=0.9, color=C_GRAY, label="P1-off", zorder=2)
+    ax.plot(xi, rna_nc, "^:", ms=3.6, lw=0.95, color=C_GRAY, label="No cat. (all)", zorder=2)
     ax.set_xticks(xi)
     ax.set_xticklabels(["E1", "E2", "E3", "E4"], fontsize=6.5)
     ax.set_xlim(-0.35, 3.35)
-    ax.set_ylim(-0.03, 0.50)
+    ax.set_ylim(-0.03, 0.46)
     ax.set_yticks([0.0, 0.2, 0.4])
     ax.set_title(r"(b) Reeder (2013) $R$", fontweight="bold", fontsize=7.5, pad=4)
     ax.set_xlabel("Experiment", fontsize=6.8, labelpad=2)
     ax.set_ylabel(r"Gap ratio $R$", fontsize=6.8, labelpad=2)
     ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.text(0.85, 0.31, "P1-off", fontsize=5.2, color=C_GRAY, style="italic")
 
     # Panel (c) Saffran (2001) Adult
     ax = axs[2]
@@ -360,7 +359,7 @@ def make_fig2():
     h_handles = [
         plt.Line2D([0], [0], marker="o", color=C_BLUE, markerfacecolor=C_BLUE, ms=4.3, lw=1.0, label="Human (open circle = figure-read)"),
         plt.Line2D([0], [0], marker="s", color=C_ORANGE, markerfacecolor=C_ORANGE, ms=4.1, lw=1.0, label="Zero-weight SNML TRELLIS"),
-        plt.Line2D([0], [0], marker="^", color=C_GRAY, markerfacecolor=C_GRAY, ms=3.8, ls=":", lw=0.9, label="P1-off (leaf memory kept)"),
+        plt.Line2D([0], [0], marker="^", color=C_GRAY, markerfacecolor=C_GRAY, ms=3.8, ls=":", lw=0.95, label="No cat. (all, strict)"),
     ]
     fig.legend(handles=h_handles, loc="upper center", bbox_to_anchor=(0.5, 1.04), ncol=3, frameon=False, fontsize=6.3)
     fig.subplots_adjust(left=0.07, right=0.99, top=0.81, bottom=0.25)
@@ -369,82 +368,105 @@ def make_fig2():
 
 
 def make_fig3():
-    """Fig 3: Three-panel Concepts-vs-Chunks Dissociation (human paradigms) +
-    Unsupervised Parsing F1 directly from psych_dissociation.json,
-    heldout_g1g2.json, ablations.json, and parse_baselines.json."""
+    """Fig 3: Strict 2x2 parsing-vs-scoring ablation (panels a-b, identical 4 arms,
+    zero clipping) + Unsupervised Parsing F1 (panel c), directly from
+    psych_dissociation.json, heldout_g1g2.json, ablations.json, parse_baselines.json."""
     rd = lambda rel: open(os.path.join(ROOT, rel), encoding="utf-8").read()
     pd = json.loads(rd("experiments/v3/results/snml_v2/psych_dissociation.json"))
     hg = json.loads(rd("experiments/v3/results/snml_v2/heldout_g1g2.json"))
     ab = json.loads(rd("experiments/v3/results/snml_v2/ablations.json"))
     pb = json.loads(rd("experiments/v3/results/snml_v2/parse_baselines.json"))
 
-    fig, axs = plt.subplots(1, 3, figsize=(7.1, 2.02),
-                            gridspec_kw={"width_ratios": [1.05, 1.18, 1.25], "wspace": 0.36})
+    fig, axs = plt.subplots(1, 3, figsize=(7.1, 2.08),
+                            gridspec_kw={"width_ratios": [1.22, 1.06, 1.24], "wspace": 0.34})
 
     a_full = pd["arms"]["full"]
-    a_noctx = pd["arms"]["no_ctx_readout"]
+    a_score_nc = pd["arms"]["score_no_cat"]
     a_nospan = pd["arms"]["no_span_readout"]
-    a_reg = pd["arms"]["concepts_off_reg"]
+    a_strict_nc = pd["arms"]["strict_no_cat"]
+    arms_4 = [
+        (a_full, C_BLUE, 0.90, "Full"),
+        (a_score_nc, C_PURPLE, 0.84, "No cat. (score)"),
+        (a_nospan, C_TEAL, 0.82, "Chunks off"),
+        (a_strict_nc, C_ORANGE, 0.88, "No cat. (all)"),
+    ]
 
-    # Panel (a): Concept-driven human signatures (normalized: higher = better match)
-    # 1) Reeder E1/E2 overlap gen (1 - mean(R_E1, R_E2))
-    # 2) Saffran rule lift above chance ((mean(RT1,RT2) - 12) / 6)
-    # 3) Frank E1 length correlation r
-    ax = axs[0]
-    def _c_vals(arm):
-        r12 = 0.5 * (arm["rna13_reg"]["E1"]["R"] + arm["rna13_reg"]["E2"]["R"])
-        s_rt = 0.5 * (arm["s01"]["RT1"] + arm["s01"]["RT2"])
-        return [1.0 - r12, (s_rt - 12.0) / 6.0, arm["frank10"]["E1_r"]]
-
-    c_labels = ["Reeder\n(1 − R)", "Saffran\nRule Lift", "Frank E1\n(r)"]
-    xi = np.arange(3)
-    w = 0.25
-    ax.axhline(0.0, color="0.55", lw=0.7)
-    ax.bar(xi - w, _c_vals(a_full), width=w, color=C_BLUE, alpha=0.90, label="Full", zorder=3)
-    ax.bar(xi, _c_vals(a_noctx), width=w, color=C_RED, alpha=0.82, label="Concept term off", zorder=3)
-    ax.bar(xi + w, _c_vals(a_nospan), width=w, color=C_TEAL, alpha=0.80, label="Chunk counts off", zorder=3)
-    ax.set_xticks(xi)
-    ax.set_xticklabels(c_labels, fontsize=5.8)
-    ax.set_ylim(-0.50, 1.12)
-    ax.set_yticks([-0.4, 0.0, 0.4, 0.8])
-    ax.set_ylabel("Normalized score", fontsize=6.7, labelpad=2)
-    ax.set_title("(a) Concept-Driven Signatures", fontweight="bold", fontsize=7.4, pad=4)
-    ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(loc="lower left", fontsize=4.6, frameon=True, framealpha=0.90, edgecolor="0.85")
-
-    # Panel (b): Chunk-driven human signatures (normalized: higher = stronger effect)
+    # Panel (a): Upstream parsing-category & chunk-span signatures (unclipped!)
     # 1) TN07 criteria share (passed / 15)
-    # 2) Frank E2 exposure r
-    # 3) KS96 chunk strength H-L / 26.4 (or / 20)
-    # 4) TN07 Size neutrality (1 - Size_diff / 20), showing full concepts_off_reg drops it!
-    ax = axs[1]
-    def _k_vals(arm):
+    # 2) TN07 Size neutrality (1 - Size_d5_diff / 20)
+    # 3) Frank E2 exposure r
+    # 4) KS96 chunk strength H-L / 15 (unclipped: human = 14.4/15 = 0.96, max bar = 9.03/15 = 0.60)
+    ax = axs[0]
+    def _a_vals(arm):
         tn = arm["tn07"]["passed"] / 15.0
+        sz = 1.0 - max(0.0, arm["tn07"]["size_d5_diff"]) / 20.0
         f2 = arm["frank10"]["E2_r"]
-        hl = arm["ks96"]["H_minus_L"] / 20.0
-        sz_neut = 1.0 - max(0.0, arm["tn07"]["size_d5_diff"]) / 20.0
-        return [tn, f2, min(hl, 1.15), sz_neut]
+        hl = arm["ks96"]["H_minus_L"] / 15.0
+        return [tn, sz, f2, hl]
 
-    k_labels = ["TN07\n(/15)", "Frank E2\n(r)", "KS96\nH−L", "TN07 Size\n(null)"]
-    xi2 = np.arange(4)
-    w2 = 0.20
+    a_labels = ["TN07\n(/15)", "TN07 Size\n(null)", "Frank E2\n(r)", "KS96\nH−L (/15)"]
+    xi1 = np.arange(4)
+    w = 0.195
+    offsets = [-1.5 * w, -0.5 * w, 0.5 * w, 1.5 * w]
     ax.axhline(0.0, color="0.55", lw=0.7)
-    ax.bar(xi2 - 1.5 * w2, _k_vals(a_full), width=w2, color=C_BLUE, alpha=0.90, label="Full", zorder=3)
-    ax.bar(xi2 - 0.5 * w2, _k_vals(a_noctx), width=w2, color=C_RED, alpha=0.82, label="Concept off", zorder=3)
-    ax.bar(xi2 + 0.5 * w2, _k_vals(a_nospan), width=w2, color=C_TEAL, alpha=0.80, label="Chunks off", zorder=3)
-    ax.bar(xi2 + 1.5 * w2, _k_vals(a_reg), width=w2, color=C_ORANGE, alpha=0.85, label="Concepts off (learn)", zorder=3)
-    ax.set_xticks(xi2)
-    ax.set_xticklabels(k_labels, fontsize=5.6)
-    ax.set_ylim(0.0, 1.25)
-    ax.set_yticks([0.0, 0.4, 0.8, 1.2])
-    ax.set_ylabel("Normalized score", fontsize=6.7, labelpad=2)
-    ax.set_title("(b) Chunk- & Learning-Driven", fontweight="bold", fontsize=7.4, pad=4)
-    ax.grid(axis="y", ls=":", alpha=0.45)
-    ax.legend(loc="upper right", fontsize=4.3, ncol=2, frameon=True, framealpha=0.90, edgecolor="0.85", columnspacing=0.5)
-    ax.annotate("M1:\n+18.9", xy=(3 + 1.5 * w2, _k_vals(a_reg)[3] + 0.02), xytext=(3 + 1.5 * w2, 0.42),
-                ha="center", va="bottom", fontsize=4.4, color=C_ORANGE, fontweight="bold",
+    for off, (arm, col, alp, lbl) in zip(offsets, arms_4):
+        ax.bar(xi1 + off, _a_vals(arm), width=w, color=col, alpha=alp, label=lbl, zorder=3)
+    # Human reference tick for KS96 H-L (+14.4 / 15 = 0.96)
+    ax.plot([3 - 2.0 * w, 3 + 2.0 * w], [14.4 / 15.0, 14.4 / 15.0],
+            color="#222222", lw=0.95, ls="--", zorder=4)
+    sz_diff = a_strict_nc["tn07"]["size_d5_diff"]
+    ax.annotate(f"M1:\n+{sz_diff:.1f}", xy=(1 + 1.5 * w, _a_vals(a_strict_nc)[1] + 0.02),
+                xytext=(1 + 1.5 * w, 0.36), ha="center", va="bottom",
+                fontsize=4.5, color=C_ORANGE, fontweight="bold",
                 bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor=C_ORANGE, lw=0.5, alpha=0.92),
                 arrowprops=dict(arrowstyle="->", lw=0.6, color=C_ORANGE))
+    ax.set_xticks(xi1)
+    ax.set_xticklabels(a_labels, fontsize=5.5)
+    ax.set_ylim(0.0, 1.15)
+    ax.set_yticks([0.0, 0.4, 0.8, 1.1])
+    ax.set_yticklabels(["0.0", "0.4", "0.8", "1.1"])
+    ax.set_ylabel("Normalized score", fontsize=6.7, labelpad=2)
+    ax.set_title("(a) Parsing-Cat. & Chunk Effects", fontweight="bold", fontsize=7.3, pad=4)
+    ax.grid(axis="y", ls=":", alpha=0.45)
+
+    # Panel (b): Same 4 arms on transition-sufficient vs. fragment tasks (unclipped!)
+    # 1) Reeder E1/E2 overlap gen (1 - mean(R_E1, R_E2))  [human = 0.92]
+    # 2) Saffran rules mean(RT1, RT2) / 24                [human = 0.69]
+    # 3) Saffran Frag / 24                                [human = 0.60, chance = 0.50]
+    ax = axs[1]
+    def _b_vals(arm):
+        r12 = 0.5 * (arm["rna13_reg"]["E1"]["R"] + arm["rna13_reg"]["E2"]["R"])
+        s_rt = 0.5 * (arm["s01"]["RT1"] + arm["s01"]["RT2"]) / 24.0
+        s_fr = arm["s01"]["Frag"] / 24.0
+        return [1.0 - r12, s_rt, s_fr]
+
+    b_labels = ["Reeder\n(1 − R)", "Saffran\nRules (/24)", "Saffran\nFrag (/24)"]
+    b_human = [1.0 - 0.5 * (0.07 + 0.09), 0.5 * (16.1 + 17.0) / 24.0, 14.4 / 24.0]
+    xi2 = np.arange(3)
+    ax.axhline(0.0, color="0.55", lw=0.7)
+    for off, (arm, col, alp, lbl) in zip(offsets, arms_4):
+        ax.bar(xi2 + off, _b_vals(arm), width=w, color=col, alpha=alp, zorder=3)
+    for i_h, hv in enumerate(b_human):
+        ax.plot([i_h - 2.0 * w, i_h + 2.0 * w], [hv, hv],
+                color="#222222", lw=0.95, ls="--", zorder=4)
+    ax.annotate("S3 fail", xy=(2 + 1.5 * w, _b_vals(a_strict_nc)[2] + 0.02),
+                xytext=(2 + 1.15 * w, 0.78), ha="center", va="bottom",
+                fontsize=4.5, color=C_ORANGE, fontweight="bold",
+                bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor=C_ORANGE, lw=0.5, alpha=0.92),
+                arrowprops=dict(arrowstyle="->", lw=0.6, color=C_ORANGE))
+    ax.set_xticks(xi2)
+    ax.set_xticklabels(b_labels, fontsize=5.5)
+    ax.set_ylim(0.0, 1.15)
+    ax.set_yticks([0.0, 0.4, 0.8, 1.1])
+    ax.set_yticklabels(["0.0", "0.4", "0.8", "1.1"])
+    ax.set_title("(b) Transitions vs. Fragments", fontweight="bold", fontsize=7.3, pad=4)
+    ax.grid(axis="y", ls=":", alpha=0.45)
+
+    # Shared legend for Panels (a) and (b) centered above them
+    ab_handles = [mpatches.Patch(facecolor=col, alpha=alp, label=lbl) for _, col, alp, lbl in arms_4]
+    ab_handles.append(plt.Line2D([0], [0], color="#222222", lw=0.95, ls="--", label="Human"))
+    fig.legend(handles=ab_handles, loc="upper left", bbox_to_anchor=(0.06, 1.03),
+               ncol=5, frameon=False, fontsize=5.7, columnspacing=0.85, handletextpad=0.4)
 
     # Panel (c): Held-out parsing F1 across G1 & G2 (Fresh12* first, then Prior18)
     ax = axs[2]
@@ -473,14 +495,14 @@ def make_fig3():
     ax.axvline(1.5, color="0.75", ls="--", lw=0.7)
     ax.set_xticks(xi3)
     ax.set_xticklabels(labels, fontsize=5.6)
-    ax.set_ylim(0.0, 1.12)
+    ax.set_ylim(0.0, 1.15)
     ax.set_yticks([0.0, 0.25, 0.50, 0.75, 1.0])
     ax.set_ylabel("Held-out Parse F1", fontsize=6.7, labelpad=2)
-    ax.set_title("(c) Unsupervised Parsing F1", fontweight="bold", fontsize=7.4, pad=4)
+    ax.set_title("(c) Unsupervised Parsing F1", fontweight="bold", fontsize=7.3, pad=4)
     ax.grid(axis="y", ls=":", alpha=0.45)
     ax.legend(loc="upper right", fontsize=4.3, ncol=2, frameon=True, framealpha=0.90, edgecolor="0.85", columnspacing=0.5)
 
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.88, bottom=0.22)
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.83, bottom=0.22)
     fig.savefig(os.path.join(OUT, "fig3_parsing_production.pdf"), bbox_inches="tight")
     plt.close(fig)
 
