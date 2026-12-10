@@ -1,0 +1,61 @@
+% Official-compatible CogSci Proceedings LaTeX Style (6-page two-column format)
+% US Letter, 0.75in margins, 0.25in columnsep, 10pt Times New Roman, APA citations.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{cogsci}[2026/12/06 CogSci 2027 Proceedings Style]
+
+\RequirePackage{geometry}
+\geometry{letterpaper, left=0.75in, right=0.75in, top=0.75in, bottom=0.75in}
+\setlength{\columnsep}{0.25in}
+\setlength{\parindent}{0.125in}
+\setlength{\parskip}{0pt}
+
+% Anonymization toggle: uncomment \cogscifinalcopy in preamble for camera-ready
+\newif\ifcogscifinal
+\cogscifinalfalse
+\def\cogscifinalcopy{\global\cogscifinaltrue}
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage{times}
+
+% Title block (CogSci style)
+\renewcommand{\maketitle}{%
+  \twocolumn[%
+    \begin{center}%
+      {\Large\bfseries \@title \par}%
+      \vskip 0.8em%
+      \ifcogscifinal%
+        {\normalsize\bfseries \@author \par}%
+      \else%
+        {\normalsize\bfseries Anonymous CogSci Submission \par}%
+      \fi%
+    \end{center}%
+    \vskip 1.0em%
+  ]%
+}
+
+% Abstract & Keywords
+\renewenvironment{abstract}{%
+  \begin{center}\textbf{Abstract}\end{center}\vspace{-0.4em}%
+  \begin{quote}\small\noindent\ignorespaces%
+}{%
+  \end{quote}\vspace{0.3em}%
+}
+\newcommand{\keywords}[1]{\vspace{0.35em}\par\noindent\textbf{Keywords:} #1}
+
+% CogSci section headings (unnumbered, centered bold L1, flush-left bold L2, run-in L3)
+\setcounter{secnumdepth}{0}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-1.4ex \@plus -0.3ex \@minus -0.2ex}%
+  {0.6ex \@plus 0.15ex}%
+  {\centering\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.1ex \@plus -0.2ex \@minus -0.15ex}%
+  {0.35ex \@plus 0.1ex}%
+  {\normalfont\normalsize\bfseries}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-0.8ex \@plus -0.15ex \@minus -0.1ex}%
+  {-0.6em}%
+  {\normalfont\normalsize\bfseries\itshape}}
+
+% Suppress page numbers in final copy, keep for review
+\ifcogscifinal\pagestyle{empty}\fi

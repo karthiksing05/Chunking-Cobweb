@@ -1,0 +1,1770 @@
+{
+  "full_notcnt_rna13": {
+    "E1": {
+      "n": 17,
+      "fam": 4.976,
+      "nov": 4.566,
+      "ung": 1.28,
+      "fam_nov": 0.41,
+      "nov_ung": 3.287,
+      "R": 0.111,
+      "avg_cats": 5.12
+    },
+    "E2": {
+      "n": 16,
+      "fam": 4.919,
+      "nov": 4.478,
+      "ung": 1.223,
+      "fam_nov": 0.44,
+      "nov_ung": 3.256,
+      "R": 0.119,
+      "avg_cats": 5.44
+    },
+    "E3": {
+      "n": 24,
+      "fam": 4.875,
+      "nov": 3.866,
+      "ung": 1.806,
+      "fam_nov": 1.01,
+      "nov_ung": 2.06,
+      "R": 0.329,
+      "avg_cats": 10.88
+    },
+    "E4": {
+      "n": 16,
+      "fam": 4.919,
+      "nov": 3.907,
+      "ung": 1.754,
+      "fam_nov": 1.013,
+      "nov_ung": 2.153,
+      "R": 0.32,
+      "avg_cats": 10.44
+    }
+  },
+  "p1_off_rna13": {
+    "E1": {
+      "n": 17,
+      "fam": 3.856,
+      "nov": 3.46,
+      "ung": 1.898,
+      "fam_nov": 0.396,
+      "nov_ung": 1.562,
+      "R": 0.202,
+      "avg_cats": 9.53
+    },
+    "E2": {
+      "n": 16,
+      "fam": 3.473,
+      "nov": 3.173,
+      "ung": 2.144,
+      "fam_nov": 0.3,
+      "nov_ung": 1.029,
+      "R": 0.226,
+      "avg_cats": 11.69
+    },
+    "E3": {
+      "n": 24,
+      "fam": 4.024,
+      "nov": 3.02,
+      "ung": 1.949,
+      "fam_nov": 1.004,
+      "nov_ung": 1.071,
+      "R": 0.484,
+      "avg_cats": 12.62
+    },
+    "E4": {
+      "n": 16,
+      "fam": 3.977,
+      "nov": 2.966,
+      "ung": 1.777,
+      "fam_nov": 1.012,
+      "nov_ung": 1.189,
+      "R": 0.46,
+      "avg_cats": 12.75
+    }
+  },
+  "p1_off_memrestored_rna13": {
+    "E1": {
+      "n": 17,
+      "fam": 4.159,
+      "nov": 3.771,
+      "ung": 1.616,
+      "fam_nov": 0.388,
+      "nov_ung": 2.155,
+      "R": 0.152,
+      "avg_cats": 9.53
+    },
+    "E2": {
+      "n": 16,
+      "fam": 3.66,
+      "nov": 3.366,
+      "ung": 1.998,
+      "fam_nov": 0.294,
+      "nov_ung": 1.368,
+      "R": 0.177,
+      "avg_cats": 11.69
+    },
+    "E3": {
+      "n": 24,
+      "fam": 4.194,
+      "nov": 3.176,
+      "ung": 1.783,
+      "fam_nov": 1.018,
+      "nov_ung": 1.393,
+      "R": 0.422,
+      "avg_cats": 12.62
+    },
+    "E4": {
+      "n": 16,
+      "fam": 4.317,
+      "nov": 3.251,
+      "ung": 1.689,
+      "fam_nov": 1.067,
+      "nov_ung": 1.561,
+      "R": 0.406,
+      "avg_cats": 12.75
+    }
+  },
+  "p2_off_g1g2": {
+    "G1": {
+      "fresh12": {
+        "rows": [
+          {
+            "seed": 2003,
+            "parse_rec": 0.91792656587473,
+            "parse_prec": 0.7731958762886598,
+            "parse_f1": 0.8393680052666228,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1077,
+              "syn_share": 0.9099350046425255,
+              "sem_given_syn": 0.8357142857142857,
+              "unseen_tag_pats": 1,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the boys visit a garden",
+                "the baker carries a book",
+                "the boys help the old girls",
+                "some boys laugh",
+                "some boys chase a old bird"
+              ]
+            }
+          },
+          {
+            "seed": 2011,
+            "parse_rec": 1.0,
+            "parse_prec": 0.8414337788578372,
+            "parse_f1": 0.9138898053447707,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1106,
+              "syn_share": 0.9231464737793852,
+              "sem_given_syn": 0.8256611165523996,
+              "unseen_tag_pats": 9,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some boys clean some houses",
+                "some pigs eat the cakes",
+                "some pigs eat some apples",
+                "the big dogs return to some forests",
+                "a sleepy boy bakes some pies"
+              ]
+            }
+          },
+          {
+            "seed": 2017,
+            "parse_rec": 0.8320668693009119,
+            "parse_prec": 0.6869510664993727,
+            "parse_f1": 0.7525773195876289,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1045,
+              "syn_share": 0.9406698564593301,
+              "sem_given_syn": 0.8992878942014242,
+              "unseen_tag_pats": 4,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the horse goes to a garden",
+                "some books break",
+                "the boys chase the quiet cat",
+                "the girl helps the girl",
+                "the big rabbit eats the sweet pear"
+              ]
+            }
+          },
+          {
+            "seed": 2027,
+            "parse_rec": 0.7521489971346705,
+            "parse_prec": 0.6398537477148081,
+            "parse_f1": 0.691471847217649,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1033,
+              "syn_share": 0.8780251694094869,
+              "sem_given_syn": 0.8754134509371555,
+              "unseen_tag_pats": 8,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the happy girl carries a red pie",
+                "a farmer helps the sleepy girls",
+                "some small cats go to a house",
+                "a farmer fixes the cup",
+                "the girls eat a sweet cake"
+              ]
+            }
+          },
+          {
+            "seed": 2029,
+            "parse_rec": 0.5523168908819133,
+            "parse_prec": 0.4633228840125392,
+            "parse_f1": 0.5039209001022844,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 990,
+              "syn_share": 0.907070707070707,
+              "sem_given_syn": 0.8273942093541202,
+              "unseen_tag_pats": 11,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the boy goes to the market",
+                "the kind boy lives in a old farm",
+                "some sleepy boys work in the house",
+                "the hungry man cooks some apples",
+                "the farmer feeds the happy dogs"
+              ]
+            }
+          },
+          {
+            "seed": 2039,
+            "parse_rec": 0.678623718887262,
+            "parse_prec": 0.5732838589981447,
+            "parse_f1": 0.6215219577606436,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1147,
+              "syn_share": 0.8561464690496948,
+              "sem_given_syn": 0.8309572301425662,
+              "unseen_tag_pats": 8,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some small boys work in a garden",
+                "a boy cooks some big apples",
+                "the teachers bake some cookies",
+                "the happy doctors live in a big house",
+                "the bakers walk to the gardens"
+              ]
+            }
+          },
+          {
+            "seed": 2053,
+            "parse_rec": 0.8993482983345402,
+            "parse_prec": 0.7591687041564792,
+            "parse_f1": 0.8233344381836261,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1067,
+              "syn_share": 0.9240862230552952,
+              "sem_given_syn": 0.9016227180527383,
+              "unseen_tag_pats": 19,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the dog lives in a farm",
+                "a boy cooks a cookie",
+                "some teachers fix the book",
+                "some cows live in a house",
+                "the cat goes to a tall house"
+              ]
+            }
+          },
+          {
+            "seed": 2063,
+            "parse_rec": 0.8324909747292418,
+            "parse_prec": 0.703907203907204,
+            "parse_f1": 0.7628183923255045,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1135,
+              "syn_share": 0.933920704845815,
+              "sem_given_syn": 0.870754716981132,
+              "unseen_tag_pats": 6,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a sleepy boy hugs a boy",
+                "a doctor fixes the balls",
+                "the big horse eats the lemon",
+                "some bakers help the mans",
+                "a sleepy boy lives in some old houses"
+              ]
+            }
+          },
+          {
+            "seed": 2069,
+            "parse_rec": 0.6593655589123867,
+            "parse_prec": 0.5483668341708543,
+            "parse_f1": 0.5987654320987654,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1037,
+              "syn_share": 0.9199614271938283,
+              "sem_given_syn": 0.9046121593291404,
+              "unseen_tag_pats": 8,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some boys run",
+                "a pig goes to some schools",
+                "a dog sleeps",
+                "the old bird eats the cookies",
+                "the quiet bakers fix the small hat"
+              ]
+            }
+          },
+          {
+            "seed": 2081,
+            "parse_rec": 0.7807332854061826,
+            "parse_prec": 0.6577831617201696,
+            "parse_f1": 0.7140039447731754,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 942,
+              "syn_share": 0.9490445859872612,
+              "sem_given_syn": 0.8780760626398211,
+              "unseen_tag_pats": 8,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a big boy eats the apples",
+                "the bakers return to the garden",
+                "the woman smiles",
+                "the womans help a big baker",
+                "the horse returns to some old houses"
+              ]
+            }
+          },
+          {
+            "seed": 2083,
+            "parse_rec": 0.7126948775055679,
+            "parse_prec": 0.595903165735568,
+            "parse_f1": 0.6490872210953347,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 982,
+              "syn_share": 0.9419551934826884,
+              "sem_given_syn": 0.8237837837837838,
+              "unseen_tag_pats": 8,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the bakers help the quiet boy",
+                "a boy eats the ripe lemons",
+                "a big cow returns to a school",
+                "some boys clean a quiet house",
+                "the teacher goes to a park"
+              ]
+            }
+          },
+          {
+            "seed": 2087,
+            "parse_rec": 0.772170151405912,
+            "parse_prec": 0.6378796902918403,
+            "parse_f1": 0.6986301369863014,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 934,
+              "syn_share": 0.9443254817987152,
+              "sem_given_syn": 0.8390022675736961,
+              "unseen_tag_pats": 11,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the sweet carrot spoils",
+                "some big mans return to a big market",
+                "the bakers clean the quiet school",
+                "the girl buys the ripe apple",
+                "a boy buys a carrot"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "parse_rec": [
+            0.7825,
+            0.0788
+          ],
+          "parse_prec": [
+            0.6568,
+            0.0668
+          ],
+          "parse_f1": [
+            0.7141,
+            0.0723
+          ],
+          "pref_fp": [
+            0.0,
+            0.0
+          ],
+          "distinct_new": [
+            1041.25,
+            44.3917
+          ],
+          "syn_share": [
+            0.919,
+            0.0178
+          ],
+          "sem_given_syn": [
+            0.8594,
+            0.0204
+          ]
+        }
+      },
+      "prior18": {
+        "rows": [
+          {
+            "seed": 641,
+            "parse_rec": 0.904178674351585,
+            "parse_prec": 0.7592256503327284,
+            "parse_f1": 0.825386386057218,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 963,
+              "syn_share": 0.8515057113187954,
+              "sem_given_syn": 0.8853658536585366,
+              "unseen_tag_pats": 26,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the cow eats a ripe pie",
+                "the quiet boy helps the sleepy woman",
+                "the womans fix a chair",
+                "the boys carry a small carrot",
+                "some boys visit a garden"
+              ]
+            }
+          },
+          {
+            "seed": 643,
+            "parse_rec": 0.8243143068939955,
+            "parse_prec": 0.6906832298136646,
+            "parse_f1": 0.7516052720513686,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1043,
+              "syn_share": 0.9693192713326941,
+              "sem_given_syn": 0.897131552917903,
+              "unseen_tag_pats": 4,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the pigs live in the house",
+                "a tall boy bakes the carrot",
+                "the boys hug the boy",
+                "a boy returns to the shop",
+                "a sleepy farmer smiles"
+              ]
+            }
+          },
+          {
+            "seed": 647,
+            "parse_rec": 0.8307692307692308,
+            "parse_prec": 0.6987060998151571,
+            "parse_f1": 0.7590361445783131,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1008,
+              "syn_share": 0.941468253968254,
+              "sem_given_syn": 0.9114857744994731,
+              "unseen_tag_pats": 4,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the farmer bakes the ripe apples",
+                "a boy bakes a ripe apple",
+                "some hungry mans cook the ripe cookies",
+                "the quiet boys smile",
+                "a fox walks to the tall school"
+              ]
+            }
+          },
+          {
+            "seed": 653,
+            "parse_rec": 0.7857651245551601,
+            "parse_prec": 0.6583184257602862,
+            "parse_f1": 0.7164179104477612,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 965,
+              "syn_share": 0.9316062176165804,
+              "sem_given_syn": 0.9165739710789766,
+              "unseen_tag_pats": 5,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some girls carry the big hat",
+                "the cats go to the small houses",
+                "some dogs chase the sleepy dog",
+                "the farmer goes to the garden",
+                "the quiet mans bake the ripe cakes"
+              ]
+            }
+          },
+          {
+            "seed": 659,
+            "parse_rec": 0.7686781609195402,
+            "parse_prec": 0.6469165659008465,
+            "parse_f1": 0.7025607353906763,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 915,
+              "syn_share": 0.9475409836065574,
+              "sem_given_syn": 0.8546712802768166,
+              "unseen_tag_pats": 5,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some sleepy boys walk to the tall schools",
+                "the teachers sleep",
+                "the big bird walks to the old farm",
+                "a tall girl returns to a garden",
+                "some boys hug the boys"
+              ]
+            }
+          },
+          {
+            "seed": 661,
+            "parse_rec": 0.7923728813559322,
+            "parse_prec": 0.673469387755102,
+            "parse_f1": 0.72809863724854,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1028,
+              "syn_share": 0.9523346303501945,
+              "sem_given_syn": 0.891726251276813,
+              "unseen_tag_pats": 2,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some boys fix a hat",
+                "a boy cooks the pie",
+                "the hungry doctor carries the ball",
+                "the boys buy the pies",
+                "the girls clean the shops"
+              ]
+            }
+          },
+          {
+            "seed": 701,
+            "parse_rec": 0.8132573057733429,
+            "parse_prec": 0.6852852852852853,
+            "parse_f1": 0.7438070404172098,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1045,
+              "syn_share": 0.9215311004784689,
+              "sem_given_syn": 0.8691588785046729,
+              "unseen_tag_pats": 10,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the cat runs",
+                "a woman smiles",
+                "the hungry teachers help a girl",
+                "a girl feeds the bird",
+                "the boy lives in the house"
+              ]
+            }
+          },
+          {
+            "seed": 709,
+            "parse_rec": 0.7901754385964912,
+            "parse_prec": 0.664306784660767,
+            "parse_f1": 0.7217948717948718,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1016,
+              "syn_share": 0.9419291338582677,
+              "sem_given_syn": 0.8787878787878788,
+              "unseen_tag_pats": 6,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a doctor cooks a apple",
+                "some tall boys work in a forest",
+                "the cats return to some schools",
+                "the farmers visit the farm",
+                "the old dog walks to a garden"
+              ]
+            }
+          },
+          {
+            "seed": 719,
+            "parse_rec": 0.8567251461988304,
+            "parse_prec": 0.7163814180929096,
+            "parse_f1": 0.7802929427430093,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1001,
+              "syn_share": 0.939060939060939,
+              "sem_given_syn": 0.9180851063829787,
+              "unseen_tag_pats": 10,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a farmer cooks a apple",
+                "a boy helps the baker",
+                "the happy cow sleeps",
+                "a sleepy dog sleeps",
+                "a small boy laughs"
+              ]
+            }
+          },
+          {
+            "seed": 727,
+            "parse_rec": 0.8590909090909091,
+            "parse_prec": 0.7132075471698113,
+            "parse_f1": 0.7793814432989691,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1029,
+              "syn_share": 0.8882410106899903,
+              "sem_given_syn": 0.9157549234135668,
+              "unseen_tag_pats": 19,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a big girl eats the pie",
+                "some quiet teachers work in the small houses",
+                "a farmer works in a small shop",
+                "the man carries the apples",
+                "the boy buys some balls"
+              ]
+            }
+          },
+          {
+            "seed": 733,
+            "parse_rec": 0.5183875530410184,
+            "parse_prec": 0.4386594853381209,
+            "parse_f1": 0.4752025931928687,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1003,
+              "syn_share": 0.905284147557328,
+              "sem_given_syn": 0.8876651982378855,
+              "unseen_tag_pats": 1,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the man eats the sweet pie",
+                "some cats run",
+                "a boy stays in the tall houses",
+                "a baker eats the ripe cakes",
+                "a boy eats a ripe cake"
+              ]
+            }
+          },
+          {
+            "seed": 739,
+            "parse_rec": 0.47016011644832606,
+            "parse_prec": 0.3934226552984166,
+            "parse_f1": 0.4283819628647215,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1111,
+              "syn_share": 0.9261926192619262,
+              "sem_given_syn": 0.8707482993197279,
+              "unseen_tag_pats": 7,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the kind boy cleans a big house",
+                "a pig walks to the markets",
+                "the farmer hugs some farmers",
+                "some mans eat the small pie",
+                "some bakers cook a fresh apple"
+              ]
+            }
+          },
+          {
+            "seed": 809,
+            "parse_rec": 0.8231841526045488,
+            "parse_prec": 0.7008119925046846,
+            "parse_f1": 0.7570850202429149,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 983,
+              "syn_share": 0.9175991861648016,
+              "sem_given_syn": 0.8569844789356984,
+              "unseen_tag_pats": 12,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the boy buys the boxs",
+                "the happy birds eat the lemons",
+                "a man walks to some farms",
+                "some womans hug a man",
+                "a boy fixes the big coat"
+              ]
+            }
+          },
+          {
+            "seed": 811,
+            "parse_rec": 0.9346210995542348,
+            "parse_prec": 0.769889840881273,
+            "parse_f1": 0.8442953020134228,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1063,
+              "syn_share": 0.9068673565380997,
+              "sem_given_syn": 0.8651452282157677,
+              "unseen_tag_pats": 13,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a man chases a fox",
+                "the tall boy buys the balls",
+                "some farmers return to the farm",
+                "some farmers cook a pie",
+                "the small dogs eat some eggs"
+              ]
+            }
+          },
+          {
+            "seed": 821,
+            "parse_rec": 0.6286116983791402,
+            "parse_prec": 0.5198135198135199,
+            "parse_f1": 0.5690590111642744,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 969,
+              "syn_share": 0.8710010319917441,
+              "sem_given_syn": 0.8530805687203792,
+              "unseen_tag_pats": 5,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the baker goes to a house",
+                "the boy goes to a house",
+                "a cat lives in a big house",
+                "some small girls buy a small ball",
+                "a hungry doctor stays in a big farm"
+              ]
+            }
+          },
+          {
+            "seed": 823,
+            "parse_rec": 0.59985935302391,
+            "parse_prec": 0.5041371158392435,
+            "parse_f1": 0.5478484264611432,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 925,
+              "syn_share": 0.8713513513513513,
+              "sem_given_syn": 0.8200992555831266,
+              "unseen_tag_pats": 33,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the girls buy the hats",
+                "some dogs stay in some old farms",
+                "some boys visit the quiet forest",
+                "some womans help some sleepy boys",
+                "a hungry teacher laughs"
+              ]
+            }
+          },
+          {
+            "seed": 827,
+            "parse_rec": 0.6636838180462341,
+            "parse_prec": 0.5583437892095358,
+            "parse_f1": 0.6064735945485519,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1031,
+              "syn_share": 0.9243452958292919,
+              "sem_given_syn": 0.8289611752360966,
+              "unseen_tag_pats": 2,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the cats eat some cakes",
+                "some womans go to some tall schools",
+                "a boy carries a hat",
+                "the hungry boy hugs some horses",
+                "the happy girl walks to a school"
+              ]
+            }
+          },
+          {
+            "seed": 829,
+            "parse_rec": 0.7347232207045291,
+            "parse_prec": 0.6175226586102719,
+            "parse_f1": 0.6710439921208142,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1089,
+              "syn_share": 0.8503213957759412,
+              "sem_given_syn": 0.9103671706263499,
+              "unseen_tag_pats": 11,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the girl walks to some houses",
+                "the boy carries the big book",
+                "the old boy walks to some farms",
+                "a small woman stays in some houses",
+                "a boy feeds the dog"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "parse_rec": [
+            0.7555,
+            0.0643
+          ],
+          "parse_prec": [
+            0.6338,
+            0.0535
+          ],
+          "parse_f1": [
+            0.6893,
+            0.0584
+          ],
+          "pref_fp": [
+            0.0,
+            0.0
+          ],
+          "distinct_new": [
+            1010.3889,
+            25.7982
+          ],
+          "syn_share": [
+            0.9143,
+            0.0174
+          ],
+          "sem_given_syn": [
+            0.8795,
+            0.0148
+          ]
+        }
+      }
+    },
+    "G2": {
+      "fresh12": {
+        "rows": [
+          {
+            "seed": 2003,
+            "parse_rec": 0.8306645316253003,
+            "parse_prec": 0.7091592617908408,
+            "parse_f1": 0.765117994100295,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1297,
+              "syn_share": 0.8473400154202004,
+              "sem_given_syn": 0.6988171064604186,
+              "unseen_tag_pats": 41,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.024390243902439025,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some small farmers chase a dog with a small horse",
+                "some rabbits eat the carrot",
+                "some boys with a apple help the girls",
+                "some birds chase the old cows",
+                "some boys visit the schools at some quiet farms"
+              ]
+            }
+          },
+          {
+            "seed": 2011,
+            "parse_rec": 0.5925181013676589,
+            "parse_prec": 0.5047978067169294,
+            "parse_f1": 0.5451517394522575,
+            "pref_fp": 0.02981494174091844,
+            "full": {
+              "distinct_new": 1212,
+              "syn_share": 0.773102310231023,
+              "sem_given_syn": 0.8260405549626467,
+              "unseen_tag_pats": 105,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some doctors with some eggs work in a small farm",
+                "a cat walks to a garden at the houses",
+                "some big womans that eat the cake clean a old book at the school",
+                "a quiet woman with some dogs laughs",
+                "the mans go to the farm"
+              ]
+            }
+          },
+          {
+            "seed": 2017,
+            "parse_rec": 0.30967469370511197,
+            "parse_prec": 0.26066856330014226,
+            "parse_f1": 0.28306622900173783,
+            "pref_fp": 0.10917496443812233,
+            "full": {
+              "distinct_new": 1200,
+              "syn_share": 0.8591666666666666,
+              "sem_given_syn": 0.7090203685741998,
+              "unseen_tag_pats": 55,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.01818181818181818,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the farmer that runs buys the apples with a apple",
+                "the quiet farmer buys a red chair with some apples",
+                "the boys stay in the garden",
+                "some hungry birds walk to the old park at the schools",
+                "the cookies spoil at a farm"
+              ]
+            }
+          },
+          {
+            "seed": 2027,
+            "parse_rec": 0.5155201342281879,
+            "parse_prec": 0.43550673281360736,
+            "parse_f1": 0.47214752208989624,
+            "pref_fp": 0.07193479801559177,
+            "full": {
+              "distinct_new": 1084,
+              "syn_share": 0.6955719557195572,
+              "sem_given_syn": 0.6485411140583555,
+              "unseen_tag_pats": 62,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some mans sleep",
+                "a teacher laughs",
+                "some teachers with the cow buy a big book",
+                "the teacher returns to some farms",
+                "the broken ball breaks"
+              ]
+            }
+          },
+          {
+            "seed": 2029,
+            "parse_rec": 0.6811955168119551,
+            "parse_prec": 0.5770042194092827,
+            "parse_f1": 0.624785836664763,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1197,
+              "syn_share": 0.8003341687552213,
+              "sem_given_syn": 0.8037578288100209,
+              "unseen_tag_pats": 64,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.015625,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the dog eats a fresh cookie",
+                "some cats eat a fresh egg at the house",
+                "the rabbit with a pear goes to the house",
+                "a kind farmer sleeps",
+                "the tall boys clean the house"
+              ]
+            }
+          },
+          {
+            "seed": 2039,
+            "parse_rec": 0.4906709011512505,
+            "parse_prec": 0.4157416750756811,
+            "parse_f1": 0.45010924981791695,
+            "pref_fp": 0.055163134880592,
+            "full": {
+              "distinct_new": 1068,
+              "syn_share": 0.8408239700374532,
+              "sem_given_syn": 0.7984409799554566,
+              "unseen_tag_pats": 44,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the sleepy woman runs",
+                "the teachers that buy some red cakes feed the cow at the schools",
+                "a cow that chases the horse walks to the houses at the school",
+                "the rabbit that sleeps eats the apple with a box at a tall school",
+                "the mans carry a chair with a egg"
+              ]
+            }
+          },
+          {
+            "seed": 2053,
+            "parse_rec": 0.49221556886227547,
+            "parse_prec": 0.41711772665764546,
+            "parse_f1": 0.45156564731734117,
+            "pref_fp": 0.17253044654939106,
+            "full": {
+              "distinct_new": 1192,
+              "syn_share": 0.7810402684563759,
+              "sem_given_syn": 0.7443609022556391,
+              "unseen_tag_pats": 68,
+              "valid_unseen_tag_pats": 2,
+              "valid_unseen_tag_share": 0.029411764705882353,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a sleepy boy with a old pig hugs the boys with a small carrot",
+                "the farmer eats some pies at the houses",
+                "a boy feeds the fox at the forests",
+                "some girls that help the woman chase a rabbit",
+                "the woman helps a baker with the pig"
+              ]
+            }
+          },
+          {
+            "seed": 2063,
+            "parse_rec": 0.7489862124898621,
+            "parse_prec": 0.6391003460207613,
+            "parse_f1": 0.6896938013442867,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1254,
+              "syn_share": 0.8460925039872408,
+              "sem_given_syn": 0.8774740810556079,
+              "unseen_tag_pats": 79,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.012658227848101266,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the farmer hugs a boy",
+                "a boy helps the quiet boy",
+                "a happy bird eats the apple",
+                "a hungry dog runs at the forest",
+                "the cats with some red lemons eat a apple"
+              ]
+            }
+          },
+          {
+            "seed": 2069,
+            "parse_rec": 0.5122349102773246,
+            "parse_prec": 0.4338514680483592,
+            "parse_f1": 0.4697961473723583,
+            "pref_fp": 0.0773747841105354,
+            "full": {
+              "distinct_new": 1157,
+              "syn_share": 0.7234226447709594,
+              "sem_given_syn": 0.7264038231780168,
+              "unseen_tag_pats": 67,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some pigs return to a garden at the houses",
+                "the mans that clean the farm sleep",
+                "a red ball breaks at some gardens",
+                "a girl bakes a carrot with the small ball at the quiet market",
+                "some tall farmers bake a apple"
+              ]
+            }
+          },
+          {
+            "seed": 2081,
+            "parse_rec": 0.6376929325751421,
+            "parse_prec": 0.5413793103448276,
+            "parse_f1": 0.5856023871689668,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1262,
+              "syn_share": 0.8874801901743264,
+              "sem_given_syn": 0.775,
+              "unseen_tag_pats": 49,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the boy with the cow returns to the shops",
+                "some farmers cook the apple at a school",
+                "some happy boys hug the teacher",
+                "a fox chases the dog at the shop",
+                "the baker that runs eats the big carrots at some houses"
+              ]
+            }
+          },
+          {
+            "seed": 2083,
+            "parse_rec": 0.8071400853705859,
+            "parse_prec": 0.6770833333333334,
+            "parse_f1": 0.7364135245176138,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1340,
+              "syn_share": 0.8485074626865672,
+              "sem_given_syn": 0.8557607739665787,
+              "unseen_tag_pats": 35,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a farmer fixes some broken cups",
+                "the old womans buy a lemon",
+                "the woman returns to the garden at the parks",
+                "the sleepy man eats the carrot with the key at a park",
+                "some small dogs with some keys live in the quiet houses"
+              ]
+            }
+          },
+          {
+            "seed": 2087,
+            "parse_rec": 0.740842851516345,
+            "parse_prec": 0.6305732484076433,
+            "parse_f1": 0.6812749003984064,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1195,
+              "syn_share": 0.895397489539749,
+              "sem_given_syn": 0.7747663551401869,
+              "unseen_tag_pats": 71,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.014084507042253521,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the boys clean the house with some cookies at the gardens",
+                "a pig goes to a garden",
+                "a farmer that carries a pie cooks the apples",
+                "the man with the small egg bakes the lemon at the garden",
+                "a kind doctor sleeps at some farms"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "parse_rec": [
+            0.6133,
+            0.099
+          ],
+          "parse_prec": [
+            0.5202,
+            0.0844
+          ],
+          "parse_f1": [
+            0.5629,
+            0.0911
+          ],
+          "pref_fp": [
+            0.043,
+            0.0356
+          ],
+          "distinct_new": [
+            1204.8333,
+            50.1242
+          ],
+          "syn_share": [
+            0.8165,
+            0.0398
+          ],
+          "sem_given_syn": [
+            0.7699,
+            0.0429
+          ]
+        }
+      },
+      "prior18": {
+        "rows": [
+          {
+            "seed": 641,
+            "parse_rec": 0.7775605942142298,
+            "parse_prec": 0.6616766467065869,
+            "parse_f1": 0.7149532710280374,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1207,
+              "syn_share": 0.8334714167357083,
+              "sem_given_syn": 0.7176938369781312,
+              "unseen_tag_pats": 31,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.03225806451612903,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a old boy that returns to a house lives in a park",
+                "a tall girl bakes some lemons",
+                "the happy girl with a dog visits the old park at the markets",
+                "the girl with the apples works in the gardens",
+                "the dogs with a hat chase a old cat at the shops"
+              ]
+            }
+          },
+          {
+            "seed": 643,
+            "parse_rec": 0.7794407246947617,
+            "parse_prec": 0.652919828439459,
+            "parse_f1": 0.7105924596050268,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1223,
+              "syn_share": 0.8315617334423548,
+              "sem_given_syn": 0.7640117994100295,
+              "unseen_tag_pats": 69,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a quiet man with the balls hugs the old teacher",
+                "the womans walk to the school",
+                "a woman lives in the garden",
+                "the dog eats the pie with the balls",
+                "a doctor works in a old garden"
+              ]
+            }
+          },
+          {
+            "seed": 647,
+            "parse_rec": 0.6587102177554439,
+            "parse_prec": 0.5589907604832978,
+            "parse_f1": 0.6047673971549403,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1232,
+              "syn_share": 0.8368506493506493,
+              "sem_given_syn": 0.8428709990300679,
+              "unseen_tag_pats": 68,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the boys visit the tall garden with a pear",
+                "the boys that run bake the cookie with the red balls",
+                "some sleepy boys that run feed some dogs",
+                "a dog sleeps at the quiet house",
+                "a baker sleeps at a school"
+              ]
+            }
+          },
+          {
+            "seed": 653,
+            "parse_rec": 0.823576907549455,
+            "parse_prec": 0.6995884773662552,
+            "parse_f1": 0.7565362506953459,
+            "pref_fp": 0.00205761316872428,
+            "full": {
+              "distinct_new": 1040,
+              "syn_share": 0.8105769230769231,
+              "sem_given_syn": 0.8030842230130486,
+              "unseen_tag_pats": 68,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.014705882352941176,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the mans with some hats return to the house",
+                "the teacher sleeps",
+                "a girl that sleeps cooks some apples with some horses",
+                "the fox eats some cakes",
+                "some mans with the fresh cookie live in the houses"
+              ]
+            }
+          },
+          {
+            "seed": 659,
+            "parse_rec": 0.684863523573201,
+            "parse_prec": 0.5802382620882971,
+            "parse_f1": 0.6282245827010622,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1285,
+              "syn_share": 0.8933852140077821,
+              "sem_given_syn": 0.8327526132404182,
+              "unseen_tag_pats": 50,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the quiet bakers laugh at a park",
+                "the sleepy birds sleep",
+                "the boy hugs the dogs with a cake at a market",
+                "a cow walks to a big house",
+                "the doctors with some chairs hug a happy pig"
+              ]
+            }
+          },
+          {
+            "seed": 661,
+            "parse_rec": 0.8071339693073414,
+            "parse_prec": 0.6861777150916785,
+            "parse_f1": 0.7417571945873832,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1296,
+              "syn_share": 0.8009259259259259,
+              "sem_given_syn": 0.7610789980732178,
+              "unseen_tag_pats": 51,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the boy that runs runs",
+                "a big boy sleeps",
+                "some big horses stay in the big markets",
+                "a dog with a ball runs",
+                "the birds walk to a farm"
+              ]
+            }
+          },
+          {
+            "seed": 701,
+            "parse_rec": 0.8354011579818031,
+            "parse_prec": 0.711768851303735,
+            "parse_f1": 0.7686453576864537,
+            "pref_fp": 0.035236081747709654,
+            "full": {
+              "distinct_new": 1300,
+              "syn_share": 0.7676923076923077,
+              "sem_given_syn": 0.7605210420841684,
+              "unseen_tag_pats": 49,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a baker with the book lives in the big garden",
+                "a teacher that works in a farm bakes some fresh pies",
+                "a hungry cat chases the old dog",
+                "a boy with some lemons smiles",
+                "some teachers work in the big house at a big market"
+              ]
+            }
+          },
+          {
+            "seed": 709,
+            "parse_rec": 0.6379310344827587,
+            "parse_prec": 0.543927196359818,
+            "parse_f1": 0.5871906291328169,
+            "pref_fp": 0.03535176758837942,
+            "full": {
+              "distinct_new": 1180,
+              "syn_share": 0.8652542372881356,
+              "sem_given_syn": 0.8256611165523996,
+              "unseen_tag_pats": 52,
+              "valid_unseen_tag_pats": 5,
+              "valid_unseen_tag_share": 0.09615384615384616,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the girls that stay in the houses cook a carrot with the small cake",
+                "a happy farmer hugs the farmers",
+                "some boys walk to the small farm at a school",
+                "a girl carries a big cake at some small shops",
+                "a girl stays in some parks"
+              ]
+            }
+          },
+          {
+            "seed": 719,
+            "parse_rec": 0.7528177225029149,
+            "parse_prec": 0.6357072530357729,
+            "parse_f1": 0.6893238434163701,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1239,
+              "syn_share": 0.8748991121872478,
+              "sem_given_syn": 0.8551660516605166,
+              "unseen_tag_pats": 50,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a tall girl feeds the cats",
+                "some boys visit a house with a coat",
+                "the boy helps the teacher",
+                "a teacher fixes a hat with the apples",
+                "some dogs go to some houses"
+              ]
+            }
+          },
+          {
+            "seed": 727,
+            "parse_rec": 0.7788111605337646,
+            "parse_prec": 0.6652849740932643,
+            "parse_f1": 0.717585692995529,
+            "pref_fp": 0.03765112262521589,
+            "full": {
+              "distinct_new": 1236,
+              "syn_share": 0.8066343042071198,
+              "sem_given_syn": 0.8144433299899699,
+              "unseen_tag_pats": 49,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the teachers bake the lemons at the park",
+                "the boy with a dog runs",
+                "some girls eat the cake",
+                "a woman that goes to a big farm cleans a chair",
+                "the horse with a dog lives in a garden at the markets"
+              ]
+            }
+          },
+          {
+            "seed": 733,
+            "parse_rec": 0.8033506182688472,
+            "parse_prec": 0.6843357118586476,
+            "parse_f1": 0.7390825688073395,
+            "pref_fp": 0.0003397893306150187,
+            "full": {
+              "distinct_new": 1229,
+              "syn_share": 0.8722538649308381,
+              "sem_given_syn": 0.7854477611940298,
+              "unseen_tag_pats": 44,
+              "valid_unseen_tag_pats": 3,
+              "valid_unseen_tag_share": 0.06818181818181818,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a hungry cow sleeps",
+                "some boys that visit the park go to some big parks",
+                "the horse stays in the garden with some balls at a tall house",
+                "the doctor buys some balls at the house",
+                "a chair breaks"
+              ]
+            }
+          },
+          {
+            "seed": 739,
+            "parse_rec": 0.7396643471142038,
+            "parse_prec": 0.6315973435861587,
+            "parse_f1": 0.6813725490196079,
+            "pref_fp": 0.03600139811254806,
+            "full": {
+              "distinct_new": 1206,
+              "syn_share": 0.8266998341625207,
+              "sem_given_syn": 0.8174523570712137,
+              "unseen_tag_pats": 55,
+              "valid_unseen_tag_pats": 0,
+              "valid_unseen_tag_share": 0.0,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some cows run",
+                "the farmer with the small boxs runs",
+                "some bakers that buy a small ball run",
+                "a small baker cooks some cakes at a forest",
+                "a girl buys a red coat"
+              ]
+            }
+          },
+          {
+            "seed": 809,
+            "parse_rec": 0.5982073265783321,
+            "parse_prec": 0.5137215528781793,
+            "parse_f1": 0.5527547713359741,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1122,
+              "syn_share": 0.8315508021390374,
+              "sem_given_syn": 0.7427652733118971,
+              "unseen_tag_pats": 80,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.0125,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a small ball with the big bird breaks",
+                "some tall girls buy some keys",
+                "some mans that walk to the forests clean some books",
+                "some cats with some dogs walk to some tall farms",
+                "the hungry boys fix a hat with the hat"
+              ]
+            }
+          },
+          {
+            "seed": 811,
+            "parse_rec": 0.8857142857142857,
+            "parse_prec": 0.753995830437804,
+            "parse_f1": 0.8145645645645646,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1288,
+              "syn_share": 0.8214285714285714,
+              "sem_given_syn": 0.7551984877126654,
+              "unseen_tag_pats": 41,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.024390243902439025,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the dog that goes to a garden eats the pear",
+                "the dog returns to the house",
+                "the rabbits go to the school",
+                "the man cooks the fresh apple",
+                "a quiet boy that smiles carries the old chair"
+              ]
+            }
+          },
+          {
+            "seed": 821,
+            "parse_rec": 0.7956469165659008,
+            "parse_prec": 0.6842287694974003,
+            "parse_f1": 0.7357435706298918,
+            "pref_fp": 0.03188908145580589,
+            "full": {
+              "distinct_new": 1167,
+              "syn_share": 0.8363324764353042,
+              "sem_given_syn": 0.8206967213114754,
+              "unseen_tag_pats": 47,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.02127659574468085,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the womans eat the small cookie at the houses",
+                "the woman cooks some eggs at a market",
+                "the girl that cleans a park bakes some carrots",
+                "a man bakes a big apple with a quiet bird",
+                "a boy runs"
+              ]
+            }
+          },
+          {
+            "seed": 823,
+            "parse_rec": 0.7089013632718525,
+            "parse_prec": 0.6052721670660732,
+            "parse_f1": 0.6530009233610341,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1152,
+              "syn_share": 0.8663194444444444,
+              "sem_given_syn": 0.8507014028056112,
+              "unseen_tag_pats": 65,
+              "valid_unseen_tag_pats": 3,
+              "valid_unseen_tag_share": 0.046153846153846156,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "the quiet boy that sleeps returns to the school",
+                "the quiet girls that fix the hats laugh",
+                "the cats eat some cakes with a box",
+                "the girls hug a rabbit with a sleepy cat",
+                "the man with some big hats walks to the school"
+              ]
+            }
+          },
+          {
+            "seed": 827,
+            "parse_rec": 0.8471057884231536,
+            "parse_prec": 0.7212780421481985,
+            "parse_f1": 0.7791444832017624,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1348,
+              "syn_share": 0.8642433234421365,
+              "sem_given_syn": 0.776824034334764,
+              "unseen_tag_pats": 51,
+              "valid_unseen_tag_pats": 3,
+              "valid_unseen_tag_share": 0.058823529411764705,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "a doctor helps the boy",
+                "a horse lives in the house",
+                "some hungry boys eat a fresh carrot with a cookie at some small forests",
+                "a girl that eats a pie fixes the ball at some shops",
+                "some tall boys with the fox cook the red eggs"
+              ]
+            }
+          },
+          {
+            "seed": 829,
+            "parse_rec": 0.7603705195328232,
+            "parse_prec": 0.6417403127124405,
+            "parse_f1": 0.696036866359447,
+            "pref_fp": 0.0,
+            "full": {
+              "distinct_new": 1175,
+              "syn_share": 0.811063829787234,
+              "sem_given_syn": 0.6904512067156349,
+              "unseen_tag_pats": 33,
+              "valid_unseen_tag_pats": 1,
+              "valid_unseen_tag_share": 0.030303030303030304,
+              "unseen_pair_syn": 0,
+              "valid_unseen_head_pairs": 0,
+              "unseen_pair_sem_given_syn": 0.0,
+              "samples": [
+                "some small boys that visit a big park stay in the garden",
+                "a baker that eats a pear goes to the small forests at the house",
+                "some hungry mans with a apple bake some carrots",
+                "the baker sleeps at the houses",
+                "some happy mans with the horse visit some shops"
+              ]
+            }
+          }
+        ],
+        "summary": {
+          "parse_rec": [
+            0.7597,
+            0.0381
+          ],
+          "parse_prec": [
+            0.6462,
+            0.0323
+          ],
+          "parse_f1": [
+            0.6984,
+            0.0349
+          ],
+          "pref_fp": [
+            0.0099,
+            0.0081
+          ],
+          "distinct_new": [
+            1218.0556,
+            36.507
+          ],
+          "syn_share": [
+            0.8362,
+            0.0158
+          ],
+          "sem_given_syn": [
+            0.7898,
+            0.0233
+          ]
+        }
+      }
+    }
+  }
+}
