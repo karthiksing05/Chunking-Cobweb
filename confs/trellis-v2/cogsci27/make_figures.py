@@ -1,19 +1,18 @@
 """Generate publication-grade vector PDF figures for the CogSci 2027 paper
-directly from verified JSON outputs of Zero-Weight Two-Tree SNML TRELLIS.
+directly from verified JSON outputs of Unified Two-Tree SNML TRELLIS.
 
-All figures are sized 1:1 to CogSci column/text widths (3.375 in / 7.00 in)
-with rendered font sizes >= 7.2-9.0 pt throughout for crisp legibility.
+All figures are sized 1:1 to CogSci text width (7.00 in) with rendered font
+sizes >= 7.0-9.0 pt and legends placed clear of all data points and bars.
 
 Produces:
-  - figures/fig1_architecture.pdf   (Column-width unified 1D/2D 4-step cycle)
+  - figures/fig1_architecture.pdf   (Full-width 3-panel TRELLIS-v1-style infographic)
   - figures/fig2_grammar_curves.pdf (2-panel: G1/G2 Parse F1 & Production curves, n=12 blind)
-  - figures/fig3_chess_cs73.pdf     (2-panel: Chase & Simon expertise curve + 5-arm Master comparison)
+  - figures/fig3_chess_cs73.pdf     (2-panel: Unified 2-Tree Chase & Simon curves + Master controls)
   - figures/fig4_psych_profiles.pdf (3-panel: Saffran 2001, T&N 2007 pattern, cross-paradigm ablations)
 """
 from __future__ import annotations
 
 import json
-import math
 import os
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -23,6 +22,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
+from matplotlib.lines import Line2D
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -34,26 +34,31 @@ os.makedirs(OUT, exist_ok=True)
 plt.rcParams.update({
     "font.family": "serif",
     "font.serif": ["DejaVu Serif", "Times New Roman", "Times"],
-    "font.size": 8.3,
-    "axes.titlesize": 8.4,
-    "axes.labelsize": 7.9,
-    "xtick.labelsize": 7.4,
-    "ytick.labelsize": 7.4,
-    "legend.fontsize": 7.2,
+    "font.size": 8.2,
+    "axes.titlesize": 8.3,
+    "axes.labelsize": 7.8,
+    "xtick.labelsize": 7.2,
+    "ytick.labelsize": 7.2,
+    "legend.fontsize": 6.8,
     "axes.spines.top": False,
     "axes.spines.right": False,
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
 })
 
-P_CNT_DARK = "#245d9b"
-P_CNT_FILL = "#cfe2f7"
-P_CTX_DARK = "#1f6f4a"
-P_CTX_FILL = "#cdebd9"
-P_TOK_DARK = "#9b3d33"
-P_TOK_FILL = "#f7d5d1"
-P_GOLD_DARK = "#a85d17"
-P_GOLD_FILL = "#fce9ca"
+# TRELLIS v1 infographic palette (exact visual lineage)
+PRIM_FILL  = "#f3a9a4"
+PRIM_EDGE  = "#8a4844"
+CHUNK_FILL = "#a8c5f0"
+CHUNK_EDGE = "#3a5e8a"
+CAND_FILL  = "#b69ecf"
+CAND_EDGE  = "#5d3f7d"
+CTX_DARK   = "#1f6f4a"
+CTX_FILL   = "#d4efe0"
+CNT_DARK   = "#245d9b"
+CNT_FILL   = "#d5e6f8"
+GOLD_DARK  = "#a85d17"
+GOLD_FILL  = "#fef0d5"
 
 C_BLUE   = "#1f5aa6"
 C_TEAL   = "#0e8a7d"
@@ -64,102 +69,273 @@ C_GRAY   = "#6c757d"
 C_DARK   = "#222222"
 
 
+def _panel_box(ax, x, y, w, h, number, title):
+    """TRELLIS-v1 style bordered panel with dark header bar and numbered white badge."""
+    hdr_h = 0.44
+    # Outer white panel
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (x, y), w, h,
+        boxstyle="round,pad=0.0,rounding_size=0.08",
+        facecolor="white", edgecolor="#333333", linewidth=1.05, zorder=1
+    ))
+    # Dark header bar
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (x + 0.04, y + h - hdr_h - 0.04), w - 0.08, hdr_h,
+        boxstyle="round,pad=0.0,rounding_size=0.06",
+        facecolor="#191919", edgecolor="#191919", linewidth=0.5, zorder=2
+    ))
+    # White number circle
+    cx = x + 0.28
+    cy = y + h - hdr_h / 2 - 0.04
+    ax.add_patch(mpatches.Circle((cx, cy), 0.145, facecolor="white", edgecolor="none", zorder=3))
+    ax.text(cx, cy - 0.005, str(number), ha="center", va="center",
+            fontsize=8.2, fontweight="bold", color="#191919", family="sans-serif", zorder=4)
+    ax.text(cx + 0.22, cy, title, ha="left", va="center",
+            fontsize=8.0, fontweight="bold", color="white", family="serif", zorder=4)
+    return (x, y, w, h - hdr_h - 0.08)
+
+
+def _mini_tree(ax, cx, cy, scale, title, title_color, hi_path=(), basic_nodes=(), shape="left"):
+    """Crisp 4-level Cobweb tree silhouette matching TRELLIS v1."""
+    s = scale
+    if shape == "right":
+        nodes = {
+            "r": (cx, cy + 1.15 * s),
+            "L": (cx - 0.68 * s, cy + 0.58 * s),
+            "R": (cx + 0.68 * s, cy + 0.58 * s),
+            "LL": (cx - 1.05 * s, cy),
+            "LR": (cx - 0.35 * s, cy),
+            "RL": (cx + 0.35 * s, cy),
+            "RR": (cx + 1.05 * s, cy),
+            "RRL": (cx + 0.80 * s, cy - 0.55 * s),
+            "RRR": (cx + 1.30 * s, cy - 0.55 * s),
+        }
+        edges = [("r", "L"), ("r", "R"), ("L", "LL"), ("L", "LR"), ("R", "RL"), ("R", "RR"), ("RR", "RRL"), ("RR", "RRR")]
+    else:
+        nodes = {
+            "r": (cx, cy + 1.15 * s),
+            "L": (cx - 0.68 * s, cy + 0.58 * s),
+            "R": (cx + 0.68 * s, cy + 0.58 * s),
+            "LL": (cx - 1.05 * s, cy),
+            "LR": (cx - 0.35 * s, cy),
+            "RL": (cx + 0.35 * s, cy),
+            "RR": (cx + 1.05 * s, cy),
+            "LLL": (cx - 1.30 * s, cy - 0.55 * s),
+            "LLR": (cx - 0.80 * s, cy - 0.55 * s),
+        }
+        edges = [("r", "L"), ("r", "R"), ("L", "LL"), ("L", "LR"), ("R", "RL"), ("R", "RR"), ("LL", "LLL"), ("LL", "LLR")]
+
+    for a, b in edges:
+        ax.add_line(Line2D([nodes[a][0], nodes[b][0]], [nodes[a][1], nodes[b][1]],
+                           color="#555555", lw=0.85, zorder=2))
+    rad = 0.145 * s
+    for k, (nx, ny) in nodes.items():
+        fc = "#c4c4c4" if k in hi_path else "white"
+        ax.add_patch(mpatches.Circle((nx, ny), rad, facecolor=fc, edgecolor="#333333", lw=0.95, zorder=3))
+        if k in basic_nodes:
+            ax.add_patch(mpatches.Circle((nx, ny), rad * 1.65, facecolor="none", edgecolor="#c0392b",
+                                         lw=1.1, ls="--", zorder=4))
+    ax.text(cx, cy + 1.48 * s, title, ha="center", va="bottom",
+            fontsize=8.0, fontweight="bold", color=title_color, family="serif", zorder=4)
+    return nodes
+
+
+def _prim_box(ax, cx, cy, w, h, text, fs=7.3):
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (cx - w / 2, cy - h / 2), w, h,
+        boxstyle="round,pad=0.0,rounding_size=0.05",
+        facecolor=PRIM_FILL, edgecolor=PRIM_EDGE, lw=1.0, zorder=3
+    ))
+    ax.text(cx, cy - 0.008, text, ha="center", va="center", fontsize=fs, color="#1a1a1a", zorder=4)
+
+
+def _chunk_circ(ax, cx, cy, r, label="", fill=CHUNK_FILL, edge=CHUNK_EDGE, fs=7.1):
+    ax.add_patch(mpatches.Circle((cx, cy), r, facecolor=fill, edgecolor=edge, lw=1.2, zorder=4))
+    if label:
+        ax.text(cx, cy - 0.005, label, ha="center", va="center", fontsize=fs, fontweight="bold", color="#1a1a1a", zorder=5)
+
+
 def make_fig1():
-    """Fig 1: Column-width (3.375 in) 4-step incremental cycle schematic."""
-    fig, ax = plt.subplots(figsize=(3.375, 2.98))
-    ax.set_xlim(0.0, 3.375)
-    ax.set_ylim(0.0, 2.98)
+    """Fig 1: Full-width (7.00 in) 3-panel TRELLIS-v1-style unified 1D/2D infographic."""
+    fig, ax = plt.subplots(figsize=(7.00, 2.38))
+    ax.set_xlim(0.0, 14.0)
+    ax.set_ylim(0.0, 4.76)
     ax.axis("off")
 
-    def draw_card(y0, h, num, title, subtitle, accent_dark):
+    PY, PH = 0.08, 4.60
+    # 3 equal panels with clean arrow gaps
+    pw1, pw2, pw3 = 4.35, 4.70, 4.35
+    x1 = 0.06
+    x2 = x1 + pw1 + 0.24
+    x3 = x2 + pw2 + 0.24
+
+    # ------------------------------------------------------------------
+    # Panel 1: Categorize outer context (T_ctx)
+    # ------------------------------------------------------------------
+    p1 = _panel_box(ax, x1, PY, pw1, PH, 1, "Categorize context ($T_{\\mathrm{ctx}}$)")
+    cx0, cy0, cw, ch = p1
+    _mini_tree(ax, cx0 + cw * 0.50, cy0 + 2.60, scale=0.66,
+               title="$T_{\\mathrm{ctx}}$ (SNML-1 Cobweb)", title_color=CTX_DARK,
+               hi_path=("r", "R", "RL"), basic_nodes=("R", "LL"), shape="right")
+    ax.text(cx0 + cw * 0.50, cy0 + 2.00, "basic-level cut (Theil's $U$)",
+            ha="center", va="center", fontsize=6.6, style="italic", color="#555555", zorder=4)
+
+    # Divider into 1D (left) and 2D (right) inputs feeding T_ctx
+    ax.add_line(Line2D([cx0 + 0.16, cx0 + cw - 0.16], [cy0 + 1.76, cy0 + 1.76],
+                       color="#dddddd", lw=0.8, zorder=2))
+
+    # 1D sequence snippet (left half)
+    ax.text(cx0 + cw * 0.27, cy0 + 1.56, "1D: L1/R1 + anchors", ha="center", va="center",
+            fontsize=6.2, fontweight="bold", color=CTX_DARK, zorder=4)
+    w_xs = [cx0 + 0.52, cx0 + 1.18, cx0 + 1.84]
+    for wx, wd in zip(w_xs, ["the", "big", "boy"]):
+        _prim_box(ax, wx, cy0 + 1.12, 0.56, 0.36, wd, fs=6.9)
+    # Closure pills beneath
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (cx0 + 0.14, cy0 + 0.28), 2.08, 0.44,
+        boxstyle="round,pad=0.0,rounding_size=0.05",
+        facecolor=CTX_FILL, edgecolor=CTX_DARK, lw=0.85, zorder=3
+    ))
+    ax.text(cx0 + 1.18, cy0 + 0.50, "$\\mathrm{cl}(\\mathrm{Det}){<}0 \\;\\to\\; \\mathrm{cl}(\\mathrm{N}){>}0$",
+            ha="center", va="center", fontsize=6.0, color="#1a1a1a", zorder=4)
+
+    # Vertical dotted split
+    ax.add_line(Line2D([cx0 + cw * 0.54, cx0 + cw * 0.54], [cy0 + 0.20, cy0 + 1.66],
+                       color="#dddddd", lw=0.8, ls=":", zorder=2))
+
+    # 2D 3x3 chess corner (right half)
+    ax.text(cx0 + cw * 0.77, cy0 + 1.56, "2D: 8-nbr surround", ha="center", va="center",
+            fontsize=6.2, fontweight="bold", color=CTX_DARK, zorder=4)
+    gx0, gy0, gsz = cx0 + cw * 0.59, cy0 + 0.28, 0.38
+    grid_pcs = {(0, 0): "R", (1, 0): "K", (0, 1): "P", (1, 1): "P", (2, 1): "P", (0, 2): "N"}
+    for r in range(3):
+        for c in range(3):
+            fc = "#eef6f1" if (r + c) % 2 == 0 else "#d3e6dc"
+            ax.add_patch(mpatches.Rectangle((gx0 + c * gsz, gy0 + r * gsz), gsz, gsz,
+                                            facecolor=fc, edgecolor="#6a8a77", lw=0.6, zorder=3))
+            pc = grid_pcs.get((c, r))
+            if pc:
+                col_t = CNT_DARK if pc != "N" else GOLD_DARK
+                ax.text(gx0 + (c + 0.5) * gsz, gy0 + (r + 0.5) * gsz, pc,
+                        ha="center", va="center", fontsize=6.9, fontweight="bold", color=col_t, zorder=4)
+    # Tiny 8-neighbor arrows from center (1,1)
+    ax.annotate("", xy=(gx0 + 0.5 * gsz, gy0 + 2.3 * gsz), xytext=(gx0 + 1.3 * gsz, gy0 + 1.7 * gsz),
+                arrowprops=dict(arrowstyle="-|>,head_width=0.10,head_length=0.10", lw=0.75, color=GOLD_DARK), zorder=5)
+
+    # ------------------------------------------------------------------
+    # Panel 2: Compose chunks & store templates (T_cnt)
+    # ------------------------------------------------------------------
+    p2 = _panel_box(ax, x2, PY, pw2, PH, 2, "Compose & store ($T_{\\mathrm{cnt}}$)")
+    cx0, cy0, cw, ch = p2
+
+    # Left half: concrete 1D parse tree in exact TRELLIS v1 style!
+    lx = [cx0 + 0.42 + 0.56 * i for i in range(5)]
+    ly_leaf = cy0 + 1.25
+    ly_np = cy0 + 2.18
+    ly_cand = cy0 + 3.08
+    words = ["the", "boy", "eats", "a", "cake"]
+    np1_x = (lx[0] + lx[1]) / 2
+    # Edges for committed NP
+    for ex in (lx[0], lx[1]):
+        ax.add_line(Line2D([np1_x, ex], [ly_np - 0.20, ly_leaf + 0.19], color="#555555", lw=0.9, zorder=2))
+    # Dotted candidate edges
+    fx = [np1_x, lx[2], lx[3], lx[4]]
+    fy = [ly_np, ly_leaf, ly_leaf, ly_leaf]
+    cxs = [(fx[i] + fx[i + 1]) / 2 for i in range(3)]
+    for i, ccx in enumerate(cxs):
+        for j in (i, i + 1):
+            ax.add_line(Line2D([ccx, fx[j]], [ly_cand - 0.18, fy[j] + 0.19],
+                               color=CAND_EDGE, lw=0.85, ls=":", zorder=2))
+        _chunk_circ(ax, ccx, ly_cand, 0.175, fill=CAND_FILL, edge=CAND_EDGE)
+    for wx, wd in zip(lx, words):
+        _prim_box(ax, wx, ly_leaf, 0.49, 0.36, wd, fs=6.5)
+    _chunk_circ(ax, np1_x, ly_np, 0.20, label="NP", fs=6.7)
+    ax.text(cx0 + 1.54, cy0 + 3.60, "1D Closure Merge", ha="center", va="center",
+            fontsize=7.3, fontweight="bold", color=CAND_EDGE, zorder=4)
+
+    # Closure score pill at bottom-left
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (cx0 + 0.16, cy0 + 0.26), 2.68, 0.60,
+        boxstyle="round,pad=0.0,rounding_size=0.05",
+        facecolor="#f7f4fb", edgecolor=CAND_EDGE, lw=0.9, zorder=3
+    ))
+    ax.text(cx0 + 1.50, cy0 + 0.56,
+            "score $= \\Delta\\mathrm{cl} - \\mathrm{pull}_R > 0$\ncommitted chunks $\\to T_{\\mathrm{cnt}}, T_{\\mathrm{ctx}}$",
+            ha="center", va="center", fontsize=6.4, color="#1a1a1a", zorder=4)
+
+    # Right half: T_cnt SNML-1 Cobweb hierarchy (blue)
+    _mini_tree(ax, cx0 + cw * 0.79, cy0 + 2.38, scale=0.62,
+               title="$T_{\\mathrm{cnt}}$ (SNML-1)", title_color=CNT_DARK,
+               hi_path=("r", "L", "LL", "LLR"), basic_nodes=("L",), shape="left")
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (cx0 + 3.00, cy0 + 0.26), 1.54, 1.38,
+        boxstyle="round,pad=0.0,rounding_size=0.05",
+        facecolor=CNT_FILL, edgecolor=CNT_DARK, lw=0.9, zorder=3
+    ))
+    ax.text(cx0 + 3.77, cy0 + 0.95,
+            "1D: head partners\n(eat $\\to$ cake)\n\n2D: templates\n($n \\geq \\tau{=}30$)",
+            ha="center", va="center", fontsize=6.3, color="#1a1a1a", zorder=4)
+
+    # ------------------------------------------------------------------
+    # Panel 3: Readout, generation & WM recall
+    # ------------------------------------------------------------------
+    p3 = _panel_box(ax, x3, PY, pw3, PH, 3, "Readout, generation & recall")
+    cx0, cy0, cw, ch = p3
+
+    # Box A: Language production
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (cx0 + 0.18, cy0 + 2.74), cw - 0.36, 1.06,
+        boxstyle="round,pad=0.0,rounding_size=0.06",
+        facecolor=CNT_FILL, edgecolor=CNT_DARK, lw=0.95, zorder=3
+    ))
+    ax.text(cx0 + 0.32, cy0 + 3.55, "1D Top-Down Generation", ha="left", va="center",
+            fontsize=7.3, fontweight="bold", color=CNT_DARK, zorder=4)
+    ax.text(cx0 + 0.32, cy0 + 3.12,
+            "Expand stored trees ($p{=}0.5$ recomb.):\n$T_{\\mathrm{ctx}}$ siblings $\\cap$ $T_{\\mathrm{cnt}}$ partners $\\to$ novel",
+            ha="left", va="center", fontsize=6.45, color="#1a1a1a", zorder=4)
+
+    # Box B: Human 2AFC readout
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (cx0 + 0.18, cy0 + 1.50), cw - 0.36, 1.06,
+        boxstyle="round,pad=0.0,rounding_size=0.06",
+        facecolor=CTX_FILL, edgecolor=CTX_DARK, lw=0.95, zorder=3
+    ))
+    ax.text(cx0 + 0.32, cy0 + 2.31, "1D Statistical-Learning 2AFC", ha="left", va="center",
+            fontsize=7.3, fontweight="bold", color=CTX_DARK, zorder=4)
+    ax.text(cx0 + 0.32, cy0 + 1.88,
+            "Fixed unweighted $T_{\\mathrm{ctx}}$ + committed\nspan readout $\\to$ Luce choice ($\\tau{=}1$)",
+            ha="left", va="center", fontsize=6.45, color="#1a1a1a", zorder=4)
+
+    # Box C: 2D Chess WM Recall (K=4 slots)
+    ax.add_patch(mpatches.FancyBboxPatch(
+        (cx0 + 0.18, cy0 + 0.22), cw - 0.36, 1.12,
+        boxstyle="round,pad=0.0,rounding_size=0.06",
+        facecolor=GOLD_FILL, edgecolor=GOLD_DARK, lw=0.95, zorder=3
+    ))
+    ax.text(cx0 + 0.32, cy0 + 1.12, "2D Chess Recall ($K{=}4$ WM slots)", ha="left", va="center",
+            fontsize=7.3, fontweight="bold", color=GOLD_DARK, zorder=4)
+    # 4 visual WM slot boxes inside Box C!
+    sw = 0.88
+    for si, slbl in enumerate(["Core+Slot\n(6 pcs)", "Core+Slot\n(5 pcs)", "Core\n(3 pcs)", "Single\n(1 pc)"]):
+        sx = cx0 + 0.30 + si * (sw + 0.08)
+        fc_s = "#ffffff" if si < 3 else "#f5e3c1"
         ax.add_patch(mpatches.FancyBboxPatch(
-            (0.04, y0), 3.295, h,
-            boxstyle="round,pad=0.0,rounding_size=0.055",
-            facecolor="white", edgecolor="#3a3a3a", linewidth=0.85, zorder=1
+            (sx, cy0 + 0.31), sw, 0.58,
+            boxstyle="round,pad=0.0,rounding_size=0.04",
+            facecolor=fc_s, edgecolor=GOLD_DARK, lw=0.75, zorder=4
         ))
-        ax.add_patch(mpatches.FancyBboxPatch(
-            (0.04, y0), 0.26, h,
-            boxstyle="round,pad=0.0,rounding_size=0.055",
-            facecolor=accent_dark, edgecolor=accent_dark, linewidth=0.5, zorder=2
-        ))
-        ax.text(0.17, y0 + h / 2, str(num), ha="center", va="center",
-                fontsize=9.0, fontweight="bold", color="white", family="sans-serif", zorder=3)
-        ax.text(0.38, y0 + h - 0.135, title, ha="left", va="center",
-                fontsize=8.3, fontweight="bold", color=accent_dark, zorder=3)
-        ax.text(0.38, y0 + h - 0.285, subtitle, ha="left", va="center",
-                fontsize=7.3, color="#444444", zorder=3)
+        ax.text(sx + sw / 2, cy0 + 0.60, slbl, ha="center", va="center",
+                fontsize=5.9, color="#1a1a1a", zorder=5)
 
-    def draw_pill(x, y, text, w, h=0.185, fill=P_TOK_FILL, ec=P_TOK_DARK, fs=7.2, bold=False):
-        ax.add_patch(mpatches.FancyBboxPatch(
-            (x - w / 2, y - h / 2), w, h,
-            boxstyle="round,pad=0.0,rounding_size=0.038",
-            facecolor=fill, edgecolor=ec, linewidth=0.75, zorder=4
-        ))
-        ax.text(x, y - 0.004, text, ha="center", va="center",
-                fontsize=fs, fontweight=("bold" if bold else "normal"),
-                color="#1a1a1a", zorder=5)
-
-    def down_arrow(y_top, y_bot):
-        ax.annotate(
-            "", xy=(1.69, y_bot), xytext=(1.69, y_top),
-            arrowprops=dict(arrowstyle="-|>,head_width=0.17,head_length=0.17",
-                            lw=0.95, color="#333333"),
-            zorder=6,
-        )
-
-    h = 0.635
-    gap = 0.125
-    ys = [2.98 - 0.03 - h - i * (h + gap) for i in range(4)]
-
-    # Step 1
-    y1 = ys[0]
-    draw_card(y1, h, 1, "Categorize units ($T_{\\mathrm{ctx}}$, SNML-1)",
-              "Shared outer & functional-frame context", P_CTX_DARK)
-    draw_pill(0.70, y1 + 0.145, "the, a", 0.48, fill=P_CTX_FILL, ec=P_CTX_DARK)
-    draw_pill(1.36, y1 + 0.145, "ripe, big", 0.62, fill=P_CTX_FILL, ec=P_CTX_DARK)
-    draw_pill(2.14, y1 + 0.145, "boy, cake", 0.68, fill=P_CTX_FILL, ec=P_CTX_DARK)
-    draw_pill(2.90, y1 + 0.145, "eats, runs", 0.64, fill=P_CTX_FILL, ec=P_CTX_DARK)
-    down_arrow(y1 - 0.01, ys[1] + h + 0.01)
-
-    # Step 2
-    y2 = ys[1]
-    draw_card(y2, h, 2, "Compose chunks (Bidirectional Closure)",
-              "1D: $\\Delta\\mathrm{cl} - \\mathrm{pull}_R$ + endo  |  2D: 8-nbr grid", P_TOK_DARK)
-    draw_pill(0.95, y2 + 0.145, "[the ripe cake]", 0.98, fill=P_TOK_FILL, ec=P_TOK_DARK)
-    draw_pill(2.38, y2 + 0.145, "[eats [the cake]]", 1.15, fill=P_TOK_FILL, ec=P_TOK_DARK)
-    down_arrow(y2 - 0.01, ys[2] + h + 0.01)
-
-    # Step 3
-    y3 = ys[2]
-    draw_card(y3, h, 3, "Store content & templates ($T_{\\mathrm{cnt}}$, SNML-1)",
-              "1D head partners  |  2D chess templates ($\\tau{=}30$)", P_CNT_DARK)
-    draw_pill(1.06, y3 + 0.145, "eat/bake → food", 1.15, fill=P_CNT_FILL, ec=P_CNT_DARK)
-    draw_pill(2.47, y3 + 0.145, "K-side castle tpl", 1.18, fill=P_CNT_FILL, ec=P_CNT_DARK)
-    down_arrow(y3 - 0.01, ys[3] + h + 0.01)
-
-    # Step 4
-    y4 = ys[3]
-    draw_card(y4, h, 4, "Zero-weight readout, generation & WM recall",
-              "Luce 2AFC  |  top-down trees  |  $K{=}4$ MDL slots", P_GOLD_DARK)
-    draw_pill(0.96, y4 + 0.145, "Novel clauses", 0.96, fill=P_GOLD_FILL, ec=P_GOLD_DARK)
-    draw_pill(2.26, y4 + 0.145, "Recall ($K{=}4$)", 1.10, fill=P_GOLD_FILL, ec=P_GOLD_DARK)
-
-    # Feedback arrow from Step 3 back to Step 1
-    ax.annotate(
-        "", xy=(3.31, y1 + h * 0.5), xytext=(3.31, y3 + h * 0.5),
-        arrowprops=dict(arrowstyle="-|>,head_width=0.16,head_length=0.16",
-                        connectionstyle="arc3,rad=0.18", lw=0.9,
-                        linestyle="--", color=P_CTX_DARK),
-        zorder=7,
-    )
-    ax.text(3.25, (y1 + y3 + h) / 2, "chunks\n→ $T_{\\mathrm{ctx}}$",
-            ha="right", va="center", fontsize=6.7, color=P_CTX_DARK,
-            bbox=dict(boxstyle="round,pad=0.12", facecolor="white", edgecolor="none", alpha=0.88),
-            zorder=8)
+    # Inter-panel arrows (exact TRELLIS v1 style)
+    for ax_x in (x1 + pw1 + 0.04, x2 + pw2 + 0.04):
+        ax.annotate("", xy=(ax_x + 0.18, PY + PH / 2), xytext=(ax_x - 0.01, PY + PH / 2),
+                    arrowprops=dict(arrowstyle="-|>,head_width=0.22,head_length=0.20", lw=1.3, color="#333333"),
+                    zorder=6)
 
     fig.subplots_adjust(left=0.0, right=1.0, top=1.0, bottom=0.0)
     out = os.path.join(OUT, "fig1_architecture.pdf")
-    fig.savefig(out)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.03)
     plt.close(fig)
     print("Wrote", out)
 
@@ -173,7 +349,6 @@ def make_fig2():
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.00, 2.35), sharey=True)
 
-    # Panel (a): Parse F1 learning curves
     for label, s, col, mk in [
         ("G1 Plain (Full)", s1, C_BLUE, "o"),
         ("G2 Embedded (Full)", s2, C_ORANGE, "s"),
@@ -183,32 +358,30 @@ def make_fig2():
         ax1.plot(ckpts, ys, marker=mk, markersize=3.8, lw=1.7, color=col, label=label, zorder=4)
         ax1.fill_between(ckpts, np.clip(ys - ci, 0, 1), np.clip(ys + ci, 0, 1), color=col, alpha=0.15, zorder=3)
 
-    # Reference lines at n=2,000
-    ax1.axhline(s1["baselines_1000"]["true_cat"][0], color=C_BLUE, ls=":", lw=1.0, alpha=0.8)
-    ax1.text(2030, s1["baselines_1000"]["true_cat"][0] + 0.015, "G1 True Cat (.95)",
-             ha="right", va="bottom", fontsize=6.8, color=C_BLUE)
+    ax1.axhline(s1["baselines_2000"]["true_cat"][0], color=C_BLUE, ls=":", lw=1.0, alpha=0.8)
+    ax1.text(2030, s1["baselines_2000"]["true_cat"][0] + 0.012, "G1 Fixed POS (.95)",
+             ha="right", va="bottom", fontsize=6.7, color=C_BLUE)
 
     ax1.axhline(s2["baselines_2000"]["true_cat"][0], color=C_ORANGE, ls=":", lw=1.0, alpha=0.8)
-    ax1.text(2030, s2["baselines_2000"]["true_cat"][0] - 0.025, "G2 True Cat (.77)",
-             ha="right", va="top", fontsize=6.8, color=C_ORANGE)
+    ax1.text(2030, s2["baselines_2000"]["true_cat"][0] - 0.022, "G2 Fixed POS (.77)",
+             ha="right", va="top", fontsize=6.7, color=C_ORANGE)
 
     ax1.axhline(s2["baselines_2000"]["backward_tp"][0], color=C_GRAY, ls="--", lw=1.0, alpha=0.85)
-    ax1.text(2030, s2["baselines_2000"]["backward_tp"][0] + 0.015, "G2 Backward TP (.62)",
-             ha="right", va="bottom", fontsize=6.8, color="#444444")
+    ax1.text(2030, s2["baselines_2000"]["backward_tp"][0] + 0.012, "G2 Backward TP (.62)",
+             ha="right", va="bottom", fontsize=6.7, color="#444444")
 
     ax1.axhline(s1["baselines_2000"]["counting"][0], color=C_RED, ls="-.", lw=0.95, alpha=0.75)
-    ax1.text(2030, s1["baselines_2000"]["counting"][0] - 0.02, "Counting G1/G2 (.45/.40)",
-             ha="right", va="top", fontsize=6.8, color=C_RED)
+    ax1.text(2030, s1["baselines_2000"]["counting"][0] - 0.020, "Counting G1/G2 (.45/.40)",
+             ha="right", va="top", fontsize=6.7, color=C_RED)
 
     ax1.set_title("(a) Unsupervised Held-Out Parse F1 (Blind $n=12$)")
     ax1.set_xlabel("Training utterances (strictly incremental)")
     ax1.set_ylabel("Score (mean $\\pm$ 95% $t$ CI)")
     ax1.set_xlim(0, 2080)
-    ax1.set_ylim(0.05, 1.04)
+    ax1.set_ylim(0.05, 1.05)
     ax1.grid(axis="y", alpha=0.25, lw=0.6)
-    ax1.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#dddddd", bbox_to_anchor=(0.99, 0.02))
+    ax1.legend(loc="lower right", frameon=True, framealpha=0.94, edgecolor="#dddddd", bbox_to_anchor=(0.99, 0.02))
 
-    # Panel (b): Novel Top-Down Production curves (Syn and Sem|Syn)
     for label, s, key, col, ls, mk in [
         ("G1 Syntax", s1, "syn", C_BLUE, "-", "o"),
         ("G1 Sem | Syn", s1, "sem_given_syn", C_TEAL, "--", "^"),
@@ -224,132 +397,138 @@ def make_fig2():
     ax2.set_xlabel("Training utterances (strictly incremental)")
     ax2.set_xlim(0, 2080)
     ax2.grid(axis="y", alpha=0.25, lw=0.6)
-    ax2.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#dddddd", ncol=2)
+    ax2.legend(loc="lower right", frameon=True, framealpha=0.94, edgecolor="#dddddd", ncol=2)
 
     fig.tight_layout(pad=0.65, w_pad=1.0)
     out = os.path.join(OUT, "fig2_grammar_curves.pdf")
-    fig.savefig(out)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.04)
     plt.close(fig)
     print("Wrote", out)
 
 
 def make_fig3():
-    """Fig 3: Chase & Simon (1973) Chess Recall Curve & 5-Arm Master Comparison."""
-    ch = json.load(open(os.path.join(RES, "chess_cs73_tcnt_5seed.json")))
-    ckpts = ch["checkpoints"]  # [0, 25, 100, 300, 1000, 3000, 10000, 27000]
+    """Fig 3: Unified Two-Tree TrellisSNML Chase & Simon (1973) Chess Recall & Master Controls."""
+    ch = json.load(open(os.path.join(RES, "chess_cs73_unified_5seed.json")))
+    ckpts = ch["checkpoints"]
     S = ch["summary"]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.00, 2.38), gridspec_kw={"width_ratios": [1.18, 1.0]})
-
-    # Use shifted log scale so n=0 plots cleanly at x=10
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.00, 2.74), gridspec_kw={"width_ratios": [1.14, 1.0]})
     xs = [max(k, 10) for k in ckpts]
 
     def plot_curve(arm, field, label, col, ls="-", mk="o", lw=1.65):
         ys = np.array([S[arm][str(k)][field][0] for k in ckpts])
         ci = np.array([S[arm][str(k)][field][1] for k in ckpts])
-        ax1.plot(xs, ys, marker=mk, markersize=3.8, lw=lw, ls=ls, color=col, label=label, zorder=4)
+        ax1.plot(xs, ys, marker=mk, markersize=3.6, lw=lw, ls=ls, color=col, label=label, zorder=4)
         ax1.fill_between(xs, ys - ci, ys + ci, color=col, alpha=0.14, zorder=3)
 
-    plot_curve("full_tcnt", "mid", "Full $T_{\\mathrm{cnt}}$ (Middle)", C_BLUE, "-", "o", 1.8)
-    plot_curve("full_tcnt", "end", "Full $T_{\\mathrm{cnt}}$ (Endgame)", C_TEAL, "-", "^", 1.5)
-    plot_curve("full_tcnt", "rnd", "Full $T_{\\mathrm{cnt}}$ (Random)", C_BLUE, ":", "s", 1.3)
-    plot_curve("counting_tau", "mid", "Counting$_{\\tau{=}30}$ (Middle)", C_ORANGE, "--", "d", 1.45)
-    plot_curve("counting_2", "rnd", "Counting$_{\\geq 2}$ (Random)", C_RED, ":", "v", 1.3)
-    plot_curve("shuffled_tcnt", "mid", "Shuffled $T_{\\mathrm{cnt}}$ (Middle)", C_GRAY, "-.", "x", 1.25)
-
-    # Human Chase & Simon (1973) Middlegame benchmarks (Beginner ~4, Class A ~8, Master ~16)
-    ax1.scatter([25, 300, 27000], [4.0, 8.0, 16.0], marker="*", s=58, color=C_DARK, zorder=6, label="Human Mid (Beg/A/Mst)")
+    plot_curve("full_2tree", "mid", "Full 2-Tree (Mid)", C_BLUE, "-", "o", 1.85)
+    plot_curve("full_2tree", "end", "Full 2-Tree (End)", C_TEAL, "-", "^", 1.45)
+    plot_curve("full_2tree", "rnd", "Full 2-Tree (Rnd)", C_BLUE, ":", "s", 1.25)
+    plot_curve("cf30", "mid", "Fixed Count (Mid)", C_ORANGE, "--", "d", 1.45)
+    plot_curve("cf30", "rnd", "Fixed Count (Rnd)", C_RED, ":", "v", 1.25)
+    plot_curve("tcnt_only", "mid", "$T_{\\mathrm{cnt}}$ Only (Mid)", C_PURPLE, "-.", "P", 1.35)
+    plot_curve("shuffled", "mid", "Shuffled (Mid)", C_GRAY, "-.", "x", 1.15)
+    ax1.scatter([25, 300, 27000], [4.0, 8.0, 16.0], marker="*", s=56, color=C_DARK, zorder=6, label="Human Mid")
 
     ax1.set_xscale("log")
     ax1.set_xticks([10, 25, 100, 300, 1000, 3000, 10000, 27000])
     ax1.set_xticklabels(["0", "25", "100", "300", "1k", "3k", "10k", "27k"])
-    ax1.set_ylim(2.8, 19.6)
-    ax1.set_xlabel("Master games observed ($K=4$ WM slots, $\\tau=30$)")
+    ax1.set_ylim(2.8, 17.6)
+    ax1.set_xlabel("Master games observed ($K{=}4$ WM slots, $\\tau{=}30$)")
     ax1.set_ylabel("Pieces recalled (first trial)")
-    ax1.set_title("(a) Chase & Simon (1973) Expertise Curve (5 seeds)")
+    ax1.set_title("(a) Chase & Simon (1973) Expertise Curve (5 seeds)", pad=44)
     ax1.grid(axis="y", alpha=0.25, lw=0.6)
-    ax1.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#dddddd", fontsize=6.4, ncol=2, columnspacing=0.8, handlelength=1.5)
+    # Legend placed cleanly ABOVE Panel (a) -> ZERO overlap with any curve or star!
+    ax1.legend(loc="lower center", bbox_to_anchor=(0.48, 1.015), frameon=True,
+               framealpha=0.95, edgecolor="#dddddd", fontsize=5.9, ncol=3,
+               columnspacing=0.60, handlelength=1.35, handletextpad=0.32)
 
-    # Panel (b): Master (n=27,000) Structured Advantage (Mid-Rnd) & Within-Chunk Relation Fit r_within
+    # Panel (b): Master (n=27k) Structured Advantage (Mid-Rnd) & All-Pairs Relation Fit r_all
     arms = [
-        ("Full\n$T_{\\mathrm{cnt}}$", "full_tcnt", C_BLUE),
-        ("Count\n$\\tau{=}30$", "counting_tau", C_ORANGE),
-        ("Count\n$\\geq 2$", "counting_2", C_RED),
-        ("Shuf.\n$T_{\\mathrm{cnt}}$", "shuffled_tcnt", C_GRAY),
-        ("Chunks\nOff", "chunks_off", "#999999"),
+        ("Full\n2-Tree", "full_2tree", C_BLUE),
+        ("$T_{\\mathrm{cnt}}$\nOnly", "tcnt_only", C_PURPLE),
+        ("Fixed\nCount", "cf30", C_ORANGE),
+        ("Pair\nChain", "pair30", C_RED),
+        ("$T_{\\mathrm{ctx}}$\nOnly", "tctx_only", C_TEAL),
+        ("Shuf.", "shuffled", C_GRAY),
     ]
     x = np.arange(len(arms))
     w = 0.37
 
     adv_m = [S[a]["27000"]["mid_minus_rnd"][0] for _, a, _ in arms]
     adv_c = [S[a]["27000"]["mid_minus_rnd"][1] for _, a, _ in arms]
-    rw_m = [S[a]["27000"]["r_within"][0] for _, a, _ in arms]
-    rw_c = [S[a]["27000"]["r_within"][1] for _, a, _ in arms]
+    ra_m = [S[a]["27000"]["r_all"][0] for _, a, _ in arms]
+    ra_c = [S[a]["27000"]["r_all"][1] for _, a, _ in arms]
+    ra_null = [S[a]["27000"]["r_all_null"][0] for _, a, _ in arms]
 
     ax2_r = ax2.twinx()
     ax2_r.spines["top"].set_visible(False)
 
-    b1 = ax2.bar(x - w / 2, adv_m, w, yerr=adv_c, capsize=2.2,
-                 color=[c for _, _, c in arms], alpha=0.88, edgecolor="#222222", lw=0.6, label="Mid $-$ Rnd (pcs)")
-    b2 = ax2_r.bar(x + w / 2, rw_m, w, yerr=rw_c, capsize=2.2,
-                   color="white", hatch="///", edgecolor=[c for _, _, c in arms], lw=1.0, label="Relation fit $r_{\\mathrm{within}}$")
-
-    ax2_r.axhline(ch["r_adj_base"], color=C_DARK, ls="--", lw=1.0, alpha=0.8)
-    ax2_r.text(4.42, ch["r_adj_base"] + 0.025, "8-nbr adj.\n(.626)", ha="right", va="bottom", fontsize=6.6, color=C_DARK)
+    ax2.bar(x - w / 2, adv_m, w, yerr=adv_c, capsize=2.0,
+            color=[c for _, _, c in arms], alpha=0.88, edgecolor="#222222", lw=0.6)
+    ax2_r.bar(x + w / 2, ra_m, w, yerr=ra_c, capsize=2.0,
+              color="white", hatch="///", edgecolor=[c for _, _, c in arms], lw=1.0)
+    # Plot each arm's size-matched random-connected-chunks null as a crisp black tick!
+    ax2_r.scatter(x + w / 2, ra_null, marker="_", s=65, lw=1.6, color=C_DARK, zorder=6)
 
     ax2.set_xticks(x)
-    ax2.set_xticklabels([lbl for lbl, _, _ in arms], fontsize=7.1)
-    ax2.set_ylabel("Structured advantage: Mid $-$ Rnd (pcs)")
-    ax2_r.set_ylabel("Within-chunk relation $r$ (16 codes)", color="#333333")
-    ax2.set_ylim(0, 10.2)
-    ax2_r.set_ylim(0, 1.12)
-    ax2.set_title("(b) Master ($n=27\\mathrm{k}$): Advantage & Relation Fit")
+    ax2.set_xticklabels([lbl for lbl, _, _ in arms], fontsize=6.8)
+    ax2.set_ylabel("Mid $-$ Rnd advantage (pcs)")
+    ax2_r.set_ylabel("All-pairs relation $r_{\\mathrm{all}}$ (16 codes)")
+    ax2.set_ylim(0, 13.5)
+    ax2_r.set_ylim(0, 0.92)
+    ax2.set_title("(b) Master ($27\\mathrm{k}$): Advantage & Structure", pad=44)
     ax2.grid(axis="y", alpha=0.22, lw=0.6)
 
-    # Combined clean legend
-    h1 = mpatches.Patch(facecolor=C_BLUE, edgecolor="#222222", label="Mid $-$ Rnd (left)")
-    h2 = mpatches.Patch(facecolor="white", edgecolor=C_BLUE, hatch="///", label="$r_{\\mathrm{within}}$ (right)")
-    ax2.legend(handles=[h1, h2], loc="upper right", frameon=True, framealpha=0.92, edgecolor="#dddddd", fontsize=6.7)
+    h1 = mpatches.Patch(facecolor=C_BLUE, edgecolor="#222222", label="Mid$-$Rnd (left)")
+    h2 = mpatches.Patch(facecolor="white", edgecolor=C_BLUE, hatch="///", label="$r_{\\mathrm{all}}$ (right)")
+    h3 = Line2D([0], [0], color=C_DARK, marker="_", ls="none", ms=7, mew=1.6, label="Size-matched null")
+    ax2.legend(handles=[h1, h2, h3], loc="lower center", bbox_to_anchor=(0.50, 1.04),
+               frameon=True, framealpha=0.95, edgecolor="#dddddd", fontsize=6.0, ncol=3,
+               columnspacing=0.6, handletextpad=0.35, handlelength=1.2)
 
-    fig.tight_layout(pad=0.80, w_pad=1.2)
+    fig.tight_layout(pad=0.70, w_pad=1.55)
     out = os.path.join(OUT, "fig3_chess_cs73.pdf")
-    fig.savefig(out, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
     print("Wrote", out)
 
 
 def make_fig4():
-    """Fig 4: Human Statistical Learning & Review v21 Controls (3 panels)."""
+    """Fig 4: Human Statistical Learning & Ablations — legends placed ABOVE axes (zero overlap!)."""
     full = json.load(open(os.path.join(RES, "psych_verified.json")))
     cnt = json.load(open(os.path.join(RES, "v21_psych_counting.json")))
     poff = json.load(open(os.path.join(RES, "v21_psych_parse_off.json")))
     soff = json.load(open(os.path.join(RES, "v21_psych_score_off.json")))
     coff = json.load(open(os.path.join(RES, "v21_psych_chunks_off.json")))
 
-    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(7.00, 2.28), gridspec_kw={"width_ratios": [1.0, 1.18, 1.05]})
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(7.00, 2.52), gridspec_kw={"width_ratios": [1.05, 1.15, 1.05]})
 
-    # Panel (a): Saffran (2001) Adult Phrase-Fragment Hierarchy (A < B < C, chance = 4.0)
+    # Panel (a): Saffran (2001) Hierarchy — show Full, Parse Off, Counting, Chunks Off honestly!
     cats = ["A\n(AP)", "B\n(CP)", "C\n(FP)"]
     x = np.arange(3)
-    w = 0.26
-    h_s01 = [3.6, 5.2, 5.6]  # Saffran (2001) Exp 1 adult approximate phrase means (A < B, C; overall 14.4)
+    w = 0.20
     f_s01 = [full["s01"]["adult"]["Frag_phrases"][k]["mean"] for k in ("A", "B", "C")]
+    p_s01 = [poff["s01"]["adult"]["Frag_phrases"][k]["mean"] for k in ("A", "B", "C")]
     c_s01 = [cnt["s01"]["adult"]["Frag_phrases"][k]["mean"] for k in ("A", "B", "C")]
     ch_s01 = [coff["s01"]["adult"]["Frag_phrases"][k]["mean"] for k in ("A", "B", "C")]
 
-    ax1.bar(x - w, f_s01, w, color=C_BLUE, label="Full (5/5)")
-    ax1.bar(x, c_s01, w, color=C_RED, alpha=0.82, label="Counting")
-    ax1.bar(x + w, ch_s01, w, color=C_GRAY, alpha=0.75, label="Chunks Off")
-    ax1.axhline(4.0, color=C_DARK, ls="--", lw=0.9, label="Chance")
+    ax1.bar(x - 1.5 * w, f_s01, w, color=C_BLUE, label="Full")
+    ax1.bar(x - 0.5 * w, p_s01, w, color=C_ORANGE, alpha=0.88, label="Parse Off")
+    ax1.bar(x + 0.5 * w, c_s01, w, color=C_RED, alpha=0.84, label="Counting")
+    ax1.bar(x + 1.5 * w, ch_s01, w, color=C_GRAY, alpha=0.78, label="Chunks Off")
+    ax1.axhline(4.0, color=C_DARK, ls="--", lw=0.9)
     ax1.set_xticks(x)
     ax1.set_xticklabels(cats)
-    ax1.set_ylim(2.5, 7.35)
+    ax1.set_ylim(2.5, 6.45)
     ax1.set_ylabel("Fragment score (of 8)")
-    ax1.set_title("(a) Saffran (2001) Hierarchy")
+    ax1.set_title("(a) Saffran (2001) Hierarchy", pad=26)
     ax1.grid(axis="y", alpha=0.22, lw=0.6)
-    ax1.legend(loc="upper left", frameon=True, framealpha=0.94, edgecolor="#dddddd", fontsize=6.3, ncol=2, columnspacing=0.6, handlelength=1.2)
+    ax1.legend(loc="lower center", bbox_to_anchor=(0.50, 1.01), frameon=True,
+               framealpha=0.95, edgecolor="#dddddd", fontsize=6.0, ncol=2,
+               columnspacing=0.6, handlelength=1.1, handletextpad=0.3)
 
-    # Panel (b): Thompson & Newport (2007) Day-5 Phrase Pattern (normalized by own max)
+    # Panel (b): Thompson & Newport (2007) Pattern — legend ABOVE plot (NEVER covers Size point!)
     conds = ["Opt", "Rep", "Move", "Size", "Comb", "C5%"]
     keys = ["Opt", "Rep", "Move", "Size", "Comb", "Comb5%"]
     h_tn = np.array([10.5, 25.5, 21.5, -3.0, 25.5, 36.5])
@@ -357,47 +536,47 @@ def make_fig4():
     c_tn = np.array([cnt["tn07"]["conditions"][k]["d5_welch"]["diff"] for k in keys])
 
     x2 = np.arange(len(conds))
-    ax2.plot(x2, h_tn / h_tn.max(), "o-", color=C_DARK, lw=1.6, ms=4.2, label="Human")
-    ax2.plot(x2, f_tn / f_tn.max(), "s-", color=C_BLUE, lw=1.6, ms=4.0, label="Full ($r=.91$)")
-    ax2.plot(x2, c_tn / c_tn.max(), "^--", color=C_RED, lw=1.35, ms=3.8, label="Counting ($r=.78$)")
+    ax2.plot(x2, h_tn / h_tn.max(), "o-", color=C_DARK, lw=1.6, ms=4.0, label="Human")
+    ax2.plot(x2, f_tn / f_tn.max(), "s-", color=C_BLUE, lw=1.6, ms=3.8, label="Full ($r{=}.91$)")
+    ax2.plot(x2, c_tn / c_tn.max(), "^--", color=C_RED, lw=1.35, ms=3.8, label="Count ($r{=}.78$)")
     ax2.axhline(0, color="#888888", lw=0.7, ls=":")
     ax2.set_xticks(x2)
-    ax2.set_xticklabels(conds, fontsize=7.0)
-    ax2.set_ylim(-0.22, 1.14)
+    ax2.set_xticklabels(conds, fontsize=6.9)
+    ax2.set_ylim(-0.18, 1.12)
     ax2.set_ylabel("Normalized Day-5 effect")
-    ax2.set_title("(b) Thompson & Newport Pattern")
+    ax2.set_title("(b) Thompson & Newport Pattern", pad=26)
     ax2.grid(axis="y", alpha=0.22, lw=0.6)
-    ax2.legend(loc="lower right", frameon=True, framealpha=0.92, edgecolor="#dddddd", fontsize=6.6)
+    ax2.legend(loc="lower center", bbox_to_anchor=(0.50, 1.01), frameon=True,
+               framealpha=0.95, edgecolor="#dddddd", fontsize=6.0, ncol=3,
+               columnspacing=0.55, handlelength=1.2, handletextpad=0.28)
 
-    # Panel (c): Cross-Paradigm Ablation Profiles (normalized 0..1)
+    # Panel (c): Cross-Paradigm Ablations — legend ABOVE plot (NEVER covers any bar!)
     arms_p = [("Full", full, C_BLUE), ("Count", cnt, C_RED), ("P$-$", poff, C_ORANGE), ("S$-$", soff, C_PURPLE), ("Chk$-$", coff, C_GRAY)]
     metrics = ["S01\nRules", "RNA\nFullOv", "K&S\nChunk"]
     x3 = np.arange(len(metrics))
     w3 = 0.16
     for j, (nm, d_arm, col) in enumerate(arms_p):
-        # Normalized to 0..1 where higher = closer to human signature:
-        # 1) S01 rule gain above chance: (mean(RT1,RT2) - 12) / (17.5 - 12)
         rt = 0.5 * (d_arm["s01"]["adult"]["RT1"] + d_arm["s01"]["adult"]["RT2"])
         m1 = max(0.0, min(1.1, (rt - 12.0) / 5.6))
-        # 2) Reeder full-overlap fidelity: 1 - mean(R_E1, R_E2) / 0.40 (human ~ 0.08 -> 0.80)
         r_ov = 0.5 * (d_arm["rna13"]["E1"]["R"] + d_arm["rna13"]["E2"]["R"])
         m2 = max(0.0, 1.0 - r_ov / 0.40)
-        # 3) K&S chunk strength / 14.4 (capped at 1.15 for visual clarity; Counting over-shoots to +31.9!)
         ks_c = d_arm["ks96"]["H_minus_L"]
-        m3 = max(0.0, min(1.15, ks_c / 14.4))
+        m3 = max(0.0, min(1.12, ks_c / 14.4))
         ax3.bar(x3 + (j - 2) * w3, [m1, m2, m3], w3, color=col, alpha=0.88, label=nm)
 
     ax3.set_xticks(x3)
-    ax3.set_xticklabels(metrics, fontsize=7.0)
-    ax3.set_ylim(0, 1.32)
+    ax3.set_xticklabels(metrics, fontsize=6.9)
+    ax3.set_ylim(0, 1.18)
     ax3.set_ylabel("Normalized human fit")
-    ax3.set_title("(c) Ablations & Controls")
+    ax3.set_title("(c) Ablations & Controls", pad=26)
     ax3.grid(axis="y", alpha=0.22, lw=0.6)
-    ax3.legend(loc="upper center", frameon=True, framealpha=0.94, edgecolor="#dddddd", fontsize=6.0, ncol=3, columnspacing=0.5, handletextpad=0.25, handlelength=1.0)
+    ax3.legend(loc="lower center", bbox_to_anchor=(0.50, 1.01), frameon=True,
+               framealpha=0.95, edgecolor="#dddddd", fontsize=5.9, ncol=3,
+               columnspacing=0.5, handlelength=1.0, handletextpad=0.25)
 
-    fig.tight_layout(pad=0.75, w_pad=1.25)
+    fig.tight_layout(pad=0.65, w_pad=1.25)
     out = os.path.join(OUT, "fig4_psych_profiles.pdf")
-    fig.savefig(out, bbox_inches="tight", pad_inches=0.04)
+    fig.savefig(out, bbox_inches="tight", pad_inches=0.05)
     plt.close(fig)
     print("Wrote", out)
 

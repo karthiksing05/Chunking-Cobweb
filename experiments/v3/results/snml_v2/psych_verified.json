@@ -2,11 +2,12 @@
   "model": "TrellisSNML Pure Two-Tree Option-A (src/trellis2/trellis_snml.py)",
   "config": {
     "nig_d1": 0.08,
-    "nig_deep": 0.22,
+    "nig_deep": 0.12,
     "recomb_p": 0.5,
-    "parser_weights": "zero (bit-level closure: H(R1|C) + P(EOS|C)*log2(|C|))",
-    "readout_weights": "zero (unweighted 0.5 T_ctx + 0.5 T_ctx_leaf/T_cnt_chunk, Laplace-1)",
-    "choice_rule": "parameter-free Luce/Bayes (tau=1)"
+    "func_mult": 3.2,
+    "parser_weights": "fixed (|C|-free symmetric bidirectional closure: [H(R1|C)+P(EOS|C)*H_marg]-[H(L1|C)+P(BOS|C)])",
+    "readout_weights": "fixed (unweighted 0.5 T_ctx + 0.5 T_ctx_leaf/T_cnt_chunk, Laplace-1)",
+    "choice_rule": "Luce/Bayes (tau=1)"
   },
   "g02": {
     "cells": {

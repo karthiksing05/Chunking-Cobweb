@@ -95,6 +95,11 @@ class TrellisSNML:
         recomb_p: float = 0.50,
         func_share: float = 0.012,
         func_mult: float = 3.2,
+        spatial: bool = False,
+        board_tau: int = 30,
+        board_use_ctx: bool = True,
+        board_use_cnt: bool = True,
+        board_shuffle: bool = False,
     ):
         self.seed = seed
         self.nig_d1 = nig_d1
@@ -102,19 +107,67 @@ class TrellisSNML:
         self.recomb_p = recomb_p
         self.func_share = func_share
         self.func_mult = func_mult
+        self.spatial = spatial
+        self.board_tau = board_tau
+        self.board_use_ctx = board_use_ctx
+        self.board_use_cnt = board_use_cnt
+        self.board_shuffle = board_shuffle
 
         # ------------------------------------------------------------------
         # The TWO SNML-1 Cobweb trees (parameter-free, count-sensitive)
         # ------------------------------------------------------------------
+        self._spatial_dirs = (
+            ("N", (0, 1)), ("NE", (1, 1)), ("E", (1, 0)), ("SE", (1, -1)),
+            ("S", (0, -1)), ("SW", (-1, -1)), ("W", (-1, 0)), ("NW", (-1, 1)),
+        )
+        self._spatial_dir_names = [d for d, _ in self._spatial_dirs]
+        self._ctx_attrs = (
+            self._spatial_dir_names
+            if spatial
+            else ["L1", "R1", "L1_f", "R1_f", "R2_f", "fcls", "par_R"]
+        )
+        self._cnt_attrs = ["P"] if spatial else ["Rh"]
         self.t_ctx = CUCobwebTree(
-            ["L1", "R1", "L1_f", "R1_f", "R2_f", "fcls", "par_R"],
+            self._ctx_attrs,
             seed=seed,
             objective="snml",
             insert_only=insert_only,
         )
         self.t_cnt = CUCobwebTree(
-            ["Rh"], seed=seed + 1, objective="snml", insert_only=insert_only
+            self._cnt_attrs, seed=seed + 1, objective="snml", insert_only=insert_only
         )
+
+        # 2D spatial bookkeeping (active only when learn_board / recall_board is called)
+        self._b_rng = random.Random(seed + 42)
+        self._b_unit_ctx: Dict[str, Dict[str, Counter]] = {}
+        self._b_unit_nb: Dict[str, Dict[str, Counter]] = defaultdict(
+            lambda: {d: Counter() for d in self._spatial_dir_names}
+        )
+        self._b_unit_obs: Counter = Counter()
+        self._b_unit_leaf: Dict[str, CUNode] = {}
+        self._b_unit_last_x: Dict[str, dict] = {}
+        self._b_unit_last_w: Dict[str, float] = {}
+        self._b_leaf_n_obs: Counter = Counter()
+        self._b_coarse_cat: Dict[str, int] = {}
+        self._b_cat_members: Dict[int, Counter] = defaultdict(Counter)
+        self._b_cat_dir_cnt: Dict[Tuple[int, str], Counter] = defaultdict(Counter)
+        self._b_cat_marg: Counter = Counter()
+        self._b_n_boards: int = 0
+        self._b_mdl_ready: bool = False
+        self._b_tpl_stats: Dict[int, tuple] = {}
+        self._b_sym_to_tpls: Dict[str, List[int]] = defaultdict(list)
+        if spatial:
+            all_keys = [
+                f"{p}@{f}{r}"
+                for p in ("wP", "wN", "wB", "wR", "wQ", "wK", "bP", "bN", "bB", "bR", "bQ", "bK")
+                for f in range(8)
+                for r in range(8)
+            ]
+            perm = list(all_keys)
+            random.Random(seed + 999).shuffle(perm)
+            self._b_shuf_sym = dict(zip(all_keys, perm))
+        else:
+            self._b_shuf_sym = {}
 
         # Scale-invariant Zipfian closed-class anchor tracking (Gervain et al. 2008; Mintz 2003)
         self.word_counts: Counter = Counter()
@@ -1059,3 +1112,430 @@ class TrellisSNML:
             out.extend(part)
             prev_head = part[-1]
         return out
+
+    # ------------------------------------------------------------------ #
+    # Unified 2D spatial board learning & WM recall (same T_ctx & T_cnt)
+    # ------------------------------------------------------------------ #
+    @staticmethod
+    def _sq_key(sq: Tuple[int, int]) -> Tuple[int, int]:
+        return (sq[1], sq[0])
+
+    @staticmethod
+    def _board_edges(pos: Dict[Tuple[int, int], str]):
+        fwd = (("E", (1, 0)), ("NW", (-1, 1)), ("N", (0, 1)), ("NE", (1, 1)))
+        edges = []
+        for sq_a in sorted(pos.keys(), key=lambda s: (s[1], s[0])):
+            fa, ra = sq_a
+            for dname, (df, dr) in fwd:
+                sq_b = (fa + df, ra + dr)
+                if sq_b in pos:
+                    edges.append((sq_a, sq_b, dname))
+        return edges
+
+    @classmethod
+    def _board_components(cls, pos: Dict[Tuple[int, int], str]):
+        adj = defaultdict(set)
+        for sa, sb, _ in cls._board_edges(pos):
+            adj[sa].add(sb)
+            adj[sb].add(sa)
+        seen = set()
+        comps = []
+        for sq in sorted(pos.keys(), key=cls._sq_key):
+            if sq in seen:
+                continue
+            comp = []
+            stack = [sq]
+            seen.add(sq)
+            while stack:
+                cur = stack.pop()
+                comp.append((cur, pos[cur]))
+                for nb in adj.get(cur, ()):
+                    if nb not in seen:
+                        seen.add(nb)
+                        stack.append(nb)
+            comp.sort(key=lambda x: cls._sq_key(x[0]))
+            comps.append(comp)
+        return comps, adj
+
+    def _board_sym(self, p: str, sq: Tuple[int, int], eval_time: bool = False) -> str:
+        k = f"{p}@{sq[0]}{sq[1]}"
+        return self._b_shuf_sym[k] if (eval_time and self.board_shuffle) else k
+
+    def _refit_board_ctx_unit(self, sym: str):
+        uc = self._b_unit_ctx[sym]
+        w_new = float(self._b_unit_obs[sym])
+        x_new = {}
+        for d in self._spatial_dir_names:
+            cnts = uc[d]
+            tot = sum(cnts.values())
+            if tot > 0:
+                x_new[d] = {k: v / tot for k, v in cnts.items()}
+        old_lf = self._b_unit_leaf.get(sym)
+        if old_lf is not None:
+            self.t_ctx.unfit(old_lf, self._b_unit_last_x[sym], self._b_unit_last_w[sym])
+        new_lf = self.t_ctx.ifit(x_new, w_new)
+        self._b_unit_leaf[sym] = new_lf
+        self._b_unit_last_x[sym] = x_new
+        self._b_unit_last_w[sym] = w_new
+
+    def _rebuild_board_ctx_cache(self):
+        for sym in list(self._b_unit_ctx.keys()):
+            if self._b_unit_last_w.get(sym, 0.0) != float(self._b_unit_obs[sym]):
+                self._refit_board_ctx_unit(sym)
+        self._b_coarse_cat.clear()
+        self._b_cat_members.clear()
+        self._b_cat_dir_cnt.clear()
+        self._b_cat_marg.clear()
+        nig_cache: Dict[int, float] = {}
+        for sym, lf in self._b_unit_leaf.items():
+            path = list(reversed(self.t_ctx.ancestors(lf)))
+            chosen = path[0]
+            for idx in range(len(path) - 1):
+                cur = path[idx]
+                nxt = path[idx + 1]
+                thr = 0.0 if idx == 0 else (self.nig_d1 if idx == 1 else self.nig_deep)
+                if cur.id not in nig_cache:
+                    nig_cache[cur.id] = self._joint_nig(cur, self._spatial_dir_names) if (cur.children and cur.count > 0) else 0.0
+                if nig_cache[cur.id] >= thr:
+                    chosen = nxt
+                else:
+                    break
+            cid = chosen.id
+            self._b_coarse_cat[sym] = cid
+            self._b_cat_members[cid][sym] = self._b_unit_obs[sym]
+            self._b_cat_marg[cid] += self._b_unit_obs[sym]
+        for sym, nbd in self._b_unit_nb.items():
+            ca = self._b_coarse_cat.get(sym)
+            if ca is None:
+                continue
+            for d in self._spatial_dir_names:
+                dc = self._b_cat_dir_cnt[(ca, d)]
+                for nb_sym, cnt in nbd[d].items():
+                    cb = self._b_coarse_cat.get(nb_sym)
+                    if cb is not None:
+                        dc[cb] += cnt
+
+    def learn_board(self, pos: Dict[Tuple[int, int], str]):
+        """Strictly incremental single-board update of T_ctx (8-neighbor spatial concepts)
+        and T_cnt (spatial constellations), with zero chess rules."""
+        self._b_n_boards += 1
+        # Step 1: Update T_ctx with 8-neighbor outer spatial context of every piece@sq
+        if self.board_use_ctx:
+            for sq, p in pos.items():
+                sym = self._board_sym(p, sq, eval_time=False)
+                uc = self._b_unit_ctx.get(sym)
+                if uc is None:
+                    uc = {d: Counter() for d in self._spatial_dir_names}
+                    self._b_unit_ctx[sym] = uc
+                nbd = self._b_unit_nb[sym]
+                f, r = sq
+                for dname, (df, dr) in self._spatial_dirs:
+                    nf, nr = f + df, r + dr
+                    if 0 <= nf < 8 and 0 <= nr < 8:
+                        nb_p = pos.get((nf, nr))
+                        if nb_p is not None:
+                            val = nb_p
+                            nbd[dname][self._board_sym(nb_p, (nf, nr), eval_time=False)] += 1.0
+                        else:
+                            val = "EMPTY"
+                    else:
+                        val = "EDGE"
+                    uc[dname][val] += 1.0
+                self._b_unit_obs[sym] += 1
+            if self._b_n_boards in (20, 50, 100, 200, 500, 1000, 2500, 5000, 10000, 20000):
+                self._rebuild_board_ctx_cache()
+
+        # Step 2 & 3: Decompose into pure 8-neighbor spatial components and insert into T_cnt
+        if self.board_use_cnt:
+            comps, adj = self._board_components(pos)
+            for comp in comps:
+                if len(comp) < 2:
+                    continue
+                if len(comp) > 10:
+                    seed_sq = self._b_rng.choice([sq for sq, _ in comp])
+                    q = [seed_sq]
+                    got = {seed_sq}
+                    while q and len(got) < 10:
+                        cur = q.pop(0)
+                        for nb in sorted(adj[cur], key=self._sq_key):
+                            if nb not in got and len(got) < 10:
+                                got.add(nb)
+                                q.append(nb)
+                    comp = sorted([(sq, pos[sq]) for sq in got], key=lambda x: self._sq_key(x[0]))
+                m = len(comp)
+                x = {"P": {self._board_sym(p, sq, eval_time=False): 1.0 / m for sq, p in comp}}
+                lf = self.t_cnt.ifit(x, float(m))
+                self._b_leaf_n_obs[lf.id] += 1.0
+        self._b_mdl_ready = False
+
+    def prepare_board_mdl(self):
+        """Compile exact Kraft-valid lossless two-tree template codes across the mature
+        T_cnt hierarchy (n_obs >= board_tau) paired with T_ctx basic-level concept slots."""
+        if self._b_mdl_ready:
+            return
+        if self.board_use_ctx:
+            self._rebuild_board_ctx_cache()
+        self._b_tpl_stats.clear()
+        self._b_sym_to_tpls.clear()
+        raw_bits = math.log2(768.0)
+
+        if self.board_use_cnt and self.t_cnt.root is not None and self.t_cnt.root.count >= 2:
+            n_obs_map: Dict[int, float] = {}
+
+            def _sum_obs(nd):
+                v = self._b_leaf_n_obs.get(nd.id, 1.0) if not nd.children else sum(_sum_obs(ch) for ch in nd.children)
+                n_obs_map[nd.id] = v
+                return v
+
+            _sum_obs(self.t_cnt.root)
+            selected = []
+
+            # Exact Kraft-valid prefix code over all mature nodes in the T_cnt Cobweb hierarchy
+            def _walk(nd, bits_so_far):
+                if n_obs_map.get(nd.id, 0.0) < self.board_tau:
+                    return
+                mat_ch = [ch for ch in nd.children if n_obs_map.get(ch.id, 0.0) >= self.board_tau]
+                if not mat_ch:
+                    selected.append((nd, 1.0 + bits_so_far))
+                else:
+                    selected.append((nd, 1.0 + bits_so_far + 1.0))
+                    tot_c = sum(n_obs_map[ch.id] for ch in mat_ch)
+                    for ch in mat_ch:
+                        _walk(ch, bits_so_far + 1.0 - math.log2(n_obs_map[ch.id] / tot_c))
+
+            _walk(self.t_cnt.root, 0.0)
+
+            eps = 0.005
+            for nd, ptr_bits in selected:
+                n_cnt = n_obs_map[nd.id]
+                avp = nd.av.get("P") or {}
+                denom = n_cnt + 2.0 * eps
+                p_zero = eps / denom
+                neg_log_1mp0 = -math.log2(1.0 - p_zero)
+
+                core_syms = {}
+                core_set = set()
+                noncore_p = {}
+                noncore_by_cat: Dict[int, List[Tuple[str, float]]] = {}
+
+                for s, c_u in avp.items():
+                    c_clamped = min(c_u, n_cnt)
+                    p_u = (c_clamped + eps) / denom
+                    if p_u >= 0.50:
+                        core_set.add(s)
+                        core_syms[s] = p_u
+                    else:
+                        noncore_p[s] = p_u
+                        if self.board_use_ctx:
+                            cid = self._b_coarse_cat.get(s)
+                            if cid is not None:
+                                noncore_by_cat.setdefault(cid, []).append((s, c_clamped / (n_cnt + 1.0)))
+
+                b0 = 0.0
+                n_coded_cells = 0
+                core_deltas = {}
+                for s, p_u in core_syms.items():
+                    b0 += -math.log2(max(1.0 - p_u, 1e-12))
+                    core_deltas[s] = math.log2((1.0 - p_u) / p_u)
+                    n_coded_cells += 1
+
+                # Core-anchored T_ctx concept slots (>= 2 core pieces; exact Laplace-smoothed union q_slot)
+                slot_syms = {}
+                slotted_syms = set()
+                if self.board_use_ctx and len(core_set) >= 2:
+                    for cid, pairs in noncore_by_cat.items():
+                        if len(pairs) < 2:
+                            continue
+                        prod_abs = 1.0
+                        for _, p_l in pairs:
+                            prod_abs *= (1.0 - p_l)
+                        q_slot = ((1.0 - prod_abs) * n_cnt + 0.5) / (n_cnt + 1.0)
+                        if q_slot < 0.50:
+                            continue
+                        mems = self._b_cat_members.get(cid)
+                        if not mems:
+                            continue
+                        r_c = {ms: mc for ms, mc in mems.items() if ms not in core_set}
+                        if len(r_c) < 2:
+                            continue
+                        h_rc = _entropy_dict(r_c)
+                        slot_delta = math.log2((1.0 - q_slot) / q_slot)
+                        if slot_delta + h_rc >= raw_bits - 1.0:
+                            continue
+                        b0 += -math.log2(max(1.0 - q_slot, 1e-12))
+                        rtot = sum(r_c.values())
+                        for ms, mc in r_c.items():
+                            slotted_syms.add(ms)
+                            id_bits = -math.log2(mc / rtot)
+                            if slot_delta + id_bits < raw_bits:
+                                slot_syms[ms] = (cid, slot_delta, id_bits)
+                                self._b_sym_to_tpls[ms].append(nd.id)
+                        n_coded_cells += len(r_c)
+
+                for s, p_u in noncore_p.items():
+                    if s not in slotted_syms:
+                        b0 += -math.log2(max(1.0 - p_u, 1e-12))
+                        n_coded_cells += 1
+
+                rem_cells = max(0, 768 - n_coded_cells)
+                b0 += rem_cells * neg_log_1mp0
+
+                for s in core_deltas:
+                    self._b_sym_to_tpls[s].append(nd.id)
+                self._b_tpl_stats[nd.id] = (ptr_bits, b0, core_deltas, slot_syms)
+        self._b_mdl_ready = True
+
+    def recall_board(self, pos: Dict[Tuple[int, int], str], wm_slots: int = 4):
+        """Working-memory-bounded (K=wm_slots) brief-glance recall under exact Kraft-valid
+        lossless bits/piece ranking (zero size cap, zero largest-first sorting)."""
+        self.prepare_board_mdl()
+        raw_bits = math.log2(768.0)
+        raw_cost = raw_bits if (not self.board_use_cnt and not self.board_use_ctx) else (1.0 + raw_bits)
+        cands = [{"pieces": [(sq, pos[sq])], "mdl": raw_cost, "kind": "raw"} for sq in sorted(pos.keys(), key=self._sq_key)]
+
+        _, adj = self._board_components(pos)
+
+        if not self.board_use_cnt and self.board_use_ctx:
+            # T_ctx-only ablation (no T_cnt templates): chain adjacent pieces by T_ctx directional concept code
+            opp = {"N": "S", "S": "N", "E": "W", "W": "E", "NE": "SW", "SW": "NE", "NW": "SE", "SE": "NW"}
+            tot_m = max(sum(self._b_cat_marg.values()), 1.0)
+            scored = []
+            for sa, sb, dname in self._board_edges(pos):
+                ca = self._b_coarse_cat.get(self._board_sym(pos[sa], sa, eval_time=True))
+                cb = self._b_coarse_cat.get(self._board_sym(pos[sb], sb, eval_time=True))
+                if ca is None or cb is None:
+                    continue
+                da = self._b_cat_dir_cnt.get((ca, dname))
+                db = self._b_cat_dir_cnt.get((cb, opp[dname]))
+                pmi, nt = 0.0, 0
+                if da and da.get(cb, 0.0) > 0:
+                    pmi += math.log2((da[cb] / sum(da.values())) / max(self._b_cat_marg[cb] / tot_m, 1e-12))
+                    nt += 1
+                if db and db.get(ca, 0.0) > 0:
+                    pmi += math.log2((db[ca] / sum(db.values())) / max(self._b_cat_marg[ca] / tot_m, 1e-12))
+                    nt += 1
+                if nt > 0 and (pmi / nt) > 0.0:
+                    scored.append((pmi / nt, self._sq_key(sa), self._sq_key(sb), sa, sb))
+            scored.sort(reverse=True)
+            parent = {sq: sq for sq in pos}
+            members = {sq: [sq] for sq in pos}
+
+            def _find(x):
+                while parent[x] != x:
+                    parent[x] = parent[parent[x]]
+                    x = parent[x]
+                return x
+
+            for _, _, _, sa, sb in scored:
+                ra, rb = _find(sa), _find(sb)
+                if ra != rb:
+                    parent[rb] = ra
+                    members[ra].extend(members[rb])
+            for r, sqs in members.items():
+                if _find(r) == r and len(sqs) >= 2:
+                    got = [sqs[0]]
+                    rem = set(sqs[1:])
+                    cost = raw_cost
+                    ok = True
+                    while rem:
+                        best_step = None
+                        for g in got:
+                            cg = self._b_coarse_cat.get(self._board_sym(pos[g], g, eval_time=True))
+                            if cg is None:
+                                continue
+                            for nb in adj[g]:
+                                if nb not in rem:
+                                    continue
+                                dname = next((dn for dn, dv in self._spatial_dirs if dv == (nb[0] - g[0], nb[1] - g[1])), None)
+                                snb = self._board_sym(pos[nb], nb, eval_time=True)
+                                cnb = self._b_coarse_cat.get(snb)
+                                da = self._b_cat_dir_cnt.get((cg, dname)) if (dname and cnb is not None) else None
+                                if da and da.get(cnb, 0.0) > 0:
+                                    p_cat = da[cnb] / sum(da.values())
+                                    mems = self._b_cat_members[cnb]
+                                    p_sym = mems.get(snb, 0.0) / max(sum(mems.values()), 1.0)
+                                    if p_sym > 0:
+                                        sb_bits = -math.log2(p_cat * p_sym)
+                                        if best_step is None or sb_bits < best_step[0]:
+                                            best_step = (sb_bits, nb)
+                        if best_step is None:
+                            ok = False
+                            break
+                        cost += best_step[0]
+                        got.append(best_step[1])
+                        rem.remove(best_step[1])
+                    if ok and cost < len(sqs) * raw_cost:
+                        pcs = sorted([(sq, pos[sq]) for sq in sqs], key=lambda x: self._sq_key(x[0]))
+                        cands.append({"pieces": pcs, "mdl": cost, "kind": "tctx"})
+
+        elif self._b_tpl_stats:
+            board_items = [(sq, pos[sq], self._board_sym(pos[sq], sq, eval_time=True)) for sq in sorted(pos.keys(), key=self._sq_key)]
+            hits = Counter()
+            for _, _, s in board_items:
+                for tid in self._b_sym_to_tpls.get(s, ()):
+                    hits[tid] += 1
+            min_core = 2 if self.board_use_ctx else 1
+            for tid, _ in hits.most_common(150):
+                ptr_bits, b0, core_deltas, slot_syms = self._b_tpl_stats[tid]
+                piece_info = {}
+                n_core = 0
+                for sq, p, s in board_items:
+                    if s in core_deltas:
+                        piece_info[sq] = (core_deltas[s], None)
+                        n_core += 1
+                    elif s in slot_syms:
+                        cid, s_delta, id_b = slot_syms[s]
+                        piece_info[sq] = (s_delta + id_b, cid)
+                if len(piece_info) < 2 or n_core < min_core:
+                    continue
+                core_sqs = [sq for sq, (_, cid) in piece_info.items() if cid is None]
+                seed_sq = min(core_sqs, key=lambda sq: (piece_info[sq][0], self._sq_key(sq)))
+                chosen = [seed_sq]
+                chosen_set = {seed_sq}
+                used_slots = set()
+                d0, c0 = piece_info[seed_sq]
+                frontier = {nb for nb in adj.get(seed_sq, ()) if nb in piece_info}
+                cur_bits = ptr_bits + b0 + d0
+                best_bpp = raw_cost
+                best_k = 0
+                best_cost = float("inf")
+                n_core_in = 1
+                while frontier:
+                    valid_f = [sq for sq in frontier if piece_info[sq][1] is None or piece_info[sq][1] not in used_slots]
+                    if not valid_f:
+                        break
+                    nxt_sq = min(valid_f, key=lambda sq: (piece_info[sq][0], self._sq_key(sq)))
+                    frontier.remove(nxt_sq)
+                    dn, cn = piece_info[nxt_sq]
+                    if cn is not None:
+                        used_slots.add(cn)
+                    else:
+                        n_core_in += 1
+                    chosen.append(nxt_sq)
+                    chosen_set.add(nxt_sq)
+                    cur_bits += dn
+                    for nb in adj.get(nxt_sq, ()):
+                        if nb in piece_info and nb not in chosen_set:
+                            frontier.add(nb)
+                    k = len(chosen)
+                    bpp = cur_bits / k
+                    if bpp < best_bpp and n_core_in >= min_core:
+                        best_bpp = bpp
+                        best_k = k
+                        best_cost = cur_bits
+                if best_k >= 2 and best_cost < best_k * raw_cost:
+                    pcs = sorted([(sq, pos[sq]) for sq in chosen[:best_k]], key=lambda x: self._sq_key(x[0]))
+                    cands.append({"pieces": pcs, "mdl": best_cost, "kind": "2tree"})
+
+        cands.sort(key=lambda nd: (nd["mdl"] / len(nd["pieces"]), nd["mdl"], self._sq_key(nd["pieces"][0][0])))
+        kept = []
+        used_sqs = set()
+        for nd in cands:
+            if len(kept) >= wm_slots:
+                break
+            nd_sqs = {sq for sq, _ in nd["pieces"]}
+            if nd_sqs & used_sqs:
+                continue
+            kept.append(nd)
+            used_sqs |= nd_sqs
+        return sum(len(nd["pieces"]) for nd in kept), kept
