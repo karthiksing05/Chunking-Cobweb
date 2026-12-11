@@ -1,0 +1,137 @@
+{
+  "parse_off_score_on": {
+    "rna13_reg": {
+      "E1": {
+        "pass": true,
+        "R": 0.058,
+        "gap_pts": 0.166,
+        "nov_ung": 2.694
+      },
+      "E2": {
+        "pass": true,
+        "R": 0.052,
+        "gap_pts": 0.168,
+        "nov_ung": 3.029
+      },
+      "E3": {
+        "pass": true,
+        "R": 0.352,
+        "gap_pts": 1.115,
+        "vs_prev_welch": {
+          "diff": 0.9471,
+          "t": 51.395,
+          "p": 1.2552166029342175e-36
+        }
+      },
+      "E4": {
+        "pass": false,
+        "R": 0.35,
+        "gap_pts": 1.124,
+        "vs_prev_welch": {
+          "diff": 0.009,
+          "t": 0.657,
+          "p": 0.258855231753073
+        }
+      }
+    },
+    "s01": {
+      "RT1": 16.88,
+      "RT2": 17.35,
+      "Frag": 9.12,
+      "child_Frag": 9.5,
+      "S1": false,
+      "S2": true,
+      "S3": false,
+      "S4": true,
+      "S5": false,
+      "adult_passed": 2
+    },
+    "tn07": {
+      "passed": 7,
+      "total": 15,
+      "size_d5_diff": 20.6,
+      "size_d5_p2s": 7.964783086082348e-16,
+      "criteria": {
+        "E1_P": true,
+        "E1_S": false,
+        "E1_D": true,
+        "E2_P_rep": true,
+        "E2_P_mov": true,
+        "E2_P_size": false,
+        "E2_S": false,
+        "E2_D": false,
+        "E3_P": true,
+        "E3_S": false,
+        "E3_X": false,
+        "E4_P": true,
+        "E4_S": false,
+        "E4_C": false,
+        "E4_X": true
+      }
+    },
+    "frank10": {
+      "E1_r": 0.836,
+      "E1_curve": [
+        0.914,
+        0.914,
+        0.907,
+        0.901,
+        0.896,
+        0.894,
+        0.896,
+        0.889
+      ],
+      "E2_r": 0.955,
+      "E2_curve": [
+        0.773,
+        0.841,
+        0.884,
+        0.904,
+        0.916,
+        0.921
+      ],
+      "E3_r": 0.269,
+      "E3_curve": [
+        0.899,
+        0.923,
+        0.925,
+        0.906,
+        0.893
+      ]
+    },
+    "ks96": {
+      "G_minus_NG": 16.67,
+      "G_minus_NG_p": 7.780381413584693e-10,
+      "H_minus_L": 9.72,
+      "H_minus_L_p": 2.987054093426453e-07
+    },
+    "san96": {
+      "i1_wins": 16,
+      "i2_wins": 16
+    },
+    "gg99": {
+      "E1": 16,
+      "E2": 16,
+      "E3": 16
+    },
+    "g02": {
+      "2": {
+        "D": 91.67,
+        "raw_gap": 0.1753
+      },
+      "6": {
+        "D": 100.0,
+        "raw_gap": 1.018
+      },
+      "12": {
+        "D": 100.0,
+        "raw_gap": 1.4703
+      },
+      "24": {
+        "D": 100.0,
+        "raw_gap": 1.8114
+      }
+    }
+  },
+  "elapsed_sec": 1087.3
+}
