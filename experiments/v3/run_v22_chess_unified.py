@@ -43,6 +43,7 @@ CODES = ["-", "A", "P", "C", "S", "AP", "AS", "DC", "PC", "PS", "CS", "APS", "DP
 CS73_MEM_WITHIN = [0.031, 0.010, 0.004, 0.089, 0.029, 0.015, 0.010, 0.054, 0.027, 0.008, 0.046, 0.004, 0.198, 0.079, 0.216, 0.179]
 
 SEEDS = [13, 17, 19, 23, 29]
+NEW_SEEDS = [31, 37, 41, 43, 47]
 CHECKPOINTS = [0, 25, 100, 300, 1000, 3000, 10000, 27000]
 
 
@@ -287,9 +288,40 @@ def _rnd_connected_chunks(pos, sizes, rng):
     return None
 
 
+class SlotControlTrellis(TrellisSNML):
+    """Review v23 A1 controls: identical TrellisSNML code, swapping ONLY the slot
+    category partition (either T_ctx categories randomly shuffled across symbols with
+    exact same cluster sizes, or non-learned piece-type categories)."""
+    def __init__(self, *args, slot_mode: str = "shuf_cat", **kwargs):
+        super().__init__(*args, **kwargs)
+        self._slot_mode = slot_mode
+
+    def _rebuild_board_ctx_cache(self):
+        super()._rebuild_board_ctx_cache()
+        m = self._b_coarse_cat
+        syms = sorted(m)
+        if self._slot_mode == "shuf_cat":
+            cats = [m[s] for s in syms]
+            random.Random(self.seed + 5).shuffle(cats)
+            new_map = dict(zip(syms, cats))
+        else:
+            ids = {}
+            new_map = {s: ids.setdefault(s.split("@")[0], 10**8 + len(ids)) for s in syms}
+        self._b_coarse_cat = new_map
+        self._b_cat_members.clear()
+        self._b_cat_marg.clear()
+        for s, c in new_map.items():
+            self._b_cat_members[c][s] = self._b_unit_obs[s]
+            self._b_cat_marg[c] += self._b_unit_obs[s]
+
+
 def _make_learner(arm: str, seed: int):
     if arm == "full_2tree":
         return TrellisSNML(seed=seed, spatial=True, board_tau=30, board_use_ctx=True, board_use_cnt=True)
+    if arm == "shuf_cat":
+        return SlotControlTrellis(seed=seed, spatial=True, board_tau=30, board_use_ctx=True, board_use_cnt=True, slot_mode="shuf_cat")
+    if arm == "piece_type":
+        return SlotControlTrellis(seed=seed, spatial=True, board_tau=30, board_use_ctx=True, board_use_cnt=True, slot_mode="piece_type")
     if arm == "tcnt_only":
         return TrellisSNML(seed=seed, spatial=True, board_tau=30, board_use_ctx=False, board_use_cnt=True)
     if arm == "tctx_only":
@@ -391,60 +423,74 @@ def mean_ci(xs):
 
 def main():
     t0 = time.time()
-    arms = ("full_2tree", "tcnt_only", "tctx_only", "cf30", "pair30", "shuffled", "chunks_off")
-    tasks = [(a, s) for a in arms for s in SEEDS]
+    arms = ("full_2tree", "shuf_cat", "piece_type", "tcnt_only", "tctx_only", "cf30", "pair30", "shuffled", "chunks_off")
+    new_arms = ("full_2tree", "shuf_cat", "piece_type", "tcnt_only", "cf30")
+    tasks = [(a, s) for a in arms for s in SEEDS] + [(a, s) for a in new_arms for s in NEW_SEEDS]
     per_seed = {a: {} for a in arms}
-    with ProcessPoolExecutor(max_workers=int(os.environ.get("SLURM_CPUS_PER_TASK", 12))) as ex:
+    with ProcessPoolExecutor(max_workers=int(os.environ.get("SLURM_CPUS_PER_TASK", 16))) as ex:
         for arm, seed, rows in ex.map(_worker, tasks):
             per_seed[arm][str(seed)] = rows
 
-    summary = {}
-    for a in arms:
-        summary[a] = {}
-        print(f"\n=== {a.upper()} (5 seeds, K=4, tau=30) ===", flush=True)
-        for cp in CHECKPOINTS:
-            mm, mc = mean_ci([per_seed[a][str(s)][cp]["mid"] for s in SEEDS])
-            em, ec = mean_ci([per_seed[a][str(s)][cp]["end"] for s in SEEDS])
-            rm, rc = mean_ci([per_seed[a][str(s)][cp]["rnd"] for s in SEEDS])
-            dm, dc = mean_ci([per_seed[a][str(s)][cp]["mid"] - per_seed[a][str(s)][cp]["rnd"] for s in SEEDS])
-            summary[a][str(cp)] = {
-                "mid": [round(mm, 2), round(mc, 2)],
-                "end": [round(em, 2), round(ec, 2)],
-                "rnd": [round(rm, 2), round(rc, 2)],
-                "mid_minus_rnd": [round(dm, 2), round(dc, 2)],
-            }
-            ex_str = ""
-            if cp == max(CHECKPOINTS):
-                for key in ("r_in", "r_in_null", "r_all", "r_all_null"):
-                    vm, vc = mean_ci([per_seed[a][str(s)][cp][key] for s in SEEDS])
-                    summary[a][str(cp)][key] = [round(vm, 3), round(vc, 3)]
-                c14 = [round(sum(per_seed[a][str(s)][cp]["c1_4"][i] for s in SEEDS) / len(SEEDS), 2) for i in range(4)]
-                summary[a][str(cp)]["c1_4"] = c14
-                ex_str = (
-                    f" | r_in={summary[a][str(cp)]['r_in'][0]:.3f} (null {summary[a][str(cp)]['r_in_null'][0]:.3f})"
-                    f" r_all={summary[a][str(cp)]['r_all'][0]:.3f} (null {summary[a][str(cp)]['r_all_null'][0]:.3f})"
-                    f" c1-4={c14}"
-                )
-            print(f"  n={cp:5d} | mid={mm:5.2f}±{mc:.2f} end={em:4.2f}±{ec:.2f} rnd={rm:4.2f}±{rc:.2f} | m-r={dm:+5.2f}±{dc:.2f}{ex_str}", flush=True)
+    def summarize_seeds(seed_list, arm_list):
+        summ = {}
+        for a in arm_list:
+            summ[a] = {}
+            for cp in CHECKPOINTS:
+                mm, mc = mean_ci([per_seed[a][str(s)][cp]["mid"] for s in seed_list])
+                em, ec = mean_ci([per_seed[a][str(s)][cp]["end"] for s in seed_list])
+                rm, rc = mean_ci([per_seed[a][str(s)][cp]["rnd"] for s in seed_list])
+                dm, dc = mean_ci([per_seed[a][str(s)][cp]["mid"] - per_seed[a][str(s)][cp]["rnd"] for s in seed_list])
+                summ[a][str(cp)] = {
+                    "mid": [round(mm, 2), round(mc, 2)],
+                    "end": [round(em, 2), round(ec, 2)],
+                    "rnd": [round(rm, 2), round(rc, 2)],
+                    "mid_minus_rnd": [round(dm, 2), round(dc, 2)],
+                }
+                if cp == max(CHECKPOINTS):
+                    for key in ("r_in", "r_in_null", "r_all", "r_all_null"):
+                        vm, vc = mean_ci([per_seed[a][str(s)][cp][key] for s in seed_list])
+                        summ[a][str(cp)][key] = [round(vm, 3), round(vc, 3)]
+                    c14 = [round(sum(per_seed[a][str(s)][cp]["c1_4"][i] for s in seed_list) / len(seed_list), 2) for i in range(4)]
+                    summ[a][str(cp)]["c1_4"] = c14
+        return summ
 
-    paired = {}
-    print("\n=== PAIRED DIFFS AT n=27,000 (FULL_2TREE minus baseline) ===", flush=True)
-    for b in ("tcnt_only", "tctx_only", "cf30", "pair30", "shuffled", "chunks_off"):
-        dm, dc = mean_ci([per_seed["full_2tree"][str(s)][27000]["mid"] - per_seed[b][str(s)][27000]["mid"] for s in SEEDS])
-        dr, drc = mean_ci([per_seed["full_2tree"][str(s)][27000]["rnd"] - per_seed[b][str(s)][27000]["rnd"] for s in SEEDS])
-        dd, ddc = mean_ci([
-            (per_seed["full_2tree"][str(s)][27000]["mid"] - per_seed["full_2tree"][str(s)][27000]["rnd"])
-            - (per_seed[b][str(s)][27000]["mid"] - per_seed[b][str(s)][27000]["rnd"])
-            for s in SEEDS
-        ])
-        d300, d300c = mean_ci([per_seed["full_2tree"][str(s)][300]["mid"] - per_seed[b][str(s)][300]["mid"] for s in SEEDS])
-        paired[b] = {
-            "mid_27k": [round(dm, 2), round(dc, 2)],
-            "rnd_27k": [round(dr, 2), round(drc, 2)],
-            "mid_minus_rnd_27k": [round(dd, 2), round(ddc, 2)],
-            "mid_300": [round(d300, 2), round(d300c, 2)],
-        }
-        print(f"  Full - {b:10s}: mid={dm:+5.2f}±{dc:.2f} rnd={dr:+5.2f}±{drc:.2f} (m-r)={dd:+5.2f}±{ddc:.2f} | n300={d300:+5.2f}±{d300c:.2f}", flush=True)
+    summary = summarize_seeds(SEEDS, arms)
+    summary_new = summarize_seeds(NEW_SEEDS, new_arms)
+
+    for label, slist, alist, sm in [("ORIG 5 SEEDS", SEEDS, arms, summary), ("NEW 5 SEEDS (31..47)", NEW_SEEDS, new_arms, summary_new)]:
+        print(f"\n================ {label} ================", flush=True)
+        for a in alist:
+            r3 = sm[a]["300"]; r27 = sm[a]["27000"]
+            print(
+                f"  {a:11s} | ClsA={r3['mid'][0]:5.2f} | 27k mid={r27['mid'][0]:5.2f}±{r27['mid'][1]:.2f} "
+                f"rnd={r27['rnd'][0]:5.2f}±{r27['rnd'][1]:.2f} m-r={r27['mid_minus_rnd'][0]:+5.2f}±{r27['mid_minus_rnd'][1]:.2f} "
+                f"| r_in={r27['r_in'][0]:.3f}({r27['r_in_null'][0]:.2f}) r_all={r27['r_all'][0]:.3f}({r27['r_all_null'][0]:.2f})",
+                flush=True,
+            )
+
+    def paired_diffs(seed_list, baselines):
+        out_p = {}
+        for b in baselines:
+            dm, dc = mean_ci([per_seed["full_2tree"][str(s)][27000]["mid"] - per_seed[b][str(s)][27000]["mid"] for s in seed_list])
+            dr, drc = mean_ci([per_seed["full_2tree"][str(s)][27000]["rnd"] - per_seed[b][str(s)][27000]["rnd"] for s in seed_list])
+            dd, ddc = mean_ci([
+                (per_seed["full_2tree"][str(s)][27000]["mid"] - per_seed["full_2tree"][str(s)][27000]["rnd"])
+                - (per_seed[b][str(s)][27000]["mid"] - per_seed[b][str(s)][27000]["rnd"])
+                for s in seed_list
+            ])
+            d300, d300c = mean_ci([per_seed["full_2tree"][str(s)][300]["mid"] - per_seed[b][str(s)][300]["mid"] for s in seed_list])
+            out_p[b] = {
+                "mid_27k": [round(dm, 2), round(dc, 2)],
+                "rnd_27k": [round(dr, 2), round(drc, 2)],
+                "mid_minus_rnd_27k": [round(dd, 2), round(ddc, 2)],
+                "mid_300": [round(d300, 2), round(d300c, 2)],
+            }
+        return out_p
+
+    paired = paired_diffs(SEEDS, ("shuf_cat", "piece_type", "tcnt_only", "tctx_only", "cf30", "pair30", "shuffled", "chunks_off"))
+    paired_new = paired_diffs(NEW_SEEDS, ("shuf_cat", "piece_type", "tcnt_only", "cf30"))
+    print("\n=== PAIRED (ORIG 5 SEEDS) ===", paired, flush=True)
+    print("=== PAIRED (NEW 5 SEEDS) ===", paired_new, flush=True)
 
     out_path = os.path.join(ROOT, "experiments", "v3", "results", "snml_v2", "chess_cs73_unified_5seed.json")
     with open(out_path, "w") as fh:
@@ -452,9 +498,12 @@ def main():
             {
                 "model": "Unified TrellisSNML(spatial=True) from src/trellis2/trellis_snml.py",
                 "seeds": SEEDS,
+                "new_seeds": NEW_SEEDS,
                 "checkpoints": CHECKPOINTS,
                 "summary": summary,
+                "summary_new_seeds": summary_new,
                 "paired_vs_full": paired,
+                "paired_vs_full_new_seeds": paired_new,
                 "elapsed_sec": round(time.time() - t0, 1),
             },
             fh,

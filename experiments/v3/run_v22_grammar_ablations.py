@@ -34,35 +34,35 @@ from run_v21_grammar_suite import ControlledTrellis, _true_pos_map, eval_parse  
 from trellis2.trellis_snml import TrellisSNML  # noqa: E402
 
 
-class AnchorsOnlyTrellis(TrellisSNML):
-    """Ablation: keeps high-frequency anchors (each anchor word or FUNC vs OPEN),
-    removing Cobweb word categorization (every non-anchor word is its own singleton leaf)."""
+class AnchorsOnlyTrellis(ControlledTrellis):
+    """Ablation (Review v23 B1): keeps high-frequency anchors (each anchor word in its
+    own class) and pools ALL non-anchor open words into ONE class OPEN_ (no Cobweb
+    categorization of open words; chunks keep their T_ctx category as in Fixed POS)."""
     def __init__(self, seed: int = 0, **kw):
         super().__init__(seed=seed, **kw)
-        self._fake_nodes = {}
-
-    def _fnode(self, key):
-        nd = self._fake_nodes.get(key)
-        if nd is None:
-            class _FN:
-                def __init__(self, nid):
-                    self.id = nid
-                    self.children = []
-                    self.count = 1.0
-                    self.av = {}
-            nd = _FN(hash(("ao", key)) & 0x7FFFFFFF)
-            self._fake_nodes[key] = nd
-        return nd
+        self._fs_snap = None
 
     def coarse_node(self, u):
         if u[0] == "w":
-            if u[1] in self.func_set:
-                return self._fnode(("F", u[1]))
-            return self._fnode(("W", u[1]))
-        return self._fnode(("C", u))
+            if u not in self.unit_leaf:
+                return None
+            k = ("A", u[1]) if u[1] in self.func_set else ("A", "OPEN_")
+            nd = self._get_fnode(k)
+            if self._fs_snap != self.func_set:
+                self._fs_snap = set(self.func_set)
+                self._fid_to_units.clear()
+                for w in list(self.unit_leaf):
+                    if w[0] == "w":
+                        kk = ("A", w[1]) if w[1] in self.func_set else ("A", "OPEN_")
+                        self._fid_to_units[self._get_fnode(kk).id].add(w)
+            self._fid_to_units[nd.id].add(u)
+            return nd
+        return TrellisSNML.coarse_node(self, u)
 
     def _subtree_units(self, node):
-        return [u for u in self.unit_counts if self.coarse_node(u) is node]
+        if node.id in self._fid_to_units:
+            return list(self._fid_to_units[node.id])
+        return TrellisSNML._subtree_units(self, node)
 
 
 def classify_span(gname: str, toks: list[str], i: int, j: int) -> str:
@@ -91,8 +91,7 @@ def constituent_recall(learner, held, gname, gold_fn):
     hit, tot = Counter(), Counter()
     for s in held:
         g = set(gold_fn(s))
-        _, spans, _ = learner._parse_tree(s)
-        p = set(spans)
+        p = set(learner.parse(s))
         for sp in g:
             cat = classify_span(gname, s, sp[0], sp[1])
             tot[cat] += 1

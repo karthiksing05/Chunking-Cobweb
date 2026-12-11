@@ -263,18 +263,18 @@ def make_fig1():
             "score $= \\Delta\\mathrm{cl} - \\mathrm{pull}_R > 0$\ncommitted chunks $\\to T_{\\mathrm{cnt}}, T_{\\mathrm{ctx}}$",
             ha="center", va="center", fontsize=6.4, color="#1a1a1a", zorder=4)
 
-    # Right half: T_cnt SNML-1 Cobweb hierarchy (blue)
-    _mini_tree(ax, cx0 + cw * 0.79, cy0 + 2.38, scale=0.62,
+    # Right half: T_cnt SNML-1 Cobweb hierarchy (blue) — generous clearance above info box!
+    _mini_tree(ax, cx0 + cw * 0.81, cy0 + 2.74, scale=0.52,
                title="$T_{\\mathrm{cnt}}$ (SNML-1)", title_color=CNT_DARK,
                hi_path=("r", "L", "LL", "LLR"), basic_nodes=("L",), shape="left")
     ax.add_patch(mpatches.FancyBboxPatch(
-        (cx0 + 3.00, cy0 + 0.26), 1.54, 1.38,
+        (cx0 + 3.06, cy0 + 0.24), 1.48, 1.32,
         boxstyle="round,pad=0.0,rounding_size=0.05",
         facecolor=CNT_FILL, edgecolor=CNT_DARK, lw=0.9, zorder=3
     ))
-    ax.text(cx0 + 3.77, cy0 + 0.95,
+    ax.text(cx0 + 3.80, cy0 + 0.90,
             "1D: head partners\n(eat $\\to$ cake)\n\n2D: templates\n($n \\geq \\tau{=}30$)",
-            ha="center", va="center", fontsize=6.3, color="#1a1a1a", zorder=4)
+            ha="center", va="center", fontsize=6.1, color="#1a1a1a", zorder=4)
 
     # ------------------------------------------------------------------
     # Panel 3: Readout, generation & WM recall
@@ -550,24 +550,28 @@ def make_fig4():
                framealpha=0.95, edgecolor="#dddddd", fontsize=6.0, ncol=3,
                columnspacing=0.55, handlelength=1.2, handletextpad=0.28)
 
-    # Panel (c): Cross-Paradigm Ablations — legend ABOVE plot (NEVER covers any bar!)
+    # Panel (c): Cross-Paradigm Ablations — exact distance-to-human fit in [0, 1] (penalizes overshoot!)
     arms_p = [("Full", full, C_BLUE), ("Count", cnt, C_RED), ("P$-$", poff, C_ORANGE), ("S$-$", soff, C_PURPLE), ("Chk$-$", coff, C_GRAY)]
     metrics = ["S01\nRules", "RNA\nFullOv", "K&S\nChunk"]
     x3 = np.arange(len(metrics))
     w3 = 0.16
     for j, (nm, d_arm, col) in enumerate(arms_p):
+        # 1 - |model - human| / scale, clamped to [0, 1]:
+        # S01 Rules: human mean 16.55 (chance 12.0 -> scale 4.55)
         rt = 0.5 * (d_arm["s01"]["adult"]["RT1"] + d_arm["s01"]["adult"]["RT2"])
-        m1 = max(0.0, min(1.1, (rt - 12.0) / 5.6))
+        m1 = max(0.0, 1.0 - abs(rt - 16.55) / 4.55)
+        # Reeder FullOv: human mean R=0.08 (scale 0.30)
         r_ov = 0.5 * (d_arm["rna13"]["E1"]["R"] + d_arm["rna13"]["E2"]["R"])
-        m2 = max(0.0, 1.0 - r_ov / 0.40)
+        m2 = max(0.0, 1.0 - abs(r_ov - 0.08) / 0.30)
+        # Knowlton & Squire chunk strength: human +9.2 (scale 9.2 -> Counting +31.9 overshoot maps to 0!)
         ks_c = d_arm["ks96"]["H_minus_L"]
-        m3 = max(0.0, min(1.12, ks_c / 14.4))
+        m3 = max(0.0, 1.0 - abs(ks_c - 9.2) / 9.2)
         ax3.bar(x3 + (j - 2) * w3, [m1, m2, m3], w3, color=col, alpha=0.88, label=nm)
 
     ax3.set_xticks(x3)
     ax3.set_xticklabels(metrics, fontsize=6.9)
-    ax3.set_ylim(0, 1.18)
-    ax3.set_ylabel("Normalized human fit")
+    ax3.set_ylim(0, 1.12)
+    ax3.set_ylabel("Closeness to human ($1 - |\\Delta|/s$)")
     ax3.set_title("(c) Ablations & Controls", pad=26)
     ax3.grid(axis="y", alpha=0.22, lw=0.6)
     ax3.legend(loc="lower center", bbox_to_anchor=(0.50, 1.01), frameon=True,
