@@ -16,6 +16,7 @@
 \setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\intextsep}{7pt plus 2pt minus 2pt}
 \emergencystretch 1.5em
+\raggedbottom
 
 \def\trellis/{{\sc Trellis}}
 \def\labyrinth/{{\sc Labyrinth}}
@@ -30,7 +31,7 @@
 \maketitle
 
 \begin{abstract}
-Human learners acquire abstract categories ({\it concepts\/}) and composite structures ({\it chunks\/}) incrementally without supervision. Extending \trellis/ \citep{singaravadivelan-langley-acs} from parse trees to unlabeled input, one unified class pairs two Sequential Normalized Maximum Likelihood (SNML-1) Cobweb taxonomies---outer-context ($T_{\text{ctx}}$) and content/template ($T_{\text{cnt}}$)---with fixed constants shared across tasks. On two controlled grammars at $2{,}000$ utterances (12 blind seeds), the model recovers most simple and prepositional phrases without supervision ($F_1{=}.902$ and $.819$), far above non-conceptual controls ($.34$--$.57$), though it does not learn relative clauses. On \citet{chase-simon} chess with zero chess rules ($K{=}4$ slots), $T_{\text{cnt}}$ templates with variable slots beat fixed exact-match counting ($\text{Mid}{-}\text{Rnd}{=}+10.09$ vs.\ $+8.09$, replicated on new seeds) and slotless $T_{\text{cnt}}$ ($+8.20$), although the slot categories need not be learned (shuffled categories match it and piece type beats it). Across seven human statistical-learning paradigms, categories act primarily at test, reproducing Saffran's 5/5 hierarchy and Thompson \& Newport's pattern ($r{=}.91$).
+Human learners acquire abstract categories ({\it concepts\/}) and composite structures ({\it chunks\/}) incrementally without supervision. Extending \trellis/ \citep{singaravadivelan-langley-acs} to unlabeled input, one unified class pairs two SNML-1 Cobweb taxonomies---outer context ($T_{\text{ctx}}$) and content templates ($T_{\text{cnt}}$)---using fixed constants shared across tasks. On two controlled grammars at $2{,}000$ utterances (12 blind seeds), the model recovers most simple and prepositional phrases ($F_1{=}.902, .819$), well above non-conceptual controls ($.34$--$.57$), though it does not learn relative clauses. On \citet{chase-simon} chess with zero chess rules ($K{=}4$ slots), $T_{\text{cnt}}$ templates with variable slots beat fixed counting ($\text{Mid}{-}\text{Rnd}{=}+10.09$ vs.\ $+8.09$, replicated on unseen seeds) and slotless $T_{\text{cnt}}$ ($+8.20$), although slot categories need not be learned (shuffled categories match it; piece type beats it). Across seven human statistical-learning paradigms, categories act at test, reproducing Saffran's 5/5 hierarchy and Thompson \& Newport's pattern ($r{=}.91$).
 
 \textbf{Keywords:} unsupervised learning; incremental learning; concepts and chunks; Cobweb; grammar induction; chess expertise; statistical learning
 \end{abstract}
@@ -213,7 +214,7 @@ G{\'o}mez \& Gerken (1999); G{\'o}mez (2002) & Infants prefer gram.; step jump a
 
 \section{Chess Expertise and Spatial Chunking}
 
-To test whether the {\it exact same\/} unified \trellis/ class and dual-taxonomy principle account for human spatial chunking, we replicate \citet{chase-simon}'s 5-second chess recall task across $0$ to $27{,}000$ master games (5 stream seeds; zero test boards appear in training) with {\it zero\/} hardcoded chess rules, Cowan's $K{=}4$ slots, and $\tau{=}30$ consolidation.
+To test whether the same unified \trellis/ class and its hierarchical $T_{\text{cnt}}$ templates with variable slots account for human spatial chunking, we replicate \citet{chase-simon}'s 5-second chess recall task across $0$ to $27{,}000$ master games (5 stream seeds; zero test boards appear in training) with {\it zero\/} hardcoded chess rules, Cowan's $K{=}4$ slots, and $\tau{=}30$ consolidation.
 
 We compare nine arms under $K{=}4$ (Table~\ref{tab:chess}, Figure~\ref{fig:chess}): \textbf{Full 2-Tree} ($T_{\text{cnt}}$ templates + $T_{\text{ctx}}$ slots), two slot-partition controls keeping the code identical---\textbf{Shuf.\ Cat.} ($T_{\text{ctx}}$ categories shuffled across symbols, same sizes) and \textbf{Piece Type} (unlearned 12-piece groups)---\textbf{$T_{\text{cnt}}$ Only}, \textbf{$T_{\text{ctx}}$ Only}, \textbf{Fixed Count} (\texttt{cf30}: exact $\tau{=}30$ counts over all BFS 2--8 fragments matching lookup), \textbf{Pair Chain} (\texttt{pair30}: chaining adjacent pairs $\ge 30$), \textbf{Shuffled} (piece-square bijection), and \textbf{Chunks Off} ($K{=}4$ floor), plus five unseen seeds for the five main arms. We score Chase \& Simon's 16-code relations via sequential-pair ($r_{\text{in}}$) and all-pairs ($r_{\text{all}}$) correlations against each arm's {\it size-matched zero-learning null\/} (disjoint random connected chunks of equal sizes).
 
@@ -251,7 +252,6 @@ In the Cobweb lineage, \labyrinth/ \citep{labyrinth-thompson-langley} formed com
 
 \paragraph{Scope, constants, and future work.} Shared fixed constants (no per-task tuning) are: Theil's $U$ ($0.08/0.12$), anchor excess ($3.2/|V|$), closure/absorption cutoffs ($.02, .25, 90\%, 0.5$), count gates ($\ge 2, 3, 10$), committed 2--4-token spans, $\tau_{\text{Luce}}{=}1$, and in chess, $K{=}4$ slots and $\tau{=}30$. Next steps target: (i)~non-local closure for {\sl that\/}-clauses and {\sl at\/}-PP attachment; (ii)~learned functional piece roles in chess; (iii)~attentional limits for \citet{gomez-2002}, \citet{frank-2010}, and grammatical high-chunk items in \citet{knowlton-squire-1996}; and (iv)~child-directed speech.
 
-\raggedbottom
 \clearpage
 \bibliographystyle{apacite}
 \bibliography{refs}

@@ -446,10 +446,11 @@ def make_fig3():
     # Panel (b): Master (n=27k) Structured Advantage (Mid-Rnd) & All-Pairs Relation Fit r_all
     arms = [
         ("Full\n2-Tree", "full_2tree", C_BLUE),
+        ("Shuf.\nCat.", "shuf_cat", "#4a89dc"),
+        ("Piece\nType", "piece_type", C_TEAL),
         ("$T_{\\mathrm{cnt}}$\nOnly", "tcnt_only", C_PURPLE),
         ("Fixed\nCount", "cf30", C_ORANGE),
         ("Pair\nChain", "pair30", C_RED),
-        ("$T_{\\mathrm{ctx}}$\nOnly", "tctx_only", C_TEAL),
         ("Shuf.", "shuffled", C_GRAY),
     ]
     x = np.arange(len(arms))
@@ -464,15 +465,15 @@ def make_fig3():
     ax2_r = ax2.twinx()
     ax2_r.spines["top"].set_visible(False)
 
-    ax2.bar(x - w / 2, adv_m, w, yerr=adv_c, capsize=2.0,
+    ax2.bar(x - w / 2, adv_m, w, yerr=adv_c, capsize=1.8,
             color=[c for _, _, c in arms], alpha=0.88, edgecolor="#222222", lw=0.6)
-    ax2_r.bar(x + w / 2, ra_m, w, yerr=ra_c, capsize=2.0,
-              color="white", hatch="///", edgecolor=[c for _, _, c in arms], lw=1.0)
+    ax2_r.bar(x + w / 2, ra_m, w, yerr=ra_c, capsize=1.8,
+              color="white", hatch="///", edgecolor=[c for _, _, c in arms], lw=0.95)
     # Plot each arm's size-matched random-connected-chunks null as a crisp black tick!
-    ax2_r.scatter(x + w / 2, ra_null, marker="_", s=65, lw=1.6, color=C_DARK, zorder=6)
+    ax2_r.scatter(x + w / 2, ra_null, marker="_", s=55, lw=1.5, color=C_DARK, zorder=6)
 
     ax2.set_xticks(x)
-    ax2.set_xticklabels([lbl for lbl, _, _ in arms], fontsize=6.8)
+    ax2.set_xticklabels([lbl for lbl, _, _ in arms], fontsize=6.3)
     ax2.set_ylabel("Mid $-$ Rnd advantage (pcs)")
     ax2_r.set_ylabel("All-pairs relation $r_{\\mathrm{all}}$ (16 codes)")
     ax2.set_ylim(0, 13.5)
@@ -566,7 +567,12 @@ def make_fig4():
         # Knowlton & Squire chunk strength: human +9.2 (scale 9.2 -> Counting +31.9 overshoot maps to 0!)
         ks_c = d_arm["ks96"]["H_minus_L"]
         m3 = max(0.0, 1.0 - abs(ks_c - 9.2) / 9.2)
-        ax3.bar(x3 + (j - 2) * w3, [m1, m2, m3], w3, color=col, alpha=0.88, label=nm)
+        vals = [m1, m2, m3]
+        xs_b = x3 + (j - 2) * w3
+        ax3.bar(xs_b, vals, w3, color=col, alpha=0.88, label=nm)
+        for xi, vi in zip(xs_b, vals):
+            if vi <= 0.005:
+                ax3.text(xi, 0.025, "0", ha="center", va="bottom", fontsize=6.1, fontweight="bold", color=col)
 
     ax3.set_xticks(x3)
     ax3.set_xticklabels(metrics, fontsize=6.9)
