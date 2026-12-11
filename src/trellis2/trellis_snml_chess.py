@@ -271,6 +271,7 @@ class TrellisSNMLChess:
         for f in r1_feats:
             uc["R1"][f] += 1.0
         if self.no_categories:
+            self._invalidate_cache()
             return
         # Update T_ctx leaf via unfit -> ifit (exact same SNML-1 operator as 1D)
         old_lf = self.unit_leaf.get(u)
