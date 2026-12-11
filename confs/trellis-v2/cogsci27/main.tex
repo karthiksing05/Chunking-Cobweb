@@ -1,254 +1,251 @@
 \documentclass[10pt,letterpaper]{article}
-\usepackage{cogsci}
-% Uncomment for camera-ready:
-% \cogscifinalcopy
 
+\usepackage[anonymize=true]{cogsci} % Switch to [anonymize=false] for camera-ready
+\usepackage[natbibapa]{apacite}
+\setlength{\bibleftmargin}{0.125in}
+\setlength{\bibindent}{-0.125in}
+
+\usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{array}
-\usepackage{amsmath,amssymb}
-\usepackage{microtype}
-\usepackage{natbib}
-\usepackage{url}
 \usepackage{xcolor}
-\usepackage[font=small,skip=4pt]{caption}
 \usepackage{enumitem}
-\setlist{itemsep=0.8pt,topsep=2pt,parsep=0pt,leftmargin=1.2em}
-\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt,parsep=0pt,leftmargin=1.2em}
 \emergencystretch 1.5em
 
 \def\trellis/{{\sc Trellis}}
 \def\labyrinth/{{\sc Labyrinth}}
 
-% Subtle academic case-study box (light tinted background + thin left accent bar)
+% Subtle academic case-study box
 \definecolor{csbg}{RGB}{246,248,251}
 \definecolor{csrule}{RGB}{31,90,166}
 \newcommand{\casestudybox}[2]{%
-  \vspace{2pt}\noindent%
+  \vspace{3pt}\noindent%
   {\color{csrule}\vrule width 2pt}%
   \colorbox{csbg}{%
     \begin{minipage}{\dimexpr\columnwidth-2\fboxsep-2pt\relax}%
-      \footnotesize\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{1.2pt}%
+      \footnotesize\raggedright\setlength{\parindent}{0pt}\setlength{\parskip}{1.5pt}%
       \textbf{\textcolor{csrule}{#1}}\par#2%
     \end{minipage}%
-  }\vspace{2pt}%
+  }\vspace{3pt}%
 }
-
-\bibliographystyle{apalike}
-\setcitestyle{authoryear,round,semicolon,aysep={,}}
 
 \title{Unsupervised Incremental Learning of Concepts and Chunks:\\Extending \textsc{Trellis} from Sample Parses to Unlabeled Sequences}
 
-\author{Anonymous CogSci Submission}
+\author[1]{Anonymous CogSci Submission}
+\affil[1]{Anonymous Affiliation}
 
 \begin{document}
+
 \maketitle
 
 \begin{abstract}
-Human learners acquire {\it concepts\/} and {\it chunks\/} incrementally from unlabeled sequences. Extending \citet{singaravadivelan-langley-acs}, we present a zero-weight two-tree SNML \trellis/ pairing an outer-context taxonomy ($T_{\text{ctx}}$), bit-level closure chunking, and a content-head taxonomy ($T_{\text{cnt}}$). Across seven human paradigms (one frozen model, post-redesign fits) and two blind grammars ({\bf 2003--2087}, $n{=}12$), {\bf concepts act upstream in parsing, not scoring}: shuffling word categories cuts blind F1 from $.715$ to $.414$ ($12/12$; $.501\!\to\!.350$ embedded), and removing parsing categories creates a false class-size effect ($+19.8$~pp) and fragment failure; removing scoring categories changes nothing. Chunks carry phrase cohesion, exposure ($r{=}.96\!\to\!.67$), and chunk strength ($+7.6\!\to\!+1.4$, n.s.); transitions suffice for overlap and rules. Closure beats baselines on plain clauses ($.715$ vs.\ $.579$) but trails backward TP on embedded ones ($.501$ vs.\ $.630$); supplying true word categories lifts F1 to $.909/.831$, isolating category learning.
+Human learners acquire abstract categories ({\it concepts\/}) and recurring structures ({\it chunks\/}) incrementally from unlabeled sequences. Extending \trellis/ \citep{singaravadivelan-langley-acs} from parsed examples to raw sequences, we pair an outer-context concept taxonomy with parameter-free, information-theoretic chunking and a partner-profile taxonomy for content words. Across seven human statistical-learning paradigms (one frozen model) and two controlled grammars on held-out seeds, concepts act upstream during parsing rather than during familiarity scoring. Without parsing categories, the model shows a false class-size effect absent in people and loses phrase-fragment sensitivity, whereas removing categories only during scoring leaves every human pattern intact. Committed chunks carry phrase cohesion, speech exposure, and chunk strength; word transitions suffice for overlap generalization and rule learning. On held-out grammars, parsing tracks category quality---true beats learned, which beats shuffled---and merging three function words with verbs explains nearly all embedded-clause errors.
+
+\textbf{Keywords:} unsupervised learning; incremental learning; concepts and chunks; Cobweb; language acquisition; statistical learning
 \end{abstract}
-\keywords{unsupervised learning; incremental learning; concepts and chunks; Cobweb; language acquisition; statistical learning}
 
 \section{Introduction}
 
 A central goal of cognitive science is to explain broad collections of human learning phenomena with minimal architectural assumptions. Two foundational knowledge structures long studied separately are {\it concepts\/}---categories capturing shared regularities---and {\it chunks\/}---composite structures capturing familiar relational configurations \citep{langley-concepts-chunks-2025}. People acquire both incrementally from unlabeled sequences: segmenting continuous speech \citep{saffran-infants,frank-2010}, detecting phrase boundaries \citep{gomez-gerken-1999,saffran-2001,thompson-newport-2007}, tracking nonadjacent dependencies \citep{gomez-2002}, combining abstract grammar with chunk familiarity \citep{knowlton-squire-1996}, and calibrating generalization under systematic gaps \citep{reeder-newport-aslin-2013}.
 
-\begin{figure*}[t]
+\begin{figure}[t]
   \centering
-  \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
-  \caption{The strictly incremental cycle in unsupervised \trellis/. Each unlabeled utterance updates two SNML-1 Cobweb taxonomies and committed span/tree stores online (no batching, no standalone $n$-gram tables): (1)~primitives and recurring chunks accumulate outer-context profiles (\texttt{L1}, \texttt{R1}, \texttt{par\_R}) in {\bf $T_{\text{ctx}}$}, read at a scale-invariant NIG cut; (2)~zero-weight bit-level closure read from $T_{\text{ctx}}$ composes adjacent units across phrases and syllable streams; (3)~committed multi-token spans and parse trees are recorded alongside content-head partner profiles (\texttt{Rh}) in {\bf $T_{\text{cnt}}$}, while recurring chunks re-enter $T_{\text{ctx}}$; (4)~an unweighted readout ($\tau = 1$ Luce choice) scores familiarity and top-down re-expansion of stored root parse trees generates novel sentences.}
+  \includegraphics[width=\columnwidth]{figures/fig1_architecture.pdf}
+  \caption{The strictly incremental four-step cycle in unsupervised \trellis/. Each unlabeled utterance updates outer-context categories ($T_{\text{ctx}}$), composes chunks by distributional closure, stores spans and content partners ($T_{\text{cnt}}$) while feeding recurring chunks back into $T_{\text{ctx}}$, and supports unweighted scoring and top-down generation.}
   \label{fig:arch}
-\end{figure*}
+\end{figure}
 
-Computational models typically separate categorization from composition. Incremental chunkers (PARSER, \citealp{perruchet-parser}; TRACX, \citealp{french-tracx}; CBL, \citealp{mccauley-cbl}; CHREST, \citealp{gobet-lane-chrest}) form surface chunks without feeding them back into distributional categorization. Distributional clusterers \citep{redington-chater-finch-1998,mintz-2003} induce lexical classes without composing recursive phrases, while batch grammar inducers \citep{klein-manning-ccm,kim-compound-pcfg} optimize global objectives over whole corpora.
+Computational models typically separate categorization from composition. Incremental chunkers such as PARSER \citep{perruchet-parser}, TRACX \citep{french-tracx}, CBL \citep{mccauley-cbl}, and CHREST \citep{gobet-lane-chrest} form surface chunks without feeding them back into distributional categorization. Distributional clusterers \citep{redington-chater-finch-1998,mintz-2003} induce lexical classes without composing recursive phrases, whereas batch grammar inducers \citep{klein-manning-ccm,kim-compound-pcfg} optimize global objectives over whole corpora.
 
-\citet{singaravadivelan-langley-acs} introduced \trellis/, extending Cobweb \citep{fisher-cobweb} across intertwined {\it content\/} and {\it context\/} taxonomies to represent, parse, generate, and acquire compositional grammars online, but trained on sample parse trees. They closed by asking whether the same dual-taxonomy philosophy can induce structure from unlabeled sequences alone and account for human statistical learning.
+\citet{singaravadivelan-langley-acs} introduced \trellis/, extending Cobweb \citep{fisher-cobweb} across intertwined {\it content\/} and {\it context\/} taxonomies to represent, parse, generate, and acquire compositional grammars online, but trained it on sample parse trees. They closed by asking whether the same dual-taxonomy philosophy can induce structure from unlabeled sequences alone and account for human statistical learning.
 
-Iterating directly on that philosophy, we introduce a {\bf strictly unsupervised, zero-weight incremental \trellis/} with no gold parses, no batch re-estimation, no standalone $n$-gram tables, and no hand-tuned parser or task-specific weights, resting on three principles:
+Iterating directly on that philosophy, we introduce a strictly unsupervised, zero-weight incremental \trellis/ with no gold parses, no batch re-estimation, no standalone $n$-gram tables, and no hand-tuned parser or task-specific weights. It rests on three principles:
 \begin{enumerate}
-  \item {\bf Shared-context categorization ($T_{\text{ctx}}$).} Primitives and recurring chunks share one outer-context taxonomy ($T_{\text{ctx}}$)---empirically, word categories carry the human and blind-parsing gains, while shared chunk categories help prior seeds---mirrored in open-class grammars by content-head partner profiles ($T_{\text{cnt}}$).
-  \item {\bf Zero-weight bit-level distributional closure.} Without parse supervision, composition is ranked by an information-theoretic closure gradient read off $T_{\text{ctx}}$, uniting phrase parsing and continuous syllable segmentation and populating committed chunk spans.
-  \item {\bf Zero-weight coupled readout and production.} Comprehension combines $T_{\text{ctx}}$ concept predictability, leaf/chunk-span memory, and (in open-class grammars) $T_{\text{cnt}}$ partner log-odds ($\tau = 1$ Luce choice), while production re-expands stored parse trees.
+  \item \textbf{Shared-context categorization ($T_{\text{ctx}}$).} Primitives and recurring chunks share one outer-context taxonomy ($T_{\text{ctx}}$), mirrored in open-class grammars by content-head partner profiles ($T_{\text{cnt}}$).
+  \item \textbf{Information-theoretic closure chunking.} Without parse supervision, composition is ranked by an information-theoretic closure gradient read directly off $T_{\text{ctx}}$, uniting phrase parsing and continuous syllable segmentation.
+  \item \textbf{Unweighted readout and top-down production.} Familiarity combines concept predictability, leaf and chunk-span memory, and content-partner log-odds under Luce choice ($\tau = 1$), while production re-expands stored parse trees.
 \end{enumerate}
 
-We lead with seven protocol-faithful human paradigms---testing registered pass/fail criteria, baseline flags, and a strict {\bf $2{\times}2$ parsing-vs.-scoring ablation} separating categories from transitions and chunk spans---followed by controlled grammar tests (plain G1, embedded G2) on a {\bf fresh blind 12-seed split (2003--2087)} alongside pooled prior seeds \citep{grids-langley-stromsten,singaravadivelan-langley-acs}.
+We evaluate one frozen configuration across seven protocol-faithful human paradigms---including a complete $2{\times}2$ parsing-vs.-scoring ablation separating categories from transitions and chunks---followed by controlled grammar tests on held-out seeds \citep{grids-langley-stromsten,singaravadivelan-langley-acs}.
 
-\section{Zero-Weight Two-Tree Unsupervised \trellis/}
+\section{Unsupervised Incremental \trellis/}
 
-Long-term memory pairs two incremental Cobweb taxonomies, using the parameter-free, count-sensitive Sequential Normalized Maximum Likelihood (SNML-1) objective \citep{maclellan-categorization} and Cobweb's {\it add}, {\it create}, {\it merge}, and {\it split\/} operators, with committed chunk-span, gapped-frame, frontier right-context, and parse-tree stores: a {\bf Context taxonomy ($T_{\text{ctx}}$)} organizing unit types by external surroundings, and a {\bf Content taxonomy ($T_{\text{cnt}}$)} organizing content left-heads by their observed right-head partner profiles (\texttt{Rh}) from parsed adjacent chunks (multi-constituent chunk structure lives in the committed span and parse-tree stores, narrowing the earlier multi-constituent content tree). Figure~\ref{fig:arch} depicts the four-step cycle on each unlabeled utterance $w_1, \dots, w_n$.
+Long-term memory pairs two incremental Cobweb taxonomies trained with the parameter-free, count-sensitive Sequential Normalized Maximum Likelihood (SNML-1) objective \citep{maclellan-categorization} and Cobweb's {\it add}, {\it create}, {\it merge}, and {\it split\/} operators, alongside committed chunk-span, gapped-frame, and parse-tree stores. A {\it Context taxonomy\/} ($T_{\text{ctx}}$) organizes unit types by their external surroundings, and a {\it Content taxonomy\/} ($T_{\text{cnt}}$) organizes content left-heads by their observed right-head partner profiles from parsed adjacent chunks (multi-constituent chunk structure is stored in the span and tree memories, narrowing the earlier multi-constituent content tree). Figure~\ref{fig:arch} depicts the four-step cycle on each unlabeled utterance $w_1, \dots, w_n$.
 
-{\bf Step~1: Shared-context categorization ($T_{\text{ctx}}$).} Every unit type $u$---primitive word {\it or\/} recurring chunk---maintains running outer-context counts (\texttt{L1}, \texttt{R1}, and parent right context \texttt{par\_R} when $u$ heads a phrase; continuous-stream buffer cuts omit artificial \texttt{BOS}/\texttt{EOS} markers via edge flags) as {\it one\/} leaf in $T_{\text{ctx}}$, updated online via $\text{unfit}\!\to\!\text{ifit}$. Because SNML-1 is count-sensitive, units sharing outer distributions merge cleanly while systematic gaps split as evidence grows. To read basic-level category $C(u)$ without hardcoding depth or vocabulary size, we descend $T_{\text{ctx}}$ from the root while scale-invariant Normalized Information Gain (Theil's $U \in [0, 1]$),
+\paragraph{Step~1: Shared-context categorization ($T_{\text{ctx}}$).} Every unit type $u$---primitive word {\it or\/} recurring chunk---maintains running outer-context counts (left neighbor \texttt{L1}, right neighbor \texttt{R1}, and parent right context \texttt{par\_R} when $u$ heads a phrase; continuous speech streams omit artificial boundary markers) as one leaf in $T_{\text{ctx}}$, updated online via remove-and-refit. Because SNML-1 is count-sensitive, units sharing outer distributions merge while systematic gaps split as evidence grows. To read basic-level category $C(u)$ without fixing tree depth or vocabulary size, we descend $T_{\text{ctx}}$ from the root while scale-invariant Normalized Information Gain (Theil's $U \in [0, 1]$),
 \begin{equation}
   \text{NIG}(v) = \frac{\text{IG}_{\texttt{L1}}(v) + \text{IG}_{\texttt{R1}}(v)}{H_{\texttt{L1}}(v) + H_{\texttt{R1}}(v)},
 \end{equation}
-meets threshold ($> 0$ at depth~0, $\ge 0.08$ at depth~1, $\ge 0.22$ deeper). Deeper ancestors (deepest node holding $\ge 2$ word types) supply fine subclasses.
+meets threshold ($> 0$ at depth~0, $\ge 0.08$ at depth~1, $\ge 0.22$ deeper). The deepest ancestor holding at least two word types supplies fine subclasses.
 
-{\bf Step~2: Zero-weight bit-level closure parsing.} Without warmup cutoffs or parser weights, \trellis/ parses frontier $F = [u_1, \dots, u_m]$ bottom-up from $T_{\text{ctx}}$'s outgoing concept distributions \citep{harris-1955}. Define a concept's {\it distributional closure\/} in bits as
+\paragraph{Step~2: Closure-based chunking and parsing.} Without warmup cutoffs or parser weights, \trellis/ parses frontier $F = [u_1, \dots, u_m]$ bottom-up from $T_{\text{ctx}}$'s outgoing concept distributions \citep{harris-1955}. Define a concept's {\it distributional closure\/} in bits as
 \begin{equation}
   \text{closure}(C) = H(R_1 \mid C) + P(\text{EOS} \mid C)\,\log_2 |\mathcal{C}|,
 \end{equation}
-where $|\mathcal{C}|$ is the current number of induced word categories and \texttt{EOS} represents complete boundary freedom ($\log_2 |\mathcal{C}|$ bits, zero free weight). Open functors ({\sl the, a, with, that}, transitive verbs, word-initial syllables) have low closure, whereas completed constituents (\texttt{NP}, \texttt{PP}, \texttt{VP}, word-final syllables) have high closure. Adjacent pairs $(u_a, u_b)$ with $\ge 2$ co-occurrences are scored purely in bits:
+where $|\mathcal{C}|$ is the current number of induced word categories and end-of-sequence (\texttt{EOS}) represents complete boundary freedom ($\log_2 |\mathcal{C}|$ bits, zero free weight). Open functors ({\sl the, a, with, that}, transitive verbs, word-initial syllables) have low closure, whereas completed constituents (\texttt{NP}, \texttt{PP}, \texttt{VP}, word-final syllables) have high closure. Adjacent pairs $(u_a, u_b)$ with at least two co-occurrences are scored purely in bits:
 \begin{equation}
   \text{score}(u_a, u_b) = \Delta\text{cl}(C_a, C_b) - \text{pull}_R + \text{endo}(u_a, u_b),
 \end{equation}
-where $\Delta\text{cl} = \text{closure}(C_b) - \text{closure}(C_a)$, $\text{pull}_R = \max(0,$ $\text{closure}(C_r) - \text{closure}(C_b))$ prevents absorbing an unclosed functor $u_b$ awaiting $u_r$, and $\text{endo}(u_a, u_b) = 1$ bit iff $\text{pull}_R \le 0$ and recurring chunk $(u_a, u_b)$ already shares $u_a$'s $T_{\text{ctx}}$ concept (e.g., $\texttt{[NP, PP]}\!\to\!\texttt{NP}$). Parsing merges the top-scoring pair iteratively and halts when no pair scores $\ge 0$ (or $|F| \le 2$). The {\it same\/} equation merges word-internal onto word-final syllables in unsegmented speech, recording multi-syllable words as committed chunk spans.
+where $\Delta\text{cl} = \text{closure}(C_b) - \text{closure}(C_a)$, $\text{pull}_R = \max(0,$ $\text{closure}(C_r) - \text{closure}(C_b))$ prevents absorbing an unclosed functor $u_b$ awaiting its right neighbor $u_r$, and $\text{endo}(u_a, u_b) = 1$ bit iff $\text{pull}_R \le 0$ and recurring chunk $(u_a, u_b)$ already shares $u_a$'s $T_{\text{ctx}}$ concept (e.g., $\texttt{[NP, PP]}\!\to\!\texttt{NP}$). Parsing merges the highest-scoring pair iteratively until no pair scores $\ge 0$ (or $|F| \le 2$). The exact same rule segments continuous speech streams by merging word-internal syllables onto word-final syllables.
+
+\paragraph{Step~3: Chunk storage, partner profiles ($T_{\text{cnt}}$), and re-categorization.} Every committed $2$--$4$-token span increments the chunk-span memory (which drives phrase cohesion, exposure, and chunk strength below), alongside stored parse trees and gapped-frame counts $(a, \_, b)$ weighted by $(1 - \pi_\to(a))^2$, where $\pi_\to(a) = \sum_v P(v \mid a, \texttt{R1})^2$. Each committed adjacent chunk's content left-head $h_L$ (skipping sentence merges and frequent function words with single-unit leaf share $\ge 0.012$) updates one leaf in $T_{\text{cnt}}$ tracking right-head partner counts (\texttt{Rh}). Misparsed intermediate chunks (e.g., {\sl [boy sleeps]}) still enter $T_{\text{cnt}}$ with noun left-heads ($19.9\% \pm 7.8\%$ of blind G1 mass; $47.7\%$ on the worst seed). $T_{\text{cnt}}$ uses the same NIG cut for comprehension and the deepest $\ge 2$-head ancestor for production. Recurring chunks ($\ge 3$ occurrences) re-enter $T_{\text{ctx}}$ uniformly with primitives so equivalent phrases share one concept.
+
+\paragraph{Step~4: Unweighted readout and production.} One unweighted readout scores $w_1, \dots, w_n$ with Laplace-1 priors:
+\begin{itemize}
+  \item \textbf{Concepts ($\ell_{\text{ctx}}$):} Bidirectional concept log-probability $\frac{1}{2}\log P(C_i \mid C_{i-1}, \texttt{R1}) + \frac{1}{2}\log P(C_{i-1} \mid C_i, \texttt{L1})$ (one-sided at boundaries on sentence tasks).
+  \item \textbf{Leaf and chunk-span memory ($\ell_{\text{mem}}$):} Average of $T_{\text{ctx}}$ leaf bigram log-odds and conditional 3-token chunk-span log-odds, $\log(|V|\,P_{\text{chk}}(w_i \mid w_{i-2:i-1}))$ (exact $0$ on unseen pairs).
+  \item \textbf{Gapped, whole-span, and $T_{\text{cnt}}$ evidence:} Nonadjacent frame evidence when $\pi_{\text{gap}} > \pi_\to$; whole-span log-odds on unsegmented $2$--$4$-token items; and, when $T_{\text{cnt}}$ is populated, $\frac{1}{2}$ times mean $T_{\text{cnt}}$ partner log-odds over parsed content chunks.
+\end{itemize}
+Per-step familiarity averages $\frac{1}{2}\ell_{\text{ctx}} + \frac{1}{2}\ell_{\text{mem}} + \ell_{\text{gap}}$ (plus the $T_{\text{cnt}}$ term) and maps to 2AFC via $\tau = 1$ Luce choice, $P(A \succ B) = \sigma(\text{score}(A) - \text{score}(B))$, averaging expected probabilities. Top-down production samples a stored root parse tree and re-expands it recursively (depth cap 7): function leaves stay exact, open-class words sample from fine $T_{\text{ctx}}$ siblings intersected with fine $T_{\text{cnt}}$ partners, and internal chunks recombine ($p = 0.50$) within matching chunk types and head concepts.
 
 \begin{table*}[t]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{3.1pt}
-\caption{Cross-paradigm human replications (post-redesign fits, no task-specific weights; $\tau = 1$ Luce choice using expected probabilities, simulated $N$ matched to human $N$; TN07 Exp~2 split $16/16/16/16/17/17$ inferred from pooled $N=98$), reporting registered protocol criteria and {\bf word-bigram TP baseline flags} (per \texttt{docs/*\_PROTOCOL.md}: criteria met by bigram TP are flagged as not evidence beyond TP; TP from earlier harness runs with differing GG99 exposure). Test-time \texttt{boundary} is \texttt{False} on phrase/fragment/word-span items and \texttt{True} on sentence/rule items. $^\dagger$ = figure-read.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Cross-paradigm human replications (one frozen model, no task-specific weights, $\tau = 1$ Luce choice, simulated $N$ matched to published $N$; Thompson \& Newport Exp~2 cell split $16/16/16/16/17/17$ inferred from pooled $N=98$). Evaluation criteria were pre-specified in internal protocols written for an earlier version of the model; criteria already met by a word-bigram transitional-probability (TP) baseline are marked as not going beyond TP. $^\dagger$ = human value read from published figure.}
 \label{tab:psych}
-\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}%
-  >{\raggedright\arraybackslash}p{2.20cm}%
-  >{\raggedright\arraybackslash}p{2.30cm}%
-  >{\raggedright\arraybackslash}p{2.50cm}%
-  >{\raggedright\arraybackslash}p{4.30cm}%
-  >{\raggedright\arraybackslash}p{2.05cm}%
-  >{\raggedright\arraybackslash}p{2.65cm}@{}}
+  >{\raggedright\arraybackslash}p{2.35cm}%
+  >{\raggedright\arraybackslash}p{2.65cm}%
+  >{\raggedright\arraybackslash}p{4.35cm}%
+  >{\raggedright\arraybackslash}p{2.55cm}%
+  >{\raggedright\arraybackslash}p{3.95cm}@{}}
 \toprule
-\textbf{Study} & \textbf{Human Signature} & \textbf{Human Data} & \textbf{Zero-Weight SNML \trellis/} & \textbf{Word-Bigram TP} & \textbf{Registered Criteria \& TP Flag} \\
+\textbf{Study} & \textbf{Human Pattern} & \textbf{Zero-Weight \trellis/} & \textbf{Word-Bigram TP} & \textbf{Pre-Specified Outcome} \\
 \midrule
-Thompson \& Newport (2007) Exps~1--4 & Phrase test tracks TP dips; {\bf no} class-size gain & Day-5 Phr$^\dagger$: Opt $+10.5$, Rep $+25.5$, Move $+21.5$, Size $-3.0$, Comb $+25.5$, Comb5\% $+36.5$ & $N{=}174$: D5 Phr Opt $+18.1$, Rep $+31.4$, Move $+30.0$, Comb $+39.5$, Comb5\% $+47.9$ ($p{<}10^{-6}$); {\bf Size $+1.7$} (2-sided $p{=}.104$; D1 $+1.7$) & 8/15; spurious {\bf $+61.1$} Size effect & {\bf 11/15 E1--E4} (6 flagged; {\bf 5 beyond TP}: E1-D, E2-P-size, E2-S, E3-X, E4-C); {\bf M1 pass} no-cat.\ parse ($+19.8/+20.6$) \\
-Reeder et al.\ (2013) Exps~1--4 & Full overlap: nov$\approx$fam; gap opens on gaps & $R = .07, .09, .33, .28$ (pts $.21, .28, .31, .54$) & $N{=}73$: $R = \mathbf{.113, .120, .329, .320}$ (pts $.36, .41, 1.01, 1.01$; cats $5.1, 5.4, 10.9, 10.4$) & $R = .00, .00, .71, .71$ (passes E1--E3) & {\bf 3/4} (E1--E3 {\bf all flagged}; E4 fails $+.003$, $p{=}.96$); {\bf beyond TP}: E3--E4 $R$ size ($.33/.32$ vs.\ $.71$); {\bf M1/M2 fail} (strict no-cat.\ $.06/.06$) \\
-Frank et al.\ (2010) Exps~1--3; Saffran et al.\ (1996) & Infants prefer words; adult accuracy tracks len/exp/vocab & Infants 12/16; Frank$^\dagger$: E1 $.87\!\to\!.60$, E2 $.57\!\to\!.80$, E3 $.87\!\to\!.65$ & Infants $N{=}16$: i1 {\bf 16/16}, i2 {\bf 16/16} ($p{<}10^{-21}$); Frank (12 lex.): {\bf E2 $r{=}.960$} ($.773\!\to\!.921$), E1 $r{=}.859$ ($.914\!\to\!.877$), E3 $r{=}.302$ & SAN96 16/16; E1 $.76$, E2 $.75$, E3 $-.94$ & SAN96 {\bf flagged}; {\bf E2 beyond TP} (shape + size); E1 right sign ($7\times$ too small); {\bf E3 miss} (near-ceiling) \\
-Knowlton \& Squire (1996) AGL & Both abstract grammar \& chunk-strength effects & G$-$NG $+22.0$; H$-$L $+14.4$ (64.6/62.5/54.9/28.1) & $N{=}18$ (no task weights): {\bf G$-$NG $+16.7$} ($p{=}7.8{\times}10^{-10}$); {\bf H$-$L $+7.6$} ($p{=}3.9{\times}10^{-5}$); cells 51.4/65.3/56.3/27.1 & G$-$NG $+50.0$, H$-$L $+0.0$ & G$-$NG {\bf flagged}; {\bf H$-$L beyond TP} (via NG only; GL$>$GH) \\
-Saffran (2001) Exps~1--2 & S1 $>$ctrl; S2 R1/4/5/6$>$ch; S3 B,C$>$A; S4 RT$>$Frag & Adult RT1 16.1, RT2 17.0, Frag 14.4; Child 14.0/14.7/13.6; R3 1.2/1.7 & $N{=}92$: Adult {\bf RT1 17.05, RT2 17.56}, Frag 12.67 (ctrl $12.0$); Child 16.92/17.25/12.30; {\bf A 3.04$<$B 4.94, C 4.69}; R3 2.49 & 2/4 adult (S1, S4); misses S3 & {\bf 3/4 adult} (S4 {\bf flagged}; {\bf 2 beyond TP}: S2, S3); fails S1 ($p{=}.085$), S5 ($p{=}.238$); {\bf M1/M2 pass} ($p{<}10^{-9}$; $.4$--$.8$ pt toward human) \\
-G{\'o}mez \& Gerken (1999) Exps~1--3 & 12-mo.\ infants prefer grammatical strings & 10/16, 12/16, 13/16 longer to G (+2.10, +2.01, +2.37~s) & $N{=}16$ each (exact protocol): {\bf 16/16} in all 3 exps ($+1.55, +1.01, +1.47$, $p{<}10^{-14}$) & 16/16 each ($+.18$..$+.50$) & 3/3 pass, {\bf all flagged} (TP 16/16); {\bf C1}: chunks/bigrams suffice \\
-G{\'o}mez (2002) Exp~1 & Flat at $s{=}2,6,12$; sharp jump at $s{=}24$ & Endorse diff $D = 20, 33, 30, 80$ pts & $N{=}48$: raw gap rises monotonically {\bf $.175, 1.018, 1.470, 1.811$}; median-split $D = 78, 100, 100, 100$ & n/a (bigrams matched) & {\bf Miss} (rises at $s=2\!\to\!6$; saturates at $s=6$); {\bf C1}: concepts not needed \\
+Thompson \& Newport (2007), Exps~1--4 & Phrase test tracks TP dips; no class-size gain$^\dagger$ & All 5 positive cues pass ($+18.1$ to $+47.9$, $p < 10^{-6}$); class-size null ($+1.7$, $p = .104$) & 8/15; false $+61.1$ class-size gain & 11/15 criteria (5 beyond TP, incl.\ class-size null; misses 4 sentence/day checks) \\
+\addlinespace[2pt]
+Reeder et al.\ (2013), Exps~1--4 & Full overlap: novel $\approx$ familiar; gap opens when sparse & Gap ratio $R = .11, .12, .33, .32$ (human $.07, .09, .33, .28$) & $R = .00, .00, .71, .71$ (passes Exps~1--3) & 3/4 criteria (Exps~1--3 matched by TP; Exp~4 flat; closer gap magnitude than TP) \\
+\addlinespace[2pt]
+Saffran et al.\ (1996); Frank et al.\ (2010) & Infants prefer words; adult accuracy tracks length, exposure, vocab$^\dagger$ & Infants 16/16; exposure $r = .96$ ($.77\to.92$); length $r = .86$; vocab $r = .30$ & Infants 16/16; exp.\ $.75$, len.\ $.76$, vocab $-.94$ & Exposure curve beyond TP; length right sign ($7\times$ too small); vocab misses \\
+\addlinespace[2pt]
+Knowlton \& Squire (1996), AGL & Main effects of abstract grammar and chunk strength & Grammar $+16.7$ ($p < 10^{-9}$); chunk strength $+7.6$ ($p < 10^{-4}$); GL $>$ GH & Grammar $+50.0$; chunk strength $0.0$ & Chunk strength beyond TP (driven by ungrammatical items; grammar cell reverses) \\
+\addlinespace[2pt]
+Saffran (2001), Exps~1--2 & Rules $>$ fragments $>$ controls; hierarchy $B, C > A$ & Adult rules $17.1/17.6$, frag.\ $12.7$ (ctrl $12.0$); $A\ 3.0 < B\ 4.9, C\ 4.7$ & 2/4 adult; misses hierarchy & 3/4 adult (2 beyond TP: rules \& hierarchy; misses overall frag.\ \& child drop) \\
+\addlinespace[2pt]
+G{\'o}mez \& Gerken (1999), Exps~1--3 & 12-month-olds prefer grammatical strings & 16/16 in all three experiments ($p < 10^{-14}$) & 16/16 in all three & 3/3 pass (word bigrams already suffice) \\
+\addlinespace[2pt]
+G{\'o}mez (2002), Exp~1 & Flat at set size 2--12; sharp jump at 24 & Raw gap rises monotonically from set size 2 to 6; saturates at 6 & Bigrams matched & Misses step threshold at set size 24 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 \end{table*}
 
-{\bf Step~3: Chunk storage, partner profiles ($T_{\text{cnt}}$), and re-categorization ($T_{\text{ctx}}$).} Every committed $2$--$4$-token parse span increments \texttt{chunk\_span\_counts} (the primary chunk-memory store carrying phrase cohesion, exposure, and chunk-strength effects in Section~3), alongside chunk/root parse trees and gapped-frame counts $(a, \_, b)$ weighted by $(1 - \pi_\to(a))^2$ where $\pi_\to(a) = \sum_v P(v \mid a, \texttt{R1})^2$. Each committed adjacent chunk's content left-head $h_L$ (skipping root-level sentence merges and function heads with single-unit leaf share $\ge 0.012$) updates {\it one\/} leaf in $T_{\text{cnt}}$ accumulating right-head partner counts (\texttt{Rh}) via $\text{unfit}\!\to\!\text{ifit}$. As a limitation, misparsed intermediate chunks (e.g., {\sl [boy sleeps]}) still enter $T_{\text{cnt}}$ with noun left-heads ($19.9\% \pm 7.8\%$ of Fresh12 G1 mass: $9.3\%$ noun--verb, $10.3\%$ noun--noun; $47.7\%$ on seed~2003, parse F1 $.480$). $T_{\text{cnt}}$ uses the {\it exact same\/} NIG cut as $T_{\text{ctx}}$ ($>0, 0.08, 0.22$, no leaf backoff) for comprehension and deepest $\ge 2$-head ancestor for production. Recurring chunks ($\ge 3$ occurrences) re-enter $T_{\text{ctx}}$ uniformly with primitives so \texttt{[Det N]}, \texttt{[NP with-PP]}, and \texttt{[NP that-RC]} converge onto one \texttt{NP} concept; phrase heads record outer right concepts in \texttt{par\_R}.
-
-{\bf Step~4: Zero-weight readout and top-down production.} Across all tasks, {\it one\/} unweighted readout scores $w_1, \dots, w_n$ with Laplace-1 priors:
-\begin{itemize}
-  \item {\bf Concepts ($\ell_{\text{ctx}}$):} Bidirectional concept log-probability $\frac{1}{2}\log P(C_i \mid C_{i-1}, \texttt{R1}) +$ $\frac{1}{2}\log P(C_{i-1} \mid C_i, \texttt{L1})$ (one-sided at \texttt{BOS}/\texttt{EOS} when \texttt{boundary} is \texttt{True}).
-  \item {\bf Leaf and chunk-span memory ($\ell_{\text{mem}}$):} Average of $T_{\text{ctx}}$ leaf bigram log-odds, $\log\frac{c_{\text{leaf}}(u_{i-1}, u_i) + 1}{N_{\text{tok}}/|V|^2 + 1}$, and conditional 3-token chunk-span log-odds, $\log(|V|\,P_{\text{chk}}(w_i \mid w_{i-2:i-1}))$ with $P_{\text{chk}} = \frac{c_{\text{chk}}(w_{i-2:i}) + 1/|V|}{c_{\text{leaf}}(w_{i-2},w_{i-1}) + 1}$ (exact $0$ on unseen pairs).
-  \item {\bf Gapped, whole-span, and $T_{\text{cnt}}$ evidence:} When $\pi_{\text{gap}} > \pi_\to$, add $(\pi_{\text{gap}} - \pi_\to)(1 - \pi_\to)^2 \log P_{\text{gap}}(b \mid a)$; for unsegmented $2$--$4$-token spans (\texttt{boundary=False}), add $\frac{1}{2}\log\frac{c_{\text{chk}}(w_{1:n}) + 1}{N_{\text{chk}}/|V|^2 + 1}$. Where $T_{\text{cnt}}$ is populated, parse the test string and add $\frac{1}{2}$ times mean $T_{\text{cnt}}$ NIG-concept partner log-odds, $\log(|V_{\text{Rh}}|\,P(h_R \mid C_{\text{cnt}}(h_L)))$, over parsed content chunks.
-\end{itemize}
-Per-step familiarity averages $\frac{1}{2}\ell_{\text{ctx}} + \frac{1}{2}\ell_{\text{mem}} + \ell_{\text{gap}}$ (plus the $T_{\text{cnt}}$ term), mapped to 2AFC via $\tau = 1$ Luce choice, $P(A \succ B) = \sigma(\text{score}(A) - \text{score}(B))$, averaging expected probabilities. As Section~3 shows, {\bf $T_{\text{ctx}}$ categories act upstream during parsing}---keeping chunk formation class-size-invariant on TN07 {\tt Size} and supporting Saffran S3 fragments---while {\bf committed chunk spans} carry phrase cohesion, exposure, and chunk strength, {\bf word-level transitions} suffice for Reeder overlap generalization and Saffran rules, and {\bf $T_{\text{cnt}}$} plays no role in any human replication (though merged words in Reeder E1--E2 and G{\'o}mez $s=2$ enter $T_{\text{cnt}}$, nudging E1/E2 $\text{nov}-\text{ung}$ from $3.29/3.26$ to $2.81/3.01$ and G{\'o}mez $s=2$ $D$ from $100$ to $78$ without changing raw gaps). Top-down production samples a stored root parse tree and re-expands recursively (depth cap 7): function leaves (share $\ge 0.012$) stay exact, open-class words sample from fine $T_{\text{ctx}}$ (up to 24 siblings) $\cap$ fine $T_{\text{cnt}}$ partners, and internal chunks recombine ($p = 0.50$) within matching chunk types and fine head concepts.
-
-{\bf Constants, provenance, and sensitivity.} Removing parser weights, standalone $n$-gram tables, warmup cutoffs, and task weights leaves the NIG cut ($0.08, 0.22$) plus structural floors ($2$ co-occurrences, $3$ chunk occurrences, function share $0.012$, recombination $0.50$, depth cap $7$, $24$ siblings). Because the {\it functional form\/} was refined after inspecting earlier failures (TN07 {\tt Size}, KS96, Saffran, Frank, prior grammars), all seven human results are {\it post-redesign fits\/}. We pool all 18 prior seeds (641--661, 701--739, 809--829) into {\bf Prior18}, freeze the learner, and run {\bf Fresh12 (2003--2087)} once blind. Dev sweeps show {\it mixed sensitivity\/}: $\text{NIG}_{d1} \in \{.04, .08, .14\}$ holds Reeder $R$ flat ($.11/.12/.32/.32$) and G1/G2 F1 at $.719$--$.792$/$.534$--$.700$, but $\text{NIG}_{\text{deep}} = .30$ (vs.\ $.22$) lifts dev G2 F1 ($.559\!\to\!.686$), drops G1 ($.765\!\to\!.623$), and collapses Reeder E3--E4 ($R = .14/.16$; KS96 stays $+16.0$--$16.7, +7.6$--$11.1$). Elsewhere, $p \in \{0, .5, .8\}$ trades syntax ($.92/.92\!\to\!.88/.82$) at steady $\text{Sem}|\text{Syn}$ ($.86/.78$--$.79$); $\text{func\_share} \in \{.006, .012, .024\}$ keeps Reeder flat and G1 2AFC at $.70$--$.77$ (G2 syn drops to $.77$ at $.024$); and $\tau \in \{.5, 1, 2\}$ preserves signatures (TN07 {\tt Size} $+2.9/+1.7/+0.9$; Saffran S2--S4 pass, S1 fails; Frank E2 $r = .93/.96/.97$).
+\paragraph{Constants, protocol provenance, and sensitivity.} Removing parser weights, standalone $n$-gram tables, warmup cutoffs, and task weights leaves the NIG cut ($0.08, 0.22$) plus structural floors ($2$ co-occurrences, $3$ chunk occurrences, function share $0.012$, recombination $0.50$, depth cap $7$, $24$ siblings). Evaluation criteria were fixed in internal protocols written for an earlier version of the model; we call them {\it pre-specified criteria\/} below. Because the functional form was refined after inspecting earlier failures, all seven human simulations are {\it post-redesign fits\/}. For grammar testing, we pooled all 18 prior seeds, froze the learner, and ran 12 fresh blind seeds once. Sweeps show mixed sensitivity: varying depth-1 NIG ($0.04$--$0.14$), function share ($0.006$--$0.024$), or $\tau \in \{0.5, 1, 2\}$ preserves human signatures and grammar range, whereas raising deep NIG to $0.30$ trades off embedded ($+.13$) against plain parsing ($-.14$) and collapses sparse-gap generalization.
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_psych_profiles.pdf}
-  \caption{Human vs.\ zero-weight SNML \trellis/ (one fixed config, $\tau = 1$, post-redesign fits, no task-specific weights): \textbf{(a)}~TN07 Day-5 phrase effects ($N=174$, norm.\ by own max; open circles = figure-read), matching all $6/6$ phrase patterns including {\tt Size} null ($+1.7$, 2-sided $p=.104$); \textbf{(b)}~Reeder et al.\ (2013) $R$ ($.11, .12, .33, .32$ vs.\ human $.07, .09, .33, .28$) alongside strict {\bf No cat.\ (all)} ($.06, .06, .35, .35$, showing word-level transitions already match human $R$; registered RNA13 M1/M2 fail); \textbf{(c)}~Saffran (2001) adults ($N=29$, dashed = $12$; S2--S4 pass, S1/S5 fail); \textbf{(d)}~Frank et al.\ (2010) E2 exposure ($48$--$1{,}200$ tokens, 12 lex./cond, $r = .960$).}
+  \caption{Human data versus zero-weight \trellis/ (one frozen configuration, post-redesign fits): \textbf{(a)}~Thompson \& Newport (2007) Day-5 phrase effects normalized by own max, matching all six conditions including the class-size null ($+1.7$, n.s.); \textbf{(b)}~Reeder et al.\ (2013) gap ratio $R$ across Experiments~1--4, showing that removing all categories still matches humans on full overlap; \textbf{(c)}~Saffran (2001) adult rule and fragment scores (dashed line = chance 12); \textbf{(d)}~Frank et al.\ (2010) speech-segmentation accuracy across exposure ($r = .96$).}
   \label{fig:psych}
 \end{figure*}
 
-\section{Human Replications and Parsing-vs.-Scoring Ablations}
+\section{Human Replications and Ablations}
 
-Every simulation mirrors published stimuli, counterbalancing, exposure passes, and sample sizes (TN07 Exp~2 split $16/16/16/16/17/17$ inferred from $N=98$), with untrained controls. Because simulated participants share one incremental learner and 2AFC scores average expected probabilities, variance is small and $p$-values tight; we evaluate fit by registered criteria, baseline flags, effect direction, and magnitude (Table~\ref{tab:psych}).
+Every simulation mirrors published stimuli, counterbalancing, exposure passes, and sample sizes alongside untrained controls. Because simulated participants share one incremental learner and 2AFC scores average expected probabilities, variance is small; we therefore judge fit by pre-specified criteria, baseline comparisons against word-bigram transitional probability (TP), effect direction, and magnitude (Table~\ref{tab:psych}). Three main claims emerge.
 
-{\bf Registered performance and baseline flags.} On \citet{thompson-newport-2007} ($N=174$; Figure~\ref{fig:psych}a), \trellis/ passes {\bf 11/15 E1--E4 criteria} ($6$ flagged; {\bf 5 beyond TP}: E1-D, E2-P-size, E2-S, E3-X, E4-C): all five positive cues yield phrase preferences ($+18.1$ to $+47.9$, $1.2$--$1.7\times$ human), while {\tt Size} (TP $+61.1$) is null (D5 $+1.7$, $p = .104$; D1 $+1.7$). Four miss: E1-S ($+1.1$), E2-D ({\tt Size} $+2.5$ D1$\to$5), E3-S ($+4.4/+5.6$), and E4-S ($+7.8$ on D1). On \citet{saffran-2001} ($N=92$; Figure~\ref{fig:psych}c), \trellis/ passes {\bf 3/4 adult criteria} ($S4$ flagged; {\bf 2 beyond TP}: S2 R1/4/5/6 $>2.7$, $p<10^{-19}$, R3 $2.49$ mismatch; S3 $\text{A } 3.04 < \text{B } 4.94, \text{C } 4.69$, $p<.0004$), failing S1 (Frag $12.67$, $p=.085$) and S5 (child Frag $12.30$, $p=.238$). On \citet{reeder-newport-aslin-2013} ($N=73$; Figure~\ref{fig:psych}b), \trellis/ passes {\bf 3/4 tests} (E1--E3 {\bf all flagged}; E4 fails $+.003$, $p=.96$), improving on TP only in E3--E4 ratio size ($R = .329, .320$ vs.\ human $.33, .28$ and TP $.71$). On \citet{knowlton-squire-1996} ($N=18$), both main effects hold without task weights: $\text{G}-\text{NG} = +16.7$ (flagged, TP $+50.0$) and {\bf $\text{H}-\text{L} = +7.6$ beyond TP} ($p = 3.9 \times 10^{-5}$; TP $0.0$), though grammatical cells reverse ($\text{GL } 65.3 > \text{NGH } 56.3 > \text{GH } 51.4 > \text{NGL } 27.1$). On speech, \citet{saffran-infants} passes $16/16$ (flagged), \citet{frank-2010} matches {\bf E2 beyond TP} ($r = .960$ vs.\ $.75$; $.773\!\to\!.921$), gets E1's sign ($r = .859$, $7\times$ too small), and misses E3 ($r = .302$). \citet{gomez-gerken-1999} passes $3/3$ ($16/16$, flagged), and \citet{gomez-2002} misses (rises at $s=2\!\to\!6$, $D = 78, 100, 100, 100$).
-
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{1.8pt}
-\caption{Full $2{\times}2$ parsing-vs.-scoring category ablation (P/S = categories on [$+$] or per-word singleton [$-$] in parsing/scoring; P$+$S$-$ reported as ablation only) alongside \texttt{Chunks off} (zeroing \texttt{chunk\_span\_counts}). Bold marks genuine breaks.}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Complete $2{\times}2$ parsing-vs.-scoring category ablation (replacing $T_{\text{ctx}}$ categories with per-word singletons during parsing [P], scoring [S], or both) alongside zeroing committed chunk spans (\texttt{Chunks off}). Bold marks genuine breaks; \texttt{P$+$S$-$} is an ablation only.}
 \label{tab:dissoc}
-\resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Human Signature} & \textbf{Full (P$+$S$+$)} & \textbf{P$+$S$-$} & \textbf{P$-$S$+$} & \textbf{P$-$S$-$} & \textbf{Chunks off} \\
+\textbf{Human Signature} & \textbf{Full (P$+$S$+$)} & \textbf{Score Off (P$+$S$-$)} & \textbf{Parse Off (P$-$S$+$)} & \textbf{All Off (P$-$S$-$)} & \textbf{Chunks Off} \\
 \midrule
-TN07 {\tt Size} null (D5 pts) & $+1.7$ & $+1.7$ & $\mathbf{+20.6}$ & $\mathbf{+19.8}$ & $0.0$ \\
-Saffran S3 (A $<$ B, C) & pass & pass & {\bf fail} & {\bf fail} & {\bf fail} \\
-TN07 criteria (of 15) & $11$ & $13$ & --- & $\mathbf{7}$ & $\mathbf{7}$ \\
+Thompson \& Newport class-size null (pts) & $+1.7$ & $+1.7$ & $\mathbf{+20.6}$ & $\mathbf{+19.8}$ & $0.0$ \\
+Saffran phrase-fragment hierarchy ($A < B, C$) & pass & pass & \textbf{fail} & \textbf{fail} & \textbf{fail} \\
+Thompson \& Newport criteria (of 15) & $11$ & $13$ & --- & $\mathbf{7}$ & $\mathbf{7}$ \\
 \midrule
-Frank E2 exposure $r$ & $.96$ & $.95$ & --- & $.95$ & $\mathbf{.67}$ (flat) \\
-KS96 chunk strength H$-$L & $+7.6$ & $+9.0$ & $+9.7$ & $+6.3$ & $\mathbf{+1.4}$ (n.s.) \\
+Frank et al.\ speech exposure ($r$) & $.96$ & $.95$ & --- & $.95$ & $\mathbf{.67}$ (flat) \\
+Knowlton \& Squire chunk strength (H$-$L, pts) & $+7.6$ & $+9.0$ & $+9.7$ & $+6.3$ & $\mathbf{+1.4}$ (n.s.) \\
 \midrule
-Reeder E1/E2 $R$ (hum.\ $.07/.09$) & $.11/.12$ & $.12/.13$ & $.06/.05$ & $.06/.06$ & $.00/.00$ \\
-Saffran RT1/RT2 ($16.1/17.0$) & $17.1/17.6$ & $16.8/16.7$ & $16.9/17.4$ & $16.7/16.8$ & $17.3/17.8$ \\
-KS96 grammar G$-$NG & $+16.7$ & $+16.7$ & $+16.7$ & $+19.4$ & $+22.2$ \\
-GG99 \& SAN96 (of 16) & $16/16$ & $16/16$ & --- & $16/16$ & $16/16$ \\
+Reeder et al.\ full-overlap ratio $R$ (hum.\ $.07/.09$) & $.11/.12$ & $.12/.13$ & $.06/.05$ & $.06/.06$ & $.00/.00$ \\
+Saffran adult rule tests (/24; hum.\ $16.1/17.0$) & $17.1/17.6$ & $16.8/16.7$ & $16.9/17.4$ & $16.7/16.8$ & $17.3/17.8$ \\
+Knowlton \& Squire grammar effect (G$-$NG, pts) & $+16.7$ & $+16.7$ & $+16.7$ & $+19.4$ & $+22.2$ \\
+G{\'o}mez \& Gerken; infant segmentation (/16) & $16/16$ & $16/16$ & --- & $16/16$ & $16/16$ \\
 \bottomrule
-\end{tabular}}
-\end{table}
+\end{tabular}
+\end{table*}
 
-{\bf Full $2{\times}2$ ablation and mechanism (Table~\ref{tab:dissoc}, Figure~\ref{fig:parse}a--b).} Simply deleting $\ell_{\text{ctx}}$ at test time confounds categories with neighbor transition strength (dropping Reeder to $R = .32/.35$ and Saffran RT1/RT2 to $13.3/13.5$). Keeping transition structure intact and replacing each word's $T_{\text{ctx}}$ concept lookup with a per-word singleton across all four cells of the $2{\times}2$ (parsing categories on/off $\times$ scoring categories on/off) isolates the division of labor:
-\begin{itemize}
-  \item {\bf Parsing decides the outcome; scoring categories add nothing:} Turning off categories in parsing breaks TN07 {\tt Size} neutrality ({\bf $+20.6$~pp} in P$-$S$+$, $p{=}8{\times}10^{-16}$; {\bf $+19.8$~pp} in P$-$S$-$, $p{=}3{\times}10^{-15}$, D1 $+16.2$, {\bf passing registered TN07 M1}; and $+20.6$~pp even with $\ell_{\text{ctx}}$ deleted) and breaks {\bf Saffran S3} (Frag $9.12$ / $8.86$). Conversely, removing categories only in scoring (P$+$S$-$) preserves every signature and lifts TN07 to $13/15$ (reported strictly as an ablation, not adopted as the model).
-  \item {\bf Exact TN07 {\tt Size} mechanism:} With categories, $T_{\text{ctx}}$ recovers the six true word classes ({\bf 100.0\%} word-pair accuracy in Size, {\bf 99.9\%} in Control), holding stored chunks per tested phrase matched ({\bf 62.5} Size vs.\ {\bf 65.5} Control) and A$\to$B closure flat ($+0.05$ vs.\ $+0.10$~bits). Without parsing categories, closure tracks {\it word-level successor variety\/}, which changes with class size: A$\to$B closure jumps {\bf $+1.84$~bits} ($1.31\!\to\!3.16$) in Size vs.\ $+0.21$~bits ($2.80\!\to\!3.01$) in Control, creating false phrase boundaries and {\bf 2.5$\times$ as many stored chunks} ({\bf 177.9} vs.\ {\bf 71.1} per phrase)---matching the mechanism registered in \texttt{TN07\_PROTOCOL.md}.
-  \item {\bf Chunks and word transitions carry scoring:} Zeroing \texttt{chunk\_span\_counts} cuts TN07 ($11\!\to\!7/15$), breaks Saffran S3, flattens Frank E2 ($r=.96\!\to\!.67$), and erases KS96 chunk strength ($+7.6\!\to\!+1.4$, $p=.166$), while improving Saffran S1/S5 (Frag $13.21/13.17$) and KS96 $\text{G}-\text{NG}$ ($+22.2$). Word transitions suffice for Reeder ({\bf registered RNA13 M1/M2 fail}: $R=.06/.06$ in P$-$S$-$; with $T_{\text{cnt}}$ off, $\text{nov}-\text{ung}=3.33/3.27 >$ Full $3.29/3.26$, showing earlier P1-off's $34$--$58\%$ drop reflected poor categories, not missing ones) and Saffran rules ({\bf S01 M1/M2 pass}, $p<10^{-9}$, but the $.4$--$.8$-pt drop moves toward human $16.1/17.0$, mean error $.44$ vs.\ $.76$). A fully strict check reading leaf memory from per-word counts rather than shared $T_{\text{ctx}}$ leaves agrees within $\le .002$ on Reeder ($R=.064/.058/.353/.349$). On GG99 and G02, registered C1 confirms concepts are not needed.
-\end{itemize}
+\paragraph{1. The model reproduces many, not all, human patterns.} Across the seven paradigms (Table~\ref{tab:psych}, Figure~\ref{fig:psych}), one frozen learner captures key qualitative effects that a word-bigram TP baseline misses. On \citet{thompson-newport-2007}, \trellis/ passes 11 of 15 pre-specified criteria (5 beyond TP): every cue that lowers cross-boundary TP produces a strong phrase preference ($+18.1$ to $+47.9$ points), while manipulating word-class size produces no false phrase gain ($+1.7$, $p = .104$), whereas bigram TP predicts a spurious $+61.1$-point effect. On \citet{saffran-2001}, adults pass 3 of 4 criteria (2 beyond TP), showing both rule learning ($17.1/17.6$ out of $24$) and the phrase-fragment hierarchy ($A\ 3.0 < B\ 4.9, C\ 4.7$). On \citet{knowlton-squire-1996}, both grammar ($+16.7$) and chunk strength ($+7.6$, where TP gives $0.0$) emerge without task weights, and on \citet{frank-2010}, speech-segmentation accuracy closely tracks human exposure gains ($r = .96$ vs.\ TP $.75$).
+
+The misses are equally informative. On \citet{thompson-newport-2007}, four sentence-test and day-growth checks miss. On \citet{saffran-2001}, overall fragment preference ($12.7$ vs.\ chance $12.0$, $p = .085$) and the child fragment drop do not reach significance, and one rule violation (R3) is over-accepted. On \citet{knowlton-squire-1996}, chunk strength comes entirely from ungrammatical items while the two grammatical cells reverse (GL $65.3 >$ GH $51.4$). On \citet{frank-2010}, sentence-length effects are seven times too small and vocabulary-size drops miss. On \citet{reeder-newport-aslin-2013}, Experiments~1--3 pass (matching human gap magnitude better than TP: $.33/.32$ vs.\ $.71$), but Experiment~4 adds no further jump. Finally, \citet{gomez-gerken-1999} and \citet{saffran-infants} pass alongside bigram TP, whereas \citet{gomez-2002} misses the sharp step threshold at set size 24, rising too early at set size 6.
+
+\paragraph{2. Concepts matter by shaping which chunks form.} Simply deleting $\ell_{\text{ctx}}$ at test time confounds categories with neighbor transition strength. Instead, we ran a complete $2{\times}2$ ablation (Table~\ref{tab:dissoc}, Figure~\ref{fig:parse}a--b) replacing each word's $T_{\text{ctx}}$ category lookup with a per-word singleton during parsing, during scoring, or during both, while keeping transition structure intact.
+
+Parsing categories decide the outcome; scoring categories add nothing. Removing categories during parsing breaks \citet{thompson-newport-2007} class-size neutrality, creating a large false class-size effect ($+20.6$ points with scoring categories on; $+19.8$ with both off, $p < 10^{-14}$), and breaks \citet{saffran-2001}'s phrase-fragment hierarchy (fragment score drops from $12.7$ to $8.9$). By contrast, removing categories {\it only\/} during scoring preserves every human signature and lifts Thompson \& Newport from 11 to 13 of 15 criteria (reported strictly as an ablation).
+
+The class-size mechanism is transparent. With parsing categories enabled, $T_{\text{ctx}}$ recovers the six true word classes ($100\%$ pair accuracy in Size, $99.9\%$ in Control), keeping closure flat across class sizes and storing almost identical numbers of phrase chunks ($62.5$ vs.\ $65.5$ per tested phrase). Without parsing categories, closure tracks {\it word-level successor variety\/}, which changes directly with class size: A$\to$B closure jumps $+1.84$ bits in Size versus $+0.21$ in Control, creating false phrase boundaries and storing $2.5\times$ as many chunks ($177.9$ vs.\ $71.1$).
 
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig3_parsing_production.pdf}
-  \caption{Strict $2{\times}2$ parsing-vs.-scoring ablation (identical four arms in \textbf{a}--\textbf{b}, no clipping) and blind grammar parsing: \textbf{(a)}~Parsing-category and chunk signatures (TN07 $/15$, TN07 {\tt Size} null, Frank E2 $r$, KS96 H$-$L $/15$): \texttt{No cat.\ (all)} breaks TN07 {\tt Size} (\texttt{M1: +19.8}) and TN07 $/15$, \texttt{Chunks off} breaks TN07, Frank E2, and KS96 H$-$L, while \texttt{No cat.\ (score)} matches or exceeds Full; \textbf{(b)}~Same four arms on Reeder ($1-R$), Saffran rules ($\text{RT}/24$), and Saffran Frag ($/24$; dashed = human): \texttt{No cat.\ (all)} matches or beats Full on Reeder and Saffran rules while collapsing Saffran Frag (S3 fail); \textbf{(c)}~Held-out parse F1 (mean $\pm$ 95\% $t$ CI, dots = Full seeds) on {\bf Fresh12*} ($n=12$) and {\bf Prior18} ($n=18$): {\bf true (diag.) $>$ learned $>$ wrong (shuf., just above chance)} ($.909 > .715 > .414$ on G1; $.831 > .501 > .350$ on G2), alongside {\bf Backward TP} and right-branching.}
+  \caption{Parsing-vs.-scoring ablations and held-out grammar parsing: \textbf{(a)}~Removing categories during parsing breaks Thompson \& Newport's class-size null ($+19.8$~pp), while zeroing chunks breaks phrase criteria, speech exposure, and chunk strength; removing categories only during scoring preserves every effect. \textbf{(b)}~Word transitions alone suffice for Reeder overlap and Saffran rules, whereas Saffran fragments fail without parsing categories. \textbf{(c)}~Held-out parse F1 (mean $\pm$ 95\% $t$ CI; dots = individual Full seeds) on Blind (12) and Prior (18) splits follows true (diagnostic) $>$ Full (learned) $>$ shuffled (just above chance).}
   \label{fig:parse}
 \end{figure*}
 
-\begin{table*}[t]
+\paragraph{3. Committed chunks and word transitions then drive familiarity.} Once parsing commits chunks to memory, those stored spans carry phrase cohesion, speech exposure, and chunk strength (Table~\ref{tab:dissoc}, Figure~\ref{fig:parse}a). Zeroing committed chunk spans drops Thompson \& Newport from 11 to 7 of 15 criteria, breaks Saffran's fragment hierarchy, flattens Frank's speech-exposure curve ($r = .96 \to .67$), and erases Knowlton \& Squire's chunk-strength effect ($+7.6 \to +1.4$, n.s.).
+
+Meanwhile, word-level transitions suffice for distributional overlap and rule tests (Figure~\ref{fig:parse}b). Removing all categories leaves \citet{reeder-newport-aslin-2013} full-overlap generalization even closer to humans ($R = .06/.06$ vs.\ human $.07/.09$; reading leaf counts per word agrees within $.002$) and nudges \citet{saffran-2001} rule scores toward human levels ($16.7/16.8$ vs.\ human $16.1/17.0$). Content partner profiles ($T_{\text{cnt}}$) play no role in any of the seven human paradigms.
+
+\section{Controlled Grammar Tests}
+
+We next test unsupervised parsing, unseen-pair comprehension, and sentence generation on two controlled grammars with exact syntactic and semantic judges ($1{,}000$ training utterances, $500$ held-out test sentences; unseen-only parse F1 agrees within $\pm .015$): plain clauses with adjectives, agreement, and semantic selection (\textbf{G1}) and embedded clauses adding {\sl with}-PPs, {\sl that}-relative clauses, and {\sl at}-PPs (\textbf{G2}). We report our 12 fresh blind seeds (held out after freezing the learner) alongside 18 pooled prior seeds (Table~\ref{tab:r22}).
+
+\begin{table}[t]
 \centering
-\scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\caption{Controlled grammar evaluation ($n = 1{,}000$, 1,600 draws/seed; mean $\pm$ 95\% $t$ CI): blind {\bf Fresh12* (2003--2087, $n=12$)} and {\bf Prior18 ($n=18$)} vs.\ five parse baselines, 5-gram (641--661), {\bf Flat NN}, raw controls, fixed-map diagnostics (word categories fixed from sentence~1; chunk categories learned), and P1--P3 ablations. \texttt{New} = novel strings/seed; \texttt{U-Sem} = $\text{Sem}|\text{Syn}$ with a never-co-observed head pair.}
+\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\caption{Held-out parse F1 on plain (G1) and embedded (G2) grammars across Blind ($n=12$) and Prior ($n=18$) seeds (Full shows mean $\pm$ 95\% $t$ CI; fixed controls hold word categories constant from sentence~1).}
 \label{tab:r22}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}lcccccccccc@{}}
+\begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Model / Baseline / Control} & \textbf{G1 F1} & \textbf{G1 New} & \textbf{G1 Syn} & \textbf{G1 Sem$|$Syn} & \textbf{G1 U-Sem} & \textbf{G2 F1} & \textbf{G2 New} & \textbf{G2 Syn} & \textbf{G2 Sem$|$Syn} & \textbf{G2 U-Sem} \\
+\textbf{Model / Control} & \textbf{G1 Blind} & \textbf{G1 Prior} & \textbf{G2 Blind} & \textbf{G2 Prior} \\
 \midrule
-{\bf SNML \trellis/ (Full, Fresh12* 2003--2087)} & $\mathbf{0.715 \pm 0.063}$ & $1015$ & $0.926 \pm 0.024$ & $0.861 \pm 0.021$ & $\mathbf{0.578 \pm 0.048}$ & $0.501 \pm 0.134$ & $1224$ & $\mathbf{0.808 \pm 0.036}$ & $0.762 \pm 0.048$ & $0.414 \pm 0.097$ \\
-{\bf SNML \trellis/ (Full, Prior18 pooled)} & $\mathbf{0.783 \pm 0.050}$ & $1001$ & $0.930 \pm 0.012$ & $0.865 \pm 0.030$ & $\mathbf{0.597 \pm 0.052}$ & $0.650 \pm 0.072$ & $1217$ & $0.832 \pm 0.019$ & $0.779 \pm 0.023$ & $0.461 \pm 0.062$ \\
+Full (learned) & $.715{\pm}.063$ & $.783{\pm}.050$ & $.501{\pm}.134$ & $.650{\pm}.072$ \\
+Fixed final cat. & $.722$ & $.793$ & $.609$ & $.677$ \\
+True cat.\ (diag.) & $\mathbf{.909}$ & $\mathbf{.904}$ & $\mathbf{.831}$ & $\mathbf{.825}$ \\
+$+${\sl with, at, that\/} & --- & --- & $.824$ & $.813$ \\
+Shuffled (ctrl) & $.414$ & $.400$ & $.350$ & $.355$ \\
 \midrule
-Backward TP (Fresh12* / Prior18) & $.510 / .510$ & --- & --- & --- & --- & $\mathbf{.630} / .626$ & --- & --- & --- & --- \\
-Right-branching (Fresh12* / Prior18) & $.579 / .583$ & --- & --- & --- & --- & $.417 / .424$ & --- & --- & --- & --- \\
-Fwd TP / PMI / Random (Fresh12*) & $.158 / .191 / .355$ & --- & --- & --- & --- & $.204 / .316 / .278$ & --- & --- & --- & --- \\
-5-gram ($\tau=0.5$, 641--661 earlier harness) & --- & $315$ & $0.912 \pm 0.024$ & $0.960 \pm 0.019$ & --- & --- & $791$ & $0.545 \pm 0.025$ & $0.955 \pm 0.014$ & --- \\
-\midrule
-{\it Diag.:\/} True word cat.\ (fixed sup.; F12*/P18) & $\mathbf{.909} / .904$ & --- & --- & --- & --- & $\mathbf{.831} / .825$ & --- & --- & --- & --- \\
-{\it Diag.:\/} Full final cat.\ (fixed; F12*/P18) & $.722 / .793$ & --- & --- & --- & --- & $.609 / .677$ & --- & --- & --- & --- \\
-{\it Diag.:\/} $+${\sl with,at,that\/} sep.\ (fixed; F12*/P18) & --- & --- & --- & --- & --- & $\mathbf{.824} / .813$ & --- & --- & --- & --- \\
-{\it P1 Ctrl:\/} Wrong cat.\ (fixed shuf.; F12*/P18) & $.414 / .400$ & --- & --- & --- & --- & $.350 / .355$ & --- & --- & --- & --- \\
-{\it P1 Ablation:\/} No cat.\ (F12*/P18; bin.) & $.206/.204$ ($.421$) & --- & --- & --- & --- & $.164/.166$ ($.333/.337$) & --- & --- & --- & --- \\
-{\it P1 Ablation:\/} Chunk cat.\ off (F12*/P18) & $.657 / .633$ & --- & --- & --- & --- & $.333 / .413$ & --- & --- & --- & --- \\
-{\it P2 Ablation:\/} Forced bin.\ (F12*/P18) & $.714 / .689$ & $1041 / 1010$ & $.919 / .914$ & $.859 / .880$ & --- & $.563 / \mathbf{.698}$ & $1205 / 1218$ & $.817 / .836$ & $.770 / .790$ & --- \\
-{\it P3 Ctrl:\/} {\bf Flat NN} (no tree; F12*/P18) & --- & $994 / 975$ & $.928 / .931$ & $.862 / .864$ & $.572 / .594$ & --- & $1231 / 1225$ & $.799 / .839$ & $.763 / \mathbf{.785}$ & $\mathbf{.441 / .470}$ \\
-{\it P3 Ctrl:\/} \texttt{raw\_anchor} (F12*/P18) & --- & $918 / 907$ & $.923 / .921$ & $.839 / .857$ & $.446 / .497$ & --- & $1213 / 1202$ & $.759 / .781$ & $.750 / .774$ & $.327 / .381$ \\
-{\it P3 Ctrl:\/} \texttt{raw\_global} (F12*/P18) & --- & $\mathbf{1058 / 1056}$ & $.925 / .924$ & $.840 / .856$ & $.445 / .503$ & --- & $\mathbf{1301 / 1293}$ & $.759 / .774$ & $.744 / .765$ & $.328 / .372$ \\
-{\it P3 Ablation:\/} $T_{\text{ctx}}$ only (F12*/P18) & --- & $1260 / 1260$ & $.919 / .916$ & $.627 / .634$ & $.275 / .290$ & --- & $1454 / 1449$ & $.743 / .757$ & $.511 / .529$ & $.183 / .192$ \\
+Backward TP & $.510$ & $.510$ & $.630$ & $.626$ \\
+Right-branching & $.579$ & $.583$ & $.417$ & $.424$ \\
 \bottomrule
-\end{tabular}}
-\end{table*}
+\end{tabular}
+\end{table}
 
-\section{Controlled Grammar Tests (G1 and G2)}
+\paragraph{4. On grammars, parsing is as good as the categories.} Gold-parse ablations---never fitted to human data---provide a direct, graded test of upstream categorization (Table~\ref{tab:r22}, Figure~\ref{fig:parse}c). On blind seeds, parse F1 follows a clean ordering: {\it true word categories (diagnostic) $>$ learned categories $>$ shuffled categories\/} ($.909 > .715 > .414$ on G1; $.831 > .501 > .350$ on G2). Shuffling word assignments while preserving $T_{\text{ctx}}$'s exact cluster sizes scores only slightly above random bracketing ($.355$ G1, $.278$ G2), and removing categories altogether collapses F1 to $.206/.164$ (still trailing Full by $+.37/.35$ even when the co-occurrence floor is lowered to 1). Across all 30 seeds, word-category quality (Adjusted Rand Index against true classes) predicts unsupervised parse F1 ($\rho = .54$ on G1, $\rho = .62$ on G2, $p \le .002$). Disabling shared chunk categorization helps prior seeds ($+.15/.24$) but does not reliably change blind seeds ($+.06/.17$, n.s.) or Thompson \& Newport's class-size null.
 
-We evaluate unsupervised parsing, unseen-pair comprehension, and production on two controlled grammars with exact judges ($n=1{,}000$ train; $500$ held-out parse sentences; Fresh12* overlap $8.8$--$12.8\%$ G1, $2.0$--$4.6\%$ G2, unseen-only F1 within $\pm .015$ G1 / $\pm .003$ G2): {\bf G1} (plain clauses with adjectives, agreement, and semantic selection) and {\bf G2} (adding {\sl with}-PPs, {\sl that}-RCs, and {\sl at}-PPs), leading with blind {\bf Fresh12* (2003--2087, $n=12$)} alongside {\bf Prior18 ($n=18$)} (dev: $.761$ G1, $.558$ G2).
+Comparing closure against unsupervised baselines pinpoints both its strength and its bottleneck. On plain clauses (G1), unsupervised \trellis/ beats every baseline tested ($.715$ vs.\ $.579$ right-branching, $.510$ backward TP, $.158$ forward TP, $.191$ PMI). On embedded clauses (G2), however, unsupervised \trellis/ trails backward TP ($.501$ vs.\ $.630$) and shows no reliable gain over right-branching ($.417$). Yet supplying ground-truth word categories beats backward TP on every blind G2 seed ($.831$ vs.\ $.630$), proving that closure parsing handles embedded clauses when categories are accurate.
 
-{\bf Category quality drives closure parsing (true $>$ learned $>$ wrong, just above chance).} Gold-parse ablations---not fitted to human data---yield a graded test of upstream categorization (Table~\ref{tab:r22}, Figure~\ref{fig:parse}c). Fixed-map controls hold word categories fixed from sentence~1 while Full learns online; fixing Full's {\it own\/} final categories scores $.722$ on blind G1 and {\bf $.609$} on G2 ($+.108 \pm .091$, $11/12$), showing early incremental mis-parses persist. Shuffling word assignments with $T_{\text{ctx}}$'s exact category sizes ({\it Wrong cat.}) scores just above random bracketing ($.414$ vs.\ $.355$ G1; $.350$ vs.\ $.278$ G2), well below Full ($+.300 \pm .085$, {\bf 12/12} G1; $+.150 \pm .133$, {\bf 9/12} G2; $.609$ vs.\ $.350$ matched). Removing categories ({\it No cat.}) falls below chance partly via the two-co-occurrence floor; lowering the floor to $1$ on both arms still leaves $+.373 \pm .102$ (G1) and $+.353 \pm .089$ (G2). Supplying ground-truth word categories ({\it True word cat.}: agreement and verb frame, chunk categories learned---a supervised diagnostic) reaches {\bf $.909$} (G1) and {\bf $.831$} (G2), removing seed spread (range $.89$--$.92$/$.82$--$.85$); across all 30 seeds, word-category ARI predicts Full F1 (G1 $\rho=.54, p=.002$; G2 $\rho=.62, p<.001$). Isolating chunk types alone ({\it Chunk cat.\ off\/}) leaves TN07 {\tt Size} unchanged ($+1.7\!\to\!+2.4$) and helps Prior18 ($+.151/.237$) but not blind Fresh12* ($+.058/.168$, n.s.).
+Error decomposition isolates two exact causes of the G2 deficit. First, early incremental mis-parses persist: holding Full's {\it own\/} final learned categories fixed from sentence~1 lifts blind G2 F1 from $.501$ to $.609$ ($+.108$, better on 11 of 12 seeds). Second, category {\it membership\/}---not category count---explains the rest: six broad correct part-of-speech classes already reach $.816$ on G2, whereas $T_{\text{ctx}}$ merges {\sl with\/} and {\sl at\/} with transitive verbs on all 30 seeds, and {\sl that\/} on 22 of 30, because all immediately precede noun phrases. Separating {\it only\/} those three function words from learned categories lifts fixed-category blind G2 from $.609$ to $.824$---beating backward TP by $+.194 \pm .030$ on all 12 blind seeds (left unpatched in the unsupervised model). On plain clauses (G1), by contrast, neither repairing over-merging ($.710$) nor repairing over-splitting ($.762$) alone reaches the $.909$ of true categories.
 
-{\bf Closure vs.\ baselines: three merged words explain G2.} Unsupervised closure beats every baseline on {\bf G1} (Fresh12* $+.136 \pm .062$ vs.\ right-branching, $+.204 \pm .064$ vs.\ backward TP, $11/12$; $0.000$ prefix FP) but {\it not\/} {\bf G2} (no reliable gain over right-branching $+.084 \pm .135$, $7/12$; trailing backward TP $-.129 \pm .134$, $4/12$; Fresh12* $<$ Prior18, $p=.076/.047$). Yet true categories beat backward TP on {\bf 12/12 blind G2 seeds} ($+.201 \pm .007$), showing closure works on embedded clauses. Decomposing errors pins down the cause: six broad {\it correct\/} POS classes already reach {\bf $.816$} on G2, so category count is not the issue---membership is. $T_{\text{ctx}}$ merges {\sl with\/} and {\sl at\/} with transitive verbs on {\bf 30/30 seeds} and {\sl that\/} on {\bf 22/30} (all precede NPs). Repairing over-merging lifts fixed-Full blind G2 from $.609\!\to\!\mathbf{.820}$ (repairing over-splitting stays $.610$), and separating {\it only\/} those three words reaches {\bf $.824$} ($+.194 \pm .030$ vs.\ backward TP, {\bf 12/12}; unpatched in the unsupervised model). Conversely, G1 suffers over-splitting (repairing over-merging yields $.710$; repairing over-splitting $.762$; true $.909$). Halting (P2-off) helps only Prior18 G1 ($-.094 \pm .076$, $4/18$).
+\paragraph{Semantic partner profiles in comprehension and production.} On G1 unseen-object 2AFC (chance $= .500$),\footnote{We omit a $T_{\text{cnt}}$-off baseline because the target noun is non-adjacent to the verb ({\sl bakes a lemon}) and unseen, so without $T_{\text{cnt}}$ the readout has no verb--noun cue by construction.} Full \trellis/ generalizes above chance on surface-unseen ($.787 \pm .037$) and strictly lemma-new pairs ($.690 \pm .092$), before dropping to chance at $50\%$ vocabulary hold-out ($.502 \pm .054$). However, simple flat cosine pooling over partner profiles matches or beats the $T_{\text{cnt}}$ hierarchy everywhere ($.865, .804, .632$).
 
-{\bf Partner-profile 2AFC and production.} On G1 unseen-object 2AFC (frequency-matched foils; chance $= .500$),\footnote{We omit \texttt{no\_tcnt} as a primary comparator because the target noun is non-adjacent to the verb ({\sl bakes a lemon}) and the pair is unseen, so \texttt{no\_tcnt} cannot distinguish the verb--noun relation by construction; its below-chance scores ($.393/.325/.448$ on Fresh12*) reflect position-unmatched noun cues rather than a semantic baseline.} Fresh12* Full \texttt{score()} hits $.787 \pm .037$ surface-unseen and $.690 \pm .092$ strictly lemma-new, but drops to {\bf chance ($.502 \pm .054$)} at $50\%$ hold-out (Prior18 $.765/.635/.531$). $T_{\text{cnt}}$-only reaches $.833/.760/.555$, while {\bf flat cosine pooling} matches or wins everywhere: $.865/.804/.632$ ($T_{\text{cnt}} - \text{Flat} = -.032, -.045, \mathbf{-.077 \pm .029}$). In production (Table~\ref{tab:r22}), (i)~partner profiles lift $\text{Sem}|\text{Syn}$ by $+23$--$25$~pp over $T_{\text{ctx}}$-only ($30/30$); (ii)~against raw lookup, gains hold on G2 syntax ($+5.0/+4.9$~pp Fresh12*) and \texttt{U-Sem} (G1 $+13.2/+13.3$, G2 $+8.7/+8.6$~pp), while \texttt{raw\_global} yields more novel strings ($+42$--$77$) and 5-gram copies heavily ($315/791$ novel, G2 syn $.545$); and (iii)~{\bf Flat NN} matches $T_{\text{cnt}}$ (Fresh12* $\Delta\text{Sem} = -.001$, $\Delta\text{U-Sem} = +.006, -.027$; Prior18 G2 $\Delta\text{Sem} = -.006$). Thus partner-profile pooling---not Cobweb's $T_{\text{cnt}}$ hierarchy---drives semantic generalization; tree re-expansion yields high lexical novelty ($1{,}001$--$1{,}224$/seed) but modest unseen tag patterns ($0.0/6.1$--$7.0$ G1; $0.8/50.8$ G2).
+In sentence production ($1{,}600$ draws/seed on blind splits), Full \trellis/ produces high lexical novelty ($1{,}015$ novel G1 and $1{,}224$ novel G2 strings per seed) with strong syntactic accuracy ($.926$ G1, $.808$ G2; vs.\ a 5-gram baseline that copies heavily and drops to $.545$ on G2 syntax). Adding partner profiles lifts semantic accuracy by $+23$--$25$ percentage points over $T_{\text{ctx}}$ alone (to $.861$ G1 and $.762$ G2) and raises unseen-pair semantic accuracy over raw partner lookup ($+.13$ on G1, $+.09$ on G2), while flat nearest-neighbor pooling matches $T_{\text{cnt}}$ ($.862$ G1, $.763$ G2; unseen-pair $.572/.441$ vs.\ $.578/.414$). Thus partner-profile pooling---not Cobweb's $T_{\text{cnt}}$ tree hierarchy---carries semantic generalization.
 
-\casestudybox{Case Study: Unedited $T_{\text{cnt}}$ Concepts \& Fresh Blind G2 (2003--2087)}{%
-On blind G1 seed~2003, unedited \texttt{Rh} partners include clean families---\texttt{[bake, bakes, cooks, eat, eats, ripe]} $\to$ \texttt{\{apple, cake, pie, carrot, pear, cookies, lemon, ...\}}, \texttt{[go, goes, stays, visits]} $\to$ \texttt{\{houses, garden, school, farm, markets, forest, ...\}}---and a {\bf mixed cluster}: \texttt{[doctor, farmer, man, red, teacher]} $\to$ \texttt{\{buys, laughs, pear, smiles, helps, sleeps, house, cake, ...\}}, from parser-induced noun left-heads ($47.7\%$ mass). Blind G2 yields novel clauses (2003: {\sl ``a quiet teacher with the hat feeds the big dogs''}; 2017: {\sl ``the woman that feeds the old pig fixes a cup''}).}
+\casestudybox{Case Study: Unedited $T_{\text{cnt}}$ Clusters \& Blind G2 Output}{%
+On blind G1 seed~2003, unedited partner clusters include clean families---\texttt{[bake, bakes, cooks, eat, eats, ripe]} $\to$ \texttt{\{apple, cake, pie, carrot, pear, ...\}}, \texttt{[go, goes, stays, visits]} $\to$ \texttt{\{houses, garden, school, farm, ...\}}---plus a mixed cluster (\texttt{[doctor, farmer, man, red, teacher]} $\to$ \texttt{\{buys, laughs, pear, ...\}}) from parser-induced noun left-heads ($47.7\%$ mass). Blind G2 generates novel clauses like {\sl ``a quiet teacher with the hat feeds the big dogs''} and {\sl ``the woman that feeds the old pig fixes a cup.''}}
 
-\section{Related Work and Concluding Remarks}
+\section{Related Work and Cognitive Implications}
 
-Within the Cobweb lineage, \labyrinth/ \citep{labyrinth-thompson-langley} formed composite concepts without a context taxonomy; EPAM/CHREST \citep{feigenbaum-epam,richman-epam4,gobet-lane-chrest} and statistical chunkers (PARSER, \citealp{perruchet-parser}; TRACX, \citealp{french-tracx}; CBL, \citealp{mccauley-cbl}) build chunks without shared distributional classes, whereas clusterers \citep{redington-chater-finch-1998,mintz-2003} induce classes without composition \citep{langley-concepts-chunks-2025}.
+Within the Cobweb lineage, \labyrinth/ \citep{labyrinth-thompson-langley} formed composite concepts without a context taxonomy. Classical chunking architectures such as EPAM and CHREST \citep{feigenbaum-epam,richman-epam4,gobet-lane-chrest} and statistical chunkers \citep{perruchet-parser,french-tracx,mccauley-cbl} extract surface units without feeding them into distributional categories, whereas distributional clusterers \citep{redington-chater-finch-1998,mintz-2003} form lexical classes without composing recursive chunks \citep{langley-concepts-chunks-2025}.
 
-Extending \citet{singaravadivelan-langley-acs} with zero-weight SNML Cobweb exposes an empirical {\bf ``abstract, then compose'' division of labor}:
+\paragraph{What these findings mean for human learning.} Extending \citet{singaravadivelan-langley-acs} from sample parses to unlabeled sequences reveals a concrete cognitive division of labor: {\it abstract, then compose\/}. Distributional concepts and compositional chunks are neither independent modules nor interchangeable cues. Instead, categorization acts primarily as an {\it upstream filter on composition\/}: grouping words by shared outer contexts normalizes over lexical variability so chunking tracks genuine phrasal predictability rather than vocabulary size. Without that upstream abstraction, an incremental chunker mistakes large word classes for phrase boundaries and over-segments the input. Once chunks are committed, however, those stored spans and surface word transitions---rather than abstract category labels during recognition---carry familiarity judgments. Conversely, purely local outer-context clustering reaches a natural boundary when function words share a right-hand frame with open-class words, and incremental commitment lets early mis-parses linger.
+
+\paragraph{Testable predictions for human learners.} This account yields two direct predictions for behavioral experiments:
 \begin{enumerate}
-  \item {\bf Concepts ($T_{\text{ctx}}$) act upstream in parsing, not scoring:} Grammar F1 follows {\bf true $>$ learned $>$ wrong (just above chance)} (blind G1 $.909 > .715 > .414$, G2 $.831 > .501 > .350$; ARI $\rho=.54/.62$). Without parsing categories, Saffran S3 breaks and closure tracks word-level successor variety ($+1.84$~bits, $2.5\times$ chunks, TN07 {\tt Size} $+19.8/+20.6$~pp, M1 pass). Scoring categories add nothing; transitions suffice for Reeder (M1/M2 fail) and Saffran rules. Chunk categories help Prior18, not blind Fresh12*.
-  \item {\bf Chunks and transitions carry scoring:} Closure chunks carry TN07 ($11\to 7/15$; $5$ beyond TP), Saffran S3, Frank E2 ($r=.96\to.67$), and KS96 chunk strength ($+7.6\to+1.4$, n.s.). Unsupervised closure beats baselines on G1 ($.715$ vs.\ $.579$) and trails backward TP on blind G2 ($.501$ vs.\ $.630$), but separating {\sl with, at, that\/} lifts fixed-Full G2 to $.824$ ($12/12$), showing closure works and $T_{\text{ctx}}$ membership is the bottleneck.
-  \item {\bf Partner profiles ($T_{\text{cnt}}$)} are unused in human tasks; on G1/G2 they generalize to unseen surface/lemma pairs ($.787/.690$; $.502$ at $50\%$ hold-out) and beat raw lookup on G2 syntax ($+5$~pp) and \texttt{U-Sem} ($+8$--$13$~pp), while flat pooling matches production and wins 2AFC.
+  \item \textbf{Transient confusion of prepositions and relativizers with transitive verbs.} Where prepositions ({\sl with, at\/}) and relativizers ({\sl that\/}) immediately precede noun phrases like transitive verbs, early-stage learners should temporarily cluster them with transitive verbs---accepting or more slowly rejecting preposition/verb substitutions until wider context, frequency asymmetry, or prosody separates them.
+  \item \textbf{Training-order effects from persisting early mis-parses.} Because incremental chunking commits spans before categories stabilize, early mis-parses persist. Adults trained on simple clauses before embedded modifiers should therefore outperform adults given mixed input from the start on embedded-clause sensitivity, even at matched total exposure.
 \end{enumerate}
 
-Four directions follow: (i)~{\bf improving incremental category learning on G2} (separating {\sl with, at, that\/} from transitive verbs and mitigating early mis-parses) and threshold attention \citep{gomez-2002}; (ii)~resolving \citet{saffran-2001} S1/S5/R3, TN07 sentence/day misses, and KS96 \texttt{GH/GL} via test-time chunking and capacity limits; (iii)~restoring multi-constituent $T_{\text{cnt}}$ schemas while filtering noun--verb parse errors; and (iv)~testing 2D domains like chess \citep{chase-simon}.
+\paragraph{Future directions.} Four extensions follow: (i)~wider-context or frequency cues to separate function words from verbs incrementally and test curriculum order; (ii)~chunking and memory limits for remaining misses \citep{saffran-2001,knowlton-squire-1996,gomez-2002}; (iii)~multi-constituent $T_{\text{cnt}}$ schemas filtering noun--verb parse errors; and (iv)~non-linguistic domains like chess \citep{chase-simon}.
 
 \clearpage
-{\small
+\bibliographystyle{apacite}
 \bibliography{refs}
-}
 
 \end{document}
