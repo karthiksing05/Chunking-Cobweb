@@ -1,0 +1,7576 @@
+{
+  "grammar": {
+    "G1": {
+      "categories": [
+        [
+          "apple",
+          "apples",
+          "ball",
+          "balls",
+          "book",
+          "books",
+          "box",
+          "boxs",
+          "cake",
+          "cakes",
+          "carrot",
+          "carrots",
+          "chair",
+          "chairs",
+          "coat",
+          "coats",
+          "cookie",
+          "cookies",
+          "cup",
+          "cups",
+          "egg",
+          "eggs",
+          "farm",
+          "farms",
+          "forest",
+          "forests",
+          "garden",
+          "gardens",
+          "hat",
+          "hats",
+          "house",
+          "houses",
+          "key",
+          "keys",
+          "lemon",
+          "lemons",
+          "market",
+          "markets",
+          "park",
+          "parks",
+          "pear",
+          "pears",
+          "pie",
+          "pies",
+          "school",
+          "schools",
+          "shop",
+          "shops"
+        ],
+        [
+          "baker",
+          "bird",
+          "birds",
+          "cat",
+          "cats",
+          "cows",
+          "doctor",
+          "doctors",
+          "dog",
+          "dogs",
+          "farmers",
+          "fox",
+          "foxs",
+          "horse",
+          "man",
+          "mans",
+          "pig",
+          "pigs",
+          "rabbit",
+          "rabbits",
+          "teacher",
+          "teachers",
+          "woman",
+          "womans"
+        ],
+        [
+          "big",
+          "broken",
+          "fresh",
+          "happy",
+          "hungry",
+          "kind",
+          "old",
+          "quiet",
+          "red",
+          "ripe",
+          "sleepy",
+          "small",
+          "sweet",
+          "tall"
+        ],
+        [
+          "bake",
+          "buy",
+          "carry",
+          "chase",
+          "clean",
+          "cook",
+          "eat",
+          "feed",
+          "fix",
+          "help",
+          "hug",
+          "in",
+          "visit"
+        ],
+        [
+          "bakes",
+          "buys",
+          "carries",
+          "chases",
+          "cleans",
+          "cooks",
+          "eats",
+          "feeds",
+          "fixes",
+          "helps",
+          "hugs",
+          "visits"
+        ],
+        [
+          "bakers",
+          "boy",
+          "boys",
+          "cow",
+          "farmer",
+          "girl",
+          "girls",
+          "horses"
+        ],
+        [
+          "laugh",
+          "run",
+          "sleep",
+          "smile"
+        ],
+        [
+          "laughs",
+          "runs",
+          "sleeps",
+          "smiles"
+        ],
+        [
+          "break",
+          "breaks",
+          "spoil",
+          "spoils"
+        ],
+        [
+          "a",
+          "some",
+          "the"
+        ],
+        [
+          "lives",
+          "stays",
+          "works"
+        ],
+        [
+          "goes",
+          "returns",
+          "walks"
+        ],
+        [
+          "live",
+          "stay",
+          "work"
+        ],
+        [
+          "go",
+          "return",
+          "walk"
+        ],
+        [
+          "to"
+        ]
+      ],
+      "exact_ok": [
+        {
+          "sent": [
+            "the",
+            "teacher",
+            "eats",
+            "a",
+            "red",
+            "pear"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "the",
+            "quiet",
+            "teachers",
+            "bake",
+            "the",
+            "egg"
+          ],
+          "pred": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "the",
+            "dog",
+            "stays",
+            "in",
+            "the",
+            "parks"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "some",
+            "teachers",
+            "visit",
+            "the",
+            "big",
+            "shops"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "a",
+            "man",
+            "returns",
+            "to",
+            "a",
+            "garden"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "a",
+            "fox",
+            "returns",
+            "to",
+            "the",
+            "park"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        }
+      ],
+      "pp_ok": [],
+      "rc_miss": [],
+      "novel_sem_ok": []
+    },
+    "G2": {
+      "categories": [
+        [
+          "apple",
+          "apples",
+          "ball",
+          "balls",
+          "book",
+          "books",
+          "box",
+          "boxs",
+          "cake",
+          "cakes",
+          "carrot",
+          "carrots",
+          "chair",
+          "chairs",
+          "coat",
+          "coats",
+          "cookie",
+          "cookies",
+          "cup",
+          "cups",
+          "egg",
+          "eggs",
+          "farm",
+          "farms",
+          "forest",
+          "forests",
+          "garden",
+          "gardens",
+          "hat",
+          "hats",
+          "house",
+          "houses",
+          "key",
+          "keys",
+          "lemon",
+          "lemons",
+          "market",
+          "markets",
+          "park",
+          "parks",
+          "pear",
+          "pears",
+          "pie",
+          "pies",
+          "school",
+          "schools",
+          "shop",
+          "shops"
+        ],
+        [
+          "baker",
+          "bakers",
+          "bird",
+          "birds",
+          "boy",
+          "boys",
+          "cat",
+          "cats",
+          "cow",
+          "cows",
+          "doctor",
+          "doctors",
+          "dog",
+          "dogs",
+          "farmer",
+          "farmers",
+          "fox",
+          "foxs",
+          "girl",
+          "girls",
+          "horse",
+          "horses",
+          "man",
+          "mans",
+          "pig",
+          "pigs",
+          "rabbit",
+          "rabbits",
+          "teacher",
+          "teachers",
+          "woman",
+          "womans"
+        ],
+        [
+          "bake",
+          "bakes",
+          "buy",
+          "buys",
+          "carries",
+          "carry",
+          "chase",
+          "chases",
+          "clean",
+          "cleans",
+          "cook",
+          "cooks",
+          "eat",
+          "eats",
+          "feed",
+          "feeds",
+          "fix",
+          "fixes",
+          "help",
+          "helps",
+          "hug",
+          "hugs",
+          "visit",
+          "visits"
+        ],
+        [
+          "big",
+          "broken",
+          "fresh",
+          "happy",
+          "hungry",
+          "kind",
+          "old",
+          "quiet",
+          "red",
+          "ripe",
+          "sleepy",
+          "small",
+          "sweet",
+          "tall"
+        ],
+        [
+          "break",
+          "breaks",
+          "laugh",
+          "laughs",
+          "run",
+          "runs",
+          "sleep",
+          "sleeps",
+          "smile",
+          "smiles",
+          "spoil",
+          "spoils",
+          "stay"
+        ],
+        [
+          "go",
+          "goes",
+          "live",
+          "lives",
+          "return",
+          "returns",
+          "stays",
+          "walk",
+          "walks",
+          "work",
+          "works"
+        ],
+        [
+          "a",
+          "some",
+          "the"
+        ],
+        [
+          "in",
+          "to"
+        ],
+        [
+          "at",
+          "with"
+        ],
+        [
+          "that"
+        ]
+      ],
+      "exact_ok": [
+        {
+          "sent": [
+            "a",
+            "happy",
+            "dog",
+            "chases",
+            "a",
+            "bird"
+          ],
+          "pred": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "a",
+            "boy",
+            "walks",
+            "to",
+            "some",
+            "forests"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "the",
+            "boy",
+            "eats",
+            "a",
+            "small",
+            "egg"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "a",
+            "quiet",
+            "rabbit",
+            "returns",
+            "to",
+            "the",
+            "markets"
+          ],
+          "pred": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              7
+            ],
+            [
+              5,
+              7
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "the",
+            "girls",
+            "work",
+            "in",
+            "some",
+            "schools"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "a",
+            "kind",
+            "woman",
+            "walks",
+            "to",
+            "the",
+            "tall",
+            "shops"
+          ],
+          "pred": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ]
+          ]
+        }
+      ],
+      "pp_ok": [],
+      "rc_miss": [
+        {
+          "sent": [
+            "the",
+            "quiet",
+            "girls",
+            "that",
+            "run",
+            "return",
+            "to",
+            "a",
+            "small",
+            "garden"
+          ],
+          "pred": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              10
+            ],
+            [
+              6,
+              10
+            ],
+            [
+              7,
+              10
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "the",
+            "happy",
+            "farmers",
+            "that",
+            "fix",
+            "some",
+            "old",
+            "books",
+            "bake",
+            "the",
+            "apple"
+          ],
+          "pred": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "a",
+            "cow",
+            "that",
+            "eats",
+            "a",
+            "carrot",
+            "runs"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              6
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "some",
+            "mans",
+            "that",
+            "return",
+            "to",
+            "a",
+            "big",
+            "park",
+            "cook",
+            "the",
+            "pie"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              8,
+              11
+            ],
+            [
+              9,
+              11
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "the",
+            "quiet",
+            "farmer",
+            "that",
+            "smiles",
+            "cleans",
+            "a",
+            "house"
+          ],
+          "pred": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              8
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              5,
+              8
+            ],
+            [
+              6,
+              8
+            ]
+          ]
+        },
+        {
+          "sent": [
+            "the",
+            "doctor",
+            "that",
+            "sleeps",
+            "cooks",
+            "the",
+            "sweet",
+            "cookie"
+          ],
+          "pred": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "gold": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              8
+            ],
+            [
+              5,
+              8
+            ]
+          ]
+        }
+      ],
+      "novel_sem_ok": []
+    }
+  },
+  "chess": {
+    "seed": 13,
+    "mean_mid": 15.3,
+    "mean_rnd": 5.65,
+    "top_mid_cases": [
+      {
+        "board_idx": 12,
+        "kind": "mid",
+        "n_total_pieces": 24,
+        "board": [
+          {
+            "file": 0,
+            "rank": 0,
+            "alg": "a1",
+            "piece": "wR"
+          },
+          {
+            "file": 0,
+            "rank": 3,
+            "alg": "a4",
+            "piece": "wP"
+          },
+          {
+            "file": 0,
+            "rank": 4,
+            "alg": "a5",
+            "piece": "wQ"
+          },
+          {
+            "file": 0,
+            "rank": 6,
+            "alg": "a7",
+            "piece": "bP"
+          },
+          {
+            "file": 1,
+            "rank": 1,
+            "alg": "b2",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 6,
+            "alg": "b7",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 1,
+            "alg": "c2",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 5,
+            "alg": "c6",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 7,
+            "alg": "c8",
+            "piece": "bK"
+          },
+          {
+            "file": 3,
+            "rank": 2,
+            "alg": "d3",
+            "piece": "wP"
+          },
+          {
+            "file": 3,
+            "rank": 6,
+            "alg": "d7",
+            "piece": "bQ"
+          },
+          {
+            "file": 3,
+            "rank": 7,
+            "alg": "d8",
+            "piece": "bR"
+          },
+          {
+            "file": 4,
+            "rank": 5,
+            "alg": "e6",
+            "piece": "bP"
+          },
+          {
+            "file": 5,
+            "rank": 0,
+            "alg": "f1",
+            "piece": "wR"
+          },
+          {
+            "file": 5,
+            "rank": 1,
+            "alg": "f2",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 2,
+            "alg": "f3",
+            "piece": "wB"
+          },
+          {
+            "file": 5,
+            "rank": 3,
+            "alg": "f4",
+            "piece": "bN"
+          },
+          {
+            "file": 5,
+            "rank": 6,
+            "alg": "f7",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 0,
+            "alg": "g1",
+            "piece": "wK"
+          },
+          {
+            "file": 6,
+            "rank": 3,
+            "alg": "g4",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 5,
+            "alg": "g6",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 6,
+            "alg": "g7",
+            "piece": "bP"
+          },
+          {
+            "file": 7,
+            "rank": 2,
+            "alg": "h3",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 7,
+            "alg": "h8",
+            "piece": "bR"
+          }
+        ],
+        "master_full_n": 17,
+        "master_full_chunks": [
+          {
+            "size": 5,
+            "n_core": 4,
+            "n_slot": 1,
+            "mdl_bits": 29.4,
+            "bpp": 5.88,
+            "kind": "2tree",
+            "tpl_n": 54,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 5,
+                "alg": "g6",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 7,
+                "alg": "h8",
+                "piece": "bR",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "CS": 2,
+              "DPCS": 2,
+              "PCS": 2,
+              "C": 3,
+              "PC": 1
+            }
+          },
+          {
+            "size": 5,
+            "n_core": 3,
+            "n_slot": 2,
+            "mdl_bits": 40.36,
+            "bpp": 8.07,
+            "kind": "2tree",
+            "tpl_n": 36,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 5,
+                "alg": "c6",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 6,
+                "alg": "b7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 3,
+                "rank": 6,
+                "alg": "d7",
+                "piece": "bQ",
+                "role": "slot"
+              },
+              {
+                "file": 2,
+                "rank": 7,
+                "alg": "c8",
+                "piece": "bK",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "CS": 1,
+              "DPCS": 1,
+              "PCS": 1,
+              "DPC": 3,
+              "C": 3,
+              "DC": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 3,
+            "n_slot": 1,
+            "mdl_bits": 36.16,
+            "bpp": 9.04,
+            "kind": "2tree",
+            "tpl_n": 63,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 1,
+                "alg": "f2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 2,
+                "alg": "f3",
+                "piece": "wB",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 3,
+              "C": 2,
+              "PC": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 2,
+            "n_slot": 1,
+            "mdl_bits": 27.87,
+            "bpp": 9.29,
+            "kind": "2tree",
+            "tpl_n": 621,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wR",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 1,
+                "alg": "c2",
+                "piece": "wP",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1,
+              "C": 1,
+              "PCS": 1
+            }
+          }
+        ],
+        "master_cf_n": 13,
+        "master_cf_chunks": [
+          {
+            "size": 3,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 8.71,
+            "bpp": 2.9,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 1,
+                "alg": "f2",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 3
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.81,
+            "bpp": 3.27,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 5,
+                "alg": "c6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 6,
+                "alg": "b7",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "CS": 1,
+              "DPCS": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 11.03,
+            "bpp": 3.68,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 5,
+                "alg": "g6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "CS": 1,
+              "DPCS": 2
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 15.17,
+            "bpp": 3.79,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 2,
+                "rank": 1,
+                "alg": "c2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 3,
+                "rank": 2,
+                "alg": "d3",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1,
+              "C": 2,
+              "PCS": 1,
+              "CS": 1,
+              "DPCS": 1
+            }
+          }
+        ],
+        "class_a_full_n": 9,
+        "class_a_full_chunks": [
+          {
+            "size": 3,
+            "n_core": 2,
+            "n_slot": 1,
+            "mdl_bits": 17.18,
+            "bpp": 5.73,
+            "kind": "2tree",
+            "tpl_n": 185,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 5,
+                "alg": "g6",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1,
+              "PCS": 2
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 2,
+            "n_slot": 0,
+            "mdl_bits": 11.45,
+            "bpp": 5.73,
+            "kind": "2tree",
+            "tpl_n": 35,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 6,
+                "alg": "b7",
+                "piece": "bP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 2,
+            "n_slot": 1,
+            "mdl_bits": 18.62,
+            "bpp": 6.21,
+            "kind": "2tree",
+            "tpl_n": 85,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wR",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 1,
+                "alg": "c2",
+                "piece": "wP",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1,
+              "C": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ]
+      },
+      {
+        "board_idx": 3,
+        "kind": "mid",
+        "n_total_pieces": 25,
+        "board": [
+          {
+            "file": 0,
+            "rank": 0,
+            "alg": "a1",
+            "piece": "wR"
+          },
+          {
+            "file": 0,
+            "rank": 3,
+            "alg": "a4",
+            "piece": "wP"
+          },
+          {
+            "file": 0,
+            "rank": 4,
+            "alg": "a5",
+            "piece": "bP"
+          },
+          {
+            "file": 0,
+            "rank": 7,
+            "alg": "a8",
+            "piece": "bR"
+          },
+          {
+            "file": 1,
+            "rank": 1,
+            "alg": "b2",
+            "piece": "wB"
+          },
+          {
+            "file": 1,
+            "rank": 4,
+            "alg": "b5",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 5,
+            "alg": "b6",
+            "piece": "bP"
+          },
+          {
+            "file": 1,
+            "rank": 7,
+            "alg": "b8",
+            "piece": "bB"
+          },
+          {
+            "file": 2,
+            "rank": 0,
+            "alg": "c1",
+            "piece": "wR"
+          },
+          {
+            "file": 2,
+            "rank": 4,
+            "alg": "c5",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 7,
+            "alg": "c8",
+            "piece": "bR"
+          },
+          {
+            "file": 3,
+            "rank": 4,
+            "alg": "d5",
+            "piece": "bP"
+          },
+          {
+            "file": 3,
+            "rank": 6,
+            "alg": "d7",
+            "piece": "bQ"
+          },
+          {
+            "file": 4,
+            "rank": 1,
+            "alg": "e2",
+            "piece": "wN"
+          },
+          {
+            "file": 4,
+            "rank": 2,
+            "alg": "e3",
+            "piece": "wP"
+          },
+          {
+            "file": 4,
+            "rank": 5,
+            "alg": "e6",
+            "piece": "bP"
+          },
+          {
+            "file": 4,
+            "rank": 6,
+            "alg": "e7",
+            "piece": "bN"
+          },
+          {
+            "file": 5,
+            "rank": 1,
+            "alg": "f2",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 6,
+            "alg": "f7",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 0,
+            "alg": "g1",
+            "piece": "wK"
+          },
+          {
+            "file": 6,
+            "rank": 1,
+            "alg": "g2",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 6,
+            "alg": "g7",
+            "piece": "wQ"
+          },
+          {
+            "file": 6,
+            "rank": 7,
+            "alg": "g8",
+            "piece": "bK"
+          },
+          {
+            "file": 7,
+            "rank": 2,
+            "alg": "h3",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 6,
+            "alg": "h7",
+            "piece": "bP"
+          }
+        ],
+        "master_full_n": 16,
+        "master_full_chunks": [
+          {
+            "size": 5,
+            "n_core": 3,
+            "n_slot": 2,
+            "mdl_bits": 23.76,
+            "bpp": 4.75,
+            "kind": "2tree",
+            "tpl_n": 1992,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 4,
+                "alg": "d5",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 2,
+              "CS": 4,
+              "C": 2,
+              "DPC": 2
+            }
+          },
+          {
+            "size": 5,
+            "n_core": 4,
+            "n_slot": 1,
+            "mdl_bits": 27.73,
+            "bpp": 5.55,
+            "kind": "2tree",
+            "tpl_n": 129,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 1,
+                "alg": "f2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 4,
+                "rank": 2,
+                "alg": "e3",
+                "piece": "wP",
+                "role": "slot"
+              },
+              {
+                "file": 7,
+                "rank": 2,
+                "alg": "h3",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 2,
+              "PCS": 1,
+              "C": 2,
+              "DPCS": 2,
+              "CS": 3
+            }
+          },
+          {
+            "size": 5,
+            "n_core": 4,
+            "n_slot": 1,
+            "mdl_bits": 36.35,
+            "bpp": 7.27,
+            "kind": "2tree",
+            "tpl_n": 34,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 3,
+                "alg": "a4",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 0,
+                "rank": 4,
+                "alg": "a5",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 4,
+                "alg": "b5",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 4,
+                "alg": "c5",
+                "piece": "wP",
+                "role": "slot"
+              },
+              {
+                "file": 1,
+                "rank": 5,
+                "alg": "b6",
+                "piece": "bP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "PS": 3,
+              "DPCS": 2,
+              "CS": 1,
+              "S": 2,
+              "PCS": 1,
+              "APS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 12,
+        "master_cf_chunks": [
+          {
+            "size": 4,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.79,
+            "bpp": 2.7,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 1,
+                "alg": "f2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 2,
+                "alg": "h3",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 2,
+              "PCS": 1,
+              "C": 1,
+              "CS": 1,
+              "DPCS": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 14.51,
+            "bpp": 3.63,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 3,
+                "alg": "a4",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 4,
+                "alg": "a5",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 4,
+                "alg": "b5",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 5,
+                "alg": "b6",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PS": 3,
+              "DPCS": 2,
+              "S": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 7.65,
+            "bpp": 3.83,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.16,
+            "bpp": 4.58,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 4,
+                "alg": "d5",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1
+            }
+          }
+        ],
+        "class_a_full_n": 10,
+        "class_a_full_chunks": [
+          {
+            "size": 4,
+            "n_core": 3,
+            "n_slot": 1,
+            "mdl_bits": 14.7,
+            "bpp": 3.68,
+            "kind": "2tree",
+            "tpl_n": 45,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 1,
+                "alg": "f2",
+                "piece": "wP",
+                "role": "slot"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 2,
+                "alg": "h3",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 2,
+              "PCS": 1,
+              "C": 1,
+              "CS": 1,
+              "DPCS": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 3,
+            "n_slot": 1,
+            "mdl_bits": 17.14,
+            "bpp": 4.29,
+            "kind": "2tree",
+            "tpl_n": 185,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1,
+              "CS": 2,
+              "C": 1,
+              "DPC": 2
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 0,
+                "alg": "c1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ]
+      },
+      {
+        "board_idx": 31,
+        "kind": "mid",
+        "n_total_pieces": 26,
+        "board": [
+          {
+            "file": 0,
+            "rank": 0,
+            "alg": "a1",
+            "piece": "wR"
+          },
+          {
+            "file": 0,
+            "rank": 1,
+            "alg": "a2",
+            "piece": "wP"
+          },
+          {
+            "file": 0,
+            "rank": 6,
+            "alg": "a7",
+            "piece": "bP"
+          },
+          {
+            "file": 1,
+            "rank": 1,
+            "alg": "b2",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 5,
+            "alg": "b6",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 4,
+            "alg": "c5",
+            "piece": "wN"
+          },
+          {
+            "file": 2,
+            "rank": 5,
+            "alg": "c6",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 6,
+            "alg": "c7",
+            "piece": "bQ"
+          },
+          {
+            "file": 2,
+            "rank": 7,
+            "alg": "c8",
+            "piece": "bK"
+          },
+          {
+            "file": 3,
+            "rank": 0,
+            "alg": "d1",
+            "piece": "wQ"
+          },
+          {
+            "file": 3,
+            "rank": 4,
+            "alg": "d5",
+            "piece": "bP"
+          },
+          {
+            "file": 3,
+            "rank": 5,
+            "alg": "d6",
+            "piece": "bB"
+          },
+          {
+            "file": 3,
+            "rank": 7,
+            "alg": "d8",
+            "piece": "bR"
+          },
+          {
+            "file": 4,
+            "rank": 0,
+            "alg": "e1",
+            "piece": "wN"
+          },
+          {
+            "file": 4,
+            "rank": 1,
+            "alg": "e2",
+            "piece": "wB"
+          },
+          {
+            "file": 4,
+            "rank": 2,
+            "alg": "e3",
+            "piece": "wB"
+          },
+          {
+            "file": 4,
+            "rank": 3,
+            "alg": "e4",
+            "piece": "bP"
+          },
+          {
+            "file": 4,
+            "rank": 5,
+            "alg": "e6",
+            "piece": "bB"
+          },
+          {
+            "file": 5,
+            "rank": 0,
+            "alg": "f1",
+            "piece": "wR"
+          },
+          {
+            "file": 5,
+            "rank": 3,
+            "alg": "f4",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 5,
+            "alg": "f6",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 1,
+            "alg": "g2",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 0,
+            "alg": "h1",
+            "piece": "wK"
+          },
+          {
+            "file": 7,
+            "rank": 1,
+            "alg": "h2",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 6,
+            "alg": "h7",
+            "piece": "bP"
+          },
+          {
+            "file": 7,
+            "rank": 7,
+            "alg": "h8",
+            "piece": "bR"
+          }
+        ],
+        "master_full_n": 15,
+        "master_full_chunks": [
+          {
+            "size": 6,
+            "n_core": 4,
+            "n_slot": 2,
+            "mdl_bits": 40.51,
+            "bpp": 6.75,
+            "kind": "2tree",
+            "tpl_n": 31,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 0,
+                "alg": "d1",
+                "piece": "wQ",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "core"
+              },
+              {
+                "file": 4,
+                "rank": 1,
+                "alg": "e2",
+                "piece": "wB",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 4,
+                "rank": 2,
+                "alg": "e3",
+                "piece": "wB",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "C": 10,
+              "DPC": 2,
+              "PC": 1,
+              "PCS": 2
+            }
+          },
+          {
+            "size": 5,
+            "n_core": 3,
+            "n_slot": 2,
+            "mdl_bits": 38.01,
+            "bpp": 7.6,
+            "kind": "2tree",
+            "tpl_n": 49,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 3,
+                "alg": "e4",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 3,
+                "rank": 4,
+                "alg": "d5",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 5,
+                "alg": "b6",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 5,
+                "alg": "c6",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 3,
+              "CS": 6,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 3,
+            "n_slot": 0,
+            "mdl_bits": 24.72,
+            "bpp": 8.24,
+            "kind": "2tree",
+            "tpl_n": 621,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wR",
+                "role": "core"
+              },
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1,
+              "PC": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 0,
+                "alg": "e1",
+                "piece": "wN",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 12,
+        "master_cf_chunks": [
+          {
+            "size": 3,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 8.58,
+            "bpp": 2.86,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1,
+              "PC": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 12.51,
+            "bpp": 3.13,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 0,
+                "alg": "h1",
+                "piece": "wK",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DC": 1,
+              "PC": 1,
+              "DPC": 2,
+              "C": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.4,
+            "bpp": 4.7,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 5,
+                "alg": "b6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 15.47,
+            "bpp": 5.16,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 4,
+                "alg": "d5",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 3,
+                "rank": 5,
+                "alg": "d6",
+                "piece": "bB",
+                "role": "chunk"
+              },
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "bB",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1,
+              "DPC": 1,
+              "PCS": 1
+            }
+          }
+        ],
+        "class_a_full_n": 7,
+        "class_a_full_chunks": [
+          {
+            "size": 3,
+            "n_core": 3,
+            "n_slot": 0,
+            "mdl_bits": 12.33,
+            "bpp": 4.11,
+            "kind": "2tree",
+            "tpl_n": 44,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wR",
+                "role": "core"
+              },
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1,
+              "PC": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 2,
+            "n_slot": 0,
+            "mdl_bits": 14.44,
+            "bpp": 7.22,
+            "kind": "2tree",
+            "tpl_n": 48,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 0,
+                "alg": "d1",
+                "piece": "wQ",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 0,
+                "alg": "e1",
+                "piece": "wN",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ]
+      },
+      {
+        "board_idx": 42,
+        "kind": "mid",
+        "n_total_pieces": 25,
+        "board": [
+          {
+            "file": 0,
+            "rank": 3,
+            "alg": "a4",
+            "piece": "wP"
+          },
+          {
+            "file": 0,
+            "rank": 5,
+            "alg": "a6",
+            "piece": "bP"
+          },
+          {
+            "file": 0,
+            "rank": 7,
+            "alg": "a8",
+            "piece": "bR"
+          },
+          {
+            "file": 1,
+            "rank": 1,
+            "alg": "b2",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 5,
+            "alg": "b6",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 3,
+            "alg": "c4",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 4,
+            "alg": "c5",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 5,
+            "alg": "c6",
+            "piece": "bQ"
+          },
+          {
+            "file": 3,
+            "rank": 0,
+            "alg": "d1",
+            "piece": "wR"
+          },
+          {
+            "file": 4,
+            "rank": 1,
+            "alg": "e2",
+            "piece": "wB"
+          },
+          {
+            "file": 4,
+            "rank": 2,
+            "alg": "e3",
+            "piece": "wB"
+          },
+          {
+            "file": 4,
+            "rank": 3,
+            "alg": "e4",
+            "piece": "bP"
+          },
+          {
+            "file": 4,
+            "rank": 4,
+            "alg": "e5",
+            "piece": "bB"
+          },
+          {
+            "file": 4,
+            "rank": 7,
+            "alg": "e8",
+            "piece": "bK"
+          },
+          {
+            "file": 5,
+            "rank": 0,
+            "alg": "f1",
+            "piece": "wR"
+          },
+          {
+            "file": 5,
+            "rank": 4,
+            "alg": "f5",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 5,
+            "alg": "f6",
+            "piece": "bN"
+          },
+          {
+            "file": 5,
+            "rank": 6,
+            "alg": "f7",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 0,
+            "alg": "g1",
+            "piece": "wK"
+          },
+          {
+            "file": 6,
+            "rank": 1,
+            "alg": "g2",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 6,
+            "alg": "g7",
+            "piece": "bP"
+          },
+          {
+            "file": 7,
+            "rank": 1,
+            "alg": "h2",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 3,
+            "alg": "h4",
+            "piece": "wQ"
+          },
+          {
+            "file": 7,
+            "rank": 6,
+            "alg": "h7",
+            "piece": "bP"
+          },
+          {
+            "file": 7,
+            "rank": 7,
+            "alg": "h8",
+            "piece": "bR"
+          }
+        ],
+        "master_full_n": 17,
+        "master_full_chunks": [
+          {
+            "size": 7,
+            "n_core": 5,
+            "n_slot": 2,
+            "mdl_bits": 37.8,
+            "bpp": 5.4,
+            "kind": "2tree",
+            "tpl_n": 31,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 0,
+                "alg": "d1",
+                "piece": "wR",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 4,
+                "rank": 1,
+                "alg": "e2",
+                "piece": "wB",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 4,
+                "rank": 2,
+                "alg": "e3",
+                "piece": "wB",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "DCS": 1,
+              "C": 11,
+              "DPC": 5,
+              "PC": 1,
+              "PCS": 2,
+              "DC": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 2,
+            "n_slot": 2,
+            "mdl_bits": 24.52,
+            "bpp": 6.13,
+            "kind": "2tree",
+            "tpl_n": 1992,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 5,
+                "alg": "f6",
+                "piece": "bN",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1,
+              "DPC": 1,
+              "PCS": 2,
+              "DC": 1,
+              "CS": 1
+            }
+          },
+          {
+            "size": 5,
+            "n_core": 3,
+            "n_slot": 2,
+            "mdl_bits": 36.33,
+            "bpp": 7.27,
+            "kind": "2tree",
+            "tpl_n": 85,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 3,
+                "alg": "c4",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 4,
+                "alg": "c5",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 0,
+                "rank": 5,
+                "alg": "a6",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 1,
+                "rank": 5,
+                "alg": "b6",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 5,
+                "alg": "c6",
+                "piece": "bQ",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "PS": 1,
+              "S": 2,
+              "CS": 1,
+              "DPCS": 1,
+              "PCS": 1,
+              "-": 1,
+              "DPC": 2,
+              "C": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 14,
+        "master_cf_chunks": [
+          {
+            "size": 4,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.1,
+            "bpp": 2.27,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 3,
+              "PC": 1,
+              "C": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 5,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 11.77,
+            "bpp": 2.35,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 5,
+                "alg": "f6",
+                "piece": "bN",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 7,
+                "alg": "h8",
+                "piece": "bR",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PC": 2,
+              "DPC": 2,
+              "PCS": 2,
+              "DC": 1,
+              "CS": 1,
+              "C": 2
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 13.91,
+            "bpp": 4.64,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 4,
+                "alg": "c5",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 5,
+                "alg": "a6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 5,
+                "alg": "b6",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "CS": 1,
+              "DPCS": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 12.77,
+            "bpp": 6.39,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 0,
+                "alg": "d1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 4,
+                "rank": 1,
+                "alg": "e2",
+                "piece": "wB",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1
+            }
+          }
+        ],
+        "class_a_full_n": 9,
+        "class_a_full_chunks": [
+          {
+            "size": 4,
+            "n_core": 3,
+            "n_slot": 1,
+            "mdl_bits": 17.69,
+            "bpp": 4.42,
+            "kind": "2tree",
+            "tpl_n": 185,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 5,
+                "alg": "f6",
+                "piece": "bN",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1,
+              "DPC": 1,
+              "PCS": 2,
+              "DC": 1,
+              "CS": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 3,
+            "n_slot": 0,
+            "mdl_bits": 13.3,
+            "bpp": 4.43,
+            "kind": "2tree",
+            "tpl_n": 48,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 2,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 0,
+                "alg": "d1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ]
+      },
+      {
+        "board_idx": 30,
+        "kind": "mid",
+        "n_total_pieces": 26,
+        "board": [
+          {
+            "file": 0,
+            "rank": 2,
+            "alg": "a3",
+            "piece": "wP"
+          },
+          {
+            "file": 0,
+            "rank": 4,
+            "alg": "a5",
+            "piece": "bP"
+          },
+          {
+            "file": 1,
+            "rank": 0,
+            "alg": "b1",
+            "piece": "wR"
+          },
+          {
+            "file": 1,
+            "rank": 4,
+            "alg": "b5",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 6,
+            "alg": "b7",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 0,
+            "alg": "c1",
+            "piece": "wQ"
+          },
+          {
+            "file": 2,
+            "rank": 2,
+            "alg": "c3",
+            "piece": "wN"
+          },
+          {
+            "file": 2,
+            "rank": 3,
+            "alg": "c4",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 5,
+            "alg": "c6",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 6,
+            "alg": "c7",
+            "piece": "bQ"
+          },
+          {
+            "file": 3,
+            "rank": 6,
+            "alg": "d7",
+            "piece": "bN"
+          },
+          {
+            "file": 4,
+            "rank": 1,
+            "alg": "e2",
+            "piece": "wN"
+          },
+          {
+            "file": 4,
+            "rank": 2,
+            "alg": "e3",
+            "piece": "bR"
+          },
+          {
+            "file": 4,
+            "rank": 3,
+            "alg": "e4",
+            "piece": "wP"
+          },
+          {
+            "file": 4,
+            "rank": 4,
+            "alg": "e5",
+            "piece": "bP"
+          },
+          {
+            "file": 4,
+            "rank": 6,
+            "alg": "e7",
+            "piece": "bB"
+          },
+          {
+            "file": 5,
+            "rank": 0,
+            "alg": "f1",
+            "piece": "wR"
+          },
+          {
+            "file": 5,
+            "rank": 2,
+            "alg": "f3",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 6,
+            "alg": "f7",
+            "piece": "bP"
+          },
+          {
+            "file": 5,
+            "rank": 7,
+            "alg": "f8",
+            "piece": "bR"
+          },
+          {
+            "file": 6,
+            "rank": 0,
+            "alg": "g1",
+            "piece": "wK"
+          },
+          {
+            "file": 6,
+            "rank": 3,
+            "alg": "g4",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 5,
+            "alg": "g6",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 6,
+            "alg": "g7",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 7,
+            "alg": "g8",
+            "piece": "bK"
+          },
+          {
+            "file": 7,
+            "rank": 6,
+            "alg": "h7",
+            "piece": "bP"
+          }
+        ],
+        "master_full_n": 16,
+        "master_full_chunks": [
+          {
+            "size": 6,
+            "n_core": 3,
+            "n_slot": 3,
+            "mdl_bits": 25.81,
+            "bpp": 4.3,
+            "kind": "2tree",
+            "tpl_n": 699,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 6,
+                "alg": "e7",
+                "piece": "bB",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 7,
+                "alg": "f8",
+                "piece": "bR",
+                "role": "slot"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "PC": 2,
+              "C": 4,
+              "PCS": 2,
+              "CS": 1,
+              "DPC": 6
+            }
+          },
+          {
+            "size": 5,
+            "n_core": 3,
+            "n_slot": 2,
+            "mdl_bits": 40.2,
+            "bpp": 8.04,
+            "kind": "2tree",
+            "tpl_n": 34,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 2,
+                "alg": "c3",
+                "piece": "wN",
+                "role": "slot"
+              },
+              {
+                "file": 2,
+                "rank": 3,
+                "alg": "c4",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 0,
+                "rank": 4,
+                "alg": "a5",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 4,
+                "alg": "b5",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 5,
+                "alg": "c6",
+                "piece": "bP",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1,
+              "-": 2,
+              "S": 2,
+              "DC": 1,
+              "DPCS": 1,
+              "PS": 1,
+              "CS": 1,
+              "APS": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 3,
+            "n_slot": 1,
+            "mdl_bits": 35.07,
+            "bpp": 8.77,
+            "kind": "2tree",
+            "tpl_n": 79,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 2,
+                "alg": "f3",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 4,
+                "rank": 3,
+                "alg": "e4",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 3,
+                "alg": "g4",
+                "piece": "wP",
+                "role": "slot"
+              },
+              {
+                "file": 4,
+                "rank": 4,
+                "alg": "e5",
+                "piece": "bP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 2,
+              "CS": 1,
+              "S": 2,
+              "PS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 0,
+                "alg": "b1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 13,
+        "master_cf_chunks": [
+          {
+            "size": 5,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.54,
+            "bpp": 1.91,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 7,
+                "alg": "f8",
+                "piece": "bR",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 2,
+              "CS": 1,
+              "DPC": 5,
+              "PC": 1,
+              "C": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 14.89,
+            "bpp": 3.72,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 5,
+                "alg": "c6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 6,
+                "alg": "b7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 2,
+                "rank": 6,
+                "alg": "c7",
+                "piece": "bQ",
+                "role": "chunk"
+              },
+              {
+                "file": 3,
+                "rank": 6,
+                "alg": "d7",
+                "piece": "bN",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1,
+              "DPC": 3,
+              "PC": 1,
+              "C": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 8.07,
+            "bpp": 4.03,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.98,
+            "bpp": 4.99,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 3,
+                "alg": "e4",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 4,
+                "rank": 4,
+                "alg": "e5",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PS": 1
+            }
+          }
+        ],
+        "class_a_full_n": 8,
+        "class_a_full_chunks": [
+          {
+            "size": 5,
+            "n_core": 5,
+            "n_slot": 0,
+            "mdl_bits": 13.02,
+            "bpp": 2.6,
+            "kind": "2tree",
+            "tpl_n": 30,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 7,
+                "alg": "f8",
+                "piece": "bR",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 2,
+              "CS": 1,
+              "DPC": 5,
+              "PC": 1,
+              "C": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 0,
+                "alg": "b1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 0,
+                "alg": "c1",
+                "piece": "wQ",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ]
+      },
+      {
+        "board_idx": 19,
+        "kind": "mid",
+        "n_total_pieces": 24,
+        "board": [
+          {
+            "file": 0,
+            "rank": 2,
+            "alg": "a3",
+            "piece": "wP"
+          },
+          {
+            "file": 0,
+            "rank": 6,
+            "alg": "a7",
+            "piece": "bP"
+          },
+          {
+            "file": 1,
+            "rank": 1,
+            "alg": "b2",
+            "piece": "wB"
+          },
+          {
+            "file": 1,
+            "rank": 3,
+            "alg": "b4",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 5,
+            "alg": "b6",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 0,
+            "alg": "c1",
+            "piece": "wR"
+          },
+          {
+            "file": 2,
+            "rank": 3,
+            "alg": "c4",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 7,
+            "alg": "c8",
+            "piece": "bR"
+          },
+          {
+            "file": 3,
+            "rank": 1,
+            "alg": "d2",
+            "piece": "wQ"
+          },
+          {
+            "file": 3,
+            "rank": 3,
+            "alg": "d4",
+            "piece": "bP"
+          },
+          {
+            "file": 3,
+            "rank": 4,
+            "alg": "d5",
+            "piece": "wP"
+          },
+          {
+            "file": 3,
+            "rank": 5,
+            "alg": "d6",
+            "piece": "bP"
+          },
+          {
+            "file": 3,
+            "rank": 6,
+            "alg": "d7",
+            "piece": "bQ"
+          },
+          {
+            "file": 4,
+            "rank": 6,
+            "alg": "e7",
+            "piece": "bB"
+          },
+          {
+            "file": 5,
+            "rank": 0,
+            "alg": "f1",
+            "piece": "wR"
+          },
+          {
+            "file": 5,
+            "rank": 3,
+            "alg": "f4",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 7,
+            "alg": "f8",
+            "piece": "bR"
+          },
+          {
+            "file": 6,
+            "rank": 0,
+            "alg": "g1",
+            "piece": "wK"
+          },
+          {
+            "file": 6,
+            "rank": 5,
+            "alg": "g6",
+            "piece": "bN"
+          },
+          {
+            "file": 6,
+            "rank": 6,
+            "alg": "g7",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 7,
+            "alg": "g8",
+            "piece": "bK"
+          },
+          {
+            "file": 7,
+            "rank": 1,
+            "alg": "h2",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 4,
+            "alg": "h5",
+            "piece": "wB"
+          },
+          {
+            "file": 7,
+            "rank": 6,
+            "alg": "h7",
+            "piece": "bP"
+          }
+        ],
+        "master_full_n": 14,
+        "master_full_chunks": [
+          {
+            "size": 5,
+            "n_core": 2,
+            "n_slot": 3,
+            "mdl_bits": 27.18,
+            "bpp": 5.44,
+            "kind": "2tree",
+            "tpl_n": 699,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 6,
+                "alg": "e7",
+                "piece": "bB",
+                "role": "slot"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 7,
+                "alg": "f8",
+                "piece": "bR",
+                "role": "slot"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "C": 4,
+              "PCS": 1,
+              "DPC": 4,
+              "PC": 1
+            }
+          },
+          {
+            "size": 5,
+            "n_core": 2,
+            "n_slot": 3,
+            "mdl_bits": 36.67,
+            "bpp": 7.33,
+            "kind": "2tree",
+            "tpl_n": 37,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 2,
+                "alg": "a3",
+                "piece": "wP",
+                "role": "slot"
+              },
+              {
+                "file": 1,
+                "rank": 3,
+                "alg": "b4",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 3,
+                "alg": "c4",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 3,
+                "rank": 3,
+                "alg": "d4",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 3,
+                "rank": 4,
+                "alg": "d5",
+                "piece": "wP",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 2,
+              "CS": 3,
+              "PCS": 1,
+              "S": 2,
+              "PS": 2
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 3,
+            "n_slot": 0,
+            "mdl_bits": 31.31,
+            "bpp": 10.44,
+            "kind": "2tree",
+            "tpl_n": 48,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 2,
+              "C": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 0,
+                "alg": "c1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 11,
+        "master_cf_chunks": [
+          {
+            "size": 4,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.81,
+            "bpp": 2.7,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 7,
+                "alg": "f8",
+                "piece": "bR",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1,
+              "PC": 1,
+              "C": 1,
+              "DPC": 3
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 7.79,
+            "bpp": 3.89,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 13.55,
+            "bpp": 4.52,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wB",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 2,
+                "alg": "a3",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 3,
+                "alg": "b4",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1,
+              "C": 1,
+              "DPCS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.4,
+            "bpp": 4.7,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 5,
+                "alg": "b6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1
+            }
+          }
+        ],
+        "class_a_full_n": 8,
+        "class_a_full_chunks": [
+          {
+            "size": 4,
+            "n_core": 4,
+            "n_slot": 0,
+            "mdl_bits": 13.22,
+            "bpp": 3.3,
+            "kind": "2tree",
+            "tpl_n": 30,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 7,
+                "alg": "f8",
+                "piece": "bR",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1,
+              "PC": 1,
+              "C": 1,
+              "DPC": 3
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 2,
+            "n_slot": 0,
+            "mdl_bits": 15.85,
+            "bpp": 7.92,
+            "kind": "2tree",
+            "tpl_n": 48,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 0,
+                "alg": "c1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ]
+      },
+      {
+        "board_idx": 13,
+        "kind": "mid",
+        "n_total_pieces": 25,
+        "board": [
+          {
+            "file": 0,
+            "rank": 1,
+            "alg": "a2",
+            "piece": "wP"
+          },
+          {
+            "file": 0,
+            "rank": 6,
+            "alg": "a7",
+            "piece": "bP"
+          },
+          {
+            "file": 0,
+            "rank": 7,
+            "alg": "a8",
+            "piece": "bR"
+          },
+          {
+            "file": 1,
+            "rank": 1,
+            "alg": "b2",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 4,
+            "alg": "b5",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 0,
+            "alg": "c1",
+            "piece": "wR"
+          },
+          {
+            "file": 2,
+            "rank": 2,
+            "alg": "c3",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 5,
+            "alg": "c6",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 6,
+            "alg": "c7",
+            "piece": "bB"
+          },
+          {
+            "file": 3,
+            "rank": 0,
+            "alg": "d1",
+            "piece": "wQ"
+          },
+          {
+            "file": 3,
+            "rank": 2,
+            "alg": "d3",
+            "piece": "wB"
+          },
+          {
+            "file": 4,
+            "rank": 2,
+            "alg": "e3",
+            "piece": "wN"
+          },
+          {
+            "file": 4,
+            "rank": 4,
+            "alg": "e5",
+            "piece": "wP"
+          },
+          {
+            "file": 4,
+            "rank": 5,
+            "alg": "e6",
+            "piece": "bB"
+          },
+          {
+            "file": 4,
+            "rank": 6,
+            "alg": "e7",
+            "piece": "bQ"
+          },
+          {
+            "file": 4,
+            "rank": 7,
+            "alg": "e8",
+            "piece": "bR"
+          },
+          {
+            "file": 5,
+            "rank": 0,
+            "alg": "f1",
+            "piece": "wR"
+          },
+          {
+            "file": 5,
+            "rank": 3,
+            "alg": "f4",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 6,
+            "alg": "f7",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 0,
+            "alg": "g1",
+            "piece": "wK"
+          },
+          {
+            "file": 6,
+            "rank": 1,
+            "alg": "g2",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 5,
+            "alg": "g6",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 7,
+            "alg": "g8",
+            "piece": "bK"
+          },
+          {
+            "file": 7,
+            "rank": 2,
+            "alg": "h3",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 5,
+            "alg": "h6",
+            "piece": "bP"
+          }
+        ],
+        "master_full_n": 15,
+        "master_full_chunks": [
+          {
+            "size": 4,
+            "n_core": 3,
+            "n_slot": 1,
+            "mdl_bits": 24.34,
+            "bpp": 6.09,
+            "kind": "2tree",
+            "tpl_n": 1822,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 2,
+                "alg": "c3",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 3,
+                "rank": 2,
+                "alg": "d3",
+                "piece": "wB",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1,
+              "CS": 1,
+              "DPCS": 1,
+              "C": 2,
+              "PC": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 4,
+            "n_slot": 0,
+            "mdl_bits": 31.74,
+            "bpp": 7.94,
+            "kind": "2tree",
+            "tpl_n": 61,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 2,
+                "alg": "h3",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 2,
+              "PC": 1,
+              "C": 2,
+              "DPCS": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 2,
+            "n_slot": 1,
+            "mdl_bits": 23.83,
+            "bpp": 7.94,
+            "kind": "2tree",
+            "tpl_n": 1992,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 5,
+                "alg": "g6",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1,
+              "C": 1,
+              "DPC": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 2,
+            "n_slot": 2,
+            "mdl_bits": 41.35,
+            "bpp": 10.34,
+            "kind": "2tree",
+            "tpl_n": 33,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 2,
+                "alg": "e3",
+                "piece": "wN",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 3,
+                "alg": "f4",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 4,
+                "rank": 4,
+                "alg": "e5",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "bB",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1,
+              "C": 1,
+              "DPCS": 1,
+              "-": 2,
+              "P": 1
+            }
+          }
+        ],
+        "master_cf_n": 12,
+        "master_cf_chunks": [
+          {
+            "size": 4,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.67,
+            "bpp": 2.67,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 2,
+                "alg": "h3",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 2,
+              "PC": 1,
+              "C": 2,
+              "DPCS": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 15.08,
+            "bpp": 3.77,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 0,
+                "alg": "c1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 3,
+                "rank": 0,
+                "alg": "d1",
+                "piece": "wQ",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1,
+              "C": 3,
+              "PC": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 7.65,
+            "bpp": 3.83,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 7.95,
+            "bpp": 3.98,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 7,
+                "alg": "a8",
+                "piece": "bR",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1
+            }
+          }
+        ],
+        "class_a_full_n": 11,
+        "class_a_full_chunks": [
+          {
+            "size": 3,
+            "n_core": 3,
+            "n_slot": 0,
+            "mdl_bits": 13.54,
+            "bpp": 4.51,
+            "kind": "2tree",
+            "tpl_n": 45,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 1,
+                "alg": "g2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 2,
+                "alg": "h3",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1,
+              "C": 1,
+              "DPCS": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 2,
+            "n_slot": 1,
+            "mdl_bits": 15.95,
+            "bpp": 5.32,
+            "kind": "2tree",
+            "tpl_n": 130,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 2,
+                "alg": "c3",
+                "piece": "wP",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1,
+              "CS": 1,
+              "DPCS": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 2,
+            "n_slot": 1,
+            "mdl_bits": 17.12,
+            "bpp": 5.71,
+            "kind": "2tree",
+            "tpl_n": 185,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 5,
+                "alg": "g6",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1,
+              "C": 1,
+              "DPC": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 2,
+            "n_slot": 0,
+            "mdl_bits": 11.8,
+            "bpp": 5.9,
+            "kind": "2tree",
+            "tpl_n": 35,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 0,
+                "rank": 7,
+                "alg": "a8",
+                "piece": "bR",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1
+            }
+          }
+        ]
+      },
+      {
+        "board_idx": 45,
+        "kind": "mid",
+        "n_total_pieces": 24,
+        "board": [
+          {
+            "file": 0,
+            "rank": 1,
+            "alg": "a2",
+            "piece": "wP"
+          },
+          {
+            "file": 0,
+            "rank": 4,
+            "alg": "a5",
+            "piece": "bQ"
+          },
+          {
+            "file": 0,
+            "rank": 6,
+            "alg": "a7",
+            "piece": "bP"
+          },
+          {
+            "file": 1,
+            "rank": 1,
+            "alg": "b2",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 6,
+            "alg": "b7",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 3,
+            "alg": "c4",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 5,
+            "alg": "c6",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 7,
+            "alg": "c8",
+            "piece": "bR"
+          },
+          {
+            "file": 3,
+            "rank": 0,
+            "alg": "d1",
+            "piece": "wR"
+          },
+          {
+            "file": 4,
+            "rank": 0,
+            "alg": "e1",
+            "piece": "wR"
+          },
+          {
+            "file": 4,
+            "rank": 5,
+            "alg": "e6",
+            "piece": "bP"
+          },
+          {
+            "file": 5,
+            "rank": 1,
+            "alg": "f2",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 2,
+            "alg": "f3",
+            "piece": "wQ"
+          },
+          {
+            "file": 5,
+            "rank": 3,
+            "alg": "f4",
+            "piece": "wB"
+          },
+          {
+            "file": 5,
+            "rank": 4,
+            "alg": "f5",
+            "piece": "bN"
+          },
+          {
+            "file": 5,
+            "rank": 5,
+            "alg": "f6",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 6,
+            "alg": "f7",
+            "piece": "bP"
+          },
+          {
+            "file": 5,
+            "rank": 7,
+            "alg": "f8",
+            "piece": "bR"
+          },
+          {
+            "file": 6,
+            "rank": 0,
+            "alg": "g1",
+            "piece": "wK"
+          },
+          {
+            "file": 6,
+            "rank": 3,
+            "alg": "g4",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 5,
+            "alg": "g6",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 7,
+            "alg": "g8",
+            "piece": "bK"
+          },
+          {
+            "file": 7,
+            "rank": 1,
+            "alg": "h2",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 6,
+            "alg": "h7",
+            "piece": "bP"
+          }
+        ],
+        "master_full_n": 16,
+        "master_full_chunks": [
+          {
+            "size": 6,
+            "n_core": 4,
+            "n_slot": 2,
+            "mdl_bits": 26.27,
+            "bpp": 4.38,
+            "kind": "2tree",
+            "tpl_n": 734,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 5,
+                "alg": "g6",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 7,
+                "alg": "f8",
+                "piece": "bR",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "CS": 3,
+              "DPCS": 3,
+              "C": 5,
+              "DPC": 4
+            }
+          },
+          {
+            "size": 5,
+            "n_core": 3,
+            "n_slot": 2,
+            "mdl_bits": 38.11,
+            "bpp": 7.62,
+            "kind": "2tree",
+            "tpl_n": 87,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 0,
+                "alg": "e1",
+                "piece": "wR",
+                "role": "slot"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 1,
+                "alg": "f2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 2,
+                "alg": "f3",
+                "piece": "wQ",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "DC": 1,
+              "PC": 1,
+              "DPC": 3,
+              "C": 4,
+              "CS": 1
+            }
+          },
+          {
+            "size": 4,
+            "n_core": 3,
+            "n_slot": 1,
+            "mdl_bits": 34.26,
+            "bpp": 8.56,
+            "kind": "2tree",
+            "tpl_n": 36,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 5,
+                "alg": "c6",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 6,
+                "alg": "b7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 2,
+                "rank": 7,
+                "alg": "c8",
+                "piece": "bR",
+                "role": "slot"
+              }
+            ],
+            "cs_codes": {
+              "CS": 1,
+              "DPCS": 1,
+              "PCS": 1,
+              "DC": 1,
+              "C": 1,
+              "PC": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 0,
+                "alg": "d1",
+                "piece": "wR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 13,
+        "master_cf_chunks": [
+          {
+            "size": 5,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 14.09,
+            "bpp": 2.82,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 7,
+                "alg": "f8",
+                "piece": "bR",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1,
+              "CS": 2,
+              "C": 3,
+              "DPC": 4
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.74,
+            "bpp": 3.25,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 0,
+                "alg": "e1",
+                "piece": "wR",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 1,
+                "alg": "f2",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DC": 1,
+              "PC": 1,
+              "DPC": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.81,
+            "bpp": 3.27,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 5,
+                "alg": "c6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 6,
+                "alg": "b7",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "CS": 1,
+              "DPCS": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 9.23,
+            "bpp": 4.62,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1
+            }
+          }
+        ],
+        "class_a_full_n": 12,
+        "class_a_full_chunks": [
+          {
+            "size": 5,
+            "n_core": 4,
+            "n_slot": 1,
+            "mdl_bits": 17.11,
+            "bpp": 3.42,
+            "kind": "2tree",
+            "tpl_n": 80,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 5,
+                "alg": "g6",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 7,
+                "rank": 6,
+                "alg": "h7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 7,
+                "alg": "f8",
+                "piece": "bR",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bK",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 2,
+              "CS": 1,
+              "C": 3,
+              "DPC": 4
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 2,
+            "n_slot": 0,
+            "mdl_bits": 11.45,
+            "bpp": 5.73,
+            "kind": "2tree",
+            "tpl_n": 35,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 6,
+                "alg": "a7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 6,
+                "alg": "b7",
+                "piece": "bP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1
+            }
+          },
+          {
+            "size": 3,
+            "n_core": 2,
+            "n_slot": 1,
+            "mdl_bits": 17.24,
+            "bpp": 5.75,
+            "kind": "2tree",
+            "tpl_n": 48,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "wK",
+                "role": "core"
+              },
+              {
+                "file": 5,
+                "rank": 1,
+                "alg": "f2",
+                "piece": "wP",
+                "role": "slot"
+              },
+              {
+                "file": 7,
+                "rank": 1,
+                "alg": "h2",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 2,
+              "CS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 2,
+            "n_slot": 0,
+            "mdl_bits": 12.86,
+            "bpp": 6.43,
+            "kind": "2tree",
+            "tpl_n": 44,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "wP",
+                "role": "core"
+              },
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1
+            }
+          }
+        ]
+      }
+    ],
+    "top_rnd_cases": [
+      {
+        "board_idx": 6,
+        "kind": "rnd",
+        "n_total_pieces": 26,
+        "board": [
+          {
+            "file": 0,
+            "rank": 1,
+            "alg": "a2",
+            "piece": "bP"
+          },
+          {
+            "file": 0,
+            "rank": 2,
+            "alg": "a3",
+            "piece": "wP"
+          },
+          {
+            "file": 0,
+            "rank": 3,
+            "alg": "a4",
+            "piece": "bQ"
+          },
+          {
+            "file": 0,
+            "rank": 6,
+            "alg": "a7",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 0,
+            "alg": "b1",
+            "piece": "wB"
+          },
+          {
+            "file": 1,
+            "rank": 1,
+            "alg": "b2",
+            "piece": "bN"
+          },
+          {
+            "file": 1,
+            "rank": 3,
+            "alg": "b4",
+            "piece": "bB"
+          },
+          {
+            "file": 1,
+            "rank": 4,
+            "alg": "b5",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 5,
+            "alg": "b6",
+            "piece": "bP"
+          },
+          {
+            "file": 1,
+            "rank": 6,
+            "alg": "b7",
+            "piece": "wR"
+          },
+          {
+            "file": 1,
+            "rank": 7,
+            "alg": "b8",
+            "piece": "wQ"
+          },
+          {
+            "file": 2,
+            "rank": 3,
+            "alg": "c4",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 4,
+            "alg": "c5",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 6,
+            "alg": "c7",
+            "piece": "bR"
+          },
+          {
+            "file": 3,
+            "rank": 1,
+            "alg": "d2",
+            "piece": "wP"
+          },
+          {
+            "file": 3,
+            "rank": 2,
+            "alg": "d3",
+            "piece": "wK"
+          },
+          {
+            "file": 3,
+            "rank": 5,
+            "alg": "d6",
+            "piece": "wP"
+          },
+          {
+            "file": 4,
+            "rank": 1,
+            "alg": "e2",
+            "piece": "bK"
+          },
+          {
+            "file": 4,
+            "rank": 2,
+            "alg": "e3",
+            "piece": "wR"
+          },
+          {
+            "file": 4,
+            "rank": 4,
+            "alg": "e5",
+            "piece": "bR"
+          },
+          {
+            "file": 4,
+            "rank": 6,
+            "alg": "e7",
+            "piece": "wB"
+          },
+          {
+            "file": 5,
+            "rank": 1,
+            "alg": "f2",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 1,
+            "alg": "g2",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 6,
+            "alg": "g7",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 3,
+            "alg": "h4",
+            "piece": "bP"
+          },
+          {
+            "file": 7,
+            "rank": 6,
+            "alg": "h7",
+            "piece": "bP"
+          }
+        ],
+        "master_full_n": 4,
+        "master_full_chunks": [
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 0,
+                "alg": "b1",
+                "piece": "wB",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "bP",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "bN",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 3,
+                "rank": 1,
+                "alg": "d2",
+                "piece": "wP",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 5,
+        "master_cf_chunks": [
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 13.24,
+            "bpp": 6.62,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 4,
+                "alg": "b5",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 1,
+                "rank": 5,
+                "alg": "b6",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 0,
+                "alg": "b1",
+                "piece": "wB",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "bP",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 1,
+                "alg": "b2",
+                "piece": "bN",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "class_a_full_n": null,
+        "class_a_full_chunks": null
+      },
+      {
+        "board_idx": 9,
+        "kind": "rnd",
+        "n_total_pieces": 26,
+        "board": [
+          {
+            "file": 0,
+            "rank": 0,
+            "alg": "a1",
+            "piece": "bN"
+          },
+          {
+            "file": 0,
+            "rank": 2,
+            "alg": "a3",
+            "piece": "bP"
+          },
+          {
+            "file": 0,
+            "rank": 4,
+            "alg": "a5",
+            "piece": "bQ"
+          },
+          {
+            "file": 0,
+            "rank": 6,
+            "alg": "a7",
+            "piece": "bP"
+          },
+          {
+            "file": 0,
+            "rank": 7,
+            "alg": "a8",
+            "piece": "wR"
+          },
+          {
+            "file": 1,
+            "rank": 0,
+            "alg": "b1",
+            "piece": "wN"
+          },
+          {
+            "file": 1,
+            "rank": 1,
+            "alg": "b2",
+            "piece": "bR"
+          },
+          {
+            "file": 1,
+            "rank": 3,
+            "alg": "b4",
+            "piece": "bP"
+          },
+          {
+            "file": 1,
+            "rank": 6,
+            "alg": "b7",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 1,
+            "alg": "c2",
+            "piece": "wQ"
+          },
+          {
+            "file": 2,
+            "rank": 3,
+            "alg": "c4",
+            "piece": "wR"
+          },
+          {
+            "file": 2,
+            "rank": 4,
+            "alg": "c5",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 6,
+            "alg": "c7",
+            "piece": "wP"
+          },
+          {
+            "file": 3,
+            "rank": 1,
+            "alg": "d2",
+            "piece": "bK"
+          },
+          {
+            "file": 3,
+            "rank": 4,
+            "alg": "d5",
+            "piece": "wP"
+          },
+          {
+            "file": 3,
+            "rank": 5,
+            "alg": "d6",
+            "piece": "wB"
+          },
+          {
+            "file": 5,
+            "rank": 0,
+            "alg": "f1",
+            "piece": "bB"
+          },
+          {
+            "file": 5,
+            "rank": 3,
+            "alg": "f4",
+            "piece": "bP"
+          },
+          {
+            "file": 5,
+            "rank": 5,
+            "alg": "f6",
+            "piece": "bP"
+          },
+          {
+            "file": 5,
+            "rank": 6,
+            "alg": "f7",
+            "piece": "bB"
+          },
+          {
+            "file": 6,
+            "rank": 1,
+            "alg": "g2",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 3,
+            "alg": "g4",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 5,
+            "alg": "g6",
+            "piece": "bR"
+          },
+          {
+            "file": 6,
+            "rank": 6,
+            "alg": "g7",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 2,
+            "alg": "h3",
+            "piece": "wB"
+          },
+          {
+            "file": 7,
+            "rank": 4,
+            "alg": "h5",
+            "piece": "wK"
+          }
+        ],
+        "master_full_n": 6,
+        "master_full_chunks": [
+          {
+            "size": 3,
+            "n_core": 2,
+            "n_slot": 1,
+            "mdl_bits": 27.73,
+            "bpp": 9.24,
+            "kind": "2tree",
+            "tpl_n": 468,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 3,
+                "alg": "b4",
+                "piece": "bP",
+                "role": "slot"
+              },
+              {
+                "file": 2,
+                "rank": 4,
+                "alg": "c5",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 3,
+                "rank": 4,
+                "alg": "d5",
+                "piece": "wP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1,
+              "S": 1,
+              "PS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "bN",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 0,
+                "alg": "b1",
+                "piece": "wN",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 0,
+                "alg": "f1",
+                "piece": "bB",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 7,
+        "master_cf_chunks": [
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 12.87,
+            "bpp": 6.43,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 3,
+                "alg": "b4",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 2,
+                "rank": 4,
+                "alg": "c5",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPCS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 14.89,
+            "bpp": 7.44,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 5,
+                "alg": "f6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bB",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 15.51,
+            "bpp": 7.76,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 1,
+                "rank": 0,
+                "alg": "b1",
+                "piece": "wN",
+                "role": "chunk"
+              },
+              {
+                "file": 2,
+                "rank": 1,
+                "alg": "c2",
+                "piece": "wQ",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "DPC": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "bN",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "class_a_full_n": null,
+        "class_a_full_chunks": null
+      },
+      {
+        "board_idx": 13,
+        "kind": "rnd",
+        "n_total_pieces": 26,
+        "board": [
+          {
+            "file": 0,
+            "rank": 1,
+            "alg": "a2",
+            "piece": "bP"
+          },
+          {
+            "file": 0,
+            "rank": 4,
+            "alg": "a5",
+            "piece": "bR"
+          },
+          {
+            "file": 1,
+            "rank": 2,
+            "alg": "b3",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 4,
+            "alg": "b5",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 5,
+            "alg": "b6",
+            "piece": "wP"
+          },
+          {
+            "file": 1,
+            "rank": 7,
+            "alg": "b8",
+            "piece": "wR"
+          },
+          {
+            "file": 2,
+            "rank": 1,
+            "alg": "c2",
+            "piece": "wN"
+          },
+          {
+            "file": 2,
+            "rank": 2,
+            "alg": "c3",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 3,
+            "alg": "c4",
+            "piece": "bK"
+          },
+          {
+            "file": 2,
+            "rank": 4,
+            "alg": "c5",
+            "piece": "bP"
+          },
+          {
+            "file": 2,
+            "rank": 7,
+            "alg": "c8",
+            "piece": "wR"
+          },
+          {
+            "file": 3,
+            "rank": 1,
+            "alg": "d2",
+            "piece": "bR"
+          },
+          {
+            "file": 3,
+            "rank": 2,
+            "alg": "d3",
+            "piece": "wP"
+          },
+          {
+            "file": 3,
+            "rank": 3,
+            "alg": "d4",
+            "piece": "wP"
+          },
+          {
+            "file": 4,
+            "rank": 0,
+            "alg": "e1",
+            "piece": "bN"
+          },
+          {
+            "file": 4,
+            "rank": 1,
+            "alg": "e2",
+            "piece": "wB"
+          },
+          {
+            "file": 4,
+            "rank": 2,
+            "alg": "e3",
+            "piece": "bP"
+          },
+          {
+            "file": 4,
+            "rank": 3,
+            "alg": "e4",
+            "piece": "wK"
+          },
+          {
+            "file": 5,
+            "rank": 5,
+            "alg": "f6",
+            "piece": "bP"
+          },
+          {
+            "file": 5,
+            "rank": 6,
+            "alg": "f7",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 0,
+            "alg": "g1",
+            "piece": "bB"
+          },
+          {
+            "file": 6,
+            "rank": 3,
+            "alg": "g4",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 6,
+            "alg": "g7",
+            "piece": "bQ"
+          },
+          {
+            "file": 7,
+            "rank": 0,
+            "alg": "h1",
+            "piece": "wQ"
+          },
+          {
+            "file": 7,
+            "rank": 3,
+            "alg": "h4",
+            "piece": "bP"
+          },
+          {
+            "file": 7,
+            "rank": 5,
+            "alg": "h6",
+            "piece": "wP"
+          }
+        ],
+        "master_full_n": 4,
+        "master_full_chunks": [
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 0,
+                "alg": "e1",
+                "piece": "bN",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "bB",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 7,
+                "rank": 0,
+                "alg": "h1",
+                "piece": "wQ",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "bP",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 6,
+        "master_cf_chunks": [
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 12.63,
+            "bpp": 6.31,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 5,
+                "alg": "f6",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 15.51,
+            "bpp": 7.76,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 2,
+                "rank": 2,
+                "alg": "c3",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 3,
+                "rank": 3,
+                "alg": "d4",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 0,
+                "alg": "e1",
+                "piece": "bN",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 0,
+                "alg": "g1",
+                "piece": "bB",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "class_a_full_n": null,
+        "class_a_full_chunks": null
+      },
+      {
+        "board_idx": 14,
+        "kind": "rnd",
+        "n_total_pieces": 26,
+        "board": [
+          {
+            "file": 0,
+            "rank": 0,
+            "alg": "a1",
+            "piece": "wB"
+          },
+          {
+            "file": 0,
+            "rank": 1,
+            "alg": "a2",
+            "piece": "bP"
+          },
+          {
+            "file": 0,
+            "rank": 2,
+            "alg": "a3",
+            "piece": "bP"
+          },
+          {
+            "file": 0,
+            "rank": 3,
+            "alg": "a4",
+            "piece": "bK"
+          },
+          {
+            "file": 1,
+            "rank": 3,
+            "alg": "b4",
+            "piece": "bB"
+          },
+          {
+            "file": 1,
+            "rank": 5,
+            "alg": "b6",
+            "piece": "bP"
+          },
+          {
+            "file": 1,
+            "rank": 6,
+            "alg": "b7",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 2,
+            "alg": "c3",
+            "piece": "wN"
+          },
+          {
+            "file": 2,
+            "rank": 5,
+            "alg": "c6",
+            "piece": "wP"
+          },
+          {
+            "file": 2,
+            "rank": 7,
+            "alg": "c8",
+            "piece": "bB"
+          },
+          {
+            "file": 3,
+            "rank": 2,
+            "alg": "d3",
+            "piece": "wR"
+          },
+          {
+            "file": 3,
+            "rank": 5,
+            "alg": "d6",
+            "piece": "wR"
+          },
+          {
+            "file": 3,
+            "rank": 6,
+            "alg": "d7",
+            "piece": "wP"
+          },
+          {
+            "file": 4,
+            "rank": 1,
+            "alg": "e2",
+            "piece": "bR"
+          },
+          {
+            "file": 4,
+            "rank": 5,
+            "alg": "e6",
+            "piece": "wP"
+          },
+          {
+            "file": 5,
+            "rank": 2,
+            "alg": "f3",
+            "piece": "bP"
+          },
+          {
+            "file": 5,
+            "rank": 4,
+            "alg": "f5",
+            "piece": "bP"
+          },
+          {
+            "file": 5,
+            "rank": 6,
+            "alg": "f7",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 2,
+            "alg": "g3",
+            "piece": "wP"
+          },
+          {
+            "file": 6,
+            "rank": 3,
+            "alg": "g4",
+            "piece": "wK"
+          },
+          {
+            "file": 6,
+            "rank": 5,
+            "alg": "g6",
+            "piece": "wQ"
+          },
+          {
+            "file": 6,
+            "rank": 6,
+            "alg": "g7",
+            "piece": "bP"
+          },
+          {
+            "file": 6,
+            "rank": 7,
+            "alg": "g8",
+            "piece": "bR"
+          },
+          {
+            "file": 7,
+            "rank": 2,
+            "alg": "h3",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 4,
+            "alg": "h5",
+            "piece": "wP"
+          },
+          {
+            "file": 7,
+            "rank": 6,
+            "alg": "h7",
+            "piece": "bQ"
+          }
+        ],
+        "master_full_n": 6,
+        "master_full_chunks": [
+          {
+            "size": 3,
+            "n_core": 2,
+            "n_slot": 1,
+            "mdl_bits": 29.01,
+            "bpp": 9.67,
+            "kind": "2tree",
+            "tpl_n": 1992,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 5,
+                "alg": "e6",
+                "piece": "wP",
+                "role": "slot"
+              },
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "core"
+              },
+              {
+                "file": 6,
+                "rank": 6,
+                "alg": "g7",
+                "piece": "bP",
+                "role": "core"
+              }
+            ],
+            "cs_codes": {
+              "APS": 1,
+              "S": 1,
+              "PCS": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wB",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "bP",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 4,
+                "rank": 1,
+                "alg": "e2",
+                "piece": "bR",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "master_cf_n": 6,
+        "master_cf_chunks": [
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 12.66,
+            "bpp": 6.33,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 6,
+                "rank": 2,
+                "alg": "g3",
+                "piece": "wP",
+                "role": "chunk"
+              },
+              {
+                "file": 7,
+                "rank": 2,
+                "alg": "h3",
+                "piece": "wP",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PCS": 1
+            }
+          },
+          {
+            "size": 2,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 13.12,
+            "bpp": 6.56,
+            "kind": "chunk",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 5,
+                "rank": 6,
+                "alg": "f7",
+                "piece": "bP",
+                "role": "chunk"
+              },
+              {
+                "file": 6,
+                "rank": 7,
+                "alg": "g8",
+                "piece": "bR",
+                "role": "chunk"
+              }
+            ],
+            "cs_codes": {
+              "PC": 1
+            }
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 0,
+                "alg": "a1",
+                "piece": "wB",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          },
+          {
+            "size": 1,
+            "n_core": 0,
+            "n_slot": 0,
+            "mdl_bits": 10.58,
+            "bpp": 10.58,
+            "kind": "raw",
+            "tpl_n": 0,
+            "pieces": [
+              {
+                "file": 0,
+                "rank": 1,
+                "alg": "a2",
+                "piece": "bP",
+                "role": "raw"
+              }
+            ],
+            "cs_codes": {}
+          }
+        ],
+        "class_a_full_n": null,
+        "class_a_full_chunks": null
+      }
+    ]
+  }
+}
