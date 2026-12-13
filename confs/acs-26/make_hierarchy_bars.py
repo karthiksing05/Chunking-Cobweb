@@ -10,6 +10,19 @@ content and the context hierarchies. Outputs:
 
   confs/acs-26/paper/graphics/hierarchy_bars_context.png
   confs/acs-26/paper/graphics/hierarchy_bars_content.png
+  confs/acs-26/paper/graphics/hierarchy_bars_legend.png
+
+The two trees are drawn without legends; the paper stacks them with the
+single shared legend in between, rendered separately at print size so it
+does not inherit the 3-4x downscaling the wide trees need.
+
+WARNING: running this replaces the committed figures, and the trees will
+NOT match. ``cobweb_set_seed`` is imported in a try/except below and the
+cobweb build currently on the path does not export it, so training falls
+back to an unseeded RNG and every run yields a different context tree.
+The committed content/context figures are one particular render, kept
+because the paper's caption was written against it. Rebuild the patched
+``cobweb-private`` before trusting a regeneration.
 
 Run::
 
@@ -244,21 +257,66 @@ def _prune_empty(children_of, has_data_fn):
     return new
 
 
-def _draw_external_legend(fig, label_list, color_map, used, legend_title):
+# The trees are rendered at ~18-30 inches wide and then scaled to a
+# fraction of \textwidth in the paper, which shrinks anything drawn inside
+# them by roughly 4x. The paper therefore carries ONE legend for both
+# trees, rendered on its own at the size it is printed at
+# (make_legend_figure below), and the trees themselves are drawn without
+# one. LEGEND_FONTSIZE only applies when a legend is drawn into a tree.
+LEGEND_FONTSIZE = 26
+
+# Standalone legend: rendered at its final print size so it can be included
+# at 1:1 and land at exactly LEGEND_PT on the page.
+LEGEND_LABELS = [l for l in ALL_LABELS if l != "OTHER"]
+LEGEND_TITLE = "syntactic class (red border = basic level)"
+LEGEND_PT = 8.0
+
+
+def make_legend_figure(out_path, labels=None, color_map=None,
+                       title=LEGEND_TITLE, fontsize=LEGEND_PT):
+    """Render the shared class legend on its own, with no tree attached.
+
+    Both taxonomies use one palette, so the paper shows a single legend
+    between the two panels. Drawing it separately keeps it at print size
+    instead of inheriting the 3-4x downscaling the wide trees need."""
+    labels = LEGEND_LABELS if labels is None else labels
+    color_map = LABEL_COLOR if color_map is None else color_map
+    handles = [plt.Rectangle((0, 0), 1, 1, color=color_map[l], label=l)
+               for l in labels]
+    fig = plt.figure(figsize=(6.0, 0.6))
+    fig.legend(handles=handles, title=title,
+               loc="center", ncol=len(handles),
+               fontsize=fontsize, title_fontsize=fontsize,
+               handlelength=1.1, handleheight=0.9,
+               columnspacing=1.0, handletextpad=0.4,
+               borderpad=0.5, frameon=True)
+    plt.savefig(out_path, dpi=180, bbox_inches="tight",
+                facecolor="white"); plt.close(fig)
+    print(f"wrote {out_path}")
+
+
+def _draw_external_legend(fig, label_list, color_map, used, legend_title,
+                          fontsize=LEGEND_FONTSIZE):
     """Horizontal legend strip below the plot, OUTSIDE the axes so it
     never overlaps a bottom-row node."""
     legend_h = [plt.Rectangle((0, 0), 1, 1, color=color_map[lbl], label=lbl)
                 for i, lbl in enumerate(label_list) if used[i] > 0]
+    # Anchor the legend's TOP just below the figure so that enlarging it
+    # pushes it further down rather than up over the bottom row of nodes;
+    # bbox_inches="tight" grows the saved canvas to include it.
     fig.legend(handles=legend_h, title=legend_title,
-               loc="lower center", bbox_to_anchor=(0.5, -0.06),
+               loc="upper center", bbox_to_anchor=(0.5, 0.07),
                ncol=len(legend_h),
-               fontsize=10, title_fontsize=10,
+               fontsize=fontsize, title_fontsize=fontsize,
+               handlelength=1.2, handleheight=1.0,
+               columnspacing=1.2, handletextpad=0.5,
                frameon=True)
 
 
 def plot_tree_single_bars(children_of, counts, label_list, color_map,
                           title, out_path, max_depth,
-                          highlight_idx=None):
+                          highlight_idx=None, legend_used=None,
+                          legend_title=None):
     highlight_idx = set() if highlight_idx is None else highlight_idx
     children_of = _prune_empty(
         children_of, lambda i: i in counts and counts[i].sum() > 0)
@@ -306,10 +364,9 @@ def plot_tree_single_bars(children_of, counts, label_list, color_map,
         if depth < max_depth and children_of[idx]:
             for c in children_of[idx]: _draw(c, depth + 1)
     _draw(0, 0)
-    used = np.zeros(len(label_list), dtype=np.int64)
-    for c in counts.values(): used += c
-    _draw_external_legend(fig, label_list, color_map, used,
-                          legend_title="class (red border = basic level)")
+    if legend_used is not None:
+        _draw_external_legend(fig, label_list, color_map, legend_used,
+                              legend_title=legend_title)
     plt.tight_layout()
     plt.savefig(out_path, dpi=180, bbox_inches="tight",
                 facecolor="white"); plt.close()
@@ -318,7 +375,8 @@ def plot_tree_single_bars(children_of, counts, label_list, color_map,
 
 def plot_tree_pair_bars(children_of, cL, cR, label_list, color_map,
                         title, out_path, max_depth,
-                        highlight_idx=None):
+                        highlight_idx=None, legend_used=None,
+                        legend_title=None):
     highlight_idx = set() if highlight_idx is None else highlight_idx
     children_of = _prune_empty(
         children_of, lambda i: i in cL and cL[i].sum() > 0)
@@ -373,12 +431,9 @@ def plot_tree_pair_bars(children_of, cL, cR, label_list, color_map,
         if depth < max_depth and children_of[idx]:
             for c in children_of[idx]: _draw(c, depth + 1)
     _draw(0, 0)
-    used = np.zeros(len(label_list), dtype=np.int64)
-    for c in cL.values(): used += c
-    for c in cR.values(): used += c
-    _draw_external_legend(fig, label_list, color_map, used,
-                          legend_title="class (top=L, bottom=R; "
-                                       "red border = basic level)")
+    if legend_used is not None:
+        _draw_external_legend(fig, label_list, color_map, legend_used,
+                              legend_title=legend_title)
     plt.tight_layout()
     plt.savefig(out_path, dpi=180, bbox_inches="tight",
                 facecolor="white"); plt.close()
@@ -627,6 +682,10 @@ def main():
     cnt_bl_idx = {cnt_h2i[h] for h in cnt_bl_hashes if h in cnt_h2i}
     print(f"  context BL nodes in view: {len(ctx_bl_idx)}/{len(ctx_bl_hashes)}")
     print(f"  content BL nodes in view: {len(cnt_bl_idx)}/{len(cnt_bl_hashes)}")
+
+    # Both trees are drawn without a legend; the paper places one shared
+    # legend between the two panels (see make_legend_figure).
+    make_legend_figure(os.path.join(OUT_DIR, "hierarchy_bars_legend.png"))
 
     plot_tree_single_bars(
         ctx_children, ctx_counts, ALL_LABELS, LABEL_COLOR,

@@ -13,7 +13,13 @@
 % natbib required to produce author-year citations;
 % apacite is not properly supported and may lead to errors
 \usepackage{natbib}
-\setlength{\bibsep}{0.20ex}
+\setlength{\bibsep}{0.0ex}
+% Keep large floats at the top of a text page rather than banishing
+% them to a nearly empty float page.
+\renewcommand{\floatpagefraction}{0.88}
+\setlength{\textfloatsep}{0.18in plus 2pt minus 2pt}
+\setlength{\floatsep}{0.14in plus 2pt minus 2pt}
+\setlength{\intextsep}{0.16in plus 2pt minus 2pt}
 
 
 \newcounter{rpostulate}
@@ -77,7 +83,7 @@
 \def\note#1{\vskip 0.15in\texitem{$\bullet$} #1 \vskip 0.15in}
 
  % First page headings for accepted submissions.                                
-\cogsysheading{X}{2026}{1-19}{8/2026}{X/2026}
+\cogsysheading{X}{2026}{1--20}{8/2026}{10/2026}
  % First page headings for poster submissions.                                  
 %\cogsysposterheading{First}{2012}{1-18}                                        
 
@@ -86,43 +92,46 @@
 
 \begin{document}
 
-\title{A Unified Account of Concepts and Chunks: \\                             
-       Extending Cobweb from Categorization to Composition}
+\title{A Unified Account of Concepts and Chunks}
 
 \author{Karthik Singaravadivelan}{ksingara3@gatech.edu}
 \author{Pat Langley}{patrick.w.langley@gmail.com}
-\address{Institute for the Study of Learning and Expertise,
-         2164 Staunton Court, Palo Alto, CA 94306 USA}
+\address{Georgia Institute of Technology, Atlanta, GA 30332 USA \\
+         Institute for the Study of Learning and Expertise,
+         Palo Alto, CA 94306 USA}
 
 \begin{abstract}
 Cognitive psychology has studied how people encode, use, and learn
-concepts that describe categories, as well as how they represent,
-recognize, and acquire chunks for familiar patterns of elements.
-However, the literatures on these two topics are nearly disjoint
-and thus pose a challenge for unified theories of cognition. In this
-paper, we review Cobweb, a computational account of categorization and
-concept formation, and propose an extended theory that incorporates
-chunks and their acquisition. We also present \trellis/, an
+concepts that describe categories, and how they represent, recognize,
+and acquire chunks for familiar patterns of elements. The literatures
+on these two topics are nearly disjoint, which poses a challenge for
+unified theories of cognition. In this paper, we review Cobweb, a
+computational account of categorization and concept formation, then 
+propose an extended theory that incorporates chunks and their
+acquisition. The theory makes no commitments about
+modality, applying to any experience that decomposes into elements
+and relations among them. We also present \trellis/, an
 implementation of this theory, and illustrate its application to
-learning context-free grammars, which involve both concept-like
-and chunk-like elements. In addition, we report experimental
-results on three synthetic grammars that demonstrate the system's
-ability to represent syntactic knowledge, use it to parse and
-generate sentences, and learn compositional structures from sample
-parses. We conclude by discussing related work on concepts and
-chunks, along with directions for future research in the area.
+learning context-free grammars, which we adopt as a testbed because
+they involve both concept-like and chunk-like elements. In addition,
+we report experimental results on learning for three synthetic grammars 
+that demonstrate the system's ability to represent syntactic knowledge, 
+use it to parse and generate sentences, and learn compositional 
+structures from sample parses. We conclude by discussing related 
+work on concepts and chunks, along with directions for future 
+research on the problem. 
 \end{abstract} 
 
 \section{Introduction}
 
 A primary aim of science is to develop general theories that explain
-as broad a range of phenomena as possible. Within the cognitive systems
-movement, such theories involve postulates about the types of mental
-structures stored in memory, the performance processes that operate
-over these elements, and the learning mechanisms that acquire them.
-Different paradigms take differing positions on these issues, but
-they share a concern with generality, attempting for broad coverage
-with as few assumptions as possible.
+as broad a range of phenomena as possible. Within cognitive systems,
+such theories involve postulates about the mental structures stored in
+memory, the performance processes that operate over them, and the
+learning mechanisms that acquire them.
+Different paradigms take differing positions on these issues, but all
+share a concern with generality, seeking broad coverage from a small 
+set of assumptions.
 
 In this paper, we propose a unified computational account of two
 facets of cognition that researchers have long treated as distinct and
@@ -139,48 +148,91 @@ disconnected. One of these revolves around {\it concepts\/}, which
 \vskip 0.05in
 \noindent
 The representation, use, and learning of concepts has been a major
-topic in both cognitive psychology \citep{rips-smith-medin}
-and artificial intelligence \citep{langley-machine-learning} since the 1960s.
-Another research area, less popular than concepts, but still receiving
-substantial attention, concerns {\it chunks}, which Langley defines as:
+topic in cognitive psychology \citep{rips-smith-medin} and artificial
+intelligence \citep{langley-machine-learning} since the 1960s. A second
+area, less popular but one that still receives substantial attention,
+concerns {\it chunks}, which Langley defines as:
 
 \vskip 0.05in
 
 \bull
-  {\it A chunk is a cognitive structure that denotes a collection of            
-       entities, possibly typed, that form a specified configuration            
+  {\it A chunk is a cognitive structure that denotes a collection of 
+       entities, possibly typed, that form a specified configuration 
        or relational pattern\/}.
 
 \vskip 0.05in
 \noindent
 Treatments of chunk encoding, recognition, and acquisition have mainly
-appeared in the psychological literaure (Miller, 1956; Fountain \&
-Doyle, 2012), but there has been some AI work (Campbell \& Berliner,
-1983). Topics like concept generalization and similarity have been
-recurring themes in work on concepts, whereas research on chunks has
-emphasized the composition of higher-level structures from constituents.
+appeared in the psychological literature
+\citep{miller-magical-seven,fountain-doyle-chunking}, but there has
+been some AI work \citep{campbell-berliner-chunks}. Topics like concept generalization and similarity have been recurring themes in work on 
+concepts, whereas research on chunks has emphasized the composition 
+of higher-level structures from their constituents.
 
-Concepts and chunks have many similarities, but work on the former has
-emphasized generalization, whereas studies of the latter has focused
-on composition. In the remaining pages, we present a unified theory
+% These two notions meet in the broader question of what it takes for a
+% system to be {\it compositional\/}. We adopt a definition in the same
+% spirit as the two above:
+% 
+% \vskip 0.05in
+% 
+% \bull
+%   {\it A system is compositional if it constructs representations from
+%        parts and the relations that arrange them, and it is
+%        compositionally proficient if it generalizes those relations
+%        to construct representations it has never encountered\/}.
+% 
+% \vskip 0.05in
+% \noindent
+% Storing a configuration is not
+% enough, since a system that reuses only arrangements it has seen stays
+% tied to its experience. Proficiency requires treating the parts as
+% members of categories, so a familiar arrangement applies to unfamiliar
+% fillers. This is why the two literatures need each other: composition
+% supplies the parts and their relations, categorization the generality
+% that lets an arrangement transfer.
+
+Concepts and chunks have much in common, but work on the former has
+emphasized generalization, whereas studies of the latter have focused
+on composition. Both capabilities are necessary for robust cognition, 
+but neither alone is sufficient, which suggests that most existing 
+theories are incomplete. A system that supports generalization 
+without composition is limited to encoding knowledge at a single level, 
+whereas one that acquires configurations without generalizing them 
+cannot use them in novel situations. Both capacities are needed.  
+Composable chunks supply parts and relations among them, whereas 
+generalized concepts extend their coverage. 
+
+In the remaining pages, we present a unified theory
 that addresses both aspects of cognition. Our approach builds on Cobweb
 \citep{fisher-cobweb}, a computational account of concept representation,
-organization, retrieval, and formation. We start by review Cobweb's
+organization, retrieval, and formation. We start by reviewing Cobweb's
 main assumptions, which our framework retains, and then introduce
-new postulates needed to support chunk-related phenomena. After this,
-we describe \trellis/, an implementation of the theory, and
-report experimental results on grammar induction, which requires
-both generalization and composition. In closing, we examine related
-ideas from the literature and note avenues for future research.
+postulates that support chunk-related phenomena. After this, we
+describe \trellis/, an implementation of the theory, and report
+experimental results on grammar induction. We focus on this task  
+because syntax acquisition involves both generalization and composition, 
+but the theory should apply equally well to vision, problem solving, 
+and other cognitive functions. In closing, we examine related ideas
+and note avenues for future research.
 
-% We adopt grammar induction as the empirical domain because it                 
-% exercises the two abilities together, and because gold parse                  
-% trees provide an unambiguous target.                                          
+% We should be clear at the outset about the role grammar plays here. The
+% postulates below assume only that an experience arrives as a set of
+% elements with local relations among them, a description that fits a
+% board position, a visual scene, or a motor sequence as readily as a
+% sentence. We adopt sentences as our testbed because they exercise
+% categorization and composition in equal measure and because gold parses
+% give an unambiguous target. Nothing in the theory requires that the
+% elements be words or the relation be {\it before\/}, a claim we revisit
+% in Section~8.
 
-% The idea was formalized in CHREST \citep{chrest-gobet-lane}, a                
-% descendant of EPAM \citep{epam-richman}, and runs through much                
-% of the grammar induction literature \citep{wolff-grammar,                     
-% grids-langley-stromsten}.                                                     
+% We adopt grammar induction as the empirical domain because it 
+% exercises the two abilities together, and because gold parse  
+% trees provide an unambiguous target.                 
+
+% The idea was formalized in CHREST \citep{chrest-gobet-lane}, a 
+% descendant of EPAM \citep{epam-richman}, and runs through much 
+% of the grammar induction literature \citep{wolff-grammar, 
+% grids-langley-stromsten}. 
 
 \section{The Cobweb Framework}
 
@@ -190,9 +242,11 @@ Bayesian classifiers, and nearest-neighbor methods. The system
 received considerable attention within the maturing machine learning
 community and made contact with important psychological findings
 like basic-level and typicality effects. Excitement about the approach
-led to multiple extensions, many of them documented in
-\citet{fisher-concept-formation-vol}. In this section, we review the framework's main theoretical
-tenets, which it shares with its descendants.
+led to multiple extensions, many of them documented in Fisher, Pazzani, 
+and Langley (\citeyear{fisher-concept-formation-vol}). In this 
+section, we review the framework's main theoretical tenets, which 
+it shares with its descendants, including the new system we report 
+later. 
 
 \subsection{Representation in Cobweb}
 
@@ -200,7 +254,7 @@ The Cobweb framework's most basic postulates concern how conceptual
 knowledge is represented in long-term memory, as later assumptions
 build directly upon them. These include statements that:
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{rpost}
 Long-term memory contains two types of structures: instances and
@@ -253,7 +307,7 @@ about their arrangement. These include postulates that:
 % Concepts are not stored in isolation; Cobweb arranges them in a               
 % structure that supports classification.                                       
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{opost}
 Concepts reside in a taxonomic hierarchy with a single root and
@@ -272,10 +326,10 @@ instances it summarizes.
 
 \vskip 0.02in
 \noindent
-This organization is similar to that produced by hierarchical
-clustering systems, except that each nonterminal node (cluster)
-in the taxonomy has a concept description rather than a set of
-instances, which are stored at terminal nodes.
+This organization resembles that produced by hierarchical clustering 
+systems, except that each nonterminal node (cluster) in the taxonomy 
+has a concept description rather than a set of instances, which are 
+stored at terminal nodes.
 
 The taxonomy is also similar to a decision tree, except that
 it stores `tests' on nodes rather than links. Also, the tests
@@ -303,11 +357,11 @@ in long-term memory, which has implications for performance.
 
 Claims about representation and organization are not enough for a
 complete theory. Cobweb also posits performance mechanisms that
-use its concept, and their arrangement in long-term memory, to
+use its concepts, and their arrangement in long-term memory, to
 produce behavior. We can summarize the framework's assumptions on
 this front as:
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 There are two linked performance mechanisms: {\it classification\/}
@@ -320,7 +374,7 @@ The first assigns a case to a category, whereas the second infers
 any values for missing attributes. This is similar to the distinction
 in the psychological literature between recognition and recall.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 Classification involves sorting an instance downward through the taxonomy.
@@ -334,10 +388,11 @@ it uses is {\it category utility} \citep{fisher-cobweb}, a probabilistic
 measure that favors children with higher intra-category similarity and
 lower between-category similarity. The process steps greedily down the
 tree, selecting the best option at each level.\footnote{Some variants,
-like Cobweb/4V \citep{cobweb4v-barari}, replace this greedy descent with best-first
-search, but we will not adopt that scheme here.}
+like Cobweb/4V \citep{cobweb4v-barari}, replace this greedy descent with 
+best-first search, but we will adopt the more basic scheme here, as in 
+the original version of Cobweb.} 
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 Sorting continues until reaching a terminal node or no child is better
@@ -350,7 +405,7 @@ This is another important difference from decision trees, which always
 sort cases to terminal nodes. In contrast, Cobweb halts at a nonterminal
 node when none of its children have a better score.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 At the halting node, prediction imputes the most probable values for
@@ -359,20 +414,20 @@ unknown attributes.
 
 \vskip 0.02in
 \noindent
-Again, this scheme is similar to that in decision trees, but rather
-than predicting a class label, Cobweb infers values for all missing
-attributes. \citet{fisher-cobweb} referred to this ability as {\it flexible             
-prediction\/}, which is form of pattern completion.
+Again, this scheme resembles that in decision trees, but rather than
+predicting a class label, Cobweb infers values for all missing
+attributes, an ability that \citet{fisher-cobweb} called {\it 
+flexible prediction\/}.
 
 \subsection{Learning in Cobweb}
 
-Finally, the theory make statements about how conceptual knowledge
-is acquired through learning. These postulates include:
+Finally, the theory makes statements about how conceptual knowledge
+is acquired through learning. These additional postulates include:
 
 % Learning in Cobweb is not a separate offline stage but an update rule 
 % attached to the same sorting descent that supports recognition. 
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{lpost}
 Learning is an incremental, online process that is fully interleaved
@@ -385,18 +440,18 @@ Learning is unsupervised in that instances do not come with class labels.
 
 \vskip 0.02in
 \noindent
-That is, the very act of sorting each new instance leads to changes
-in the content of existing concepts and to their organization in
-long-term memory. And the learner must invent its own categories
-rather than obtain them from an outside source.\footnote{Training
-cases can include a special `class' attribute, but this is treated
-no differently from others.}
+That is, sorting each new instance changes both the content of
+existing concepts and their organization in long-term memory. 
+Moreover, the learner must invent its own categories rather 
+than obtain them from an outside source. Training cases can 
+include a `class' attribute, but this feature is treated no 
+differently from others. 
 
 Furthermore, the Cobweb theory posits two varieties of incremental
 learning, one statistical in character and the other structural in
 nature:
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{lpost}
 Sorting an instance through a node in the taxonomy updates its
@@ -409,9 +464,9 @@ This mechanism simply alter counts that reflect the prior probability
 of a concept given its parent and the probability of each attribute
 value given that concept, much as in naive Bayesian classifiers.
 These changes are determined entirely by the instance's content
-and which path it traverses.
+and the path it traverses.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{lpost}
 At each node, sorting considers four structural options: adding
@@ -421,26 +476,27 @@ a child, or merging two children.
 
 \vskip 0.02in
 \noindent
-The first option does revise taxonomic structure; the probabilities
-for the child are simply updated. The second alternative creates
+The first option does not revise taxonomic structure; it simply 
+updates probabilities for the child. The second alternative creates
 a new child based on the instance. The latter two actions lead to
 local restructuring before sorting continues. The same evaluation
 criterion used in routing determines which of these steps to take.
 Because Cobweb learns incrementally, the order in which it encounters
 instances can influence the structure of the acquired taxonomy.
-Merging and splitting nodes can mitigate these order effects,
-resulting in hierarchies with better organizations.
-
-% and lacks sufficient statistics, 
+Merging and splitting can mitigate these order effects, resulting 
+in hierarchies with better organizations.
 
 The framework also invokes a deterministic restructuring action
 when an instance reaches a terminal node N. In these cases, the
 learning process creates two new terminal nodes, one based on the
 stored instance and the other based on the new case. The existing
 node N becomes their parents, with its probabilities updated based 
-on values in the recent instance. Together, these
-operations support the incremental and unsupervised acquisition
-of a taxonomy of probabilistic concepts.
+on values in the recent instance. Together, these operations 
+support the incremental and unsupervised acquisition of a taxonomy 
+of probabilistic concepts, which are key characteristics of human 
+category learning. 
+
+% and lacks sufficient statistics, 
 
 \section{A Unified Theory of Chunking and Categorization}
 
@@ -465,12 +521,11 @@ framework has much broader implications.
 
 \subsection{New Representation Postulates}
 
-The extended theory's representation retains Cobweb's assumptions,
-including the distinction between instances and concepts, but it
-introduces additional postulates that make it substantially richer.
-These include:
+The extended theory retains Cobweb's representational assumptions,
+including the distinction between instances and concepts, but adds
+postulates that make it richer. These include:
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{rpost}
 An {\it experience\/} is a set of elements and the local relations 
@@ -483,7 +538,7 @@ For example, someone reading text encounters a set of words that
 are arranged in a linear sequence. The words are elements that
 are related by a {\it before\/} or a {\it left-of} relation.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{rpost}
 Every element is either a {\it primitive\/} structure or a {\it                 
@@ -492,13 +547,12 @@ composite\/} structure.
 
 \vskip 0.02in
 \noindent
-Primitive elements are the basic building blocks of memory, similar
-to instances and concepts in the Cobweb framework. In contrast,
-a composite is an element composed from primitive elements or
-lower-level composites, which are specified in its content
-description. Composite structures correspond to {\it chunks\/}.
+Primitive elements are the basic building blocks of memory, similar 
+to instances and concepts in Cobweb. A composite, in contrast, is an
+element built from primitives or lower-level composites, which its
+content description specifies. Composites correspond to {\it chunks\/}.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{rpost}
 Each element can be described by its {\it content\/} or its
@@ -534,15 +588,14 @@ and {\it context instances\/}.
 
 \subsection{New Organization Postulates}
 
-The expanded theory also retains Cobweb's commitment to organizing 
-concepts in taxonomies, but it requires further assumptions to handle 
-its treatment of structures that are composed of others. Taken together,
-the content fields of composite structures impose a {\it partonomic\/}
-hierarchy, but this is implicit. However, the distinction between
-content and content instances leads to additional organizational
-postulates. These include:
+The expanded theory also retains Cobweb's commitment to organizing
+concepts in taxonomies, but structures composed of others require
+further assumptions. Taken together, the content fields of composites
+impose an implicit {\it partonomic\/} hierarchy, and the distinction
+between content and context instances leads to additional
+organizational postulates. These include:
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{opost}
 Long-term memory contains a {\it content taxonomy\/} that organizes
@@ -555,9 +608,9 @@ For primitive elements, this hierarchy corresponds to that in Cobweb,
 which clusters instances that have similar attribute values. However,
 for composite elements, it groups cases that have similar sets
 of constituents. For example, the chunks {\sl black dog} and {\sl 
-black cat} share the element {sl black}. 
+black cat} share the element {\sl black}. 
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{opost}
 Long-term memory contains a {\it context taxonomy\/} that organizes
@@ -572,7 +625,7 @@ contexts. For instance, it might group the words {\sl dog} and
 The same applies to composite structures, like different
 types of noun phrases, which occur both before and after verbs.
 These two taxonomies are intertwined in that nodes in one point
-to nodes in the other. However, keeping them separate recognizes
+to nodes in the other. However, keeping them separate acknowledges 
 that one can organize memory either in terms of content (i.e.,
 the constituents of chunks) or in terms of context (i.e, the
 situations in which chunks occur).
@@ -611,7 +664,7 @@ commitments to their operation as well.
 % elements currently on the frontier, commits the most recognizable one, 
 % and grows a partonomic tree until no further composite is recognized. 
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 Parsing iteratively creates a partonomic tree from the bottom up,
@@ -624,7 +677,7 @@ In language processing, this involves creating a parse tree from
 the words in a sentence by introducing nonterminal symbols like
 {\sl noun}, {\sl noun phrase}, and {\sl verb phrase}.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 Parsing sorts candidates through both taxonomies and selects the best
@@ -633,13 +686,17 @@ recognized chunk.
 
 \vskip 0.02in
 \noindent
-This introduces a new notion, not present in Cobweb, of a {\it                  
-recognition threshold\/} that candidates must exceed with respect
-to a node in the taxonomy before being considered familiar enough
-to proceed. From among the candidates that satisfy this test, the
-best-scoring chunk is added to the growing parse tree.
+This requires a notion absent from Cobweb, a {\it recognition
+threshold\/} that a candidate must exceed at some node in the taxonomy
+before counting as familiar enough to proceed.\footnote{This idea is 
+similar to Fisher's (\citeyear{fisher1989noise}) notion of a prediction 
+frontier, in which the taxonomy marks nodes to use when inferring 
+values. However, our theory instead assumes a frontier of nodes 
+that are marked as recognizable for purposes of creating chunks, 
+not for making predictions.} Among the candidates that pass, the 
+best-scoring chunk joins the growing parse tree.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 Parsing halts when no candidate is recognized or when only one
@@ -659,7 +716,7 @@ The generation process also moves beyond Cobweb's capabilities. This
 proceeds in the opposite direction from parsing with the aim of
 creating a well-formed collection of new elements.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 Generation iteratively expands a composite element from the top down,
@@ -672,10 +729,10 @@ This is the inverse of parsing. Rather than combining elements into
 larger structures, it starts from a single composite and rewrites it
 into constituents, then rewrites those in turn until only primitives
 remain. For language, expanding a {\sl sentence} into a {\sl noun
-phrase} and {\sl verb phrase}, decomposing them, and so forth yields a
-grammatical sequence of words.
+phrase} and {\sl verb phrase}, decomposing them, and so forth, 
+yields a grammatical sequence of words.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 Generation recalls candidate decompositions from the content taxonomy
@@ -686,10 +743,10 @@ and conditions them on the context taxonomy.
 \noindent
 This assumes a counterpart to the recognition threshold, which
 determines whether a candidate is familiar enough to use in parsing.
-Here we need a threshold that determines whether to use a content
-concept to recall an expansion~\citep{gupta2025hierarchicalsemanticretrievalcobweb}. If this is too low, then generation
+Here we need a {\it recall threshold\/} that determines whether 
+to use a content concept for an  expansion~\citep{gupta2025hierarchicalsemanticretrievalcobweb}. If this is too low, then generation
 will draw on very specific nodes supported by only a few cases; if
-too hight, it will favor general nodes that will mix constituents
+too high, it will favor general nodes that mix constituents
 which do not belong together. Recall samples from the most specific
 chunks that exceed the threshold to generate candidate expansions,
 then uses the context hierarchy to rank them.
@@ -697,7 +754,7 @@ then uses the context hierarchy to rank them.
 % Drawing decompositions from this level frees the generation process 
 % to recombine parts in novel but still reliable ways.
 
-\vskip 0.07in
+\vskip 0.05in
 
 \begin{ppost}
 Generation terminates when every expanded element is a primitive.
@@ -705,15 +762,17 @@ Generation terminates when every expanded element is a primitive.
 
 \vskip 0.02in
 \noindent
-The two taxonomies play complementary roles throughout. The content
+The two taxonomies play complementary roles. The content
 hierarchy specifies candidate chunk expansions, whereas the context
-hierarchy specifies how well they fit into their surroundings. For
+hierarchy specifies how well they fit their surroundings. For
 grammatical expertise, the first is analogous to individual rewrite
 rules, such as {\sl VP => Verb NP}, and the second to knowledge about
-which rule to choose. Because generation recombines familiar parts in new
-ways, it can produce experiences the system has never seen while
-staying consistent with what it has learned, which for language means
-grammatical sentences beyond those in the training corpus. 
+which rule to choose. Because generation recombines familiar parts in
+new ways, it can produce experiences the system has never seen yet
+are consistent with what it has learned, which for language means
+grammatical sentences beyond the training corpus. 
+
+\newpage
 
 % \begin{ppost}
 % Generation iteratively expands a composite seed from the top down,
@@ -728,7 +787,7 @@ grammatical sentences beyond those in the training corpus.
 % taxonomies but that may never have been encountered. For sentence
 % generation, this will correspond to a grammatical sequence of words.
 
-% \vskip 0.07in
+% \vskip 0.05in
 
 % \begin{ppost}
 % Candidate decompositions are sampled from the content taxonomy and
@@ -744,7 +803,7 @@ grammatical sentences beyond those in the training corpus.
 % rules (e.g., {\sl VP => Verb NP}) and the latter stores sets of
 % alternative rewrite rules.
 
-% \vskip 0.07in
+% \vskip 0.05in
 
 % \begin{ppost}
 % Generation terminates when every expanded element is a primitive. % \end{ppost}
@@ -768,34 +827,45 @@ grammatical sentences beyond those in the training corpus.
 % allows, and conditioning the sampled leaf on context (P7) keeps the 
 % output distributionally consistent with what the system has already 
 % seen.                                                                    
-
 \subsection{New Learning Postulates}
 
-Learning in the extended theory does not require any new postulates
-about mechanisms, as they remain unchanged from the Cobweb framework.
-However, it does make claims about the inputs to these already
-established processes. These include:
+Learning in the extended theory does not require new postulates about
+mechanisms, as they remain unchanged from the Cobweb framework. 
+However, it does make claims about the inputs to these already 
+established processes. They include:
 
 \vskip 0.05in
 
 \bull
-Learning incorporates content and context instances into the content
-and context hierarchies, respectively.
+Learning incorporates content and context instances extracted from 
+elements into the content and context taxonomies, respectively.
 
 \bull
 Learning incorporates instances for composite elements into both
-taxonomies, but those for primitive elements only into the context
-taxonomy.
+taxonomies, but incorporates instances for primitive elements only 
+into the context taxonomy.
 
 \vskip 0.05in
 \noindent
-Neither statement should be surprising, and they follow from two
-other commitments: (a) the distinction between content and context
-instances, and (a) interleaving learning with performance. For example,
-there is no separate learning mechanism for creating new chunks,
-as parsing already produces candidate chunks during its operation.
-Learning simply treats these new structures as data for use in
-updating the taxonomies.
+Neither statement should be surprising, as both follow from two other
+commitments: (a) the distinction between content and context
+instances, and (b) interleaving learning with performance. There is no
+separate mechanism for creating chunks, since parsing already produces
+candidates, and learning simply treats them as data for updating the
+taxonomies. 
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{graphics/architecture}
+\vspace{-0.40in}
+\caption{Modules of \trellis/ and the flow of an experience through
+  them. Parsing composes primitive elements into a partonomic tree,
+  consulting the content and context taxonomies that make up long-term
+  memory, while generation inverts the process. Section~3 defines 
+  the terms set in italics.} 
+\label{fig:architecture}
+\vskip 0.15in
+\end{figure}
 
 This does not reflect a limitation of Cobweb's account of learning.
 If anything, it provides evidence for substantial generality. Cobweb
@@ -812,57 +882,68 @@ chunks, but it is abstract. To make it operational, we have developed
 \trellis/, which embeds the postulates in an implemented system that
 invokes Cobweb as a subroutine. In this section, we describe how
 \trellis/ elaborates the theory and illustrate its choices with
-examples from language processing. We delay covering details like 
+examples from language processing. We delay covering details like
 formulas for the recognition score until Appendix~B.
+
+Figure~\ref{fig:architecture} summarizes how the pieces fit together 
+and clarifies our terminology. An experience enters as a set of 
+primitive elements and relations among them. Parsing composes these 
+into higher-level elements, admitting only candidates that clear 
+a recognition threshold and committing the best to a partonomic tree.
+Long-term memory holds two taxonomies, over content and over context
+descriptions, which supply the scores that parsing consults. Generation
+runs the same machinery in reverse. Learning is not a separate stage:
+every committed element is sorted into both taxonomies, so the memory
+that scores later experiences is the one built from earlier experiences.
 
 \subsection{Representation in \trellis/}
 
 Every element in \trellis/ includes two fields: {\it content\/}
 specifies the parts that compose the element, whereas {\it context\/}
 names its neighbors~\citep{matsakis-cobweb}. Primitives have only a context field, while
-composite have both. Figure~\ref{fig:instances} illustrates one
+composites have both. Figure~\ref{fig:instances} illustrates one
 primitive and one composite drawn from the parse of a small sentence.
 A composite's content field encodes its left and right children
 with two attributes: an identifier that points to the context
 taxonomy (referring to the child itself) and a complexity tag
 (a small integer denoting its nesting depth). Both reside in the
 context hierarchy's identifier space rather than the surface
-vocabulary, so the content hierarchy never sees a surface word.
-Every value encountering during a content sort was created by a
+vocabulary, so the content hierarchy never sees a primitive word.
+Every value encountered during a content sort was created by a
 context sort of the corresponding child. The complexity tag lets
 the content taxonomy identify composites whose children have
 similar contexts but differ in structural depth, such as
 {\sc np}$=${\sc det}$+${\sc n} vs.\ {\sc s}$=${\sc np}$+${\sc vp}.
 
-\begin{figure}[!ht]
+\begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{graphics/instances}
-\caption{Illustrative representation of one primitive (``cat'', green)
-  and one composite (``saw a dog'', amber) from a parse of ``the cat            
-  saw a dog''. Each box header is the identifier in long-term memory
-  to which the instance was sorted. The composite's content field
+\vskip -0.10in
+\caption{One primitive (``cat'', green) and one composite (``saw a
+  dog'', amber) from a parse of ``the cat saw a dog''. Each box header
+  is the long-term memory identifier to which the instance was sorted. 
+  The composite's content field
   points into the context hierarchy, keeping the two descriptions
   in complementary formats. Window width, distance weighting, and
-  content-bag width are run-time values explained in
-  Appendix~B.}
+  content-bag width are run-time values (Appendix~B).}
 \label{fig:instances}
+\vskip 0.10in
 \end{figure}
 
 \subsection{Organization in \trellis/}
 
-Following the extended theory, \trellis/ organizes long-term memory
-into two Cobweb taxonomies. The content hierarchy stores the content
+Following the extended theory, \trellis/ divides long-term memory into
+two Cobweb taxonomies. The content hierarchy stores the content
 descriptions of composites and the context hierarchy stores the
 contexts in which they occur. They are linked in that a composite's
 content refers to identifiers in the context hierarchy, so every
-description it encounters is produced by an earlier sort through
-the context hierarchy.
-Neither must trade off conceptual facets for compositional facets
-because both data structures carry each of them. Composites with
-structurally similar children appear near each other in the content
-tree, reflecting a shared role (say, as an NP-filling constituent),
+description it encounters comes from an earlier context classification. 
+Neither trades conceptual facets for compositional ones, since both
+structures carry each. Composites with structurally similar children
+appear near each other in the content tree, reflecting a shared role
+(say, as an NP-filling constituent),
 while a noun and an adjective phrase appear near each other in the
-context tree if they appear in comparable neighborhoods.
+context tree when they occur in comparable neighborhoods.
 Figure~\ref{fig:hierarchies} shows leaf-level subtrees of each
 hierarchy and the cross-hierarchy references that link them.
 
@@ -876,27 +957,32 @@ hierarchy and the cross-hierarchy references that link them.
 % hierarchy while conditioning each child on the context class the 
 % structure expects at that slot.                                            
 
-\begin{figure}[!ht]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth, trim=0 0 15 15, clip]{graphics/hierarchies}
+\includegraphics[width=0.95\textwidth, trim=0 0 15 15, clip]{graphics/hierarchies}
+\vskip -0.07in
 \caption{Leaf-level subtrees of the content (left) and context (right)
   hierarchies. Arrows show the cross-hierarchy link: a content leaf's
-  child specify the context concepts that describe its children.}
+  child fields name the context concepts that describe its children.}
 \label{fig:hierarchies}
+\vskip 0.15in
 \end{figure}
 
 \subsection{Parsing and Generation in \trellis/}
 
 The \trellis/ system includes two modules that expand on the
-theory's performance postulates. A parsing mechanism constructs
-parses from the bottom up by iteratively creating chunks that
-elaborate on the input experience. In addition, a generation
-mechanism constructs output experiences from the top down by
-iteratively decomposing chunks until reaching primitives.
+theory's performance postulates. 
+As Figure~\ref{fig:generation-infographic}~(a) depicts, a parsing 
+mechanism constructs parses from the bottom up by iteratively 
+creating chunks that elaborate on the input experience. 
+In addition, the generation mechanism shown in 
+Figure~\ref{fig:generation-infographic}~(b) constructs output 
+experiences from the top down by iteratively decomposing chunks 
+until its reaches primitive elements.
 
 Parsing carries out greedy search through the space of possible
 parses. The module starts with a frontier of primitive elements,
-such as the words in a sentene, and repeatedly proposes candidate
+such as the words in a sentence, and repeatedly proposes candidate
 chunks over adjacent pairs. It sorts each candidate's content and
 context descriptions through their respective hierarchies, scoring
 them by how well the candidate matches the concept at which sorting
@@ -918,72 +1004,75 @@ candidate's constituents with the composite element on the frontier.
 Parsing terminates if the module recognizes none of the candidate 
 chunks, in which case it halts with a partial parse.
 
-\begin{figure}[!ht]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{graphics/parse_infographic}
-\caption{One parsing step: (1) forms candidates over adjacent frontier
-  pairs; (2) sorts each candidate through both hierarchies, admitting
-  it iff some nonroot ancestor on the sort path has instance count
-  greater than $\tau_{parse}$, and ranking the admitted candidates
-  by $s_c + s_x$; (3) commits the top-ranked one to the parse tree.
-  The numeric values in panel (2) are illustrative.}
+{\small (a) One parsing step}\\[0.10in]
+\includegraphics[width=0.95\textwidth]{graphics/parse_infographic}\\[0.04in]
+{\small (b) One generation step}\\[0.10in]
+\includegraphics[width=0.95\textwidth]{graphics/generation_infographic}\\[0.04in]
+\vskip -0.05in
+\caption{{\sc Trellis}' two performance modules. (a) Parsing (1) 
+  forms candidate
+  chunks over adjacent frontier elements; (2) sorts each through both
+  taxonomies, admitting it iff some nonroot ancestor on the sort path
+  has count above $\tau_{parse}$, ranking the admitted candidates by
+  $s_c + s_x$; (3) commits the top-ranked one to
+  the parse tree. (b) Generation (1) selects the next seed; (2) samples
+  a fresh content leaf from a well-supported neighborhood above it; (3)
+  resolves each of the sampled leaf's two child references against the
+  class the parent expects; (4) expands the seed with these results.
+  The numeric values in a2 are for illustration only.}
 \label{fig:parse-infographic}
+\label{fig:generation-infographic}
+\vskip 0.2in
 \end{figure}
 
 Generation proceeds in the opposite direction to produce a
-grammatical sentence. This process begins from a seed node that
+grammatical structure. This process begins from a seed node that
 is an unexpanded composite with an identifier in the content
 hierarchy. The module samples from a {\it recombination pool\/}
 associated with the seed, decomposing the result into two children.
 To create the pool, \trellis/ walks up from the seed's leaf until
-it reaches an ancestor whose count exceeds $\tau$, a parameter
-similar to the recognition threshold. At this point, it considers
-the constituent pairs stored at this node, each of which has an
-associated probability. Thus, the system draws from a set of
-decompositions it has seen often enough to treat as acceptable,
+it reaches an ancestor whose count exceeds the recall threshold 
+$\tau$, analogous to the recognition threshold. At this point, 
+it considers the constituent pairs stored at this node, each of 
+which has an associated probability. Thus, the system draws from a 
+set of decompositions it has seen often enough to treat as acceptable, 
 from which it then samples, rather than ones with little empirical
 support. The sampling process can produce new combinations that
 no single training experience has contained.
 
 After selecting a decomposition, \trellis/ uses the context hierarchy
-to filter candidates. If a candidate's parent does not expect one of
-them, then the system eliminates it from competition to ensure it
+to filter alternatives. If a candidate's parent does not expect one 
+of them, then the system eliminates it from competition to ensure it
 cannot emit an incorrect constituent. If the filter eliminates all
 candidates, say because the context concept has not yet acquired any
-compatible chunks, the system falls back to a wider, less-filtered
+compatible chunks, then the system falls back to a wider, less-filtered
 pool that incurs a small risk for errors of commission in return
 for broader coverage. Generation halts when every leaf of the parse
 tree is a primitive structure.
 
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=\textwidth]{graphics/generation_infographic}
-\caption{One generation step: (1) select the next seed; (2) sample a
-  fresh content leaf from a well-supported neighborhood above it; (3)
-  resolve each of the sampled leaf's two child references against the
-  class the parent expects; (4) expand the seed with these results.}
-\label{fig:generation-infographic}
-\end{figure}
 
 \subsection{Learning in \trellis/}
 
 Learning in \trellis/ does not require any new mechanisms beyond those
 in Cobweb, but it operates over what we have called `experiences',
-which are are collections of related elements. The system is provided
+which are collections of related elements. We provide system 
 not only with training experiences, but also with desired parse trees
-for them. For example, the sentence {\sl the big dog chased the black           
+for them. For example, the sentence {\sl the big dog chased the black 
 cat} would come with a parse into phrases at various levels. This
 constitutes a form of supervised learning, although nonterminal nodes
-in the parse trees are not themselves labeled.
+in the parse trees are not themselves labeled with terms like {\sl NP} 
+and {\sl VP}. 
 
 As with parsing, \trellis/ learns iteratively from the bottom up.
 This involves selecting an element on the frontier (initially the
 set of primitive structures) and sorting it through taxonomies.
 The system only sends primitive elements through the context
 hierarchy, as they have no internal structure. Composite elements
-go through both taxonomies, which incorporates them based on either
-their content or content descriptions. \trellis/ sorts composite
-elements only after their constituents have been processed.
+are sent through both taxonomies, which incorporates them by their 
+content and context descriptions. \trellis/ classifies composite
+elements only after it has already processed their constituents.
 
 % *** Is the statement below really accurate? It can't be right. 
 
@@ -991,25 +1080,24 @@ elements only after their constituents have been processed.
 % being parsed sees a static memory but every subsequent sentence is 
 % scored against the chunks committed by the previous one. 
 
-Once the system has handled all elements in a given parsed experience,
-it turns to the next one, continuing until processing all available
-training data. Thus, learning occurs both incrementally within each
-experience and across a succession of experiences. \trellis/ has no
-separate routine for creating chunks: every composite structure
-becomes a new node in the hierarchies. This node corresponds to
-what later parsing uses as the category label when the system
-encounters a structurally similar chunk. 
+Once the system has handled every element of a parsed experience, it
+turns to the next, continuing until it exhausts the training data.
+Thus, learning occurs both incrementally within each experience and
+across a succession of experiences. \trellis/ has no separate routine
+for creating chunks: every composite structure becomes a new node in
+the taxonomies, and that node is what later parsing uses as the 
+category label when the system meets a structurally similar chunk. 
 
 \section{Evaluation of \trellis/}
 
-We maintain that \trellis/ is a faithful implementation of our
-unified theory of concepts and chunks, but whether it operates
-as intended is another question. To answer it, designed and
-carried out experiments on grammar acquisition that examined its
-ability to represent, organize, use, and learn linked content and
-context taxonomies. In this section, we describe the experimental
-design and test domans, after which we present the results we
-obtained.
+We maintain that \trellis/ is a faithful implementation of our unified
+theory, but whether it operates as intended is another question. To
+answer it, we designed experiments on grammar acquisition that examined
+its ability to represent, organize, use, and learn linked content and
+context taxonomies. We describe the experimental design and test
+domains below, then present the results. As noted earlier, we focused 
+on syntax because it requires both chunks and categories, but we 
+anticipate our findings will carry over to other settings. 
 
 % The evaluation asks whether \trellis/ does what the postulates 
 % promise: recognize gold-standard chunks in inputs it has not seen and 
@@ -1021,25 +1109,24 @@ obtained.
 
 \subsection{Experimental Design}
 
-The acquisition of grammatical expertise is more difficult to study
-than learning for classification tasks. We chose to follow Langley
-and Stromsten's (\citeyear{grids-langley-stromsten}) methodology,
-which recorded two dependent variables: {\it errors of omission\/}
-and {\it errors of commission}. The first measures the degree to
-which a learned grammar is overly specific, in that it either fails
-to parse or generate some legal sentences with correct parses. The
-second measures the degree of overgeneralization, in that the grammar
-parses or generates illegal constructions.
+The acquisition of grammatical expertise is harder to study than
+learning for classification tasks. We follow Langley and Stromsten's
+(\citeyear{grids-langley-stromsten}) methodology, which recorded two
+dependent variables: {\it errors of omission\/} and {\it errors of
+commission}. The first measures how far a learned grammar is overly
+specific, in that it fails to parse or generate some legal sentences
+with correct parses. The second measures overgeneralization, in that
+the grammar parses or generates illegal constructions.
 
 For our initial studies, we devised synthetic context-free grammars
 to generate training data, rather than a corpus of natural sentences
 like the Penn Treebank. To compute the two metrics, we used the target
 grammar to generate training sentences and associated parse trees,
-then let \trellis/ to learn concepts and chunks from these experiences.
+then let \trellis/ learn concepts and chunks from these experiences.
 To measure errors of omission, we used the target grammar to generate
 novel sentences, then used \trellis/' parsing module to attempt
 parsing them. Similarly, to measure errors of commission, we called
-the generation module to produce sentences with the learned taxonomies,
+the generation module to produce sentences from the learned taxonomies,
 then used the target grammar to attempt parsing them.
 Because the system can acquire incomplete grammars, especially early
 in training, we did not use an all-or-none measure of success.
@@ -1054,13 +1141,13 @@ For each test sentence, we took the fraction of substructures matched
 between the target and learned sentences.
 
 The main purpose of our experiments was to reveal whether \trellis/
-induces accurate grammatical knowledge, or whether it forms overly
+induces accurate grammatical knowledge or whether it forms overly
 specific or overly general structures. We were also interested in
 the rate of improvement as measured by learning curves. In addition,
-we also wanted to know how behavior scaled in response to two types
+we also wanted to know how behavior scales in response to two types
 of grammatical complexity. One involved the number of nonterminal
 categories, such as {\sl NP} and {\sl VP}, in the target grammar.
-Raising this count increases the number of chunk types the content
+Raising this count increases the number of chunk types that the content
 hierarchy must encode and acquire. The other concerned the words per
 part-of-speech class. Increasing this number requires the context
 hierarchy to generalize across more surface forms.
@@ -1077,21 +1164,21 @@ hierarchy to generalize across more surface forms.
 % the fraction of samples the grammar accepts. 
 
 In one experiment, we varied the number of nonterminal symbols, using
-three grammars with 3, 6, and 8 nonterminals, which we will refer
-to as small, medium, and large, while holding number of words per
-class constant. In a second study, we varied the words per
-part of speech class from 11 (low) to 22 (medium) to high (39), while
-holding the number of nonterminals at 6. Appendix~A presents the
-rewrite rules and lexical items for each grammar, most of which
+three grammars with three, six, and eight nonterminals, which we will 
+refer to as small, medium, and large, while holding number of words 
+per class constant. In a second study, we varied the number of words 
+per part of speech class from 11 (low) to 22 (medium) to high (39), 
+while holding the number of nonterminals at six. Appendix~A presents 
+the rewrite rules and lexical items for each grammar, most of which
 involve recursion, while Appendix~B provides the system parameters,
 which we did not vary. Each experimental condition used 400
 sentence-parse pairs generated from the target grammar. To measure
 errors of omission, we used five-fold cross validation, holding out
-a different subset of 40 pairs for each fold for testing and the
-remaining 320 pairs for training. To measure errors of commission, we
-used the same five learned taxonomies to generate 40 sentence-parse
-pairs. Thus, we averaged each dependent variable over five runs based
-on different training data.
+a different subset of 80 pairs for each fold in testing and the
+remaining 320 pairs in training. To measure errors of commission, we
+used the same five learned taxonomies to generate 80 sentence-parse
+pairs. Finally, we averaged each dependent variable over five runs based
+on the different training sets.
 
 % three strictly nested grammars of progressively richer constituent 
 % structure ({\sc small} $\subset$ {\sc med} $\subset$ {\sc large}). 
@@ -1115,21 +1202,20 @@ on different training data.
 
 % {\bf Scaling Across Grammar Complexity}\label{sec:grammar-experiment}         
 
-Figure~\ref{fig:comparison-grammar} shows the results of the first
-study, plotting one minus the omission rate on the left and one
-minus the commission rate on the right as a function of the number of
-training sentences. Each graph shows three learning curves, one for
-each of the grammatical complexity levels. The most important result
-is that \trellis/ is able to acquire grammatical expertise well, with
-both errors of omission and commission dropping to low percentages
-even for the most complex grammar. Moreover, learning occurs rapidly,
-with both errors dropping to 20 percent almost immediately and then
-improving gradually with more training sentences. Increasing the
-number of nonterminals slows the rate of learning, as the system
+Figure~\ref{fig:comparison-grammar}(a) shows the results of the first
+study, plotting one minus the omission rate on the left and one minus
+the commission rate on the right against the number of training
+sentences. Each graph shows three learning curves, one per grammatical
+complexity level. The most important result is that \trellis/ acquires
+grammatical expertise well, with both errors of omission and commission
+dropping to low percentages even for the most complex grammar, despite 
+the inclusion of recursive rewrite rules in the targets. 
+Learning is also rapid, with both errors dropping to 20 percent almost
+immediately and then improving gradually with more training sentences.
+Increasing the number of nonterminals slows learning, as the system
 requires examples of every chunk type to master the grammar, but the
 degradation is graceful. Inspection of the content hierarchy showed
-reasonable concepts for each nonterminal in the target grammar, as
-desired.
+reasonable concepts for each nonterminal in the target grammar.
 
 % The parse curve orders monotonically by grammatical complexity, 
 % converging to $1.00$ on {\sc small}, $0.97$ on {\sc med}, and $0.94$ 
@@ -1143,18 +1229,25 @@ desired.
 % back to a wider, less filtered pool that can occasionally admit a  
 % wrong-type constituent. 
 
-\begin{figure}[!ht]
+\begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{graphics/grids_grammar_experiment}
-\caption{$1 - {\rm omission rate}$ (parse, left) and $1 - {\rm commission 
-rate}$ (generation, right) across the three grammars (five data sets, 
-$\pm1\sigma$ b and).}
+{\small (a) Varying grammar complexity}\\[0.10in]
+\includegraphics[width=0.95\textwidth]{graphics/grids_grammar_experiment}\\[0.04in]
+{\small (b) Varying lexicon size for the {\sc med} grammar}\\[0.10in]
+\includegraphics[width=0.95\textwidth]{graphics/grids_terminal_experiment}\\[0.04in]
+\vskip -0.10in
+\caption{$1 - {\rm omission\ rate}$ (parse, left of each pair) and
+  $1 - {\rm commission\ rate}$ (generation, right of each pair), across
+  (a) the three grammars and (b) the three lexicon sizes (five data
+  sets, $\pm1\sigma$ band).}
 \label{fig:comparison-grammar}
+\label{fig:comparison-terminal}
+\vskip 0.1in
 \end{figure}
 
 % {\bf Scaling Across Vocabulary Size}\label{sec:terminal-experiment}           
 
-The plots in Figure~\ref{fig:comparison-terminal} reveal similar
+The plots in Figure~\ref{fig:comparison-terminal}(b) reveal similar
 results from the experiment that varied the lexicon size. As
 before, \trellis/ comes close to mastering the grammars from
 a moderate number of training sentences, with low errors of
@@ -1162,8 +1255,9 @@ omission and commission for all complexity levels. Increasing
 the number of words per part of speech class slows the rate of
 learning, but improvement is rapid in all conditions and the
 reduction with more complex grammars is modest. Inspection of
-the context hierarchy showed the system grouped nouns with nouns,
-verbs with verbs, and so forth, as desired.
+the context hierarchy, which encodes word and phrasal classes, 
+showed the system grouped nouns with nouns, verbs with verbs, 
+and so forth, as desired.
 
 % The two-hierarchy organization absorbs per-terminal sparsity by 
 % construction: the context hierarchy groups distributional equivalents 
@@ -1178,15 +1272,6 @@ verbs with verbs, and so forth, as desired.
 % vocabulary yields fewer distinct chunks per context class and the        
 % wrong-type fallback fires slightly more often. 
 
-\begin{figure}[!ht]
-\centering
-\includegraphics[width=\textwidth]{graphics/grids_terminal_experiment}
-\caption{$1 - {\rm omission rate}$ (parse, left) and $1 - {\rm commission 
-rate}$ (generation, right) across the three lexicon sizes on the {\sc med} 
-grammar (five data sets, $\pm1\sigma$ band).}
-\label{fig:comparison-terminal}
-\vskip 0.2in
-\end{figure}
 
 In general, both experiments produced results consistent with our
 expectations. They showed that \trellis/ can acquire accurate
@@ -1198,11 +1283,11 @@ scales reasonably in response to both forms of grammatical complexity.
 Examination of the content hierarchy showed concepts that mapped well
 onto nonterminals in the target grammar and inspection of the context
 hierarchy showed categories for target word classes like determiners,
-adjectives, nouns, verbs, and prepositions.
+adjectives, nouns, verbs, and prepositions. 
 
 Overall, these results indicate that \trellis/' extension of Cobweb
 to support linked content and context hierarchies support the rapid
-acquisition of both chunks and concepts, both of which are important
+acquisition of chunks and concepts, both of which are important
 in grammar induction. We considered briefly the idea of a lesion study
 that compared \trellis/' behavior to that of Cobweb, but rejected it
 because the earlier system only handles individual items and not
@@ -1210,23 +1295,93 @@ collections of related items like words in sentences. The experiments
 demonstrate clearly that the new system's ability to represent, use,
 and learn both concepts and chunks give it this ability. Certainly
 many other systems can acquire grammatical knowledge, but few of
-them offer a unified account of chunks and concepts. 
+them offer such a unified theoretical account of chunks and concepts.
+
+The aggregate scores say that \trellis/ parses and generates well, but
+not what it has learned. Figure~\ref{fig:hierbars} opens the two
+taxonomies after training on the \textsc{med} grammar, coloring each 
+node by the syntactic classes of the elements beneath it; the labels 
+are ours for interpreting the structure, not used by the system. 
+Two patterns stand out. First, 
+nodes are close to pure well above the leaves, so a node stands for a
+class of elements rather than the items that created it. Second, the two
+taxonomies carve memory along different dimensions: content separates
+chunks by the classes of their parts, splitting determiner-noun pairs
+from verb-phrase structures, whereas context groups elements appearing
+in similar surroundings, placing nouns beside adjective phrases that
+fill the same slots. This division of labor is what lets a chunk learned
+over one set of words apply to another. 
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{graphics/hierarchy_bars_content}\\[0.03in]
+\includegraphics[width=0.95\textwidth]{graphics/hierarchy_bars_legend}\\[0.03in]
+\includegraphics[width=0.95\textwidth]{graphics/hierarchy_bars_context}
+\caption{Content (top) and context (bottom) taxonomies after training
+  on the \textsc{med} grammar. Each node shows the distribution of
+  syntactic classes among the elements sorted through it, with $n$ the
+  number of such elements. For content nodes the upper and lower bars
+  give the left and right constituent, respectively. Red borders mark basic-level nodes, and the legend applies to both panels. The labels 
+  are only for inspection purposes and play no role in learning. Nodes 
+  become nearly pure well above the leaves, which is the generalization 
+  that lets one chunk cover many fillers.}
+\label{fig:hierbars}
+\vskip 0.20in
+\end{figure}
 
 \section{Related Research on Concepts and Chunks}
 
-Our unified theory offers a promising account of how contents and
-chunks are two sides of the same coin, and the \textsc{Trellis} results
-suggest its viability. Yet some other frameworks have addressed the
-problem and they merit discussion. The closest examples involve other
-variants of Cobweb, starting with \textsc{Labyrinth} \citep{labyrinth-thompson-langley}, which
+Our unified theory offers a promising account of how concepts and
+chunks are two sides of the same coin and the \trellis/ results
+suggest its viability, yet other frameworks have addressed the problem
+and merit discussion. The closest are other variants of Cobweb,
+starting with \textsc{Labyrinth} \citep{labyrinth-thompson-langley}, which
 encoded, used, and learned both primitive and composite concepts, the
-latter similar to chunks. However, it lacked the notion of a contextual
-taxonomy and suffered from substantial order effects.  Another
-descendant, Trestle \citep{trestle-maclellan}, operated over instances organized
+latter similar to chunks. However, it lacked a contextual taxonomy and
+suffered substantial order effects. Another descendant, Trestle 
+\citep{trestle-maclellan}, operated over instances organized
 in a partonomic hierarchy, but flattened the representation during
-processing. A more recent convolutional version of Cobweb \citep{convolutional-cobweb} learns over
-multiple levels of image descriptions, giving some effects of chunks
-but not treating them explicitly.
+processing. A convolutional version of Cobweb \citep{convolutional-cobweb} learns over multiple levels of image descriptions, giving 
+some effects of chunks without treating them explicitly.
+
+% A second line of Cobweb research treats problem solving as
+% the source of composite structures. Yoo and Fisher's 
+% (\citeyear{yoo-fisher-explanations}) EXOR system 
+% formed concepts over explanations and problem-solving traces, which are
+% themselves derivation trees much like the parses we learn here, while
+% \citet{yang-fisher-plans} clustered means-ends plans into categories of
+% related solutions. Most directly, \citet{carlson-weinberg-fisher} used
+% Cobweb to manage search over strings of a synthetic context-free
+% language, letting learned categories prefer some analyses to others.
+% \trellis/ differs in that it acquires the compositional structure
+% itself rather than ranking analyses a given grammar supplies, but the
+% connection suggests that our parsing module is a special case of using
+% concepts to control search. Two further results bear on our design. 
+% \citet{fisher-pazzani-theory-guided} argued that clustering should 
+% be guided by the function that categories will serve, which is one 
+% way to read our decision to maintain separate content and context 
+% taxonomies. And \citet{fisher-iterative-optimization}
+% showed that hierarchical clusterings can be simplified after the fact 
+% by choosing a frontier at which to predict, an idea close to our 
+% recognition threshold that suggests a principled route to setting it.
+
+A second line of Cobweb research treats problem solving as the source 
+of composite structures. 
+Yoo and Fisher's (\citeyear{yoo-fisher-explanations}) EXOR system 
+formed concepts over successful problem decompositions, which
+had forms much like our parse trees, but it generated these from 
+domain rules provided in advance. In addition, EXOR constructed a 
+single taxonomic hierarchy, with each node storing both a chunk-like 
+decomposition and a probabilistic summary used to retrieve it. Other 
+work by Yang and Fisher (\citeyear{yang-fisher-plans}) and by Langley 
+and Allen (\citeyear{langley1993unified}) reported systems that used 
+Cobweb-like methods to cluster operators from successful means-ends 
+problem solving, but their taxonomies did not store explicit 
+decompositions. In addition, Fisher and Pazzani 
+(\citeyear{fisher-pazzani-theory-guided}) argued 
+that clustering should be guided by the function that categories 
+will serve, which is one way to read our decision to maintain 
+separate content and context taxonomies.
 
 Research on discrimination networks shares many features with the
 Cobweb family. EPAM \citep{feigenbaum-epam, epam-richman} organizes 
@@ -1236,34 +1391,57 @@ its operations for extending the network are the same as Cobweb's
 but predated them by 25 years. The CHREST architecture 
 \citep{chrest-gobet-lane}
 extends EPAM on multiple fronts, including the addition of lateral
-links among nodes, similar to the interleaving in \textsc{Trellis}.
-Moreover, the framework has always supported use of terminal nodes
-(e.g., letters) as tests for recognizing higher-level discriminants
-(e.g., words). But despite similarities in the theories treatment
-of categorization, their accounts of chunking follow different paths.
+links among nodes, similar to the interleaving in \trellis/. Moreover,
+the framework has always supported using terminal nodes (e.g., letters) 
+as tests for recognizing higher-level discriminants (e.g., words). 
+But despite similar treatments of categorization, their accounts of
+chunking follow different paths. In particular, EPAM and CHREST 
+parse structures from the top down, whereas \trellis/ operates 
+from the bottom up. 
 
 Although seldom recognized, neural networks \citep{rumelhart-backprop} also offer a
 unified narrative about concepts and chunks. Nodes in such a network
-have very different semantics from that in Cobweb and EPAM, but we
-can still view them as encoding graded concepts that can match to a
-greater or lesser degree. But we can also view them as chunks that
+have very different semantics from those in Cobweb and EPAM, but we
+can still view them as graded concepts that match to a greater or
+lesser degree. But we can also view them as chunks that
 combine simpler elements, as demonstrated by visualizations of learned
-`features' as weight maps. Taken together, this framework would
-provide a compelling unification of concepts and chunks if only it
-included operations for creating new structures, rather than merely
-updating weights, and it support more rapid, human-like learning.
+`features' as weight maps. Taken together, this framework would offer
+a compelling unification of concepts and chunks if only it included
+operations for creating new structures, rather than merely updating
+weights, did not suffer from catastrophic forgetting, and supported 
+more rapid, human-like learning.
 
 A fourth paradigm, with fewer links to cognitive science, involves
 the construction of context-free grammars from training cases.
-Classic systems in this paradigm \citep{wolff-grammar, grids-langley-stromsten} include operations for
+Classic systems in this paradigm \citep{grids-langley-stromsten, 
+wolff-grammar, wolff2026intelligence} include operations for
 inventing nonterminal symbols (creating chunks) and merging them
 (forming classes). Although most such systems are strongly committed
-to symbolic representations, the learned structures are organized in
-ways similar to neural networks. Research on predicate invention
-for inductive logic programming~\citep{muggleton-buntine-predinvention}
-have championed related ideas. Despite many differences from Cobweb 
-and EPAM, it provides an important source of ideas about concepts 
-and chunks for those working in other paradigms. 
+to symbolic representations, the learned structures are organized in 
+what Langley (1996) has called {\it inference networks\/} that are 
+similar in spirit to neural networks. Research on predicate invention
+for inductive logic programming \citep{muggleton-buntine-predinvention}
+has championed related ideas for introducing chunk-like terms. 
+Despite many differences from Cobweb and EPAM, these lines of work 
+have been important sources for our ideas about concepts and chunks. 
+
+Our theory also bears a resemblance to some frameworks for logical
+representations of knowledge. For instance, the KL-ONE system
+(Brachman \& Schmolze, \citeyear{brachman1985overview}) and its 
+descendants organized concept definitions into {\it structured 
+inheritance networks\/}.\footnote{We should also note that McCarthy's 
+(\citeyear{mccarthy1993notes}) notion of context specifies 
+logical conditions on meaning, as opposed to the probabilistic
+contexts in \trellis/, which are more closely related to
+distributional semantics.} These have much in common with
+discrimination networks, with each node being a specialization of its
+parents and a classification process sorting descriptions through the
+taxonomy. An important difference is that KL-ONE nodes can have
+multiple parents whose children denote their composition, which
+\trellis/ addresses with separate hierarchies. Another is
+that there has been little work on learning structured inheritance
+networks from experience. However, in many ways the two frameworks 
+are kindred spirits. 
 
 \section{Concluding Remarks}
 
@@ -1276,37 +1454,110 @@ into chunks. The extended framework assumes two linked taxonomies, one
 based on content descriptions and another on contextual ones. We also
 covered {\sl Trellis}, an implementation of the theory that invokes
 Cobweb as a subroutine and tested the system on its ability to learn
-grammatical expertise from sentence-parse pairs.
-
+grammatical expertise from sentence-parse pairs. 
 Our theory bridges the longstanding chasm between accounts of concepts
 and chunks, which are usually treated as disjoint phenomena. Moreover,
-experimental results with \textsc{Trellis} suggest not only that it can acquire
+experimental results with \trellis/ suggest not only that it can acquire
 syntactic knowledge, which involves both categories and chunks, but
-does so from a modest number of training sentences. Nevertheless, we
-should follow up on our initial findings with further work that
-tackles some open issues:
+does so from a modest number of training sentences and handle recursive 
+structures. 
+
+% We close with a position the experiments support only indirectly but
+% that motivates much of this work. 
+
+The creation of chunks is a compression device. Once \trellis/ has 
+introduced a concept for some configuration, the system can refer to 
+it with a single symbol, so the context it must carry shrinks from 
+a large list of primitives to a handful of composites. This is how  
+the two taxonomies support each other: the context description of a 
+composite spans the same stretch of experience as the descriptions 
+of its parts, but it occupies one slot rather than many. Contemporary 
+language models take the opposite approach, retaining every token and 
+paying with the quadratic cost of relating them. We do not claim that 
+\trellis/ competes with such systems at their current scale. We do
+claim that a memory which builds and refers to its own units offers 
+a better way to handle context than retaining the entire past, and 
+the rapid learning in our experiments shows its benefits.
+
+% \section{Directions for Future Research}
+% 
+% \trellis/ learns from 
+% sentences paired with parses, so it is told what the constituents are
+% rather than discovering them. Its composition operator is binary and
+% its only relation is {\it before\/}, which suffices for strings but not
+% for richer structures. Its parser commits greedily and never
+% reconsiders, so an early mistake cannot be undone. Its recognition
+% threshold is tuned rather than derived. And our evidence comes from
+% synthetic grammars, which let us measure omission and commission
+% exactly but leave open how the system behaves on natural data. Each
+% limitation suggests work:
+% 
+% \vskip 0.05in
+% 
+% \bull
+% Can \trellis/ decide for itself which chunks are worth keeping? We
+% believe the answer lies in treating chunk formation as compression,
+% preferring vocabularies that describe the training experiences in the
+% fewest terms and pruning structures that rarely earn their keep.
+% Simplifying hierarchies after the fact
+% \citep{fisher-iterative-optimization} offers one concrete mechanism.
+% 
+% \bull
+% Can it parse without committing? A lattice that retains competing
+% analyses, scored by the inside and outside evidence for each, would let
+% the system weigh a chunk by the whole experience rather than by a local
+% decision, and would let it recover from early errors.
+% 
+% \bull
+% Can we represent composition more richly? Allowing a variable number of
+% constituents, and relations beyond linear order, would let the same
+% postulates address board positions, visual scenes, and plans, which is
+% where the claim of generality must ultimately be tested.
+% 
+% \bull
+% Can the framework scale to natural language and to other arenas? Chess
+% is the natural first target, given the role it has played in the
+% chunking literature, and treebanks offer a demanding test of
+% unsupervised induction.
+
+Despite our progress to date, both the theory and its implementation
+have limits that we should address. Here are some open questions 
+that future work should attempt to answer: 
 
 \vskip 0.05in
 
 \bull
-Can the approach learn syntactic content from sentences alone, without
-parse trees, like some earlier systems for grammar induction?
+Can we replace \trellis/' greedy parser with a more powerful one that
+reconsiders its choices when they lead it astray, as on garden path 
+sentences?
 
 \bull
-Can \textsc{Trellis} represent, use, and acquire not only context-free but
-also context-sensitive grammars, as suggested by its context taxonomy?
+Can we extend chunk learning to identify constituents from sentences 
+alone, without providing sample parse trees, like some earlier systems 
+for grammar induction?
 
 \bull
-Can the framework support learning both concepts and chunks in other
-arenas that involve hierarchical structures, such as vision?
+Can \trellis/ represent, use, and acquire not only context-free grammars
+but also context-sensitive ones, as suggested by its context taxonomy?
 
 \bull
-Can we extend \textsc{Trellis} to support a new type of large language 
-model that has interpretable structures and is vastly more sample efficient?
+Can the framework learn in other settings that require both generalization
+and composition, such as understanding scenes, generating plans, and
+playing games like chess?
+
+\bull
+Can \trellis/ acquire syntactic expertise not only from sentences 
+generated by synthetic grammars but also from natural corpora like 
+the Penn Treebank?
+
+\bull
+Can the system enable a new variety of large language model that 
+has more interpretable structures, performs more efficiently, and 
+learns more rapidly than existing ones?
 
 \vskip 0.05in
 \noindent
-We hope to address each of these challenges in future work by
+We hope to address each of these challenges in future research by
 continuing to incorporate ideas from earlier efforts and combining
 them in novel ways, following the tradition established by other
 researchers in the cognitive systems movement.
@@ -1320,102 +1571,75 @@ Xin Lian, Kyle Moore, and friends at the Teachable AI Lab for
 useful discussions.
 \end{acknowledgements}
 
+\newpage
+
 {\parindent -10pt\leftskip 10pt\noindent
 \bibliographystyle{cogsysapa}
 \bibliography{main}
 
 }
 
-\clearpage
+\newpage
 
 \appendix
 
 \section{Synthetic Grammars}
 \label{app:grammars}
 
-This appendix lists the productions and terminal lexicons of the three synthetic context-free grammars used in Section~5. Every non-terminal expansion is strictly binary. Sentences are derived by sampling from the right-hand-side alternatives; most alternatives are equally weighted, with a few exceptions that keep RelClause sentences near 20\% of the \textsc{large} corpus and adjective-recursion chains short: \textsc{med} NP splits 3:2 (bare-noun~/~AdjP); \textsc{large} NP splits 6:2:1 (bare-noun~/~AdjP~/~Nbar); AdjP and Nbar each split 2:1; and the AdjP-recursion continuation decays as $(1/3)^{d}$ with depth $d$. The three grammars are strictly nested: every production and terminal of \textsc{small} is retained in \textsc{med}, and every production and terminal of \textsc{med} is retained in \textsc{large}.
+The first experiment in Section~5 used three synthetic context-free 
+grammars that we describe here. They are strictly nested, so we 
+present them as one set of entries, each tagged with the smallest 
+grammar in which it appears (\textsc{s}~$=$~\textsc{small}, 
+\textsc{m}~$=$~\textsc{med}, \textsc{l}~$=$~\textsc{large}). 
+Every non-terminal expansion is strictly binary and adjective-free 
+NPs take use the rule NP $\rightarrow$ Det N, so the grammar never 
+produces a unary syntactic node. The \textsc{med} grammar adds adjective 
+recursion through an AdjP rule that carries at least one adjective, 
+along with prepositional phrases and direct objects. The 
+\textsc{large} grammar adds relative clauses through  
+Nbar and RelPro nonterminals. Sentence generation samples
+from alternative expansions for nonterminals, most of which 
+have equal probabilities. Three exceptions keep RelClause sentences 
+near 20\% of the \textsc{large} corpus and keep adjective chains short: 
+\textsc{med} NP splits 3:2 (adjective-free nouns~/~AdjP); \textsc{large} 
+NP splits 6:2:1 (adjective-free snoun~/~AdjP~/~Nbar), AdjP and Nbar each 
+split 2:1; and the AdjP recursion decays as $(1/3)^{d}$ with depth~$d$.
 
-\paragraph{\textsc{small}.}
-A determiner-noun NP and a transitive VP, sharing \textsc{med}'s full determiner, noun, and verb lexicons (only the Adj and P classes and the modifier productions are absent).
-
-\begin{center}
-\begin{tabular}{l@{\ $\rightarrow$\ }l}
+\begin{center}\small
+\begin{tabular}{@{}l@{\ }l@{\qquad}l@{\ }l@{}}
 \toprule
-S    & NP VP \\
-NP   & Det N \\
-VP   & V NP \\
-Det  & the \(\mid\) a \\
-N    & cat \(\mid\) dog \(\mid\) man \(\mid\) woman \(\mid\) park \(\mid\) telescope \\
-V    & saw \(\mid\) liked \(\mid\) chased \(\mid\) found \(\mid\) admired \\
+\multicolumn{2}{@{}l}{\it Productions} & \multicolumn{2}{l@{}}{\it Lexicon} \\
+\midrule
+\textsc{s} & S $\rightarrow$ NP VP                      & \textsc{s} & Det $\rightarrow$ the \(\mid\) a \\
+\textsc{s} & NP $\rightarrow$ Det N                     & \textsc{l} & Det $\rightarrow$ this \(\mid\) that \\
+\textsc{m} & NP $\rightarrow$ Det AdjP                  & \textsc{s} & N $\rightarrow$ cat \(\mid\) dog \(\mid\) man \(\mid\) woman \(\mid\) park \(\mid\) telescope \\
+\textsc{l} & NP $\rightarrow$ Det Nbar                  & \textsc{l} & N $\rightarrow$ boy \(\mid\) girl \(\mid\) teacher \\
+\textsc{m} & AdjP $\rightarrow$ Adj N \(\mid\) Adj AdjP & \textsc{m} & Adj $\rightarrow$ big \(\mid\) small \(\mid\) red \(\mid\) quick \(\mid\) lazy \\
+\textsc{l} & Nbar $\rightarrow$ N RelClause \(\mid\) AdjP RelClause & \textsc{l} & Adj $\rightarrow$ tall \(\mid\) curious \\
+\textsc{s} & VP $\rightarrow$ V NP                      & \textsc{s} & V $\rightarrow$ saw \(\mid\) liked \(\mid\) chased \(\mid\) found \(\mid\) admired \\
+\textsc{m} & VP $\rightarrow$ V VPobj                   & \textsc{l} & V $\rightarrow$ carried \(\mid\) read \\
+\textsc{m} & VPobj $\rightarrow$ NP PP                  & \textsc{m} & P $\rightarrow$ with \(\mid\) in \(\mid\) on \(\mid\) under \\
+\textsc{l} & RelClause $\rightarrow$ RelPro VP          & \textsc{l} & P $\rightarrow$ near \\
+\textsc{m} & PP $\rightarrow$ P NP                      & \textsc{l} & RelPro $\rightarrow$ who \(\mid\) that \(\mid\) which \\
 \bottomrule
 \end{tabular}
+\vskip 0.30in
 \end{center}
 
-\paragraph{\textsc{med}.}
-Extends \textsc{small} with adjective recursion through an AdjP head that always carries at least one adjective, prepositional phrases, and a packaged direct object plus PP through the intermediate VPobj; it introduces the Adj and P classes (additions over \textsc{small} in \textbf{bold}). Bare-noun NPs use the no-modifier shortcut ``NP $\rightarrow$ Det N'' so the grammar never produces a unary syntactic node.
+% \paragraph{Terminal-experiment lexicons.} 
 
-\begin{center}
-\begin{tabular}{l@{\ $\rightarrow$\ }l}
-\toprule
-S     & NP VP \\
-NP    & Det N \(\mid\) Det \textbf{AdjP} \\
-\textbf{AdjP} & Adj N \(\mid\) Adj AdjP \\
-VP    & V NP \(\mid\) V \textbf{VPobj} \\
-\textbf{VPobj} & NP PP \\
-\textbf{PP}    & P NP \\
-Det   & the \(\mid\) a \\
-N     & cat \(\mid\) dog \(\mid\) man \(\mid\) woman \(\mid\) park \(\mid\) telescope \\
-\textbf{Adj} & big \(\mid\) small \(\mid\) red \(\mid\) quick \(\mid\) lazy \\
-V     & saw \(\mid\) liked \(\mid\) chased \(\mid\) found \(\mid\) admired \\
-\textbf{P}   & with \(\mid\) in \(\mid\) on \(\mid\) under \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\paragraph{\textsc{large}.}
-Adds relative clauses on top of \textsc{med}: a relative-clause NP shape (Det Nbar), the Nbar and RelClause non-terminals, and the RelPro part-of-speech class, together with a handful of extra terminals (additions over \textsc{med} in \textbf{bold}). Splitting AdjP (adjective-only) from Nbar (head with relative clause) keeps each label semantically faithful; recursion is weighted toward the non-recursive alternatives so RelClause sentences do not dominate the corpus.
-
-\begin{center}
-\begin{tabular}{l@{\ $\rightarrow$\ }l}
-\toprule
-S     & NP VP \\
-NP    & Det N \(\mid\) Det AdjP \(\mid\) Det \textbf{Nbar} \\
-AdjP  & Adj N \(\mid\) Adj AdjP \\
-\textbf{Nbar} & N RelClause \(\mid\) AdjP RelClause \\
-VP    & V NP \(\mid\) V VPobj \\
-VPobj & NP PP \\
-\textbf{RelClause} & RelPro VP \\
-PP    & P NP \\
-Det   & the \(\mid\) a \(\mid\) \textbf{this} \(\mid\) \textbf{that} \\
-N     & cat \(\mid\) dog \(\mid\) man \(\mid\) woman \(\mid\) park \(\mid\) telescope \(\mid\) \textbf{boy} \(\mid\) \textbf{girl} \(\mid\) \textbf{teacher} \\
-Adj   & big \(\mid\) small \(\mid\) red \(\mid\) quick \(\mid\) lazy \(\mid\) \textbf{tall} \(\mid\) \textbf{curious} \\
-\textbf{RelPro} & who \(\mid\) that \(\mid\) which \\
-V     & saw \(\mid\) liked \(\mid\) chased \(\mid\) found \(\mid\) admired \(\mid\) \textbf{carried} \(\mid\) \textbf{read} \\
-P     & with \(\mid\) in \(\mid\) on \(\mid\) under \(\mid\) \textbf{near} \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\paragraph{Terminal-experiment lexicons.}
-The terminal-vocabulary experiment (Section~\ref{sec:terminal-experiment}) holds the \textsc{med} productions fixed and varies only the lexicon, drawing the first $k$ words of a shared pool for each part-of-speech class. The three variants are strictly nested (\textsc{low} $\subset$ \textsc{med} $\subset$ \textsc{high}):
-
-\begin{center}
-\begin{tabular}{@{}llll@{}}
-\toprule
-Part of speech & \textsc{low} (11) & \textsc{med} (22) & \textsc{high} (39) \\
-\midrule
-Det & the, a & the, a & the, a, this, that \\
-\midrule
-N   & cat, dog, man & \makecell[tl]{cat, dog, man,\\ woman, park, telescope} & \makecell[tl]{cat, dog, man, woman, park,\\ telescope, robot, apple, book,\\ girl, boy, bird} \\
-\midrule
-Adj & big, small & \makecell[tl]{big, small, red,\\ quick, lazy} & \makecell[tl]{big, small, red, quick, lazy,\\ ancient, blue, tall, wise} \\
-\midrule
-V   & saw, liked & \makecell[tl]{saw, liked, chased,\\ found, admired} & \makecell[tl]{saw, liked, chased, found,\\ admired, carried, read, knew} \\
-\midrule
-P   & with, in & with, in, on, under & \makecell[tl]{with, in, on, under,\\ near, behind} \\
-\bottomrule
-\end{tabular}
-\end{center}
+The second experiment in Section~5 holds the \textsc{med} rewrite 
+rules fixed and varies only the lexicon, drawing the first $k$
+words from a shared pool per part-of-speech class. The variants
+are strictly nested, with (\textsc{low} having 11 terminals: 
+Det $=$ \{the, a\}, N $=$ \{cat, dog, man\}, Adj $=$ \{big, small\}, 
+V $=$ \{saw, liked\}, and P $=$ \{with, in\}. \textsc{med} has 22 
+words, adding: N $+$ \{woman, park, telescope\}, Adj $+$ \{red, 
+quick, lazy\}, V $+$ \{chased, found, admired\}, and P $+$ \{on, 
+under\}. \textsc{high} reaches 39 words by adding: Det $+$ \{this, 
+that\}, N $+$ \{robot, apple, book, girl, boy, bird\}, Adj $+$ 
+\{ancient, blue, tall, wise\}, V $+$ \{carried, read, knew\}, and 
+P $+$ \{near, behind\}.
 
 % \section{Final-Checkpoint Scores}
 % \label{app:scores}
@@ -1452,26 +1676,72 @@ P   & with, in & with, in, on, under & \makecell[tl]{with, in, on, under,\\ near
 % \end{tabular}
 % \end{table}
 
+\newpage
+
 \section{Implementation Formulas}
 \label{app:formulas}
 
+\trellis/ includes a number of formulae and system-level parameters 
+whose settings influence its performance and learning. We describe 
+each of them briefly below. 
+
 \paragraph{Recognition score.}
-The Cobweb log-probability of an instance $\mathbf{i}$ under a concept $C$ is, by R3,
+From postulate R3, the log probability of an instance $\mathbf{i}$ under 
+a concept $C$ is 
 \[
 \log P(\mathbf{i} \mid C) = \sum_{(a, v) \in \mathbf{i}} \log P(v \mid C, a), \qquad P(v \mid C, a) = \frac{n_{C,a,v} + \alpha_a}{n_{C,a} + V_a \alpha_a},
 \]
-where $n_{C,a,v}$ is the count of value $v$ for attribute $a$ at $C$, $V_a$ the value-vocabulary size, and $\alpha_a$ the uniform-prior smoothing (R3). Candidates are ranked by the \emph{class posterior} $\log P(C \mid \mathbf{i}) = \log P(\mathbf{i} \mid C) + \log P(C) - \log P(\mathbf{i})$: normalizing out the instance marginal makes the score discriminative, so a non-constituent that fits nowhere in particular scores low. The ranking key sums the content and context posteriors, $s_c + s_x$.
+where $n_{C,a,v}$ counts value $v$ for attribute $a$ at $C$, $V_a$ is the value-vocabulary size, and $\alpha_a$ the smoothing constant. The system 
+ranks candidates by the \emph{class posterior} $\log P(C \mid \mathbf{i}) = 
+\log P(\mathbf{i} \mid C) + \log P(C) - \log P(\mathbf{i})$: normalizing by the instance marginal makes the score discriminative, so non-constituents 
+have low scores. The ranking key sums the two posteriors, $s_c + s_x$.
 
 \paragraph{Recognition threshold.}
-The sort path of a candidate is walked upward from its destination leaf until a non-root ancestor's instance count exceeds the recognition threshold $\tau_{\text{parse}}$; the candidate is admitted at that point and rejected only if the walk reaches the root without a match. Primitives are gated on their context-hierarchy path and composites on their content-hierarchy path, since those are the paths that identify them. In every reported condition we use $\tau_{\text{parse}} = 30$; the gate suppresses commits during the first handful of training sentences and is essentially transparent thereafter.
+Parsing must decide whether a candidate chunk is familiar enough to
+commit, which \trellis/ determines by asking which level of the 
+taxonomy already knows it. When sorting halts at a node, the 
+system walks upward and selects the first non-root ancestor whose 
+count exceeds $\tau_{\text{parse}}$. 
+Primitives are gated on their context-hierarchy path and composites on
+their content-hierarchy path, since those are the paths that identify
+them. In every reported condition we use $\tau_{\text{parse}} = 30$.
+This strategy keeps \trellis/ from using chunks until they have 
+been encountered at least a few times, increasing their reliability. 
 
 \paragraph{Recall threshold.}
-The same climbing-ancestor notion realizes the level P6 samples from: the anchor above a seed leaf is the deepest (most specific) ancestor whose count exceeds the recall threshold $\tau_{\text{gen}} = 50$ - as per the postulates, we identify this as the recall whereas parsing utilizes the . During training every committed chunk is recorded as a tuple $(\text{parent-leaf}, \text{left-child}, \text{right-child})$, indexed by both its parent-leaf identifier and that leaf's anchor. Generation samples a sentence-root chunk as the seed and recurses on each child: primitives are emitted directly; composites are expanded by sampling a chunk from the anchor's replay pool, restricted to those whose own context class matches what the parent expects at that slot (P7 conditioning). The pool makes recombinations no single leaf could produce reachable, while context conditioning keeps the wider pool from emitting a wrong-type constituent.
+Generation must also decide how general a chunk to expand, and
+\trellis/ answers this with the same upward walk, used twice. First,
+the system starts at the seed's leaf and climbs to the deepest ancestor
+with a count above $\tau_{\text{sub}}$, which we set to 20. It then
+samples a new leaf below that node, giving a different constituent of
+the same kind. Second, it climbs to the deepest ancestor with a count
+above $\tau_{\text{gen}}$, which we set to 50, and gathers the chunks
+stored below it. These form the recombination pool of Section~4.3,
+which lets the system combine parts that never appeared together in
+training. The lower threshold keeps a substitution within its type,
+whereas the higher one widens the pool. Finally, the context hierarchy
+rejects any chunk that does not fit the class its parent expects.
 
 \paragraph{Parameter values.}
-Across every condition: $\alpha_{\text{content}} = 10^{-4}$, $\alpha_{\text{context}} = 10^{-5}$, $\tau_{\text{parse}} = 30$, $\tau_{\text{gen}} = 50$. Context windows span five tokens with distance-based weighting; each content instance stores a bag of up to three concept identifiers drawn from depth four of the context hierarchy.
+All conditions in our experiments used the same parameter settings.
+The smoothing constants $\alpha_a$ in the recognition score decide how
+much probability an attribute holds back for unseen values. We set
+these to $10^{-4}$ in the content hierarchy and $10^{-5}$ in the
+context hierarchy, as the smaller value makes context sorting sharper
+and keeps the two taxonomies apart. Each context instance covers five
+positions on either side of an element. The nearest neighbor has a
+weight of one half, and each step further out has half as much again.
+We set the recognition threshold $\tau_{\text{parse}}$ to 30, the
+substitution threshold $\tau_{\text{sub}}$ to 20, and the pool
+threshold $\tau_{\text{gen}}$ to 50.
 
 \paragraph{Content-instance encoding.}
-Each content attribute value is a small bag over concept identifiers rather than a single symbol, preserving the concept's own uncertainty rather than forcing a commit to its most-likely value. A visible complexity tag on each child lets category utility separate composites whose children share a distributional context but differ in structural depth (\textsc{np}$=$\textsc{det}$+$\textsc{n} versus \textsc{s}$=$\textsc{np}$+$\textsc{vp}, which share the same right-hand-side signature at the coarsest granularity). Because the context hierarchy restructures as new instances are absorbed, content references can dangle over time; \textsc{Trellis} canonicalizes each reference to a recent ancestor of its target leaf and rewrites stored instances whenever the context tree restructures.
+For each child, the content field of Section~4.1 stores not one
+identifier but a bag of up to three concept identifiers from depth four
+of the context hierarchy, which preserves the concept's uncertainty
+rather than committing to its likeliest value. Because the context
+hierarchy restructures as instances arrive, these references can dangle,
+so \trellis/ canonicalizes each to a recent ancestor of its target leaf
+and rewrites stored instances accordingly.
 
 \end{document}
