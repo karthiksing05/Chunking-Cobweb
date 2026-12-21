@@ -13,48 +13,46 @@
 
 \def\trellis/{{\sc Trellis}}
 
-\title{Supplementary Appendix for:\\Unsupervised Acquisition of Concepts and Chunks:\\Extending \textsc{Trellis} to Unlabeled Sequences and Spatial Boards}
-\author{Anonymous CogSci Submission}
-\date{}
-
 \begin{document}
-\maketitle
 
-\noindent This supplementary appendix accompanies the main paper and provides: (A)~extended chess chunking case studies illustrating expertise progression and variable-slot templates on individual held-out Chase \& Simon boards; (B)~complete definitions and worked unsupervised parsing examples for the simple-clause (G1) and complex-clause (G2) grammars; and (C)~formal implementation details and shared system constants omitted from the main narrative.
+\section*{\Large Appendix: Unsupervised Acquisition of Concepts and Chunks}
+
+\noindent This appendix accompanies the main paper (Anonymous CogSci Submission) and provides: (A)~extended chess chunking case studies illustrating expertise progression and variable-slot templates on individual held-out Chase \& Simon boards; (B)~complete definitions and worked unsupervised parsing examples for the simple-clause (G1) and complex-clause (G2) grammars; and (C)~formal implementation details and fixed system constants omitted from the main narrative.
 
 \appendix
 
 \section{Extended Chess Chunking Case Studies}
 \label{app:chess}
 
-To make the behavior of unified two-tree \trellis/ concrete on individual chess positions, we extracted held-out board recalls from a single unmodified run (\texttt{seed=13}, $K{=}4$ working-memory slots, consolidation threshold $\tau{=}30$, zero chess rules) at Class~A ($300$ master games) and Master ($27{,}000$ master games), alongside the Fixed Counting baseline (\texttt{cf30}, exact-match connected fragments of sizes 2--8 at $\tau{=}30$).
+To illustrate how unified two-tree \trellis/ operates on individual chess positions, we extracted held-out board recalls from a single unmodified run (seed 13, $K{=}4$ working-memory [WM] slots, consolidation threshold $\tau{=}30$, zero chess rules) at Class~A ($300$ master games) and Master ($27{,}000$ master games), alongside the Fixed Counting baseline (exact-match connected fragments of sizes 2--8 at $\tau{=}30$). Middlegame Boards~12 and~42 are selected as illustrative positions where variable slots visibly expand recall above the Master mean ($17$ vs.\ $15.07$ pieces), contrasted with Randomized Board~6 ($4$ vs.\ $4.97$ pieces).
 
 \begin{figure}[h!]
   \centering
   \includegraphics[width=\textwidth]{figures/fig_appendix_chess_prog.pdf}
-  \caption{Expertise progression and baseline contrast on held-out Middlegame Board~12 ($24$ pieces total, $K{=}4$ working-memory slots). \textbf{(a)}~At Class~A ($300$ games), \trellis/ has consolidated only small 2--3 piece pawn fragments and recalls $9$ pieces across three small chunks plus one singleton ({\sl f1\/}). \textbf{(b)}~At Master ($27{,}000$ games), the same model recalls $17$ pieces across four coherent spatial templates, pairing $12$ fixed {\it core\/} pieces from the content Cobweb tree (solid borders) with $5$ {\it variable-slot\/} pieces from the context Cobweb tree (dashed borders with gold corners). \textbf{(c)}~At the identical $27{,}000$-game checkpoint, exact-match Fixed Counting recalls $13$ pieces because exact fragment counts miss the variable queen ({\sl d7\/}), king ({\sl c8\/}), and bishop ({\sl f3\/}) attachments.}
+  \caption{Expertise progression and baseline contrast on held-out Middlegame Board~12 ($24$ pieces total, $K{=}4$ WM slots). \textbf{(a)}~At Class~A ($300$ games), \trellis/ has consolidated only small 2--3 piece pawn fragments and recalls $9$ pieces across three small chunks plus one singleton ({\sl f1\/}). \textbf{(b)}~At Master ($27{,}000$ games), the same model recalls $17$ pieces across four coherent spatial templates, pairing $12$ fixed {\it core\/} pieces from the content Cobweb tree (solid borders) with $5$ {\it variable-slot\/} pieces from the context Cobweb tree (dashed borders with gold corners). \textbf{(c)}~At the identical $27{,}000$-game checkpoint, exact-match Fixed Counting recalls $13$ pieces because exact fragment counts miss the variable queen ({\sl d7\/}), king ({\sl c8\/}), and bishop ({\sl f3\/}) attachments. White and black circles denote White and Black pieces; unrecalled pieces are faded.}
   \label{fig:app_chess_prog}
 \end{figure}
 
 \subsection{Case Study 1: Expertise Growth on Held-Out Middlegame Board 12}
 
-Figure~\ref{fig:app_chess_prog} and Table~\ref{tab:app_b12} trace recall on Middlegame Board~12 ($24$ pieces). At Class~A ($300$ games), \trellis/ recalls only $9$ pieces: three small pawn/rook fragments (\{{\sl g6, f7, g7\/}\}, \{{\sl a7, b7\/}\}, \{{\sl a1, b2, c2\/}\}) and one isolated rook ({\sl f1\/}). By Master ($27{,}000$ games), the content Cobweb tree has consolidated four richer templates that together cover $17$ pieces within the exact same $K{=}4$ working-memory budget:
+Figure~\ref{fig:app_chess_prog} and Table~\ref{tab:app_b12} trace recall on Middlegame Board~12 ($24$ pieces). At Class~A ($300$ games), \trellis/ recalls only $9$ pieces: three small pawn or rook fragments (\{{\sl g6, f7, g7\/}\}, \{{\sl a7, b7\/}\}, \{{\sl a1, b2, c2\/}\}) and one isolated rook ({\sl f1\/}). By Master ($27{,}000$ games), the content Cobweb tree has consolidated four richer templates that together cover $17$ pieces within the exact same $K{=}4$ WM budget:
 \begin{enumerate}
-  \item \textbf{Slot 1 (Black kingside shelter, 5 pieces):} Fixed core pawns and rook ({\sl e6, f7, g7, h8\/}; $n_{\text{tpl}}{=}54$) extended by one variable-slot pawn ({\sl g6\/}).
-  \item \textbf{Slot 2 (Black queenside castled fortress, 5 pieces):} Fixed pawn shield ({\sl a7, b7, c6\/}; $n_{\text{tpl}}{=}36$) extended by two variable-slot pieces---Black's castled king ({\sl c8\/}) and defending queen ({\sl d7\/}).
-  \item \textbf{Slot 3 (White kingside castled fortress, 4 pieces):} Fixed castled king, rook, and pawn ({\sl f1, g1, f2\/}; $n_{\text{tpl}}{=}63$) extended by White's defending bishop ({\sl f3\/}) in a variable slot.
-  \item \textbf{Slot 4 (White queenside rook base, 3 pieces):} High-frequency core ({\sl a1, b2\/}; $n_{\text{tpl}}{=}621$) extended by pawn {\sl c2\/}.
+  \item Slot~1 (Black kingside shelter, 5 pieces): fixed core pawns and rook ({\sl e6, f7, g7, h8\/}; $n_{\text{tpl}}{=}54$) extended by one variable-slot pawn ({\sl g6\/}).
+  \item Slot~2 (Black queenside castled fortress, 5 pieces): fixed pawn shield ({\sl a7, b7, c6\/}; $n_{\text{tpl}}{=}36$) extended by two variable-slot pieces, Black's castled king ({\sl c8\/}) and defending queen ({\sl d7\/}).
+  \item Slot~3 (White kingside castled fortress, 4 pieces): fixed castled king, rook, and pawn ({\sl f1, g1, f2\/}; $n_{\text{tpl}}{=}63$) extended by White's defending bishop ({\sl f3\/}) in a variable slot.
+  \item Slot~4 (White queenside rook base, 3 pieces): high-frequency core ({\sl a1, b2\/}; $n_{\text{tpl}}{=}621$) extended by the adjacent pawn on {\sl c2\/}.
 \end{enumerate}
 By contrast, Fixed Counting at $27{,}000$ games recalls $13$ pieces (\{{\sl f1, g1, f2\/}\}, \{{\sl a7, b7, c6\/}\}, \{{\sl e6, g6, f7\/}\}, \{{\sl a1, b2, c2, d3\/}\}): without variable slots, exact-match fragment counting fails to attach {\sl d7\/}, {\sl c8\/}, {\sl f3\/}, {\sl g7\/}, or {\sl h8\/}.
 
 \begin{table}[h!]
 \centering
 \small
+\renewcommand{\arraystretch}{1.08}
 \caption{Working-memory chunk breakdown for Master \trellis/ ($27\text{k}$ games) on held-out Middlegame Board~12 ($17/24$ pieces recalled across $K{=}4$ slots).}
 \label{tab:app_b12}
 \begin{tabular}{@{}clccc@{}}
 \toprule
-\textbf{WM Slot} & \textbf{Fixed Core Pieces ($T_{\text{cnt}}$)} & \textbf{Variable Slots ($T_{\text{ctx}}$)} & \textbf{$n_{\text{tpl}}$} & \textbf{Size} \\
+WM slot & Fixed core pieces ($T_{\text{cnt}}$) & Variable slots ($T_{\text{ctx}}$) & $n_{\text{tpl}}$ & Size \\
 \midrule
 1 & bP@e6, bP@f7, bP@g7, bR@h8 & bP@g6 & 54 & 5 \\
 2 & bP@a7, bP@b7, bP@c6 & bK@c8, bQ@d7 & 36 & 5 \\
@@ -73,7 +71,7 @@ By contrast, Fixed Counting at $27{,}000$ games recalls $13$ pieces (\{{\sl f1, 
   \label{fig:app_chess_b42}
 \end{figure}
 
-Figure~\ref{fig:app_chess_b42} shows a second held-out position (Middlegame Board~42, $25$ pieces) paired with Randomized Board~6 ($26$ pieces). On Board~42, Master \trellis/ recalls $17$ pieces---anchored by a coherent seven-piece White kingside fortress and central rook/bishop battery---whereas Fixed Counting recalls $14$ pieces and Class~A recalls $9$. On Randomized Board~6, where piece identities are preserved but squares are scrambled, no consolidated spatial template applies and recall falls cleanly to the four-piece working-memory floor ($4$ singletons: {\sl wB@b1, bP@a2, bN@b2, wP@d2\/}), while Fixed Counting slightly overfits to $5$ pieces.
+Figure~\ref{fig:app_chess_b42} shows a second illustrative held-out position (Middlegame Board~42, $25$ pieces) paired with Randomized Board~6 ($26$ pieces). On Board~42, Master \trellis/ recalls $17$ pieces, anchored by a coherent seven-piece White kingside fortress and central rook/bishop battery, whereas Fixed Counting recalls $14$ pieces and Class~A recalls $9$. On Randomized Board~6, where piece identities are preserved but squares are scrambled, no consolidated spatial template applies and recall falls cleanly to the four-piece working-memory floor ($4$ singletons: {\sl wB@b1, bP@a2, bN@b2, wP@d2\/}), while Fixed Counting slightly overfits to $5$ pieces.
 
 \section{Controlled Grammars and Worked Parsing Examples}
 \label{app:grammars}
@@ -81,52 +79,39 @@ Figure~\ref{fig:app_chess_b42} shows a second held-out position (Middlegame Boar
 \subsection{Grammar Productions and Selectional Restrictions}
 
 \paragraph{Simple-clause grammar (G1).}
-G1 generates monoclausal sentences ($S \to \text{NP VP}$) with flat noun phrases ($\text{NP} \to \text{Det (Adj) N}$) and three verb-phrase subcategorization frames: intransitive ($\text{VP} \to V_i$), transitive ($\text{VP} \to V_t\,\text{NP}$), and prepositional-complement ($\text{VP} \to V_{pp}\,\text{Prep NP}$, with each $V_{pp}$ verb selecting {\sl to\/} or {\sl in\/}). Determiners enforce number agreement ({\sl a\/} + singular, {\sl some\/} + plural, {\sl the\/} + either), and verbs agree in number with the subject head noun. Five semantic noun classes (8 lemmas each, singular and plural) enforce strict selectional restrictions:
-\begin{itemize}
-  \item \textbf{Person:} {\sl boy, girl, man, woman, teacher, farmer, baker, doctor\/};
-  \item \textbf{Animal:} {\sl dog, cat, horse, cow, bird, rabbit, fox, pig\/};
-  \item \textbf{Food:} {\sl apple, cake, cookie, pie, carrot, egg, pear, lemon\/};
-  \item \textbf{Place:} {\sl house, garden, school, market, farm, park, shop, forest\/};
-  \item \textbf{Object:} {\sl ball, book, hat, box, chair, key, cup, coat\/}.
-\end{itemize}
-Fourteen adjectives restrict the noun types they modify (e.g., {\sl hungry, sleepy, happy\/} $\to$ animate; {\sl ripe, sweet, fresh\/} $\to$ food; {\sl broken\/} $\to$ object; {\sl big, small\/} $\to$ any), and 24 verbs enforce both subject and object/complement semantic types (e.g., {\sl eat\/}: animate $\to$ food; {\sl chase\/}: animate $\to$ animal; {\sl walk to\/}: animate $\to$ place).
+G1 generates monoclausal sentences ($S \to \text{NP VP}$) with flat noun phrases ($\text{NP} \to \text{Det (Adj) N}$) and three verb-phrase subcategorization frames: intransitive ($\text{VP} \to V_i$), transitive ($\text{VP} \to V_t\,\text{NP}$), and prepositional-complement ($\text{VP} \to V_{pp}\,\text{Prep NP}$, with each $V_{pp}$ verb selecting {\sl to\/} or {\sl in\/}). Determiners enforce number agreement ({\sl a\/} + singular, {\sl some\/} + plural, {\sl the\/} + either), and verbs agree in number with the subject head noun. Five semantic noun classes (8 lemmas each, singular and plural) enforce strict selectional restrictions: person ({\sl boy, girl, man, woman, teacher, farmer, baker, doctor\/}), animal ({\sl dog, cat, horse, cow, bird, rabbit, fox, pig\/}), food ({\sl apple, cake, cookie, pie, carrot, egg, pear, lemon\/}), place ({\sl house, garden, school, market, farm, park, shop, forest\/}), and object ({\sl ball, book, hat, box, chair, key, cup, coat\/}). Fourteen adjectives restrict the noun types they modify (e.g., {\sl hungry, sleepy, happy\/} $\to$ animate; {\sl ripe, sweet, fresh\/} $\to$ food; {\sl broken\/} $\to$ object; {\sl big, small\/} $\to$ any), and 24 verbs enforce both subject and object/complement semantic types (e.g., {\sl eat\/}: animate $\to$ food; {\sl chase\/}: animate $\to$ animal; {\sl walk to\/}: animate $\to$ place).
 
 \paragraph{Complex-clause grammar (G2).}
 G2 retains the entire G1 lexicon, agreement system, and semantic restrictions while adding three complex syntactic constructions (sentences of 3--14 words, unambiguous gold parse trees):
 \begin{itemize}
-  \item \textbf{Post-nominal PP modification} ($p{=}0.20$): $\text{NP} \to \text{NP }\text{\sl with\/}\text{ NP}_{\{\text{object,animal,food}\}}$;
-  \item \textbf{Verbal locative PP adjunction} ($p{=}0.25$): $\text{VP} \to \text{VP }\text{\sl at\/}\text{ NP}_{\{\text{place}\}}$;
-  \item \textbf{Center-embedded subject relative clauses} ($p{=}0.30$): $\text{NP}_{\text{subj}} \to \text{NP }\text{\sl that\/}\text{ VP}_{\text{rc}}$, with the relative verb agreeing in number and semantic type with the head noun.
+  \item Post-nominal prepositional-phrase (PP) modification ($p{=}0.20$): $\text{NP} \to \text{NP }\text{\sl with\/}\text{ NP}_{\{\text{object,animal,food}\}}$;
+  \item Verbal locative PP adjunction ($p{=}0.25$): $\text{VP} \to \text{VP }\text{\sl at\/}\text{ NP}_{\{\text{place}\}}$;
+  \item Center-embedded subject relative clauses ($p{=}0.30$): $\text{NP}_{\text{subj}} \to \text{NP }\text{\sl that\/}\text{ VP}_{\text{rc}}$, with the relative verb agreeing in number and semantic type with the head noun.
 \end{itemize}
 
-\subsection{Worked Unsupervised Grammar Examples (\texttt{seed=13}, $n{=}2{,}000$)}
+\subsection{Worked Unsupervised Grammar Examples (Seed 13, $n{=}2{,}000$)}
 
 \paragraph{Discovered basic-level context categories ($T_{\text{ctx}}$).}
-Trained strictly on raw unlabeled G1 sentences, the context Cobweb tree induces crisp grammatical categories without supervision:
-\begin{itemize}
-  \item \textbf{Determiners (100\% pure):} \{{\sl a, some, the\/}\};
-  \item \textbf{Adjectives (100\% pure, all 14):} \{{\sl big, broken, fresh, happy, hungry, kind, old, quiet, red, ripe, sleepy, small, sweet, tall\/}\};
-  \item \textbf{Agreement- and frame-partitioned verbs:} plural transitive \{{\sl bake, buy, carry, chase, clean, cook, eat, feed, fix, help, \dots\/}\} vs.\ singular transitive \{{\sl bakes, buys, carries, chases, cleans, cooks, eats, feeds, fixes, helps, \dots\/}\}; plural/singular intransitive \{{\sl laugh, run, sleep, smile\/}\} vs.\ \{{\sl laughs, runs, sleeps, smiles\/}\}; {\sl in\/}-verbs \{{\sl live, stay, work\/}\} / \{{\sl lives, stays, works\/}\}; and {\sl to\/}-verbs \{{\sl go, return, walk\/}\} / \{{\sl goes, returns, walks\/}\}.
-\end{itemize}
+Trained strictly on raw unlabeled G1 sentences, the context Cobweb tree induces crisp grammatical categories without supervision: pure determiners \{{\sl a, some, the\/}\}; all 14 adjectives \{{\sl big, broken, fresh, happy, hungry, kind, old, quiet, red, ripe, sleepy, small, sweet, tall\/}\}; and agreement- and frame-partitioned verbs separating plural transitive \{{\sl bake, buy, carry, chase, clean, cook, eat, feed, fix, help, \dots\/}\} from singular transitive \{{\sl bakes, buys, carries, chases, cleans, cooks, eats, feeds, fixes, helps, \dots\/}\}, plural/singular intransitive \{{\sl laugh, run, sleep, smile\/}\} vs.\ \{{\sl laughs, runs, sleeps, smiles\/}\}, {\sl in\/}-verbs \{{\sl live, stay, work\/}\} / \{{\sl lives, stays, works\/}\}, and {\sl to\/}-verbs \{{\sl go, return, walk\/}\} / \{{\sl goes, returns, walks\/}\}.
 
 \paragraph{Exact parse recovery vs.\ relative-clause local-closure boundary.}
 On held-out G1 sentences, \trellis/ recovers exact gold constituent structure:
 \begin{quote}\small
-  \textbf{Input:} {\sl the teacher eats a red pear}\\
-  \textbf{Predicted = Gold:} {\sl [[the teacher] [eats [a red pear]]]}
+  Input: {\sl the teacher eats a red pear}\\
+  Predicted = Gold: {\sl [[the teacher] [eats [a red pear]]]}
 \end{quote}
 On a held-out G2 sentence with a center-embedded subject relative clause, \trellis/ recovers the subject noun phrase and the entire nested main predicate, yet mis-brackets the relativizer {\sl that\/}:
 \begin{quote}\small
-  \textbf{Input:} {\sl the quiet girls that run return to a small garden}\\
-  \textbf{Gold:} {\sl [[[the quiet girls] [that run]] [return [to [a small garden]]]]}\\
-  \textbf{\trellis/:} {\sl [[[the quiet girls] that] run [return [to [a small garden]]]]}
+  Input: {\sl the quiet girls that run return to a small garden}\\
+  Gold: {\sl [[[the quiet girls] [that run]] [return [to [a small garden]]]]}\\
+  \trellis/: {\sl [[[the quiet girls] that] run [return [to [a small garden]]]]}
 \end{quote}
 Because {\sl that\/} always follows a noun and precedes diverse verbs, its local closure is positive ($+1.64$ bits), causing greedy local closure to treat {\sl that\/} as a right boundary rather than opening {\sl [that run]\/}.
 
 \section{Formal Implementation Details and Fixed System Constants}
 \label{app:details}
 
-This appendix documents the exact algorithmic and numerical details underlying the Cobweb trees, closure parser, recognition readout, and chess template coder reported in the main paper. All constants are shared across tasks without per-task retuning.
+This appendix records the exact algorithmic estimators and numerical constants underlying the Cobweb trees, closure parser, recognition readout, and chess template coder. For readability, the main paper refers to these hierarchies simply as Cobweb trees with basic-level information-gain cuts; here we give their exact definitions. All constants are shared across tasks with zero per-task retuning.
 
 \paragraph{Cobweb categorization objective and basic-level cut.}
 Both $T_{\text{ctx}}$ and $T_{\text{cnt}}$ are implemented as incremental Cobweb trees using the count-sensitive Sequential Normalized Maximum Likelihood (SNML-1) objective \citep{maclellan-categorization} with Cobweb's {\it add\/}, {\it create\/}, {\it merge\/}, and {\it split\/} operators. Each unit in $T_{\text{ctx}}$ maintains running outer-context counts via incremental remove-and-refit. Basic-level category $C(u)$ is read by descending $T_{\text{ctx}}$ from the root while Normalized Information Gain (Theil's $U \in [0, 1]$) meets fixed thresholds ($>0$ at depth~0, $\ge 0.08$ at depth~1, $\ge 0.12$ at depth $\ge 2$). Fine lexical subclasses for generation are read from the deepest ancestor containing at least two distinct word types.
@@ -139,7 +124,7 @@ In 1D sequences, each word or recurring chunk ($\ge 3$ observations) records raw
 where $\text{cl}(C)$ is given by Equation~(1) in the main text. If rightward pull $\le 0$ and recurring chunk $(u_a, u_b)$ shares $C_a$ in $T_{\text{ctx}}$, its score is $\max(\Delta\text{cl}, 0.5)$. Flat-phrase absorption suppresses spurious internal brackets inside a merged span when a right sub-span is left-bound ($P(\text{BOS}){<}.02$, $H(L_1){<}0.25$, $\ge 90\%$ preceded by $C_a$) or a left sub-span is an open stem ($P(\text{EOS}){<}.02$) combining with a non-initial right unit ($P(\text{BOS}){<}.02$).
 
 \paragraph{1D content tree, forced-choice readout, and generation.}
-Committed chunks store 2--4-token surface span counts, parse subtrees, predictability-gated nonadjacent frames $(a, \_, b)$ weighted by $(1 - \pi_\to(a))^2$, and left-to-right head pairs (outer, adjacent, and clause-level) as one leaf per left head in $T_{\text{cnt}}$. The fixed unweighted forced-choice familiarity score sums $\frac{1}{2}\ell_{\text{ctx}}$ (bidirectional $T_{\text{ctx}}$ concept log-probability), $\frac{1}{2}\ell_{\text{mem}}$ ($T_{\text{ctx}}$ leaf bigram plus conditional 3-token span log-odds), $\ell_{\text{gap}}$ (when $\pi_{\text{gap}} > \pi_\to$), whole-span log-odds on unsegmented items, and $\frac{1}{2}$ mean $T_{\text{cnt}}$ head-partner log-odds, mapped to 2AFC choice via Luce's choice rule ($\tau_{\text{Luce}} = 1$). Top-down generation samples a stored clause root and expands recursively ($p{=}0.50$ recombination), intersecting fine $T_{\text{ctx}}$ siblings with fine $T_{\text{cnt}}$ head partners.
+Committed chunks store 2--4-token surface span counts, parse subtrees, predictability-gated nonadjacent frames $(a, \_, b)$ weighted by $(1 - \pi_\to(a))^2$, and left-to-right head pairs (outer, adjacent, and clause-level) as one leaf per left head in $T_{\text{cnt}}$. The fixed unweighted forced-choice familiarity score sums $\frac{1}{2}\ell_{\text{ctx}}$ (bidirectional $T_{\text{ctx}}$ concept log-probability), $\frac{1}{2}\ell_{\text{mem}}$ ($T_{\text{ctx}}$ leaf bigram plus conditional 3-token span log-odds), $\ell_{\text{gap}}$ (when $\pi_{\text{gap}} > \pi_\to$), whole-span log-odds on unsegmented items, and $\frac{1}{2}$ mean $T_{\text{cnt}}$ head-partner log-odds, mapped to two-alternative forced-choice (2AFC) probability via Luce's choice rule ($\tau_{\text{Luce}} = 1$). Top-down generation samples a stored clause root and expands recursively ($p{=}0.50$ recombination), intersecting fine $T_{\text{ctx}}$ siblings with compatible fine $T_{\text{cnt}}$ head partners.
 
 \paragraph{2D spatial templates and Kraft-valid working-memory MDL.}
 Each $8{\times}8$ chess position is partitioned into 8-neighbor connected components of occupied squares (piece-at-square tokens $p@sq \in \{1,\dots,768\}$; components $>10$ BFS-sampled to 10). Multi-piece components ($m \ge 2$) are assimilated into $T_{\text{cnt}}$ ($x_s = 1/m$, weight $m$). All mature nodes with $n_{\text{obs}}(N) \ge \tau$ ($\tau{=}30$) form an exact Kraft-valid branching prefix code ($\sum_{N \in T_{\ge \tau}} 2^{-L(N)} = 1$). Each mature template defines a lossless code over all 768 cells combining: (i)~fixed {\it core\/} pieces in $T_{\text{cnt}}$ ($p_N(u) \ge 0.50$, Bernoulli code), and (ii)~for core-anchored templates ($\ge 2$ core pieces), variable {\it category slots\/} from $T_{\text{ctx}}$: for each disjoint basic-level concept $C$ with $\ge 2$ non-core occurrences in $N$ and Laplace-smoothed union probability $q_N(R_C) = ((1 - \prod_{u \in R_C}(1 - p_u)) n_N + 0.5)/(n_N + 1) \ge 0.50$, one slot indicator bit plus exact within-category identity code $-\log_2 P_{\text{ctx}}(u \mid R_C)$ (strictly Kraft-valid, $\sum_S 2^{-L(S \mid N)} = 1$). Recall greedily fills $K{=}4$ disjoint slots with lowest bits/piece connected chunks (single-piece fallback at $1 + \log_2 768$ bits).

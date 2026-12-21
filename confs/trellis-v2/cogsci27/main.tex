@@ -11,7 +11,7 @@
 \usepackage{array}
 \usepackage{xcolor}
 \usepackage{enumitem}
-\setlist{itemsep=0.4pt,topsep=1.2pt,parsep=0pt,leftmargin=1.15em}
+\setlist{itemsep=0.35pt,topsep=1.2pt,parsep=0pt,leftmargin=1.15em}
 \setlength{\textfloatsep}{5.5pt plus 1.5pt minus 1.5pt}
 \setlength{\dbltextfloatsep}{5.5pt plus 1.5pt minus 1.5pt}
 \setlength{\intextsep}{5pt plus 1.5pt minus 1.5pt}
@@ -32,83 +32,82 @@
 \maketitle
 
 \begin{abstract}
-Cognitive psychology has studied how people learn {\it concepts\/} describing categories alongside {\it chunks\/} capturing familiar configurations of elements, yet computational accounts usually separate them. Earlier work introduced \trellis/, a unified theory coupling linked content and context Cobweb hierarchies, but trained it on gold parse trees. We extend \trellis/ to strictly unsupervised, incremental learning from unlabeled linear sequences and two-dimensional spatial boards within one unified architecture. On simple-clause and complex-clause grammars, the system recovers simple and prepositional phrases and generates novel, grammatical, semantically coherent sentences far above non-conceptual baselines, while clarifying its limits on center-embedded relative clauses. On chess recall under working-memory limits, hierarchical templates with variable slots reproduce classic expertise advantages over exact-match chunk counting, though learned board categories are not required for the slots. Across seven human statistical-learning paradigms, the same configuration captures key hierarchical and distributional signatures.
+Cognitive psychology studies how people acquire {\it concepts\/} capturing shared regularities alongside {\it chunks\/} capturing familiar configurations, yet computational models usually separate them. Earlier work introduced \trellis/, a unified theory coupling linked content and context Cobweb hierarchies, but trained it on gold parse trees. We extend \trellis/ to strictly unsupervised, incremental learning over unlabeled linear sequences and two-dimensional spatial boards using contextual boundary closure and consolidated templates. On simple-clause and complex-clause grammars, the unified system recovers simple and prepositional phrases and generates unseen grammatical, semantically coherent sentences far above non-conceptual baselines, while clarifying limits on center-embedded relative clauses. On chess recall under working-memory limits, hierarchical templates with variable slots reproduce classic expertise gains over exact-match counting, though learned board categories are not required for slots. Across seven human statistical-learning paradigms, the same configuration captures key hierarchical and distributional effects.
 
 \textbf{Keywords:} concepts and chunks; unsupervised learning; incremental learning; Cobweb; grammar induction; chess expertise; statistical learning
 \end{abstract}
 
 \section{Introduction}
 
-A central aim of cognitive science is to develop general theories that explain broad collections of human learning phenomena with minimal architectural assumptions. Two foundational structures have usually been studied apart \citep{langley-concepts-chunks-2025}: {\it concepts\/}, which denote sets of entities or situations and characterize their shared regularities, and {\it chunks\/}, which denote collections of entities forming recurring relational patterns. People acquire both incrementally from unlabeled experience---inducing syntactic categories and phrase structure \citep{saffran-2001,thompson-newport-2007}, building expert spatial templates in chess \citep{chase-simon,gobet-simon-1996-templates}, segmenting speech \citep{saffran-infants,frank-2010}, and generalizing across distributional overlap and familiarity \citep{knowlton-squire-1996,reeder-newport-aslin-2013}.
+A central aim of cognitive science is to explain broad human learning phenomena with minimal architectural assumptions. Two foundational structures have usually been studied apart \citep{langley-concepts-chunks-2025}: {\it concepts\/}, denoting sets of entities or situations by shared regularities, and {\it chunks\/}, denoting collections of entities in recurring relational patterns. People acquire both incrementally from unlabeled experience, inducing syntactic categories and phrase structure \citep{saffran-2001,thompson-newport-2007}, forming spatial chess templates \citep{chase-simon,gobet-simon-1996-templates}, segmenting speech \citep{saffran-infants,frank-2010}, and generalizing across distributional overlap and familiarity \citep{knowlton-squire-1996,reeder-newport-aslin-2013}.
 
 Most computational frameworks separate categorization from composition. Incremental chunkers such as PARSER \citep{perruchet-parser}, TRACX \citep{french-tracx}, CBL \citep{mccauley-cbl}, and CHREST \citep{gobet-lane-chrest} assemble surface chunks without feeding composites back into a distributional concept hierarchy. Conversely, distributional clusterers \citep{redington-chater-finch-1998,mintz-2003} induce lexical classes without composing phrases, whereas batch grammar inducers \citep{klein-manning-ccm,kim-compound-pcfg} optimize global corpus objectives rather than learning online.
 
-\citet{singaravadivelan-langley-acs} introduced \trellis/, a unified theory built on Cobweb \citep{fisher-cobweb} that couples a {\it context hierarchy\/} (organizing elements by surroundings) with a {\it content hierarchy\/} (organizing chunks by constituents). Their study showed rapid parsing and generation on synthetic grammars, but trained on gold parse trees and left open whether the same dual-taxonomy philosophy can learn directly from unlabeled experience.
+\citet{singaravadivelan-langley-acs} introduced \trellis/, a unified theory built on Cobweb \citep{fisher-cobweb} that couples a {\it context hierarchy\/} (organizing elements by surroundings) with a {\it content hierarchy\/} (organizing chunks by constituents). Their study showed rapid parsing and generation on synthetic grammars, but trained on gold parse trees, leaving open whether the same dual-taxonomy architecture learns directly from unlabeled experience across domains.
 
-Here we extend \trellis/ to strictly unsupervised, incremental learning over one-dimensional sequences and two-dimensional chessboards, with no gold parses, no chess rules, and no per-task retuning. We review the earlier postulates, specify three extensions removing supervision and adding capacity-limited recall, and evaluate the unified system on controlled grammars, Chase and Simon's chess recall task (with a worked board case study), and seven human statistical-learning paradigms, stating clearly which tree carries the load and where the theory stops.
+Here we extend \trellis/ to strictly unsupervised, incremental learning over one-dimensional sequences and two-dimensional chessboards, with no gold parses, chess rules, or per-task retuning. We review the earlier postulates, introduce three extensions removing parse-tree supervision and adding capacity-limited recall, and evaluate the system on controlled grammars, chess recall, and seven human statistical-learning paradigms. Together, these studies clarify how the two Cobweb hierarchies divide cognitive labor across domains and where local unsupervised chunking reaches its limits.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.97\textwidth]{figures/fig1_architecture.pdf}
-  \caption{The unified unsupervised \trellis/ cycle across one-dimensional sequences and two-dimensional boards. \textbf{(1)}~Primitives and recurring chunks enter the {\it context Cobweb tree\/} ($T_{\text{ctx}}$) via their outer surroundings (adjacent words and high-frequency anchors in language; eight-neighbor surrounds in chess), where a basic-level cut assigns distributional categories. \textbf{(2)}~In language, local boundary closure read from $T_{\text{ctx}}$ greedily merges adjacent frontier units into parse trees whose head dependencies enter the {\it content Cobweb tree\/} ($T_{\text{cnt}}$) while recurring chunks re-enter $T_{\text{ctx}}$; in chess, connected constellations enter $T_{\text{cnt}}$ and consolidate once observations clear $\tau{=}30$. \textbf{(3)}~Both Cobweb hierarchies jointly drive top-down generation, forced-choice recognition, and working-memory recall ($K{=}4$ slots).}
+  \includegraphics[width=0.96\textwidth]{figures/fig1_architecture.pdf}
+  \caption{The unified unsupervised \trellis/ cycle across 1D sequences and 2D boards. \textbf{(1)}~Primitives and recurring chunks enter the {\it context Cobweb tree\/} ($T_{\text{ctx}}$) via outer surroundings (adjacent words and high-frequency anchors in language; eight-neighbor surrounds in chess), where a basic-level cut assigns distributional categories. \textbf{(2)}~In language, local boundary closure from $T_{\text{ctx}}$ greedily merges adjacent units into parse trees whose head dependencies enter the {\it content Cobweb tree\/} ($T_{\text{cnt}}$) while recurring chunks re-enter $T_{\text{ctx}}$; in chess, connected constellations enter $T_{\text{cnt}}$ and consolidate once observations reach $\tau{=}30$. \textbf{(3)}~Both trees jointly drive top-down generation, forced-choice recognition, and working-memory (WM) recall ($K{=}4$ slots).}
   \label{fig:arch}
 \end{figure*}
 
 \section{Extending \trellis/ to Unlabeled Experience}
 
-Following \citet{singaravadivelan-langley-acs}, our extended framework specifies postulates for {\it representation\/}, {\it organization\/}, {\it performance\/}, and {\it learning\/} (Figure~\ref{fig:arch}). One unified architecture retains the original commitments and introduces three targeted extensions to operate without parse-tree supervision across sequences and spatial boards. Formal equations and shared system constants appear in the companion Appendix.
+Following \citet{singaravadivelan-langley-acs}, we organize the framework into {\it representation\/}, {\it organization\/}, {\it performance\/}, and {\it learning\/} postulates (Figure~\ref{fig:arch}), adding three extensions for unsupervised sequence and spatial learning (equations and constants in Appendix~C).
 
 \paragraph{Representation and organization.}
-We retain the core representational and organizational postulates of Cobweb \citep{fisher-cobweb} and \trellis/-v1 \citep{singaravadivelan-langley-acs}: memory stores instances and probabilistic concepts over attribute--value distributions; an {\it experience\/} consists of elements and local relations among them; every element is {\it primitive\/} or {\it composite\/} (a chunk); and every element has a {\it context\/} description (its surroundings), while composites also have a {\it content\/} description (their constituents). Long-term memory arranges these in two intertwined Cobweb taxonomies---a {\it context hierarchy\/} ($T_{\text{ctx}}$) and a {\it content hierarchy\/} ($T_{\text{cnt}}$)---whose cross-references induce an implicit partonomy.
+We retain the core representation and organization postulates of Cobweb \citep{fisher-cobweb} and \trellis/-v1 \citep{singaravadivelan-langley-acs}: memory stores instances and probabilistic concepts over attribute--value distributions; an {\it experience\/} consists of elements and local relations; every element is {\it primitive\/} or {\it composite\/} (a chunk); and every element has a {\it context\/} description (surroundings), while composites also have a {\it content\/} description (constituents). Long-term memory arranges these in linked {\it context\/} ($T_{\text{ctx}}$) and {\it content\/} ($T_{\text{cnt}}$) Cobweb hierarchies whose cross-references induce an implicit partonomy.
 
-Our first extension generalizes local relations from linear order ({\it before\/}/{\it after\/}) to two-dimensional spatial adjacency. In language, each word or recurring chunk ($\ge 3$ observations) maintains a running outer-context profile in $T_{\text{ctx}}$ over adjacent neighbors alongside frames defined by statistical high-frequency anchors \citep{mintz-2003,gervain-2008} (words exceeding $3.2/|V|$ relative frequency, not linguistic tags). In chess, $T_{\text{ctx}}$ categorizes each piece-at-square token by its eight-neighbor surround (adjacent piece types, empty squares, or board edges) with zero rules of attack, defense, or legal movement. Using an information-theoretic variant of Cobweb \citep{maclellan-categorization}, \trellis/ reads each unit's {\it basic-level\/} category \citep{rosch-basic-level} by descending $T_{\text{ctx}}$ while child splits yield sufficient information gain, while deeper non-singleton ancestors supply fine subclasses for generation.
+Our first extension generalizes local relations from linear order ({\it before\/}/{\it after\/}) to 2D spatial adjacency. In language, each word or recurring chunk ($\ge 3$ observations) maintains a running outer-context profile in $T_{\text{ctx}}$ over adjacent neighbors and frames defined by statistical high-frequency anchors \citep{mintz-2003,gervain-2008} (words exceeding $3.2/|V|$ relative frequency for vocabulary size $|V|$, not linguistic tags). In chess, $T_{\text{ctx}}$ categorizes each piece-at-square token by its eight-neighbor surround (adjacent piece types, empty squares, or board edges) without rules of attack, defense, or legality. Using an information-theoretic Cobweb \citep{maclellan-categorization}, \trellis/ reads each unit's {\it basic-level\/} category \citep{rosch-basic-level} by descending $T_{\text{ctx}}$ while splits yield sufficient information gain, while deeper ancestors supply subclasses for generation.
 
-\paragraph{Performance: Parsing, generation, and recall.}
-\trellis/-v1 postulated bottom-up {\it parsing\/} and top-down {\it generation\/}, gating early parses on a pre-populated content tree. Our second and third extensions remove parse-tree supervision and add recognition and capacity-limited recall over the same two Cobweb trees:
-\begin{enumerate}
-  \item \textbf{Unsupervised boundary discovery.} Without gold trees, 1D parsing reads each basic-level category's outer neighbor distributions from $T_{\text{ctx}}$ to compute {\it symmetric bidirectional closure\/} in bits:
-  \begin{equation}
-    \begin{aligned}
-      \text{cl}(C) &= \big[H(R_1 \mid C) + P(\text{end} \mid C)\,H_{\text{marg}}\big] \\
-                   &\quad - \big[H(L_1 \mid C) + P(\text{start} \mid C)\big],
-    \end{aligned}
-    \label{eq:closure}
-  \end{equation}
-  where $H_{\text{marg}}$ is marginal right-neighbor entropy. Phrase openers constrain continuations (negative closure), whereas completed phrases precede diverse continuations (positive closure). Adjacent pairs $(u_a, u_b)$ seen $\ge 2$ times are scored by $\text{cl}(C_b) - \text{cl}(C_a)$ minus rightward pull, with a modest bonus for endocentric chunks preserving $C_a$'s distribution \citep{harris-1946}. Parsing greedily merges the highest positive pair, absorbing bound or open-stem sub-spans inside flat phrases ({\sl Det Adj N\/}). In 2D chess, boards decompose purely into eight-neighbor connected constellations.
-  \item \textbf{Generation and recognition.} As in \trellis/-v1, top-down generation expands a stored clause tree recursively, recombining constituents ($p{=}0.50$) by intersecting fine context-tree siblings with compatible head partners in $T_{\text{cnt}}$. For human statistical-learning studies, one unweighted readout combines context-category transitions, lexical and committed-chunk familiarity, and predictability-gated nonadjacent frames into probabilistic forced choice.
-  \item \textbf{Working-memory recall.} Brief-glance chess recall is bounded to $K{=}4$ disjoint working-memory slots \citep{cowan-magical-four,gobet-simon-2000}. Retaining \trellis/-v1's consolidation threshold ($\tau{=}30$), every $T_{\text{cnt}}$ node with $\ge \tau$ observations forms a spatial template pairing fixed {\it core\/} pieces ($\ge 50\%$ frequency) with {\it variable slots\/} \citep{gobet-simon-1996-templates} indexed by basic-level $T_{\text{ctx}}$ categories. Recall greedily fills the four slots with the most compact lossless encodings (lowest bits per piece, falling back to single pieces).
-\end{enumerate}
+\paragraph{Performance: boundary discovery and parsing.}
+\trellis/-v1 postulated bottom-up {\it parsing\/} and top-down {\it generation\/}, gating early parses on a pre-populated content tree. Our second extension replaces parse-tree supervision with unsupervised boundary discovery from $T_{\text{ctx}}$. In sequences, parsing reads each basic-level category's outer left-neighbor ($L_1$) and right-neighbor ($R_1$) distributions to compute {\it symmetric bidirectional closure\/} in bits:
+\begin{equation}
+  \begin{aligned}
+    \text{cl}(C) &= \big[H(R_1 \mid C) + P(\text{end} \mid C)\,H_{\text{marg}}\big] \\
+                 &\quad - \big[H(L_1 \mid C) + P(\text{start} \mid C)\big],
+  \end{aligned}
+  \label{eq:closure}
+\end{equation}
+where $H_{\text{marg}}$ is marginal right-neighbor entropy. Phrase openers constrain continuations (negative closure), whereas completed phrases precede diverse continuations (positive closure). Adjacent pairs $(u_a, u_b)$ seen $\ge 2$ times are scored by $\text{cl}(C_b) - \text{cl}(C_a)$ minus rightward pull, plus a small bonus for endocentric chunks preserving $C_a$'s distribution \citep{harris-1946}. Parsing greedily merges the highest positive pair, absorbing bound or open-stem sub-spans inside flat phrases ({\sl Det Adj N\/}). In chess, boards decompose purely into eight-neighbor connected constellations of occupied squares.
+
+\paragraph{Performance: generation, recognition, and recall.}
+Our third extension pairs generation with recognition and capacity-limited recall over both Cobweb trees. As in \trellis/-v1, top-down generation expands a stored clause tree recursively, recombining constituents ($p{=}0.50$) by intersecting fine $T_{\text{ctx}}$ siblings with compatible head partners in $T_{\text{cnt}}$. For human statistical-learning tasks, an unweighted familiarity readout sums bidirectional $T_{\text{ctx}}$ category transitions, lexical and chunk log-odds, and predictability-gated nonadjacent frames into probabilistic forced choice (Appendix~C). For brief-glance chess recall, working memory (WM) is bounded to $K{=}4$ disjoint slots \citep{cowan-magical-four,gobet-simon-2000}. Retaining \trellis/-v1's consolidation threshold ($\tau{=}30$), every $T_{\text{cnt}}$ node with $\ge \tau$ observations forms a spatial template pairing fixed {\it core\/} pieces ($\ge 50\%$ frequency, coded via Bernoulli presence bits) with {\it variable slots\/} \citep{gobet-simon-1996-templates} whose fillers are coded within basic-level $T_{\text{ctx}}$ categories. Recall greedily fills the four WM slots with the lowest bits-per-piece lossless encodings, or single pieces.
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.97\textwidth]{figures/fig2_grammar_curves.pdf}
-  \caption{Online unsupervised grammar learning curves across 12 blind seeds (mean $\pm$ 95\% $t$ CI; zero gold parse trees during training). \textbf{(a)}~Held-out unlabeled span $F_1$ versus training utterances observed on the simple-clause grammar (G1, blue) and complex-clause grammar (G2, orange), alongside final-checkpoint reference lines for Fixed POS (dotted), Backward Transitional Probability (dashed), and non-conceptual Counting (dash-dotted). \textbf{(b)}~Accuracy of novel top-down generated sentences not seen in training, distinguishing syntactic grammaticality (solid) from semantic coherence among grammatical outputs (dashed).}
+  \includegraphics[width=0.96\textwidth]{figures/fig2_grammar_curves.pdf}
+  \caption{Online unsupervised grammar learning curves across 12 blind seeds (mean $\pm$ 95\% $t$ confidence interval [CI]; zero gold parses during training). \textbf{(a)}~Held-out unlabeled span $F_1$ versus training utterances on simple-clause (G1, blue) and complex-clause (G2, coral) grammars, with final-checkpoint lines for Fixed POS (dotted), Backward Transitional Probability (TP, dashed), and Counting (dash-dotted). \textbf{(b)}~Unseen top-down generation accuracy, separating grammaticality (solid) from semantic coherence among grammatical outputs (dashed).}
   \label{fig:grammar}
 \end{figure*}
 
 \paragraph{Learning.}
-As in Cobweb and \trellis/-v1, learning requires no offline optimization: it remains strictly incremental and interleaved with performance, updating both trees via Cobweb's {\it add\/}, {\it create\/}, {\it merge\/}, and {\it split\/} operators after every experience. In language, each utterance updates $T_{\text{ctx}}$, runs closure parsing, stores committed spans and head pairs in $T_{\text{cnt}}$, and re-indexes recurring chunks in $T_{\text{ctx}}$; in chess, each board updates surrounds in $T_{\text{ctx}}$ and assimilates multi-piece constellations into $T_{\text{cnt}}$.
+As in Cobweb and \trellis/-v1, learning uses no offline optimization: it remains strictly incremental and interleaved with performance, updating both trees via Cobweb's {\it add\/}, {\it create\/}, {\it merge\/}, and {\it split\/} operators after every experience. In language, each utterance updates $T_{\text{ctx}}$, runs closure parsing, stores committed spans and head pairs in $T_{\text{cnt}}$, and re-indexes recurring chunks in $T_{\text{ctx}}$; in chess, each board updates surrounds in $T_{\text{ctx}}$ and assimilates constellations into $T_{\text{cnt}}$.
 
 \section{Controlled Grammar Acquisition}
 
 To test whether unsupervised \trellis/ induces grammatical categories and phrase structure from raw sentences alone, we follow the controlled-grammar methodology of \citet{grids-langley-stromsten} and \citet{singaravadivelan-langley-acs}.
 
 \paragraph{Experimental design.}
-Following psycholinguistic work contrasting monoclausal syntax with phrasal modification and clausal subordination \citep{elman-1991,gibson-1998,christiansen-chater-1999}, we test two synthetic grammars with exact judges (Appendix): a \textbf{simple-clause grammar (G1)} of monoclausal sentences ($S \to \text{NP VP}$; $\text{NP} \to \text{Det (Adj) N}$; $\text{VP} \to V_i \mid V_t\,\text{NP} \mid V_{pp}\,\text{Prep NP}$ with {\sl to\/}/{\sl in\/}) enforcing number agreement, verb frames, and semantic selectional restrictions (five noun classes, 14 adjectives, 24 verbs); and a \textbf{complex-clause grammar (G2)} extending G1 with post-nominal PP modification ($\text{NP} \to \text{NP }\text{\sl with\/}\text{ NP}$), verbal locative adjunction ($\text{VP} \to \text{VP }\text{\sl at\/}\text{ NP}$, creating a PP-attachment contrast), and center-embedded subject relative clauses ($\text{NP}_{\text{subj}} \to \text{NP }\text{\sl that\/}\text{ VP}$).
+Following psycholinguistic work contrasting monoclausal syntax with phrasal modification and clausal subordination \citep{elman-1991,gibson-1998,christiansen-chater-1999}, we test two synthetic grammars with exact judges (Appendix~B): a {\it simple-clause grammar\/} (G1) of monoclausal sentences combining a noun phrase (NP) and verb phrase (VP) ($S \to \text{NP VP}$; $\text{NP} \to \text{Det (Adj) N}$; $\text{VP} \to V_i \mid V_t\,\text{NP} \mid V_{pp}\,\text{Prep NP}$ with {\sl to\/}/{\sl in\/}) with number agreement, verb frames, and semantic selectional restrictions (5 noun classes, 14 adjectives, 24 verbs); and a {\it complex-clause grammar\/} (G2) extending G1 with post-nominal prepositional-phrase (PP) modification ($\text{NP} \to \text{NP }\text{\sl with\/}\text{ NP}$), verbal locative adjunction ($\text{VP} \to \text{VP }\text{\sl at\/}\text{ NP}$, creating a PP-attachment contrast), and center-embedded subject relative clauses ($\text{NP}_{\text{subj}} \to \text{NP }\text{\sl that\/}\text{ VP}$).
 
-Across 12 blind seeds, we train online on $25$--$2{,}000$ unlabeled utterances and test on $500$ held-out sentences per seed, assessing structural {\it errors of omission\/} and {\it commission\/} via held-out unlabeled span $F_1$ and top-down generation of $1{,}200$ novel utterances per seed (grammaticality and semantic coherence). We compare \textbf{Full \trellis/} against \textbf{Fixed POS} (true tags, diagnostic), \textbf{No Anchors}, \textbf{Anchors Only} (open words pooled), \textbf{Shuffled}, \textbf{Parse Off} (singletons in parsing), \textbf{Counting} (frequency chunker merging commonest pair), \textbf{Backward TP}, and \textbf{Right-branching}.
+Across 12 blind seeds, we train online on $25$--$2{,}000$ unlabeled utterances and test on $500$ held-out sentences per seed, assessing structural {\it errors of omission\/} and {\it commission\/} via held-out unlabeled span $F_1$ and top-down generation of $1{,}200$ unseen utterances per seed (grammaticality and semantic coherence). We compare Full \trellis/ against Fixed part-of-speech (POS, true-tag diagnostic), No Anchors, Anchors Only (open words pooled), Shuffled, Parse Off (singletons in parsing), Counting (frequency chunker merging the commonest pair), Backward Transitional Probability (TP), and Right-branching.
 
 \begin{table}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
-\caption{Blind held-out unlabeled span $F_1$ (12 seeds, mean $\pm$ 95\% $t$ CI) on simple-clause (G1) and complex-clause (G2) grammars after $1{,}000$ and $2{,}000$ unlabeled utterances.}
+\renewcommand{\arraystretch}{1.05}
+\caption{Blind held-out unlabeled span $F_1$ (12 seeds, mean $\pm$ 95\% $t$ CI) on simple-clause (G1) and complex-clause (G2) grammars at $1{,}000$ and $2{,}000$ unlabeled utterances. Bold marks the best unsupervised result per column (Fixed POS is a supervised-tag diagnostic).}
 \label{tab:grammar}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-\textbf{Model / Control} & \textbf{G1 (1k)} & \textbf{G1 (2k)} & \textbf{G2 (1k)} & \textbf{G2 (2k)} \\
+Model / control & G1 (1k) & G1 (2k) & G2 (1k) & G2 (2k) \\
 \midrule
-\textbf{Full \trellis/} & $\mathbf{.940{\pm}.042}$ & $\mathbf{.902{\pm}.053}$ & $\mathbf{.767{\pm}.033}$ & $\mathbf{.819{\pm}.029}$ \\
+Full \trellis/ & $\mathbf{.940{\pm}.042}$ & $\mathbf{.902{\pm}.053}$ & $\mathbf{.767{\pm}.033}$ & $\mathbf{.819{\pm}.029}$ \\
 Fixed POS (diag.) & $.952{\pm}.003$ & $.952{\pm}.003$ & $.767{\pm}.005$ & $.768{\pm}.004$ \\
 \midrule
 No Anchors & $.624{\pm}.110$ & $.660{\pm}.075$ & $.633{\pm}.114$ & $.601{\pm}.096$ \\
@@ -122,66 +121,68 @@ Parse Off (no cat.) & $.283{\pm}.017$ & $.344{\pm}.016$ & $.281{\pm}.011$ & $.34
 \end{tabular}
 \end{table}
 
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig3_chess_cs73.pdf}
+  \caption{Unified two-tree \trellis/ on \citet{chase-simon}'s brief-glance chess recall task (zero chess rules, $K{=}4$ working-memory [WM] slots, $\tau{=}30$, 5 seeds, mean $\pm$ 95\% $t$ CI). \textbf{(a)}~Trial~1 pieces recalled across $0$--$27{,}000$ master games (log scale) on middlegame, endgame, and randomized boards, with Fixed Counting, Content Only, Shuffled Board, and human middlegame benchmarks ($\star$). \textbf{(b)}~At Master experience ($27\text{k}$ games), structured recall advantage (Mid$-$Rnd, solid left bars) and all-pairs within-chunk relation fit to human masters across 16 Chase \& Simon codes ($r_{\text{all}}$, hatched right bars), with each arm's size-matched random-connected-chunks null marked by a black tick.}
+  \label{fig:chess}
+\end{figure*}
+
 \begin{table}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
-\caption{Recall by gold constituent type on G2 (12 seeds, $2{,}000$ utterances, $500$ held-out sentences/seed). Simple and prepositional phrases drive $F_1{=}.819$; center-embedded {\sl that\/}-clauses and verbal {\sl at\/}-PP attachments are not learned.}
+\renewcommand{\arraystretch}{1.04}
+\caption{Recall by gold constituent type on G2 (12 seeds, $2{,}000$ utterances, $500$ held-out sentences/seed). Simple and prepositional phrases drive overall $F_1{=}.819$; center-embedded {\sl that\/}-clauses and verbal {\sl at\/}-PP attachments are not learned.}
 \label{tab:g2types}
 \begin{tabular}{@{}lccc@{}}
 \toprule
-\textbf{Constituent Type} & \textbf{Gold $N$} & \textbf{Full \trellis/} & \textbf{Fixed POS} \\
+Constituent type & Gold $N$ & Full \trellis/ & Fixed POS \\
 \midrule
 Simple NP / VP & $14{,}686$ / $4{,}197$ & $.989$ / $.827$ & $1.000$ / $.777$ \\
 {\sl with\/}-PP / {\sl at\/}-PP & $2{,}011$ / $1{,}433$ & $.983$ / $.976$ & $.463$ / $1.000$ \\
 {\sl to/in\/}-PP & $1{,}609$ & $.661$ & $.000$ \\
 NP+{\sl with\/}-PP / +{\sl that\/}-cl. & $2{,}011$ / $1{,}142$ & $.181$ / $.327$ & $.141$ / $.715$ \\
-{\sl that\/}-cl.\ / VP+{\sl at\/}-PP & $1{,}142$ / $1{,}433$ & $\mathbf{.000}$ / $\mathbf{.000}$ & $.739$ / $.210$ \\
+{\sl that\/}-cl.\ / VP+{\sl at\/}-PP & $1{,}142$ / $1{,}433$ & $.000$ / $.000$ & $.739$ / $.210$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Results and worked examples.}
-Figure~\ref{fig:grammar} and Table~\ref{tab:grammar} show rapid unsupervised phrase acquisition. By $2{,}000$ utterances, blind held-out $F_1$ reaches \textbf{$.902 \pm .053$} on G1 ($3/12$ seeds exact $1.000$; peaking at $.940 \pm .042$ at $1\text{k}$ before slight open-class over-splitting on some seeds) and \textbf{$.819 \pm .029$} on G2 ($P{=}.861$, $R{=}.781$). Both Cobweb categorization and frequency anchors prove essential: \textbf{Anchors Only} drops $F_1$ to $.565 / .478$ (showing Cobweb open-word categories add $+.337 / +.341$), \textbf{Parse Off} collapses to $.344 / .345$, \textbf{Counting} reaches $.446 / .402$, \textbf{Shuffled} scores $.480 / .329$, and \textbf{No Anchors} drops to $.660 / .601$.
+Figure~\ref{fig:grammar} and Table~\ref{tab:grammar} show rapid unsupervised phrase acquisition. By $2{,}000$ utterances, blind held-out $F_1$ reaches $.902 \pm .053$ on G1 ($3/12$ seeds exact $1.000$; peaking at $.940 \pm .042$ at $1{,}000$ before slight open-class over-splitting on some seeds without a global objective) and $.819 \pm .029$ on G2 ($P{=}.861$, $R{=}.781$). Both Cobweb categorization and frequency anchors prove essential: Anchors Only drops $F_1$ to $.565 / .478$ (Cobweb open-word categories add $+.337 / +.341$), Parse Off collapses to $.344 / .345$, Counting reaches $.446 / .402$, Shuffled scores $.480 / .329$, and No Anchors drops to $.660 / .601$.
 
-\begin{figure*}[t]
-  \centering
-  \includegraphics[width=0.97\textwidth]{figures/fig3_chess_cs73.pdf}
-  \caption{Unified two-tree \trellis/ on \citet{chase-simon}'s brief-glance chess recall task (zero chess rules, $K{=}4$ working-memory slots, $\tau{=}30$, 5 seeds, mean $\pm$ 95\% $t$ CI). \textbf{(a)}~Trial~1 pieces recalled across $0$--$27{,}000$ master games (log scale) on middlegame, endgame, and randomized boards, alongside Fixed Counting, Content Only, Shuffled Board, and Chase \& Simon's human middlegame benchmarks ($\star$). \textbf{(b)}~At Master experience ($27\text{k}$ games), structured recall advantage (\texttt{Mid$-$Rnd}, solid left bars) and all-pairs within-chunk relation fit to human masters across 16 Chase \& Simon codes ($r_{\text{all}}$, hatched right bars), with each arm's size-matched random-connected-chunks null marked by a black horizontal tick.}
-  \label{fig:chess}
-\end{figure*}
+On a representative G1 run, $T_{\text{ctx}}$ discovers pure determiner ({\sl a, some, the\/}) and adjective categories plus verb classes split by frame and number; on held-out {\sl the teacher eats a red pear\/}, \trellis/ recovers exact gold structure {\sl [[the teacher] [eats [a red pear]]]\/} (Appendix~B). In unseen generation (Figure~\ref{fig:grammar}b), both trees cooperate: by $2{,}000$ utterances, G1 reaches $.959 \pm .013$ grammaticality ($.972$ at $1{,}000$) and $.916 \pm .017$ semantic coherence ($820$--$835$ distinct unseen utterances), while G2 reaches $.899 \pm .036$ grammaticality and $.878 \pm .014$ coherence ($1{,}033$ unseen). On frequency-matched unseen verb--object forced choice in G1 (chance $.500$), $T_{\text{cnt}}$ generalizes zero-shot to surface-unseen ($.754 \pm .020$) and lemma-unseen pairs ($.692 \pm .112$).
 
-On a representative G1 run, $T_{\text{ctx}}$ discovers pure determiner ({\sl a, some, the\/}) and adjective categories alongside verb classes split jointly by frame and number agreement; on held-out {\sl the teacher eats a red pear\/}, \trellis/ produces exact gold structure {\sl [[the teacher] [eats [a red pear]]]\/}. During novel generation (Figure~\ref{fig:grammar}b), both trees cooperate: by $2{,}000$ utterances, G1 reaches \textbf{$.959 \pm .013$} grammaticality ($.972$ at $1\text{k}$) and \textbf{$.916 \pm .017$} semantic coherence ($820$--$835$ novel utterances), and G2 reaches \textbf{$.899 \pm .036$} grammaticality and \textbf{$.878 \pm .014$} semantic coherence ($1{,}033$ novel). On frequency-matched unseen verb--object forced choice in G1 (chance $.500$), $T_{\text{cnt}}$ generalizes zero-shot to surface-unseen ($.754 \pm .020$) and lemma-unseen pairs ($.692 \pm .112$).
-
-Table~\ref{tab:g2types} exposes where greedy local closure stops on G2. \trellis/ brackets simple NPs ($.989$), simple VPs ($.827$), and all three PP types ({\sl with\/}-PP $.983$, {\sl at\/}-PP $.976$, {\sl to/in\/}-PP $.661$; outperforming Fixed POS overall because Fixed POS misses every {\sl to/in\/}-PP). However, it {\it never\/} brackets a center-embedded {\sl that\/}-clause ($0/1{,}142$) or attaches an {\sl at\/}-PP high onto a VP ($0/1{,}433$). On held-out {\sl the quiet girls that run return to a small garden\/}, \trellis/ recovers {\sl [the quiet girls]\/} and {\sl [return [to [a small garden]]]\/} exactly, yet attaches {\sl that\/} onto the subject NP rather than opening {\sl [that run]\/}: because {\sl that\/} follows a noun and precedes diverse verbs, its local closure is positive ($+1.64$ bits), causing greedy closure to treat it as a right boundary. Removing endocentric merging costs $.040 \pm .054$ on G2 (n.s.).
+Table~\ref{tab:g2types} exposes where greedy local closure stops on G2. \trellis/ brackets simple NPs ($.989$), simple VPs ($.827$), and all three PPs ({\sl with\/}-PP $.983$, {\sl at\/}-PP $.976$, {\sl to/in\/}-PP $.661$; beating Fixed POS overall because Fixed POS misses every {\sl to/in\/}-PP). However, it {\it never\/} brackets a center-embedded {\sl that\/}-clause ($0/1{,}142$) or attaches an {\sl at\/}-PP high onto a VP ($0/1{,}433$). On held-out {\sl the quiet girls that run return to a small garden\/}, \trellis/ recovers {\sl [the quiet girls]\/} and {\sl [return [to [a small garden]]]\/} exactly, yet absorbs {\sl that\/} onto the subject NP: because {\sl that\/} follows a noun and precedes diverse verbs, its closure is positive ($+1.64$ bits), so greedy closure treats it as a right boundary. Removing endocentric merging costs $.040 \pm .054$ on G2 (n.s.).
 
 \section{Chess Expertise and Spatial Chunking}
 
-We next ask whether the same unified \trellis/ system and its hierarchical $T_{\text{cnt}}$ templates with variable slots account for spatial chunking in \citet{chase-simon}'s five-second chess recall paradigm.
+We next test whether the same unified \trellis/ architecture and hierarchical $T_{\text{cnt}}$ templates with variable slots account for \citet{chase-simon}'s five-second chess recall task.
 
 \paragraph{Experimental design.}
-We train incrementally on streams of $0$ to $27{,}000$ master positions across five random seeds (plus five unseen verification seeds), testing on $50$ held-out middlegame, $50$ endgame, and $40$ randomized positions under $K{=}4$ working-memory slots and $\tau{=}30$ consolidation, with zero chess rules. Alongside Trial~1 recall, we score Chase and Simon's 16 within-chunk relation codes via sequential-pair ($r_{\text{in}}$) and all-pairs ($r_{\text{all}}$) correlations against each arm's {\it size-matched zero-learning null\/} (disjoint random connected chunks of matching sizes). We compare nine arms (Table~\ref{tab:chess}, Figure~\ref{fig:chess}): \textbf{Full 2-Tree}, two slot-partition controls keeping the encoding identical---\textbf{Shuf.\ Cat.} (permuted $T_{\text{ctx}}$ categories, same sizes) and \textbf{Piece Type} (unlearned 12-piece groups)---\textbf{Content Only}, \textbf{Context Only}, \textbf{Fixed Count} (exact $\tau{=}30$ counts over connected 2--8 fragments), \textbf{Pair Chain} (chaining adjacent pairs $\ge 30$), \textbf{Shuffled Board} (piece--square bijection), and \textbf{Chunks Off} ($K{=}4$ floor).
+We train incrementally on $0$--$27{,}000$ master positions across 5 random seeds (plus 5 unseen seeds), testing on 50 held-out middlegame, 50 endgame, and 40 randomized positions under $K{=}4$ WM slots and $\tau{=}30$ consolidation, with zero chess rules. Alongside Trial~1 recall, we score Chase and Simon's 16 within-chunk relation codes via sequential-pair ($r_{\text{in}}$) and all-pairs ($r_{\text{all}}$) correlations against each arm's {\it size-matched zero-learning null\/} (disjoint random connected chunks of matching sizes). We compare nine arms (Table~\ref{tab:chess}, Figure~\ref{fig:chess}): Full \trellis/, two slot-partition controls keeping encoding identical (Shuf.\ Cat., permuting $T_{\text{ctx}}$ categories with matching sizes; and Piece Type, unlearned 12-piece groups), Content Only, Context Only, Fixed Counting (exact $\tau{=}30$ counts over connected 2--8 fragments), Pair Chain (chaining adjacent pairs $\ge 30$), Shuffled Board (piece--square bijection), and Chunks Off ($K{=}4$ floor).
 
 \begin{table}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{1.5pt}
-\caption{Chase \& Simon (1973) Trial~1 recall (5 original seeds, mean $\pm$ 95\% $t$ CI, $K{=}4$, $\tau{=}30$) and Master ($27\text{k}$) within-chunk relation correlations ($r_{\text{in}}$ / $r_{\text{all}}$, with size-matched random-connected-chunks nulls in parentheses).}
+\renewcommand{\arraystretch}{1.04}
+\caption{Chase \& Simon (1973) Trial~1 recall (5 original seeds, mean $\pm$ 95\% $t$ CI, $K{=}4$, $\tau{=}30$) and Master ($27\text{k}$) within-chunk relation correlations ($r_{\text{in}}$ / $r_{\text{all}}$, size-matched nulls in parentheses). Bold marks the best coherent structured-advantage result among non-overfitting arms.}
 \label{tab:chess}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
-\textbf{Arm ($K{=}4$)} & \textbf{Cls A} & \textbf{Master} & \textbf{Mid$-$Rnd} & \textbf{$r_{\text{in}}$} & \textbf{$r_{\text{all}}$} \\
- & \textbf{(300)} & \textbf{Mid / Rnd} & \textbf{(27k)} & \textbf{(null)} & \textbf{(null)} \\
+Arm ($K{=}4$) & Cls A & Master & Mid$-$Rnd & $r_{\text{in}}$ & $r_{\text{all}}$ \\
+ & (300) & Mid / Rnd & (27k) & (null) & (null) \\
 \midrule
-\textbf{Full 2-Tree} & $\mathbf{10.37}$ & $\mathbf{15.07 / 4.97}$ & $\mathbf{+10.09{\pm}.91}$ & $.820\,(.70)$ & $.599\,(.49)$ \\
+Full \trellis/ & $10.37$ & $15.07 / 4.97$ & $+10.09{\pm}.91$ & $.820\,(.70)$ & $.599\,(.49)$ \\
 Shuf.\ Cat. & $10.11$ & $14.95 / 5.19$ & $+9.77{\pm}.78$ & $.841\,(.71)$ & $.571\,(.48)$ \\
-Piece Type & $10.60$ & $16.20 / 5.19$ & $+11.02{\pm}.71$ & $.790\,(.71)$ & $.508\,(.45)$ \\
+Piece Type & $10.60$ & $\mathbf{16.20} / 5.19$ & $\mathbf{+11.02{\pm}.71}$ & $.790\,(.71)$ & $.508\,(.45)$ \\
 \midrule
-Content Only & $8.76$ & $12.80 / 4.60$ & $+8.20{\pm}.12$ & $.861\,(.70)$ & $.679\,(.54)$ \\
+Content Only & $8.76$ & $12.80 / \mathbf{4.60}$ & $+8.20{\pm}.12$ & $\mathbf{.861}\,(.70)$ & $.679\,(.54)$ \\
 Context Only & $23.49$ & $24.12 / 16.67$ & $+7.45{\pm}.66$ & $.651\,(.65)$ & $.111\,(.10)$ \\
-Fixed Count & $8.22$ & $14.04 / 5.95$ & $+8.09{\pm}.34$ & $.828\,(.71)$ & $.714\,(.60)$ \\
+Fixed Counting & $\mathbf{8.22}$ & $14.04 / 5.95$ & $+8.09{\pm}.34$ & $.828\,(.71)$ & $\mathbf{.714}\,(.60)$ \\
 Pair Chain & $11.21$ & $19.71 / 7.87$ & $+11.84{\pm}.54$ & $.786\,(.70)$ & $.319\,(.28)$ \\
-Shuf.\ Board & $4.00$ & $4.00 / 4.02$ & $-0.02{\pm}.06$ & $.000\,(.00)$ & $.000\,(.00)$ \\
+Shuffled Board & $4.00$ & $4.00 / 4.02$ & $-0.02{\pm}.06$ & $.000\,(.00)$ & $.000\,(.00)$ \\
 Chunks Off & $4.00$ & $4.00 / 4.00$ & $0.00{\pm}.00$ & --- & --- \\
 \midrule
 Human (C\&S) & ${\sim}8$ & ${\sim}16 / {\sim}3$ & ${\sim}+13$ & $1.00$ & $1.00$ \\
@@ -191,16 +192,24 @@ Human (C\&S) & ${\sim}8$ & ${\sim}16 / {\sim}3$ & ${\sim}+13$ & $1.00$ & $1.00$ 
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.92\columnwidth]{figures/fig_chess_case_study.pdf}
-  \caption{Worked chess case study from Master \trellis/ ($27\text{k}$ games, $K{=}4$ slots). \textbf{Left:}~On held-out Middlegame Board~12 ($24$ pieces), \trellis/ recalls $17$ pieces across four chunks (vs.\ $9$ at Class~A and $13$ for Fixed Counting), combining $12$ fixed {\it core\/} pieces from $T_{\text{cnt}}$ (solid) with $5$ {\it variable-slot\/} pieces from $T_{\text{ctx}}$ (dashed, gold corners), including {\sl c8, d7, f3\/}. \textbf{Right:}~On Randomized Board~6 ($26$ pieces), recall drops to $4$ singletons (dotted gray).}
+  \includegraphics[width=0.86\columnwidth]{figures/fig_chess_case_study.pdf}
+  \caption{Illustrative chess case study from Master \trellis/ ($27\text{k}$ games, $K{=}4$ WM slots). \textbf{Left:}~on held-out Middlegame Board~12 ($24$ pieces), \trellis/ recalls $17$ pieces in four chunks (vs.\ $9$ at Class~A, $13$ for Fixed Counting): $12$ {\it core\/} pieces from $T_{\text{cnt}}$ (solid) and $5$ {\it variable-slot\/} pieces from $T_{\text{ctx}}$ (dashed, gold corners), including {\sl c8, d7, f3\/}. \textbf{Right:}~on Randomized Board~6 ($26$ pieces), recall drops to $4$ singletons (dotted gray). White/black circles = White/Black pieces; faded = unrecalled.}
   \label{fig:chess_case}
 \end{figure}
+
+\paragraph{Results and worked board case study.}
+Before consolidation ($n{=}0, 25$), Full \trellis/ sits at the $K{=}4$ floor ($4.00$). Recall climbs to $10.37 \pm .79$ at Class~A ($300$ games, overshooting human ${\sim}8$, where Content Only $8.76$ and Fixed Counting $8.22$ sit closer) and reaches $15.07 \pm .85$ at Master ($27\text{k}$; endgame $7.12 \pm .38$, random $4.97 \pm .13$), a $+10.09 \pm .91$ structured advantage with declining chunk sizes ($6.01, 4.58, 2.97, 1.50$).
+
+Paired 5-seed contrasts clarify both the benefit and limits of variable-slot templates. Full \trellis/ beats Fixed Counting on Master middlegames ($+1.02 \pm .59$), overfits random boards less ($-0.97 \pm .20$: $4.97$ vs.\ $5.95$), and wins by $+2.00 \pm .77$ on Mid$-$Rnd ($+10.09$ vs.\ $+8.09$), replicating on 5 unseen seeds ($14.79$ vs.\ $13.93$ mid; $+1.47 \pm .45$ Mid$-$Rnd). It also beats Content Only ($+1.89 \pm .87$ orig; $+1.29 \pm .50$ unseen), whereas Context Only explodes on random boards ($16.67$, $r_{\text{all}}{=}.111$). Pair Chain recalls more ($19.71$) via nine-piece snakes that overfit random ($7.87$) and collapse coherence ($r_{\text{all}}{=}.319$ vs.\ null $.284$), while Full \trellis/ beats its null ($r_{\text{in}}{=}.820$ vs.\ $.70$; $r_{\text{all}}{=}.599$ vs.\ $.49$). Slot-partition controls show the gain comes from variable slots rather than learned $T_{\text{ctx}}$ board roles: Shuf.\ Cat.\ matches Full \trellis/ ($14.95$, $+9.77$; paired $+0.33 \pm .80$ orig, $-0.69 \pm .56$ unseen), and Piece Type beats it ($16.20$, $+11.02$; $-0.92 \pm .46$ orig, $-0.88 \pm .18$ unseen) as raw eight-neighbor adjacency conflates proximity and tactical role.
+
+Figure~\ref{fig:chess_case} contrasts two illustrative held-out boards (full Class~A $\to$ Master $\to$ Fixed Counting progressions appear in Appendix~A). On Middlegame Board~12, Master \trellis/ recalls $17$ coherent pieces: Black's kingside shelter ({\sl e6, f7, g7, h8\/} core + {\sl g6\/} slot), Black's queenside fortress ({\sl a7, b7, c6\/} core + {\sl c8, d7\/} slots), White's kingside fortress ({\sl f1, g1, f2\/} core + {\sl f3\/} slot), and White's queenside base ({\sl a1, b2\/} core + {\sl c2\/} slot). Fixed Counting stops at $13$ (missing {\sl c8, d7, f3, g7, h8\/}) and Class~A at $9$; on Randomized Board~6, Master memory matches no template and falls back to four isolated pieces.
 
 \begin{table*}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
-\caption{Evaluations across seven human statistical-learning paradigms using the frozen 1D configuration from Controlled Grammar Acquisition (zero retuning, simulated sample sizes matched to published studies), comparing Full \trellis/ against non-conceptual Counting and Word-Bigram Transitional Probability. $^\dagger$ = human value read from published figure.}
+\renewcommand{\arraystretch}{1.04}
+\caption{Seven human statistical-learning paradigms using the frozen 1D configuration (zero retuning, matched sample sizes), comparing Full \trellis/ against Counting and Word-Bigram TP. AGL = artificial grammar learning; GG99 = \citet{gomez-gerken-1999}; G02 = \citet{gomez-2002}; E1--E4 = Experiments~1--4. $^\dagger$ = human value read from published figure.}
 \label{tab:psych}
 \begin{tabular}{@{}%
   >{\raggedright\arraybackslash}p{2.35cm}%
@@ -209,9 +218,9 @@ Human (C\&S) & ${\sim}8$ & ${\sim}16 / {\sim}3$ & ${\sim}+13$ & $1.00$ & $1.00$ 
   >{\raggedright\arraybackslash}p{3.45cm}%
   >{\raggedright\arraybackslash}p{2.80cm}@{}}
 \toprule
-\textbf{Study} & \textbf{Human Pattern} & \textbf{Full \trellis/} & \textbf{Counting (no concepts)} & \textbf{Word-Bigram TP} \\
+Study & Human pattern & Full \trellis/ & Counting (no concepts) & Word-Bigram TP \\
 \midrule
-Saffran (2001), Exps~1--2 & Rules $>$ frag.\ $>$ ctrl; hierarchy $A < B, C$ & \textbf{5/5 pass}: rules $17.4/17.8$, frag.\ $16.0$ (ctrl $12.0$); $A\,4.58 < B\,5.51 < C\,5.93$ & \textbf{3/5 fail}: rules drop ($13.6/13.7$); hierarchy reverses ($5.69 > 5.25 > 4.92$) & 2/4 adult; misses hierarchy \\
+Saffran (2001), Exps~1--2 & Rules $>$ frag.\ $>$ ctrl; hierarchy $A < B, C$ & \textbf{5/5 pass}: rules $17.4/17.8$, frag.\ $16.0$ (ctrl $12.0$); $A\,4.58 < B\,5.51 < C\,5.93$ & 3/5 fail: rules drop ($13.6/13.7$); hierarchy reverses ($5.69 > 5.25 > 4.92$) & 2/4 adult; misses hierarchy \\
 \addlinespace[1.5pt]
 Thompson \& Newport (2007), Exps~1--4 & Phrase test tracks TP dips; no class-size gain$^\dagger$ & \textbf{12/15} ($r{=}.91$): 5 cues pass ($+24.2$ to $+52.0$, $p{<}10^{-10}$); Size null ($+1.3$, $p{=}.108$) & 12/15 ($r{=}.78$): Size null ($+0.3$); misses Rep ($+12.6$ vs.\ hum.\ $+25.5$) & 8/15; false $+61.1$ class-size gain \\
 \addlinespace[1.5pt]
@@ -226,37 +235,36 @@ G{\'o}mez \& Gerken (1999); G{\'o}mez (2002) & Infants prefer gram.; step jump a
 \end{tabular}
 \end{table*}
 
-\paragraph{Results and a worked board case study.}
-Before consolidation ($n{=}0, 25$), Full sits at the $K{=}4$ floor ($4.00$). Recall climbs to $10.37 \pm .79$ at Class~A ($300$ games, overshooting human ${\sim}8$, where Content Only $8.76$ and Fixed Count $8.22$ sit closer) and \textbf{$15.07 \pm .85$} at Master ($27\text{k}$; endgame $7.12 \pm .38$, random \textbf{$4.97 \pm .13$})---\textbf{$+10.09 \pm .91$} structured advantage with declining chunk sizes ($6.01, 4.58, 2.97, 1.50$).
-
-Paired 5-seed contrasts clarify the gain and its boundary. Full beats \textbf{Fixed Count} on Master middlegames ($+1.02 \pm .59$), overfits random less ($-0.97 \pm .20$: $4.97$ vs.\ $5.95$), and wins by \textbf{$+2.00 \pm .77$} on \texttt{Mid$-$Rnd} ($+10.09$ vs.\ $+8.09$), replicating on five unseen seeds ($14.79$ vs.\ $13.93$ mid; $+1.47 \pm .45$ \texttt{Mid$-$Rnd}). It also beats \textbf{Content Only} ($+1.89 \pm .87$ orig; $+1.29 \pm .50$ unseen), whereas \textbf{Context Only} explodes on random ($16.67$, $r_{\text{all}}{=}.111$). \textbf{Pair Chain} recalls more ($19.71$) only via nine-piece snakes that overfit random ($7.87$) and collapse coherence ($r_{\text{all}}{=}.319$ vs.\ null $.284$), whereas Full exceeds its size-matched null ($r_{\text{in}}{=}.820$ vs.\ $.70$; $r_{\text{all}}{=}.599$ vs.\ $.49$). Crucially, slot-partition controls show the gain stems from variable slots rather than learned $T_{\text{ctx}}$ roles: \textbf{Shuf.\ Cat.} matches Full ($14.95$, $+9.77$; paired $+0.33 \pm .80$ orig, $-0.69 \pm .56$ unseen), and unlearned \textbf{Piece Type} beats it ($16.20$, $+11.02$; $-0.92 \pm .46$ orig, $-0.88 \pm .18$ unseen).
-
-Figure~\ref{fig:chess_case} illustrates these mechanisms on individual held-out boards (Class~A $\to$ Master $\to$ Fixed Counting progressions appear in the Appendix). On Middlegame Board~12, Master \trellis/ fills its four slots with $17$ coherent pieces: Black's kingside shelter ({\sl e6, f7, g7, h8\/} core + {\sl g6\/} slot), Black's queenside castled fortress ({\sl a7, b7, c6\/} core + {\sl c8, d7\/} slots), White's kingside fortress ({\sl f1, g1, f2\/} core + {\sl f3\/} slot), and White's queenside base ({\sl a1, b2\/} core + {\sl c2\/} slot). Fixed Counting stops at $13$ pieces (missing {\sl c8, d7, f3, g7, h8\/}) and Class~A recalls $9$; on Randomized Board~6, the same Master memory matches no template and falls back to four isolated pieces.
-
 \section{Human Statistical-Learning Paradigms}
 
 \begin{figure*}[t]
   \centering
-  \includegraphics[width=0.97\textwidth]{figures/fig4_psych_profiles.pdf}
+  \includegraphics[width=0.92\textwidth]{figures/fig4_psych_profiles.pdf}
   \caption{Replications and ablations across human statistical-learning paradigms (frozen 1D configuration). \textbf{(a)}~\citet{saffran-2001} adult phrase-fragment hierarchy ($A < B < C$, dashed = chance $4.0$): Full and Parse Off pass $5/5$, whereas Counting (no closure) and Chunks Off reverse it. \textbf{(b)}~\citet{thompson-newport-2007} Day-5 phrase advantage across six boundary-cue manipulations normalized by each series' maximum ($r{=}.91$ vs.\ Counting $r{=}.78$). \textbf{(c)}~Cross-paradigm closeness to human effects ($1{-}|\Delta|/s \in [0,1]$, penalizing overshoots such as Counting's $+31.9$ chunk effect on Knowlton \& Squire).}
   \label{fig:psych}
 \end{figure*}
 
-Using the frozen 1D configuration from Controlled Grammar Acquisition (zero retuning, simulated sample sizes matched to each study), we test seven human statistical-learning paradigms (Table~\ref{tab:psych}, Figure~\ref{fig:psych}). On these small-vocabulary artificial languages, $T_{\text{cnt}}$ stays empty in $86\%$ of learners and has negligible effect (disabling it shifts Reeder ratings by $\le .001$; anchors trigger only in \citealp{gomez-2002} at set size 24 without altering scores), so $T_{\text{ctx}}$, bidirectional closure, and committed spans carry the load.
+Using the frozen 1D setup (zero retuning, matched sample sizes), we test seven human statistical-learning paradigms (Table~\ref{tab:psych}, Figure~\ref{fig:psych}). Because these small-vocabulary artificial languages offer brief exposure with few multi-chunk head dependencies, $T_{\text{cnt}}$ stays empty in $86\%$ of learners and has negligible effect (disabling it shifts Reeder ratings by $\le .001$; anchors fire only in \citealp{gomez-2002} at set size 24 without altering scores), so $T_{\text{ctx}}$, closure, and committed spans carry the load.
 
 \paragraph{Parsing versus recognition dissociation.}
-Ablations uncover a sharp contrast with controlled grammars. Whereas \textbf{Parse Off} devastated grammar $F_1$ ($.902/.819 \to .344/.345$), it barely alters these laboratory tasks: \textbf{Parse Off} passes all $5/5$ \citet{saffran-2001} criteria ($17.3/17.9$ rules, $16.0$ fragments, $A\,4.43 < B\,5.61 < C\,5.95$ vs.\ Full $17.4/17.8$, $16.0$, $4.58 < 5.51 < 5.93$) and matches \citet{reeder-newport-aslin-2013} ($R{=}.111, .121, .361, .357$ vs.\ $.112, .124, .361, .357$). Instead, categories act {\it at test\/}: \textbf{Score Off} drops Saffran rules to $13.6/13.8$ (failing S4) and nearly triples Reeder's full-overlap gap ($R{=}.308, .354$ vs.\ $.112, .124$; human $.07, .09$). \textbf{Counting} fails Saffran ($3/5$, reversing $5.69 > 5.25 > 4.92$) for lack of closure, and \textbf{Chunks Off} collapses fragments ($12.6$, reversed $4.53 > 4.07 > 4.03$).
+Ablations uncover a sharp contrast with controlled grammars. Whereas Parse Off devastated grammar $F_1$ ($.902/.819 \to .344/.345$), it barely alters these laboratory tasks: Parse Off passes all $5/5$ \citet{saffran-2001} criteria ($17.3/17.9$ rules, $16.0$ fragments, $A\,4.43 < B\,5.61 < C\,5.95$ vs.\ Full $17.4/17.8$, $16.0$, $4.58 < 5.51 < 5.93$) and matches \citet{reeder-newport-aslin-2013} ($R{=}.111, .121, .361, .357$ vs.\ $.112, .124, .361, .357$). Instead, categories act {\it at test\/}: Score Off drops Saffran rules to $13.6/13.8$ (failing the rule-versus-control criterion) and nearly triples Reeder's full-overlap gap ($R{=}.308, .354$ vs.\ $.112, .124$; human $.07, .09$). Counting fails Saffran ($3/5$, reversing $5.69 > 5.25 > 4.92$) without closure, and Chunks Off collapses fragments ($12.6$, reversed $4.53 > 4.07 > 4.03$).
 
 \paragraph{Pattern fit, familiarity effects, and honest misses.}
-On \citet{thompson-newport-2007} (Figure~\ref{fig:psych}b), Full passes \textbf{12/15 criteria} ($r{=}.91$): all five boundary-cue manipulations yield strong gains ($+24.2$ to $+52.0$, Repeated $+24.2$ vs.\ human $+25.5$), while class size stays null ($+1.3$, $p{=}.108$). Because Parse Off ($+3.4$) and Counting ($+0.3$, $p{=}.46$) also show null class-size effects, the null alone does not require concepts; \trellis/ beats Counting on pattern fit ($r{=}.91$ vs.\ $.78$) because Counting underpredicts Repeated ($+12.6$). On \citet{knowlton-squire-1996}, grammaticality ($+22.9$, $p{<}10^{-12}$) and chunk strength ($+9.0$, $p{=}.0004$) both emerge cleanly, whereas \textbf{Chunks Off} erases chunk strength ($0.0$) and \textbf{Counting} distorts the balance ($+7.6$ vs.\ $+31.9$). On \citet{saffran-infants} and \citet{gomez-gerken-1999}, all $16/16$ infants succeed, and on \citet{frank-2010}, exposure tracks human gains ($r{=}.95$ vs.\ Chunks Off $.83$, while Counting inverts length at $r{=}-.60$). Four honest misses remain: grammatical items reverse on Knowlton \& Squire (low-chunk $66.0 >$ high-chunk $56.9$); length ($r{=}.24$) and vocabulary ($r{=}.34$) stay flat on Frank; Reeder Exp~4 adds no jump beyond Exp~3; and \citet{gomez-2002} rises early at set size 6 rather than stepping at 24.
+On \citet{thompson-newport-2007} (Figure~\ref{fig:psych}b), Full \trellis/ passes 12/15 criteria ($r{=}.91$): all five boundary-cue manipulations yield strong gains ($+24.2$ to $+52.0$, Repeated $+24.2$ vs.\ human $+25.5$), while class size stays null ($+1.3$, $p{=}.108$). Because Parse Off ($+3.4$) and Counting ($+0.3$, $p{=}.46$) also stay null, the null alone does not require concepts; \trellis/ beats Counting on pattern fit ($r{=}.91$ vs.\ $.78$) because Counting underpredicts Repeated ($+12.6$). On \citet{knowlton-squire-1996} artificial grammar learning (AGL), grammaticality ($+22.9$, $p{<}10^{-12}$) and chunk strength ($+9.0$, $p{=}.0004$) both emerge, whereas Chunks Off erases chunk strength ($0.0$) and Counting distorts the balance ($+7.6$ vs.\ $+31.9$). On \citet{saffran-infants} and \citet{gomez-gerken-1999}, all $16/16$ infants succeed, and on \citet{frank-2010}, exposure tracks human gains ($r{=}.95$ vs.\ Chunks Off $.83$; Counting inverts length at $r{=}-.60$). Four honest misses remain: grammatical items reverse on Knowlton \& Squire (low-chunk $66.0 >$ high-chunk $56.9$); length ($r{=}.24$) and vocabulary ($r{=}.34$) stay flat on Frank; Reeder Exp~4 adds no jump over Exp~3; and \citet{gomez-2002} rises at set size 6 instead of stepping at 24.
 
-\section{Related Research and Concluding Remarks}
+\section{Related Research}
 
-Our extended theory continues efforts to unify categorization and chunking within incremental symbolic cognition. In the Cobweb lineage, \labyrinth/ \citep{labyrinth-thompson-langley} formed composite concepts without a context hierarchy and suffered order sensitivity, while \trestle/ \citep{trestle-maclellan} flattened partonomic structure. The original \trellis/ \citep{singaravadivelan-langley-acs} coupled content and context Cobweb taxonomies to resolve that tension, but relied on gold parses. Outside Cobweb, discrimination nets like EPAM \citep{feigenbaum-epam,richman-epam4} and CHREST \citep{gobet-lane-chrest} share incremental tree formation and template slots \citep{gobet-simon-1996-templates}, yet separate chunk retrieval from a distributional context taxonomy. Statistical chunkers such as PARSER \citep{perruchet-parser}, TRACX \citep{french-tracx}, and CBL \citep{mccauley-cbl} store surface fragments without re-categorizing composites by outer context; distributional clusterers \citep{redington-chater-finch-1998,mintz-2003} omit chunking; and compression or batch inducers \citep{wolff-grammar,grids-langley-stromsten,klein-manning-ccm,kim-compound-pcfg} optimize global objectives rather than learning online.
+\paragraph{Cobweb and discrimination networks.}
+This work continues efforts to unify categorization and chunking in incremental symbolic cognition. In the Cobweb lineage, \labyrinth/ \citep{labyrinth-thompson-langley} formed composite concepts without a context hierarchy and suffered order sensitivity, while \trestle/ \citep{trestle-maclellan} flattened partonomic structure. The original \trellis/ \citep{singaravadivelan-langley-acs} coupled content and context Cobweb taxonomies to resolve that tension, but relied on gold parses. Discrimination networks such as EPAM \citep{feigenbaum-epam,richman-epam4} and CHREST \citep{gobet-lane-chrest} share incremental tree formation and template slots \citep{gobet-simon-1996-templates}, yet separate chunk retrieval from a distributional context taxonomy.
 
-Taken together, our studies show that \trellis/'s dual-taxonomy philosophy extends naturally to unlabeled sequences and spatial boards while clarifying how the two Cobweb trees divide cognitive labor. On controlled grammars, both trees carry load: the context tree and anchors drive boundary closure and phrase recovery, while the content tree captures head dependencies supporting semantically coherent generation and zero-shot generalization. On chess expertise, hierarchical content templates with variable slots reproduce the structured recall advantage over random boards better than exact-match counting or slotless templates, though slots need not use learned board categories. On small-vocabulary artificial languages where content templates rarely populate, closure drives phrase preferences while context categories act at test to support rule learning and overlap fidelity.
+\paragraph{Chunkers, clusterers, and grammar inducers.}
+Statistical chunkers like PARSER \citep{perruchet-parser}, TRACX \citep{french-tracx}, and CBL \citep{mccauley-cbl} store surface fragments without re-categorizing composites by outer context; distributional clusterers \citep{redington-chater-finch-1998,mintz-2003} omit chunking; and compression or batch grammar inducers \citep{wolff-grammar,grids-langley-stromsten,klein-manning-ccm,kim-compound-pcfg} optimize global corpus objectives rather than learning online.
 
-Nevertheless, four open questions remain: (i)~whether non-local or top-down cues can extend closure to center-embedded relative clauses and high prepositional attachment; (ii)~whether richer relational descriptors can induce functional chess roles surpassing unlearned piece-type slots; (iii)~whether attentional capacity and forgetting resolve the remaining human misses on length, vocabulary scaling, and nonadjacent dependencies; and (iv)~whether this incremental dual-taxonomy architecture scales to child-directed speech and broader visual domains. Addressing them will test whether linked Cobweb hierarchies offer a general foundation for concepts and chunks.
+\section{Discussion and Concluding Remarks}
+
+Together, these studies show that \trellis/'s dual-taxonomy philosophy extends to unlabeled sequences and spatial boards while probing how concepts and chunks divide cognitive labor. On controlled grammars, both Cobweb trees carry load: context categories and anchors drive boundary closure and phrase recovery, while the content tree captures head dependencies for semantically coherent generation and zero-shot generalization. On chess recall, hierarchical content templates with variable slots reproduce the structured recall advantage better than exact-match counting or slotless templates, though slots need not use learned board categories. On small-vocabulary artificial languages where content templates rarely populate, closure drives phrase preferences while context categories act at test to support rule learning and overlap fidelity. Rather than undermining unification, these dissociations pinpoint where local context suffices and where non-local or relational structure is needed.
+
+Four open questions guide future work: (i)~whether non-local or top-down cues extend closure to center-embedded relative clauses and high prepositional attachment; (ii)~whether relational descriptors induce functional chess roles surpassing piece-type slots; (iii)~whether capacity limits and forgetting resolve misses on length, vocabulary scaling, and nonadjacent dependencies; and (iv)~whether this dual-taxonomy framework scales to child-directed speech and visual domains.
 
 \clearpage
 \bibliographystyle{apacite}
